@@ -1733,6 +1733,13 @@ def test_mock_full_4_stage_mst_runner_routing_pacing_and_report():
     assert "Core Takeaway" in report_text
     assert "Clean Solution" in report_text
     assert "Why Wrong Choices Fail" in report_text
+    # Item-by-Item Review includes MCQ choice texts (both correct option and distractors)
+    rw_m1_q1_review = fake_db.get_mock_module_questions(fake_db.mock_exams[0].id, "rw", "m1")[0]
+    rw_m2_q1_review = fake_db.get_mock_module_questions(fake_db.mock_exams[0].id, "rw", "m2_hard")[0]
+    for choice in (rw_m1_q1_review.choices or []):
+        assert choice.text in report_text
+    for choice in (rw_m2_q1_review.choices or []):
+        assert choice.text in report_text
 
     # Clicking a priority sub-skill drill button routes cleanly to Adaptive Drills (pool='drill' only)
     drill_sub_btn = next(b for b in at.button if b.label.startswith("Drill "))
@@ -1902,6 +1909,20 @@ def test_official_bluebook_companion_tracker_logs_safely_and_escapes_notes():
     assert "Rushed final 3 grid-ins." in rendered
     assert "<script>" not in rendered
     assert "&lt;script&gt;" in rendered
+
+
+def test_bluebook_tracker_cleared_date_shows_validation_error_without_crashing():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+    assert not at.exception
+
+    at.date_input(key="bb_taken_date").set_value(None)
+    at.button(key="bb_submit").click().run()
+    assert not at.exception
+    assert len(fake_db.bluebook_logs) == 0
+    assert any("valid test date" in err.value.lower() for err in at.error)
 
 
 

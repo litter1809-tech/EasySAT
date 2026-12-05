@@ -592,6 +592,24 @@ def _render_score_report(
             if q.svg_markup:
                 render_svg(q.svg_markup)
             st.markdown(q.prompt_md)
+            if q.format == "mcq" and q.choices is not None:
+                for choice in q.choices:
+                    is_correct_choice = choice.key == q.correct_answer
+                    is_selected_choice = choice.key == selected
+                    if is_correct_choice and is_selected_choice:
+                        tag = " *(Correct · Your choice)*"
+                    elif is_correct_choice:
+                        tag = " *(Correct)*"
+                    elif is_selected_choice:
+                        tag = " *(Your choice)*"
+                    else:
+                        tag = ""
+                    label_text = (
+                        f"**{choice.key}. {choice.text}**"
+                        if is_correct_choice
+                        else f"{choice.key}. {choice.text}"
+                    )
+                    st.markdown(f"- {label_text}{tag}")
             ans_display = selected if selected else "Unanswered"
             st.markdown(
                 f"**Your answer:** `{ans_display}` · **Correct answer:** `{q.correct_answer}`"
@@ -809,7 +827,9 @@ def _render_bluebook_tracker_tab(db: EasySATDB, user_id: str) -> None:
         if st.button("Log Bluebook Score", type="primary", key="bb_submit"):
             rw_int = int(rw_score)
             math_int = int(math_score)
-            if not (200 <= rw_int <= 800 and rw_int % 10 == 0):
+            if taken_date is None:
+                st.error("Please choose a valid test date.")
+            elif not (200 <= rw_int <= 800 and rw_int % 10 == 0):
                 st.error("Reading & Writing score must be between 200 and 800 in steps of 10.")
             elif not (200 <= math_int <= 800 and math_int % 10 == 0):
                 st.error("Math score must be between 200 and 800 in steps of 10.")
