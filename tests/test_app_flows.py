@@ -1132,7 +1132,7 @@ def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashbo
     assert "±" in dash_text
     assert "1500" in dash_text
     assert len(at.progress) >= 1
-    assert "band 1–3" in dash_text.lower() or "band 1-3" in dash_text.lower()
+    assert "foundational reliability cap" in dash_text.lower()
 
 
 def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanation_and_flag():
@@ -1152,7 +1152,7 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert not at.exception
 
     before_text = _all_rendered_text(at)
-    assert "Band 2" not in before_text
+    assert "2/10" not in before_text
     assert DOMAINS[spr_q.domain].label not in before_text
     assert SUBSKILLS[spr_q.sub_skill].label not in before_text
     assert any("desmos" in exp.label.lower() for exp in at.expander)
@@ -1174,18 +1174,18 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert 0 <= fake_db.attempts[0]["elapsed_seconds"] <= 600
 
     after_spr_text = _all_rendered_text(at)
-    assert "Band 2" in after_spr_text
+    assert "2/10" in after_spr_text
     assert DOMAINS[spr_q.domain].label in after_spr_text
     assert SUBSKILLS[spr_q.sub_skill].label in after_spr_text
     assert "Core Takeaway" in after_spr_text
     assert "Clean Solution" in after_spr_text
-    assert "Why Wrong Choices Fail" in after_spr_text
+    assert "Why Wrong Choices Fail" not in after_spr_text
 
     # Switch to Reading & Writing -> test strikethrough, wrong MCQ submit, distractor traps, error reason, and flag
     at.selectbox(key="drill_focus_filter").select("Reading & Writing").run()
     assert not at.exception
     before_rw = _all_rendered_text(at)
-    assert "Band 2" not in before_rw
+    assert "2/10" not in before_rw
     assert DOMAINS[rw_q.domain].label not in before_rw
     assert "Nadia Okafor" in before_rw
 
@@ -1644,6 +1644,20 @@ def test_diagnostic_progress_persists_across_session_reload():
     assert not at2.exception
     assert len(at2.session_state["diag_state"]["rw_results"]) == 1
     assert "Question 2 of 16" in at2.get("progress")[0].proto.text
+
+
+def test_escape_currency_dollars_handles_latex_and_prose_currency():
+    from easysat.ui.styles import escape_currency_dollars
+
+    assert (
+        escape_currency_dollars(r"Adult $\$12$ and child $\$8$, total $\$960$.")
+        == "Adult &#36;12 and child &#36;8, total &#36;960."
+    )
+    assert escape_currency_dollars(r"$250 \times 1.60 = \$400$") == r"$250 \times 1.60 = \textdollar 400$"
+    assert escape_currency_dollars("$5 < AC < 23$") == "$5 < AC < 23$"
+    assert escape_currency_dollars("($400 < $750) and ($ millions)") == "(&#36;400 < &#36;750) and (&#36; millions)"
+    assert escape_currency_dollars("$2ab$ and $3x$ and $11$") == "$2ab$ and $3x$ and $11$"
+    assert escape_currency_dollars(r"Costs $\$54$", html_entity=False) == r"Costs \$54"
 
 
 

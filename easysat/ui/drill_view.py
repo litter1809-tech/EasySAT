@@ -13,6 +13,7 @@ from easysat.selector import select_next_drill
 from easysat.spr import is_spr_correct, parse_spr
 from easysat.taxonomy import DOMAINS, ERROR_REASONS, SUBSKILLS
 from easysat.ui.styles import (
+    escape_currency_dollars,
     render_desmos_drawer,
     render_math_reference_sheet,
     render_stimulus,
@@ -88,10 +89,11 @@ def _render_mcq_fragment(
     struck: set[str] = st.session_state.get(struck_key, set())
 
     for choice in choices:
+        choice_text = escape_currency_dollars(choice.text, html_entity=False)
         label = (
-            f"~~{choice.key}. {choice.text}~~"
+            f"~~{choice.key}. {choice_text}~~"
             if choice.key in struck
-            else f"{choice.key}. {choice.text}"
+            else f"{choice.key}. {choice_text}"
         )
         st.button(
             label,
@@ -148,7 +150,7 @@ def render_question_workspace(
         with col_right:
             if question.svg_markup:
                 render_svg(question.svg_markup)
-            st.markdown(question.prompt_md)
+            st.markdown(escape_currency_dollars(question.prompt_md))
             return _render_answer_input(
                 question,
                 key_prefix=key_prefix,
@@ -160,7 +162,7 @@ def render_question_workspace(
         render_stimulus(question.stimulus_md)
     if question.svg_markup:
         render_svg(question.svg_markup)
-    st.markdown(question.prompt_md)
+    st.markdown(escape_currency_dollars(question.prompt_md))
     selection = _render_answer_input(
         question,
         key_prefix=key_prefix,
@@ -199,27 +201,21 @@ def validate_and_grade_answer(
 def render_three_block_explanation(question: Question) -> None:
     """Render the 3 plain-English explanation blocks for a submitted question."""
     st.markdown("### Core Takeaway")
-    st.markdown(question.explanation_core)
+    st.markdown(escape_currency_dollars(question.explanation_core))
 
     st.markdown("### Clean Solution")
-    st.markdown(question.explanation_steps)
+    st.markdown(escape_currency_dollars(question.explanation_steps))
     if question.desmos_tip:
-        st.info(f"**Desmos Shortcut:** {question.desmos_tip}")
+        st.info(f"**Desmos Shortcut:** {escape_currency_dollars(question.desmos_tip)}")
 
-    st.markdown("### Why Wrong Choices Fail")
     if question.format == "mcq" and question.choices is not None:
+        st.markdown("### Why Wrong Choices Fail")
         for choice in question.choices:
             if choice.key == question.correct_answer:
                 continue
             trap = choice.trap_type or "distractor"
-            why = choice.why_wrong or "Incorrect option."
+            why = escape_currency_dollars(choice.why_wrong or "Incorrect option.")
             st.markdown(f"- **Choice {choice.key}** (`{trap}`): {why}")
-    else:
-        accepted = ", ".join(question.accepted_spr_answers or [question.correct_answer])
-        st.markdown(
-            f"Free-response (SPR) question — no multiple-choice distractors. "
-            f"Accepted answer(s): `{accepted}`."
-        )
 
 
 def _render_micro_lesson_card(lesson: MicroLesson) -> None:
@@ -411,7 +407,8 @@ def _render_post_submit(
     meta_cols = st.columns(4)
     meta_cols[0].metric("Domain", DOMAINS[question.domain].label)
     meta_cols[1].metric("Sub-skill", SUBSKILLS[question.sub_skill].label)
-    meta_cols[2].metric("Difficulty", f"Band {question.band}")
+    difficulty_10 = round(1 + (question.band - 1) * 1.5)
+    meta_cols[2].metric("Difficulty", f"{difficulty_10}/10")
     meta_cols[3].metric(
         "Time",
         f"{drill_state['elapsed_seconds']}s",

@@ -143,11 +143,81 @@ def inject_exam_css() -> None:
     )
 
 
+_PROSE_WORD_RE = re.compile(r"\b[a-zA-Z]{2,}\b")
+_MATH_OP_RE = re.compile(r"[=+*/^\\<>]")
+_CURRENCY_NUM_RE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+_LATEX_CURRENCY_RE = re.compile(r"\$\\\$([0-9][0-9,{}.]*)\$")
+
+
+def escape_currency_dollars(text: str, *, html_entity: bool = True) -> str:
+    """Escape currency $ signs before numbers while keeping LaTeX $...$ math spans intact."""
+    if not text or "$" not in text:
+        return text or ""
+    replacement_dollar = "&#36;" if html_entity else "\\$"
+    text = _LATEX_CURRENCY_RE.sub(
+        lambda m: replacement_dollar + m.group(1).replace("{,}", ","),
+        text,
+    )
+    text = (
+        text.replace("($)", f"({replacement_dollar})")
+        .replace("($/", f"({replacement_dollar}/")
+        .replace("($ ", f"({replacement_dollar} ")
+    )
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    in_math = False
+    while i < n:
+        if text[i] == "\\" and i + 1 < n and text[i + 1] == "$":
+            out.append("\\textdollar " if (in_math and html_entity) else "\\$")
+            i += 2
+            continue
+        if text[i] == "$":
+            if not in_math:
+                m = _CURRENCY_NUM_RE.match(text[i + 1 :])
+                if m:
+                    end_num = i + 1 + m.end()
+                    after_num = text[end_num : end_num + 1]
+                    if not after_num or after_num in " .,;:?!)]\\%":
+                        rest_line = text[end_num:].split("\n", 1)[0]
+                        next_dollar = rest_line.find("$")
+                        if next_dollar == -1:
+                            out.append(replacement_dollar)
+                            i += 1
+                            continue
+                        between = rest_line[:next_dollar]
+                        after_next = rest_line[next_dollar + 1 : next_dollar + 2]
+                        is_currency_pair = between.strip() in {"<", ">"} and after_next.isdigit()
+                        if between and (
+                            is_currency_pair
+                            or (not _MATH_OP_RE.search(between) and _PROSE_WORD_RE.search(between))
+                        ):
+                            out.append(replacement_dollar)
+                            i += 1
+                            continue
+                end = text.find("$", i + 1)
+                if end != -1 and "\n" not in text[i + 1 : end]:
+                    in_math = True
+                    out.append("$")
+                    i += 1
+                    continue
+            else:
+                in_math = False
+                out.append("$")
+                i += 1
+                continue
+        if text[i] == "\n":
+            in_math = False
+        out.append(text[i])
+        i += 1
+    return "".join(out)
+
+
 def sanitize_stimulus_html(text: str) -> str:
     """Escape HTML, then restore strictly plain <u>, <em>, <strong>, and <br> tags."""
     if not text:
         return ""
-    escaped = html.escape(text, quote=False)
+    escaped = escape_currency_dollars(html.escape(text, quote=False))
     restored = _ALLOWED_INLINE_TAG_RE.sub(
         lambda m: f"<{m.group(1)}{m.group(2).lower()}>",
         escaped,

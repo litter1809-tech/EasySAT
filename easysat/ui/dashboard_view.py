@@ -24,8 +24,8 @@ _TRAP_LABELS: dict[str, str] = {
 }
 
 
-def _rating_to_band(rating: float) -> float:
-    return round(max(1.0, min(7.0, 1.0 + (rating - 900.0) / 150.0)), 1)
+def _rating_to_difficulty(rating: float) -> float:
+    return round(max(1.0, min(10.0, 1.0 + (rating - 900.0) / 100.0)), 1)
 
 
 def _build_trend_dataframe(
@@ -151,9 +151,9 @@ def _render_score_section(
         ]
         if capped_sections:
             st.warning(
-                f"Band 1–3 Reliability Cap active in {', '.join(capped_sections)}: "
-                "accuracy below 75% on recent Band 1–3 foundational items caps this section's "
-                "estimate near 650 until foundational mastery recovers."
+                f"Foundational Reliability Cap active in {', '.join(capped_sections)}: "
+                "accuracy below 75% on recent foundational (1–4/10 difficulty) items caps this "
+                "section's estimate near 650 until foundational mastery recovers."
             )
 
 
@@ -178,7 +178,7 @@ def _render_domain_breakdown(
             if attempted_states
             else 1250.0
         )
-        est_band = _rating_to_band(mean_rating)
+        est_diff = _rating_to_difficulty(mean_rating)
         avg_speed = (
             sum(st_obj.avg_time_ratio for st_obj in attempted_states) / len(attempted_states)
             if attempted_states
@@ -205,13 +205,13 @@ def _render_domain_breakdown(
             ", ".join(s.label for s in weak_subs[:2]) if weak_subs else "None flagged yet"
         )
         speed_text = f"{avg_speed:.2f}x target" if avg_speed is not None else "—"
-        band_text = f"Band {est_band:.1f}" if attempted_states else "Baseline (Band 3.3)"
+        diff_text = f"Difficulty {est_diff:.1f}/10" if attempted_states else "Baseline (4.5/10)"
 
         with target_col:
             with st.container(border=True):
                 st.markdown(f"**{spec.label}**")
                 st.caption(
-                    f"{band_text} · Accuracy: {acc_text} · Attempts: {total_attempts} · "
+                    f"{diff_text} · Accuracy: {acc_text} · Attempts: {total_attempts} · "
                     f"Avg speed ratio: {speed_text} · Weaknesses: {weakness_text}"
                 )
                 with st.expander(f"Sub-skills ({len(domain_subs)})", expanded=False):
@@ -229,7 +229,7 @@ def _render_domain_breakdown(
                             else:
                                 st.caption(f"- {sub.label}: 0 attempts")
                         else:
-                            sub_band = _rating_to_band(st_obj.rating)
+                            sub_diff = _rating_to_difficulty(st_obj.rating)
                             streak_note = (
                                 f" · {st_obj.recent_misses_streak} miss streak"
                                 if st_obj.recent_misses_streak > 0
@@ -237,7 +237,7 @@ def _render_domain_breakdown(
                             )
                             acc_part = f"Accuracy {sub_acc_text}, " if sub_acc_text else ""
                             st.caption(
-                                f"- {sub.label}: Band {sub_band:.1f}, {acc_part}"
+                                f"- {sub.label}: {sub_diff:.1f}/10, {acc_part}"
                                 f"{st_obj.attempts_count} attempts, "
                                 f"{st_obj.avg_time_ratio:.2f}x speed{streak_note}"
                             )
