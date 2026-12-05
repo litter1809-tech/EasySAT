@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Literal
 
-from easysat.models import MockAttempt, Question
+from easysat.models import MockAttempt, Question, ensure_utc
 
 
 @dataclass(frozen=True)
@@ -61,10 +61,6 @@ def _hard_penalty_weight(band: int) -> float:
 
 def _round_10(value: float) -> int:
     return int(round(value / 10.0) * 10)
-
-
-def _to_utc(dt: datetime) -> datetime:
-    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
 
 
 def evaluate_mock_readiness(
@@ -132,13 +128,13 @@ def route_module_2(m1_items: list[tuple[Question, bool]]) -> Literal["easy", "ha
 
 def remaining_stage_seconds(stage_started_at: datetime, duration_minutes: int, now: datetime) -> int:
     """Return whole UTC seconds remaining in the current mock stage, clamped >= 0."""
-    elapsed = (_to_utc(now) - _to_utc(stage_started_at)).total_seconds()
+    elapsed = (ensure_utc(now) - ensure_utc(stage_started_at)).total_seconds()
     return max(0, int(duration_minutes * 60 - elapsed))
 
 
 def is_stage_expired(stage_started_at: datetime, duration_minutes: int, now: datetime) -> bool:
     """Return True iff the UTC stage duration has reached or passed duration_minutes."""
-    elapsed = (_to_utc(now) - _to_utc(stage_started_at)).total_seconds()
+    elapsed = (ensure_utc(now) - ensure_utc(stage_started_at)).total_seconds()
     return elapsed >= duration_minutes * 60
 
 

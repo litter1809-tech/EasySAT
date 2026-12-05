@@ -7,7 +7,6 @@ import re
 import xml.etree.ElementTree as ET
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 _ALLOWED_INLINE_TAG_RE = re.compile(
     r"&lt;(/?)(u|em|strong)&gt;",
@@ -116,14 +115,6 @@ def inject_exam_css() -> None:
             padding-bottom: 2.5rem;
             max-width: 1120px;
         }
-        .easysat-card {
-            background-color: #FFFFFF;
-            border: 1px solid #CBD5E1;
-            border-radius: 10px;
-            padding: 1.25rem 1.4rem;
-            margin-bottom: 1rem;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-        }
         .easysat-stimulus {
             background-color: #FFFFFF;
             border-left: 4px solid #1E3A5F;
@@ -146,15 +137,6 @@ def inject_exam_css() -> None:
             max-width: 100%;
             height: auto;
         }
-        .easysat-badge {
-            display: inline-block;
-            padding: 0.2rem 0.55rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            background-color: #E2E8F0;
-            color: #1E3A5F;
-        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -173,6 +155,17 @@ def sanitize_stimulus_html(text: str) -> str:
     return _ALLOWED_BR_TAG_RE.sub(
         lambda m: "<br/>" if m.group(1) else "<br>",
         restored,
+    )
+
+
+def render_stimulus(stimulus_md: str) -> None:
+    """Render sanitized passage/stimulus HTML inside the Bluebook stimulus container."""
+    if not stimulus_md.strip():
+        return
+    clean = sanitize_stimulus_html(stimulus_md)
+    st.markdown(
+        f'<div class="easysat-stimulus">\n\n{clean}\n\n</div>',
+        unsafe_allow_html=True,
     )
 
 
@@ -251,19 +244,24 @@ def render_svg(svg_markup: str) -> None:
 
 
 def render_desmos_drawer(key_prefix: str = "") -> None:
-    """Render a collapsible Desmos Graphing Calculator drawer with fallback link."""
+    """Render a collapsible Desmos Graphing Calculator drawer, lazy-loaded on demand."""
     with st.expander("Desmos Graphing Calculator", expanded=False):
-        use_fallback = st.toggle(
-            "Use standard Desmos embed fallback",
+        show_embed = st.toggle(
+            "Load Desmos embed",
             value=False,
-            key=f"{key_prefix}desmos_fallback",
+            key=f"{key_prefix}desmos_load",
         )
-        embed_url = DESMOS_FALLBACK_URL if use_fallback else DESMOS_CB_TESTING_URL
-        components.iframe(embed_url, height=460, scrolling=True)
+        if show_embed:
+            use_fallback = st.toggle(
+                "Use standard Desmos embed fallback",
+                value=False,
+                key=f"{key_prefix}desmos_fallback",
+            )
+            embed_url = DESMOS_FALLBACK_URL if use_fallback else DESMOS_CB_TESTING_URL
+            st.iframe(embed_url, height=460)
         st.link_button("Open Desmos in New Tab", DESMOS_FALLBACK_URL)
         st.caption(
-            "If the official College Board testing embed is blocked by your browser or network, "
-            "toggle the fallback embed above or open Desmos in a new tab."
+            "Toggle 'Load Desmos embed' above when you need the calculator, or open Desmos in a new tab."
         )
 
 
@@ -301,11 +299,18 @@ def render_math_reference_sheet() -> None:
             )
 
 
-def render_countdown_timer(remaining_seconds: int) -> None:
+def render_countdown_timer(
+    remaining_seconds: int,
+    *,
+    stage_key: str = "timer",
+    end_epoch_ms: int | None = None,
+) -> None:
     """Render a lightweight client-side JS countdown widget initialized from UTC seconds."""
     initial = max(0, int(remaining_seconds))
-    widget_id = f"easysat-timer-{initial}"
-    components.html(
+    safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", stage_key)
+    widget_id = f"easysat-timer-{safe_id}"
+    end_expr = str(int(end_epoch_ms)) if end_epoch_ms is not None else f"Date.now() + {initial} * 1000"
+    st.html(
         f"""
         <div id="{widget_id}" style="
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -320,9 +325,9 @@ def render_countdown_timer(remaining_seconds: int) -> None:
         "></div>
         <script>
         (function() {{
-            const initialRemaining = {initial};
-            const endMs = Date.now() + initialRemaining * 1000;
+            const endMs = {end_expr};
             const el = document.getElementById("{widget_id}");
+            if (!el) return;
             let timer = null;
             function computeRemaining() {{
                 return Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
@@ -350,12 +355,12 @@ def render_countdown_timer(remaining_seconds: int) -> None:
                 }}
             }}
             render();
-            if (initialRemaining > 0) {{
+            if (computeRemaining() > 0) {{
                 timer = setInterval(render, 500);
                 document.addEventListener("visibilitychange", render);
             }}
         }})();
         </script>
         """,
-        height=48,
+        unsafe_allow_javascript=True,
     )

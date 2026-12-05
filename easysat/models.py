@@ -2,14 +2,31 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Literal
+from datetime import datetime, timezone
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from easysat.taxonomy import BAND_ELO, DOMAINS, SUBSKILLS
 
 _MCQ_KEYS = {"A", "B", "C", "D"}
+
+
+def ensure_utc(dt: datetime | None) -> datetime:
+    """Return a timezone-aware UTC datetime, defaulting to now when None."""
+    if dt is None:
+        return datetime.now(timezone.utc)
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+def parse_utc(value: Any) -> datetime:
+    """Parse an ISO timestamp string or datetime into a timezone-aware UTC datetime."""
+    if isinstance(value, datetime):
+        return ensure_utc(value)
+    if isinstance(value, str):
+        normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
+        return ensure_utc(datetime.fromisoformat(normalized))
+    return datetime.now(timezone.utc)
 
 
 class Choice(BaseModel):
@@ -150,21 +167,6 @@ class ReviewItem(BaseModel):
     due_at: datetime
     repetitions: int = 0
     status: Literal["due", "graduated"] = "due"
-
-
-class AttemptRecord(BaseModel):
-    """Single logged question attempt across diagnostic, drill, or mock."""
-
-    id: str | None = None
-    user_id: str
-    question_id: str
-    mode: Literal["diagnostic", "drill", "mock"]
-    mock_attempt_id: str | None = None
-    selected_answer: str
-    is_correct: bool
-    elapsed_seconds: int
-    error_reason: str | None = None
-    created_at: datetime | None = None
 
 
 class MockExam(BaseModel):

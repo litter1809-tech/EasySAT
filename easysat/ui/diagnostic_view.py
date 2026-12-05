@@ -10,7 +10,11 @@ from easysat.db import EasySATDB
 from easysat.models import Question, ScoreEstimate
 from easysat.rating import clamp_elapsed_seconds
 from easysat.selector import select_next_diagnostic
-from easysat.ui.drill_view import render_question_workspace, validate_and_grade_answer
+from easysat.ui.drill_view import (
+    get_cached_drill_questions,
+    render_question_workspace,
+    validate_and_grade_answer,
+)
 
 _SECTION_TARGET_ITEMS = 8
 
@@ -37,6 +41,52 @@ def _new_diag_state(user_id: str, *, started: bool) -> dict:
     }
 
 
+def _serialize_diag_state(diag_state: dict) -> dict:
+    return {
+        "item_nonce": diag_state["item_nonce"],
+        "target_band": diag_state["target_band"],
+        "miss_streak": diag_state["miss_streak"],
+        "rw_exhausted": diag_state["rw_exhausted"],
+        "math_exhausted": diag_state["math_exhausted"],
+        "rw_results": [[q.id, ans, ok, el] for q, ans, ok, el in diag_state["rw_results"]],
+        "math_results": [[q.id, ans, ok, el] for q, ans, ok, el in diag_state["math_results"]],
+        "covered_rw_domains": list(diag_state["covered_rw_domains"]),
+        "covered_math_domains": list(diag_state["covered_math_domains"]),
+    }
+
+
+def _restore_diag_state(db: EasySATDB, user_id: str, saved: dict) -> dict | None:
+    if not isinstance(saved, dict):
+        return None
+    rw_raw = saved.get("rw_results") or []
+    math_raw = saved.get("math_results") or []
+    if not rw_raw and not math_raw:
+        return None
+    q_by_id = {q.id: q for q in get_cached_drill_questions(db)}
+    rw_results = [
+        (q_by_id[qid], ans, bool(ok), int(el))
+        for qid, ans, ok, el in rw_raw
+        if qid in q_by_id
+    ]
+    math_results = [
+        (q_by_id[qid], ans, bool(ok), int(el))
+        for qid, ans, ok, el in math_raw
+        if qid in q_by_id
+    ]
+    state = _new_diag_state(user_id, started=True)
+    state["item_nonce"] = int(saved.get("item_nonce") or (len(rw_results) + len(math_results)))
+    state["target_band"] = int(saved.get("target_band") or 4)
+    state["miss_streak"] = int(saved.get("miss_streak") or 0)
+    state["rw_exhausted"] = bool(saved.get("rw_exhausted", False))
+    state["math_exhausted"] = bool(saved.get("math_exhausted", False))
+    state["rw_results"] = rw_results
+    state["math_results"] = math_results
+    state["completed_ids"] = {q.id for q, _, _, _ in (*rw_results, *math_results)}
+    state["covered_rw_domains"] = list(saved.get("covered_rw_domains") or [q.domain for q, _, _, _ in rw_results])
+    state["covered_math_domains"] = list(saved.get("covered_math_domains") or [q.domain for q, _, _, _ in math_results])
+    return state
+
+
 def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
     estimate = db.save_diagnostic_completion(
         user_id,
@@ -45,13 +95,14 @@ def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
     )
     if isinstance(st.session_state.get("profile"), dict):
         st.session_state["profile"]["diagnostic_completed"] = True
+        st.session_state["profile"]["diagnostic_state_json"] = None
     diag_state["summary_estimate"] = estimate
     diag_state["current_question"] = None
     diag_state["completed"] = True
 
 
 def _pick_next_diagnostic_question(db: EasySATDB, user_id: str, diag_state: dict) -> None:
-    pool = db.list_drill_questions()
+    pool = get_cached_drill_questions(db)
     rw_done = len(diag_state["rw_results"])
     math_done = len(diag_state["math_results"])
 
@@ -135,7 +186,7 @@ def _render_summary(diag_state: dict) -> None:
             st.rerun()
 
 
-def render_diagnostic(db: EasySATDB, user_id: str) -> None:
+def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) -> None:
     """Render the 16-question adaptive Baseline Diagnostic (8 R&W + 8 Math)."""
     st.header("Baseline Diagnostic")
     st.caption(
@@ -143,12 +194,14 @@ def render_diagnostic(db: EasySATDB, user_id: str) -> None:
         "for speed. Your Estimated Score unlocks after ≥12 total items (≥6 R&W and ≥6 Math)."
     )
 
-    profile = db.get_profile(user_id)
+    if profile is None:
+        profile = db.get_profile(user_id)
     already_completed = bool(profile.get("diagnostic_completed", False))
 
     diag_state = st.session_state.get("diag_state")
     if not isinstance(diag_state, dict) or diag_state.get("user_id") != user_id:
-        diag_state = _new_diag_state(user_id, started=not already_completed)
+        restored = _restore_diag_state(db, user_id, profile.get("diagnostic_state_json") or {})
+        diag_state = restored if restored is not None else _new_diag_state(user_id, started=not already_completed)
         st.session_state["diag_state"] = diag_state
 
     if not diag_state["started"] and not diag_state["completed"]:
@@ -271,4 +324,10 @@ def render_diagnostic(db: EasySATDB, user_id: str) -> None:
             and len(diag_state["math_results"]) >= _SECTION_TARGET_ITEMS
         ):
             _complete_diagnostic(db, user_id, diag_state)
+        else:
+            saved_payload = _serialize_diag_state(diag_state)
+            if isinstance(profile, dict):
+                profile["diagnostic_state_json"] = saved_payload
+            if hasattr(db, "save_diagnostic_progress"):
+                db.save_diagnostic_progress(user_id, saved_payload)
         st.rerun()

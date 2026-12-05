@@ -15,8 +15,8 @@ from easysat.taxonomy import DOMAINS, ERROR_REASONS, SUBSKILLS
 from easysat.ui.styles import (
     render_desmos_drawer,
     render_math_reference_sheet,
+    render_stimulus,
     render_svg,
-    sanitize_stimulus_html,
 )
 
 _FOCUS_OPTIONS: tuple[str, ...] = (
@@ -35,14 +35,73 @@ _ERROR_REASON_LABELS: dict[str, str] = {
 }
 
 
-def _render_stimulus(stimulus_md: str) -> None:
-    if not stimulus_md.strip():
-        return
-    clean = sanitize_stimulus_html(stimulus_md)
-    st.markdown(
-        f'<div class="easysat-stimulus">\n\n{clean}\n\n</div>',
-        unsafe_allow_html=True,
-    )
+@st.cache_data(ttl=300, show_spinner=False)
+def _fetch_drill_questions_cached(_db: EasySATDB) -> list[dict]:
+    return [q.model_dump(mode="python") for q in _db.list_drill_questions()]
+
+
+def get_cached_drill_questions(db: EasySATDB) -> list[Question]:
+    """Return active drill questions, using a 5-minute shared cache in production."""
+    if st.session_state.get("_test_db") is not None:
+        return db.list_drill_questions()
+    return [Question.model_validate(row) for row in _fetch_drill_questions_cached(db)]
+
+
+def _handle_mcq_choice_click(
+    mcq_key: str,
+    struck_key: str,
+    crossout_key: str,
+    choice_key: str,
+) -> None:
+    if st.session_state.get(crossout_key, False):
+        struck = set(st.session_state.get(struck_key, set()))
+        if choice_key in struck:
+            struck.remove(choice_key)
+        else:
+            struck.add(choice_key)
+        st.session_state[struck_key] = struck
+    else:
+        current = st.session_state.get(mcq_key)
+        st.session_state[mcq_key] = None if current == choice_key else choice_key
+
+
+@st.fragment
+def _render_mcq_fragment(
+    choices: list,
+    *,
+    key_prefix: str,
+    disabled: bool,
+    allow_strikethrough: bool,
+) -> None:
+    mcq_key = f"{key_prefix}_mcq"
+    struck_key = f"{key_prefix}_struck"
+    crossout_key = f"{key_prefix}_crossout_mode"
+
+    if allow_strikethrough:
+        st.checkbox(
+            "Crossout mode",
+            key=crossout_key,
+            disabled=disabled,
+        )
+
+    selected: str | None = st.session_state.get(mcq_key)
+    struck: set[str] = st.session_state.get(struck_key, set())
+
+    for choice in choices:
+        label = (
+            f"~~{choice.key}. {choice.text}~~"
+            if choice.key in struck
+            else f"{choice.key}. {choice.text}"
+        )
+        st.button(
+            label,
+            key=f"{key_prefix}_choice_{choice.key}",
+            type="primary" if selected == choice.key else "secondary",
+            use_container_width=True,
+            disabled=disabled,
+            on_click=_handle_mcq_choice_click,
+            args=(mcq_key, struck_key, crossout_key, choice.key),
+        )
 
 
 def _render_answer_input(
@@ -53,37 +112,13 @@ def _render_answer_input(
     allow_strikethrough: bool,
 ) -> tuple[str | None, str]:
     if question.format == "mcq" and question.choices is not None:
-        labels: dict[str, str] = {}
-        if allow_strikethrough:
-            strike_cols = st.columns(len(question.choices))
-            for idx, choice in enumerate(question.choices):
-                strike_key = f"{key_prefix}_strike_{choice.key}"
-                with strike_cols[idx]:
-                    struck = st.checkbox(
-                        f"Strike {choice.key}",
-                        key=strike_key,
-                        disabled=disabled,
-                    )
-                labels[choice.key] = (
-                    f"~~{choice.key}. {choice.text}~~"
-                    if struck
-                    else f"{choice.key}. {choice.text}"
-                )
-        else:
-            labels = {
-                choice.key: f"{choice.key}. {choice.text}"
-                for choice in question.choices
-            }
-
-        selected = st.radio(
-            "Select an answer",
-            options=[choice.key for choice in question.choices],
-            format_func=lambda k: labels[k],
-            index=None,
-            key=f"{key_prefix}_mcq",
+        _render_mcq_fragment(
+            question.choices,
+            key_prefix=key_prefix,
             disabled=disabled,
+            allow_strikethrough=allow_strikethrough,
         )
-        return selected, ""
+        return st.session_state.get(f"{key_prefix}_mcq"), ""
 
     raw_spr = st.text_input(
         "Student-Produced Response (max 5 chars, or 6 with leading '-')",
@@ -104,7 +139,7 @@ def render_question_workspace(
     if question.section == "rw" and question.stimulus_md.strip():
         col_left, col_right = st.columns([1.15, 1.0], gap="large")
         with col_left:
-            _render_stimulus(question.stimulus_md)
+            render_stimulus(question.stimulus_md)
         with col_right:
             if question.svg_markup:
                 render_svg(question.svg_markup)
@@ -117,7 +152,7 @@ def render_question_workspace(
             )
 
     if question.stimulus_md.strip():
-        _render_stimulus(question.stimulus_md)
+        render_stimulus(question.stimulus_md)
     if question.svg_markup:
         render_svg(question.svg_markup)
     st.markdown(question.prompt_md)
@@ -214,6 +249,12 @@ def _new_drill_state(user_id: str) -> dict:
 
 
 def _reset_active_item(drill_state: dict) -> None:
+    prev_q = drill_state.get("current_question")
+    prev_nonce = drill_state.get("item_nonce")
+    if prev_q is not None and prev_nonce is not None:
+        old_prefix = f"drill_{prev_q.id}_{prev_nonce}_"
+        for k in [k for k in st.session_state if k.startswith(old_prefix)]:
+            del st.session_state[k]
     drill_state["item_nonce"] += 1
     drill_state["current_question"] = None
     drill_state["exhausted_pool"] = False
@@ -239,7 +280,7 @@ def _pick_question(
     section_filter: str | None,
     subskill_filter: str | None,
 ) -> None:
-    questions = db.list_drill_questions()
+    questions = get_cached_drill_questions(db)
     skills = db.get_skill_states(user_id)
     review_queue = db.get_review_queue(user_id)
     recent_attempts = db.get_recent_attempt_timestamps(user_id, days=14)

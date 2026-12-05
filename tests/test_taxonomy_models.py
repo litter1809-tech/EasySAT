@@ -4,7 +4,6 @@ import pytest
 from pydantic import ValidationError
 
 from easysat.models import (
-    AttemptRecord,
     BluebookLog,
     Choice,
     MicroLesson,
@@ -271,17 +270,6 @@ def test_supporting_models_defaults_and_fields():
     assert review.interval_days == 1
     assert review.repetitions == 0
     assert review.status == "due"
-
-    attempt = AttemptRecord(
-        user_id="u1",
-        question_id="q1",
-        mode="drill",
-        selected_answer="A",
-        is_correct=True,
-        elapsed_seconds=35,
-    )
-    assert attempt.id is None
-    assert attempt.mock_attempt_id is None
 
     exam = MockExam(id="m1", slug="smoke-1", title="Smoke Mock 1")
     assert exam.rw_module_minutes == 32

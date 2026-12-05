@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import base64
+import json
+import time
+
 import streamlit as st
 from streamlit.runtime.scriptrunner_utils.script_run_context import get_script_run_ctx
 
@@ -11,7 +15,7 @@ from easysat.ui.auth_view import clear_auth_session_state, render_auth_gate
 from easysat.ui.dashboard_view import render_dashboard
 from easysat.ui.diagnostic_view import render_diagnostic
 from easysat.ui.drill_view import render_drill
-from easysat.ui.mock_view import render_mocks
+from easysat.ui.bluebook_view import render_bluebook_tracker
 from easysat.ui.settings_view import render_settings
 from easysat.ui.styles import inject_exam_css
 
@@ -19,7 +23,7 @@ NAV_PAGES: tuple[str, ...] = (
     "Dashboard",
     "Baseline Diagnostic",
     "Adaptive Drills",
-    "Timed Mocks",
+    "Bluebook Tracker",
     "Account Settings",
 )
 
@@ -42,8 +46,24 @@ def _sync_rotated_tokens(client: object) -> None:
         st.session_state["refresh_token"] = new_refresh
 
 
+def _jwt_expiring_soon(token: str | None, leeway_seconds: int = 60) -> bool:
+    """Check JWT exp claim locally without a network call; non-JWT tokens return False."""
+    if not token or token.count(".") != 2:
+        return False
+    try:
+        payload_b64 = token.split(".")[1]
+        padding = "=" * (-len(payload_b64) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64 + padding))
+        exp = payload.get("exp")
+        if isinstance(exp, (int, float)):
+            return time.time() >= (float(exp) - leeway_seconds)
+    except Exception:
+        return False
+    return False
+
+
 def get_db() -> EasySATDB | None:
-    """Return injected test DB or construct a per-session anon Supabase DB client."""
+    """Return injected test DB or construct/reuse a per-session anon Supabase DB client."""
     test_db = st.session_state.get("_test_db")
     if test_db is not None:
         return test_db
@@ -59,6 +79,16 @@ def get_db() -> EasySATDB | None:
 
     access_token = st.session_state.get("access_token")
     refresh_token = st.session_state.get("refresh_token")
+    cache_key = (url, anon_key, access_token, refresh_token)
+    cached = st.session_state.get("_cached_db")
+    if (
+        isinstance(cached, tuple)
+        and len(cached) == 2
+        and cached[0] == cache_key
+        and not _jwt_expiring_soon(access_token)
+    ):
+        return cached[1]
+
     try:
         client = create_supabase_client(
             url,
@@ -68,8 +98,17 @@ def get_db() -> EasySATDB | None:
         )
         if access_token or refresh_token:
             _sync_rotated_tokens(client)
-        return EasySATDB(client)
+        db_obj = EasySATDB(client)
+        new_key = (
+            url,
+            anon_key,
+            st.session_state.get("access_token"),
+            st.session_state.get("refresh_token"),
+        )
+        st.session_state["_cached_db"] = (new_key, db_obj)
+        return db_obj
     except Exception:
+        st.session_state.pop("_cached_db", None)
         if access_token or refresh_token or st.session_state.get("user"):
             clear_auth_session_state()
             st.session_state["auth_error_notice"] = "Session expired — please log in again"
@@ -136,18 +175,24 @@ def main() -> None:
         return
 
     user_id = str(user["id"])
-    try:
-        fetched_profile = db.get_profile(user_id)
-    except Exception:
-        clear_auth_session_state()
-        st.session_state["auth_error_notice"] = "Session expired — please log in again"
-        st.rerun()
-        return
+    cached_profile = st.session_state.get("profile")
+    if isinstance(cached_profile, dict) and cached_profile.get("user_id") == user_id:
+        profile = cached_profile
+    else:
+        try:
+            fetched_profile = db.get_profile(user_id)
+        except Exception:
+            clear_auth_session_state()
+            st.session_state["auth_error_notice"] = "Session expired — please log in again"
+            st.rerun()
+            return
 
-    profile = fetched_profile or dict(
-        st.session_state.get("profile")
-        or {"user_id": user_id, "target_score": 1500, "diagnostic_completed": False}
-    )
+        profile = fetched_profile or {
+            "user_id": user_id,
+            "target_score": 1500,
+            "diagnostic_completed": False,
+        }
+        st.session_state["profile"] = profile
 
     if current_page not in (*NAV_PAGES, "Terms of Service", "Privacy Policy"):
         current_page = "Dashboard"
@@ -169,11 +214,11 @@ def main() -> None:
     if current_page == "Dashboard":
         render_dashboard(db, user_id, profile)
     elif current_page == "Baseline Diagnostic":
-        render_diagnostic(db, user_id)
+        render_diagnostic(db, user_id, profile)
     elif current_page == "Adaptive Drills":
         render_drill(db, user_id, profile)
-    elif current_page == "Timed Mocks":
-        render_mocks(db, user_id, profile)
+    elif current_page == "Bluebook Tracker":
+        render_bluebook_tracker(db, user_id)
     elif current_page == "Account Settings":
         render_settings(db, user, profile)
     elif current_page == "Terms of Service":

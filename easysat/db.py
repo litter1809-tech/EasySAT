@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
 from typing import Any
@@ -11,16 +11,15 @@ import uuid
 
 from supabase import Client, ClientOptions, create_client
 
-from easysat.mock_engine import MockScoreResult, finalize_mock
 from easysat.models import (
     BluebookLog,
     MicroLesson,
-    MockAttempt,
-    MockExam,
     Question,
     ReviewItem,
     ScoreEstimate,
     SkillState,
+    ensure_utc,
+    parse_utc,
 )
 from easysat.rating import (
     clamp_elapsed_seconds,
@@ -58,21 +57,6 @@ class AuthResult:
     error: str | None = None
 
 
-def _ensure_utc(dt: datetime | None) -> datetime:
-    if dt is None:
-        return datetime.now(timezone.utc)
-    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
-
-
-def _parse_dt(value: Any) -> datetime:
-    if isinstance(value, datetime):
-        return _ensure_utc(value)
-    if isinstance(value, str):
-        normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
-        return _ensure_utc(datetime.fromisoformat(normalized))
-    raise ValueError(f"Invalid datetime value: {value!r}")
-
-
 def _row_to_question(row: dict[str, Any]) -> Question:
     data = dict(row)
     choices_val = data.pop("choices_json", data.get("choices"))
@@ -101,7 +85,7 @@ def _skill_state_row(state: SkillState) -> dict[str, Any]:
         "attempts_count": state.attempts_count,
         "recent_misses_streak": state.recent_misses_streak,
         "avg_time_ratio": state.avg_time_ratio,
-        "updated_at": _ensure_utc(state.updated_at).isoformat(),
+        "updated_at": ensure_utc(state.updated_at).isoformat(),
     }
 
 
@@ -113,7 +97,7 @@ def _review_item_row(item: ReviewItem) -> dict[str, Any]:
         "sub_skill": item.sub_skill,
         "band": item.band,
         "interval_days": item.interval_days,
-        "due_at": _ensure_utc(item.due_at).isoformat(),
+        "due_at": ensure_utc(item.due_at).isoformat(),
         "repetitions": item.repetitions,
         "status": item.status,
     }
@@ -270,7 +254,17 @@ class EasySATDB:
     def mark_diagnostic_completed(self, user_id: str) -> None:
         (
             self.client.table("profiles")
-            .update({"diagnostic_completed": True})
+            .update({"diagnostic_completed": True, "diagnostic_state_json": None})
+            .eq("user_id", user_id)
+            .execute()
+        )
+
+    def save_diagnostic_progress(
+        self, user_id: str, state_json: dict[str, Any] | None
+    ) -> None:
+        (
+            self.client.table("profiles")
+            .update({"diagnostic_state_json": state_json})
             .eq("user_id", user_id)
             .execute()
         )
@@ -297,13 +291,7 @@ class EasySATDB:
             if not rows:
                 break
             for row in rows:
-                q = _row_to_question(row)
-                if (
-                    q.pool == "drill"
-                    and q.status == "active"
-                    and (section is None or q.section == section)
-                ):
-                    questions.append(q)
+                questions.append(_row_to_question(row))
             if len(rows) < page_size:
                 break
             offset += page_size
@@ -357,23 +345,35 @@ class EasySATDB:
         latest: dict[str, datetime] = {}
         for row in resp.data or []:
             qid = row["question_id"]
-            ts = _parse_dt(row["created_at"])
+            ts = parse_utc(row["created_at"])
             prev = latest.get(qid)
             if prev is None or ts > prev:
                 latest[qid] = ts
         return latest
 
     def _get_retake_mock_attempt_ids(self, user_id: str) -> set[str]:
-        return {ma.id for ma in self.list_mock_attempts(user_id) if ma.is_retake}
+        resp = (
+            self.client.table("mock_attempts")
+            .select("id")
+            .eq("user_id", user_id)
+            .eq("is_retake", True)
+            .execute()
+        )
+        return {str(row["id"]) for row in (resp.data or []) if row.get("id")}
 
     def get_recent_band13_outcomes(
-        self, user_id: str, limit: int = 15
+        self,
+        user_id: str,
+        limit: int = 15,
+        *,
+        retake_ids: set[str] | None = None,
     ) -> dict[str, list[bool]]:
         if limit <= 0:
             return {"rw": [], "math": []}
 
         outcomes: dict[str, list[bool]] = {"rw": [], "math": []}
-        retake_ids = self._get_retake_mock_attempt_ids(user_id)
+        if retake_ids is None:
+            retake_ids = self._get_retake_mock_attempt_ids(user_id)
         page_size = max(limit * 4, 60)
 
         for sec in ("rw", "math"):
@@ -431,8 +431,14 @@ class EasySATDB:
 
         return outcomes
 
-    def get_attempt_counts(self, user_id: str) -> tuple[int, int]:
-        retake_ids = self._get_retake_mock_attempt_ids(user_id)
+    def get_attempt_counts(
+        self,
+        user_id: str,
+        *,
+        retake_ids: set[str] | None = None,
+    ) -> tuple[int, int]:
+        if retake_ids is None:
+            retake_ids = self._get_retake_mock_attempt_ids(user_id)
         counts: dict[str, int] = {"rw": 0, "math": 0}
 
         for sec in ("rw", "math"):
@@ -481,15 +487,47 @@ class EasySATDB:
             .eq("mode", "drill")
         )
         if since is not None:
-            query = query.gt("created_at", _ensure_utc(since).isoformat())
+            query = query.gt("created_at", ensure_utc(since).isoformat())
         resp = query.execute()
         raw_count = getattr(resp, "count", None)
         if type(raw_count) is int:
             return raw_count
         return len(resp.data or [])
 
-    def get_performance_diagnostics(self, user_id: str) -> dict[str, Any]:
-        retake_ids = self._get_retake_mock_attempt_ids(user_id)
+    def get_performance_diagnostics(
+        self,
+        user_id: str,
+        *,
+        retake_ids: set[str] | None = None,
+    ) -> dict[str, Any]:
+        if hasattr(self.client, "rpc"):
+            try:
+                rpc_resp = self.client.rpc("get_performance_diagnostics", {}).execute()
+                data = getattr(rpc_resp, "data", None)
+                if isinstance(data, dict) and "subskill_accuracy" in data:
+                    raw_traps = data.get("rw_trap_counts") or {}
+                    ordered_traps = dict(
+                        sorted(
+                            ((str(k), int(v)) for k, v in raw_traps.items()),
+                            key=lambda kv: (-kv[1], kv[0]),
+                        )
+                    )
+                    return {
+                        "subskill_accuracy": {
+                            str(k): (int(v[0]), int(v[1]))
+                            for k, v in (data.get("subskill_accuracy") or {}).items()
+                        },
+                        "domain_accuracy": {
+                            str(k): (int(v[0]), int(v[1]))
+                            for k, v in (data.get("domain_accuracy") or {}).items()
+                        },
+                        "rw_trap_counts": ordered_traps,
+                    }
+            except Exception:
+                pass
+
+        if retake_ids is None:
+            retake_ids = self._get_retake_mock_attempt_ids(user_id)
         subskill_counts: dict[str, list[int]] = {}
         domain_counts: dict[str, list[int]] = {}
         trap_counter: Counter[str] = Counter()
@@ -619,7 +657,7 @@ class EasySATDB:
             .update(
                 {
                     "interval_days": item.interval_days,
-                    "due_at": _ensure_utc(item.due_at).isoformat(),
+                    "due_at": ensure_utc(item.due_at).isoformat(),
                     "repetitions": item.repetitions,
                     "status": item.status,
                 }
@@ -713,7 +751,7 @@ class EasySATDB:
         if question.pool != "drill":
             raise ValueError("Drill attempts can only record pool='drill' questions.")
 
-        now_dt = _ensure_utc(now)
+        now_dt = ensure_utc(now)
         clamped_elapsed = clamp_elapsed_seconds(elapsed_seconds)
         attempt_id = str(uuid.uuid4())
 
@@ -815,7 +853,7 @@ class EasySATDB:
         math_results: list[tuple[Question, str, bool, int]],
         now: datetime | None = None,
     ) -> ScoreEstimate:
-        now_dt = _ensure_utc(now)
+        now_dt = ensure_utc(now)
         all_results = [*rw_results, *math_results]
         if all_results:
             attempt_rows = [
@@ -903,292 +941,6 @@ class EasySATDB:
         )
 
     # ------------------------------------------------------------------
-    # Timed Mock Exams
-    # ------------------------------------------------------------------
-
-    def list_mock_exams(self) -> list[MockExam]:
-        resp = (
-            self.client.table("mock_exams")
-            .select("*")
-            .eq("is_published", True)
-            .order("sort_order")
-            .execute()
-        )
-        return [
-            MockExam.model_validate(row)
-            for row in (resp.data or [])
-            if row.get("is_published", True)
-        ]
-
-    def get_mock_module_questions(
-        self, mock_exam_id: str, section: str, module_key: str
-    ) -> list[Question]:
-        resp = (
-            self.client.table("mock_exam_items")
-            .select("position, question_id, questions(*)")
-            .eq("mock_exam_id", mock_exam_id)
-            .eq("section", section)
-            .eq("module_key", module_key)
-            .order("position")
-            .execute()
-        )
-        rows = sorted(resp.data or [], key=lambda r: r.get("position", 0))
-        missing_ids = [
-            r["question_id"] for r in rows if not isinstance(r.get("questions"), dict)
-        ]
-        fallback_map: dict[str, dict[str, Any]] = {}
-        if missing_ids:
-            q_resp = (
-                self.client.table("questions")
-                .select("*")
-                .in_("id", missing_ids)
-                .execute()
-            )
-            fallback_map = {q["id"]: q for q in (q_resp.data or [])}
-
-        questions: list[Question] = []
-        for row in rows:
-            q_data = row.get("questions")
-            if not isinstance(q_data, dict):
-                q_data = fallback_map.get(row["question_id"])
-            if q_data is not None:
-                questions.append(_row_to_question(q_data))
-        return questions
-
-    def start_or_resume_mock(
-        self,
-        user_id: str,
-        mock_exam_id: str,
-        allow_retake: bool = False,
-        now: datetime | None = None,
-    ) -> MockAttempt:
-        now_dt = _ensure_utc(now)
-        resp = (
-            self.client.table("mock_attempts")
-            .select("*")
-            .eq("user_id", user_id)
-            .eq("mock_exam_id", mock_exam_id)
-            .order("started_at", desc=True)
-            .execute()
-        )
-        attempts = [MockAttempt.model_validate(r) for r in (resp.data or [])]
-
-        for existing in attempts:
-            if existing.status == "in_progress":
-                return existing
-
-        has_completed = any(a.status == "completed" for a in attempts)
-        if has_completed and not allow_retake:
-            raise ValueError(
-                "Mock exam already completed; explicit retake confirmation is required."
-            )
-
-        new_row = {
-            "id": str(uuid.uuid4()),
-            "user_id": user_id,
-            "mock_exam_id": mock_exam_id,
-            "is_retake": has_completed,
-            "status": "in_progress",
-            "current_stage": "rw_m1",
-            "stage_started_at": now_dt.isoformat(),
-            "draft_answers_json": {},
-            "rw_route": None,
-            "math_route": None,
-            "rw_score": None,
-            "math_score": None,
-            "total_score": None,
-            "started_at": now_dt.isoformat(),
-            "completed_at": None,
-        }
-        ins = self.client.table("mock_attempts").insert(new_row).execute()
-        if ins and ins.data:
-            return MockAttempt.model_validate(ins.data[0])
-        return MockAttempt.model_validate(new_row)
-
-    def save_mock_draft(
-        self, mock_attempt_id: str, draft_answers: dict[str, dict]
-    ) -> None:
-        (
-            self.client.table("mock_attempts")
-            .update({"draft_answers_json": draft_answers})
-            .eq("id", mock_attempt_id)
-            .execute()
-        )
-
-    def advance_mock_stage(
-        self,
-        mock_attempt_id: str,
-        next_stage: str,
-        now: datetime | None = None,
-        rw_route: str | None = None,
-        math_route: str | None = None,
-    ) -> MockAttempt:
-        if next_stage not in _VALID_STAGES:
-            raise ValueError(f"Invalid mock stage: {next_stage!r}")
-
-        now_dt = _ensure_utc(now)
-        payload: dict[str, Any] = {
-            "current_stage": next_stage,
-            "stage_started_at": now_dt.isoformat(),
-        }
-        if rw_route is not None:
-            payload["rw_route"] = rw_route
-        if math_route is not None:
-            payload["math_route"] = math_route
-
-        resp = (
-            self.client.table("mock_attempts")
-            .update(payload)
-            .eq("id", mock_attempt_id)
-            .execute()
-        )
-        if resp and resp.data:
-            return MockAttempt.model_validate(resp.data[0])
-
-        fetch = (
-            self.client.table("mock_attempts")
-            .select("*")
-            .eq("id", mock_attempt_id)
-            .limit(1)
-            .execute()
-        )
-        return MockAttempt.model_validate(fetch.data[0])
-
-    def complete_mock(
-        self,
-        attempt: MockAttempt,
-        rw_m1: list[tuple[Question, str, bool, int]],
-        rw_m2: list[tuple[Question, str, bool, int]],
-        math_m1: list[tuple[Question, str, bool, int]],
-        math_m2: list[tuple[Question, str, bool, int]],
-        now: datetime | None = None,
-    ) -> MockScoreResult:
-        if attempt.status == "abandoned":
-            raise ValueError("Cannot complete an abandoned mock attempt.")
-
-        now_dt = _ensure_utc(now)
-        result = finalize_mock(
-            attempt,
-            [(q, ok) for q, _, ok, _ in rw_m1],
-            [(q, ok) for q, _, ok, _ in rw_m2],
-            [(q, ok) for q, _, ok, _ in math_m1],
-            [(q, ok) for q, _, ok, _ in math_m2],
-        )
-
-        if attempt.status != "in_progress":
-            return replace(result, apply_rating_updates=False)
-
-        # Claim the in_progress -> completed transition atomically before inserting attempts/ratings.
-        update_resp = (
-            self.client.table("mock_attempts")
-            .update(
-                {
-                    "status": "completed",
-                    "current_stage": "done",
-                    "rw_route": result.rw_route,
-                    "math_route": result.math_route,
-                    "rw_score": result.rw_score,
-                    "math_score": result.math_score,
-                    "total_score": result.total_score,
-                    "completed_at": now_dt.isoformat(),
-                }
-            )
-            .eq("id", attempt.id)
-            .eq("user_id", attempt.user_id)
-            .eq("status", "in_progress")
-            .execute()
-        )
-        updated_rows = update_resp.data if update_resp is not None else None
-        if not updated_rows:
-            return replace(result, apply_rating_updates=False)
-
-        all_items = [*rw_m1, *rw_m2, *math_m1, *math_m2]
-        if all_items:
-            attempt_rows = [
-                {
-                    "id": str(uuid.uuid4()),
-                    "user_id": attempt.user_id,
-                    "question_id": q.id,
-                    "mode": "mock",
-                    "mock_attempt_id": attempt.id,
-                    "selected_answer": selected,
-                    "is_correct": bool(is_correct),
-                    "elapsed_seconds": clamp_elapsed_seconds(elapsed),
-                    "created_at": now_dt.isoformat(),
-                }
-                for q, selected, is_correct, elapsed in all_items
-            ]
-            self.client.table("attempts").insert(attempt_rows).execute()
-
-        # Retake isolation: retaken mocks never mutate user_skill_state or score_snapshots.
-        if result.apply_rating_updates:
-            skills = self.get_skill_states(attempt.user_id)
-            touched: set[str] = set()
-            for q, _, is_correct, elapsed in all_items:
-                cur = skills.get(q.sub_skill) or SkillState(
-                    user_id=attempt.user_id,
-                    sub_skill=q.sub_skill,
-                    updated_at=now_dt,
-                )
-                skills[q.sub_skill] = update_skill_state(
-                    cur,
-                    band=q.band,
-                    is_correct=is_correct,
-                    elapsed_seconds=elapsed,
-                    target_seconds=q.target_seconds,
-                    now=now_dt,
-                    k_multiplier=1.5,
-                )
-                touched.add(q.sub_skill)
-
-            if touched:
-                (
-                    self.client.table("user_skill_state")
-                    .upsert(
-                        [_skill_state_row(skills[sub]) for sub in sorted(touched)],
-                        on_conflict="user_id,sub_skill",
-                    )
-                    .execute()
-                )
-
-            recent_b13 = self.get_recent_band13_outcomes(attempt.user_id)
-            rw_count, math_count = self.get_attempt_counts(attempt.user_id)
-            est = estimate_scores(skills, recent_b13, rw_count, math_count)
-            uncertainty = (
-                est.total_uncertainty
-                if est.unlocked and est.total_uncertainty is not None
-                else 30
-            )
-            (
-                self.client.table("score_snapshots")
-                .insert(
-                    {
-                        "id": str(uuid.uuid4()),
-                        "user_id": attempt.user_id,
-                        "source": "mock",
-                        "rw_score": result.rw_score,
-                        "math_score": result.math_score,
-                        "total_score": result.total_score,
-                        "uncertainty": uncertainty,
-                        "created_at": now_dt.isoformat(),
-                    }
-                )
-                .execute()
-            )
-
-        return result
-
-    def list_mock_attempts(self, user_id: str) -> list[MockAttempt]:
-        resp = (
-            self.client.table("mock_attempts")
-            .select("*")
-            .eq("user_id", user_id)
-            .order("started_at", desc=True)
-            .execute()
-        )
-        return [MockAttempt.model_validate(row) for row in (resp.data or [])]
-
-    # ------------------------------------------------------------------
     # Score Snapshots, Bluebook Logs, Export, and Account Deletion
     # ------------------------------------------------------------------
 
@@ -1212,7 +964,7 @@ class EasySATDB:
         notes: str,
         taken_at: datetime,
     ) -> BluebookLog:
-        taken_dt = _ensure_utc(taken_at)
+        taken_dt = ensure_utc(taken_at)
         log = BluebookLog(
             id=str(uuid.uuid4()),
             user_id=user_id,
@@ -1249,13 +1001,25 @@ class EasySATDB:
         return [BluebookLog.model_validate(row) for row in (resp.data or [])]
 
     def export_user_data(self, user_id: str) -> dict[str, Any]:
-        attempts_resp = (
-            self.client.table("attempts")
-            .select("*")
-            .eq("user_id", user_id)
-            .order("created_at")
-            .execute()
-        )
+        attempts: list[dict[str, Any]] = []
+        page_size = 1000
+        offset = 0
+        while True:
+            attempts_resp = (
+                self.client.table("attempts")
+                .select("*")
+                .eq("user_id", user_id)
+                .order("created_at")
+                .order("id")
+                .range(offset, offset + page_size - 1)
+                .execute()
+            )
+            rows = attempts_resp.data or []
+            attempts.extend(dict(r) for r in rows)
+            if len(rows) < page_size:
+                break
+            offset += page_size
+
         flags_resp = (
             self.client.table("question_flags")
             .select("*")
@@ -1274,11 +1038,7 @@ class EasySATDB:
                 item.model_dump(mode="json")
                 for item in self.get_review_queue(user_id)
             ],
-            "attempts": [dict(r) for r in (attempts_resp.data or [])],
-            "mock_attempts": [
-                ma.model_dump(mode="json")
-                for ma in self.list_mock_attempts(user_id)
-            ],
+            "attempts": attempts,
             "score_snapshots": self.list_score_snapshots(user_id),
             "bluebook_logs": [
                 log.model_dump(mode="json")

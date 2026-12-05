@@ -22,10 +22,10 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
     # 1. Target SAT Score
     st.subheader("Target Score")
     current_target = int(profile.get("target_score", 1500) or 1500)
-    clamped_target = max(1000, min(1600, current_target))
+    clamped_target = max(400, min(1600, current_target))
     new_target = st.number_input(
         "Target SAT Score",
-        min_value=1000,
+        min_value=400,
         max_value=1600,
         value=clamped_target,
         step=10,
@@ -95,9 +95,16 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
     # 3. Data Export
     st.subheader("Export Study Data")
     st.write("Download a JSON copy of your profile, attempts, skill ratings, and Bluebook logs.")
-    try:
-        export_payload = db.export_user_data(user["id"])
-        export_json = json.dumps(export_payload, indent=2, default=str)
+    if st.button("Prepare Export", key="settings_prepare_export"):
+        try:
+            export_payload = db.export_user_data(user["id"])
+            st.session_state["settings_export_json"] = json.dumps(
+                export_payload, indent=2, default=str
+            )
+        except Exception:
+            st.error("Unable to prepare study data export right now.")
+    export_json = st.session_state.get("settings_export_json")
+    if isinstance(export_json, str):
         st.download_button(
             label="Download My Data",
             data=export_json,
@@ -105,8 +112,6 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
             mime="application/json",
             key="settings_download_data",
         )
-    except Exception:
-        st.error("Unable to prepare study data export right now.")
 
     st.divider()
 

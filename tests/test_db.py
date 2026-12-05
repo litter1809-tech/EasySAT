@@ -618,109 +618,8 @@ def test_save_diagnostic_completion_seeds_all_subskills_and_creates_snapshot():
 
 
 # ---------------------------------------------------------------------------
-# Timed Mocks, Retake Isolation, Bluebook Logs, Export, and Account Deletion
+# Bluebook Logs, Export, and Account Deletion
 # ---------------------------------------------------------------------------
-
-
-def test_mock_lifecycle_and_retake_isolation():
-    client = _FakeSupabaseClient()
-    uid = _uuid(1)
-    exam_id = _uuid(500)
-    client.tables["mock_exams"].append(
-        {
-            "id": exam_id,
-            "slug": "smoke-1",
-            "title": "Smoke Mock #1",
-            "description": "Smoke test",
-            "rw_module_minutes": 10,
-            "math_module_minutes": 10,
-            "sort_order": 1,
-            "is_published": True,
-        }
-    )
-
-    # 6 RW M1, 6 RW M2 hard, 6 Math M1, 6 Math M2 hard
-    def add_mod(section: str, mod_key: str, base: int, sub: str, band: int) -> list[Question]:
-        qs = []
-        for pos in range(1, 7):
-            qid = _uuid(base + pos)
-            client.tables["questions"].append(
-                _make_question_row(qid, pool="mock", sub_skill=sub, band=band)
-            )
-            client.tables["mock_exam_items"].append(
-                {
-                    "mock_exam_id": exam_id,
-                    "section": section,
-                    "module_key": mod_key,
-                    "position": pos,
-                    "question_id": qid,
-                }
-            )
-            qs.append(_make_question(qid, pool="mock", sub_skill=sub, band=band))
-        return qs
-
-    rw_m1 = add_mod("rw", "m1", 600, "words_in_context", 3)
-    rw_m2 = add_mod("rw", "m2_hard", 620, "transitions", 5)
-    math_m1 = add_mod("math", "m1", 640, "linear_eq_one_var", 3)
-    math_m2 = add_mod("math", "m2_hard", 660, "circles", 5)
-
-    db = EasySATDB(client)
-    assert len(db.list_mock_exams()) == 1
-    loaded_rw_m1 = db.get_mock_module_questions(exam_id, "rw", "m1")
-    assert [q.id for q in loaded_rw_m1] == [q.id for q in rw_m1]
-
-    # First attempt: start, resume, save draft, advance, complete
-    first = db.start_or_resume_mock(uid, exam_id, allow_retake=False, now=NOW)
-    assert first.is_retake is False
-    resumed = db.start_or_resume_mock(uid, exam_id, allow_retake=False, now=NOW)
-    assert resumed.id == first.id
-
-    db.save_mock_draft(first.id, {rw_m1[0].id: {"answer": "A", "flagged": False}})
-    advanced = db.advance_mock_stage(first.id, "rw_m2", now=NOW, rw_route="hard")
-    assert advanced.current_stage == "rw_m2"
-    assert advanced.rw_route == "hard"
-
-    first_res = db.complete_mock(
-        first,
-        rw_m1=[(q, "A", True, 40) for q in rw_m1],
-        rw_m2=[(q, "A", True, 45) for q in rw_m2],
-        math_m1=[(q, "A", True, 50) for q in math_m1],
-        math_m2=[(q, "A", True, 55) for q in math_m2],
-        now=NOW + timedelta(minutes=20),
-    )
-    assert first_res.apply_rating_updates is True
-    assert first_res.total_score == 1600
-    assert len(db.get_skill_states(uid)) == 4
-    assert len(db.list_score_snapshots(uid)) == 1
-    assert db.get_review_queue(uid) == []  # mock items NEVER enter review_queue
-
-    skills_before_retake = {
-        k: v.model_dump() for k, v in db.get_skill_states(uid).items()
-    }
-    snapshots_before_retake = list(db.list_score_snapshots(uid))
-    counts_before_retake = db.get_attempt_counts(uid)
-
-    # Completed mock requires allow_retake=True
-    with pytest.raises(ValueError):
-        db.start_or_resume_mock(uid, exam_id, allow_retake=False, now=NOW)
-
-    retake = db.start_or_resume_mock(uid, exam_id, allow_retake=True, now=NOW + timedelta(days=1))
-    assert retake.is_retake is True
-
-    retake_res = db.complete_mock(
-        retake,
-        rw_m1=[(q, "B", False, 40) for q in rw_m1],
-        rw_m2=[(q, "B", False, 45) for q in rw_m2],
-        math_m1=[(q, "B", False, 50) for q in math_m1],
-        math_m2=[(q, "B", False, 55) for q in math_m2],
-        now=NOW + timedelta(days=1, minutes=20),
-    )
-    assert retake_res.apply_rating_updates is False
-    # Retake NEVER updates user_skill_state, score_snapshots, or Band 1-3 / attempt counts
-    assert {k: v.model_dump() for k, v in db.get_skill_states(uid).items()} == skills_before_retake
-    assert db.list_score_snapshots(uid) == snapshots_before_retake
-    assert db.get_attempt_counts(uid) == counts_before_retake
-    assert db.get_recent_band13_outcomes(uid) == {"rw": [True] * 6, "math": [True] * 6}
 
 
 def test_bluebook_logs_export_excludes_secrets_and_delete_account():
@@ -868,78 +767,6 @@ def test_get_recent_band13_outcomes_paginates_past_60_retake_rows():
     res = db.get_recent_band13_outcomes(uid, limit=15)
     assert res["math"] == list(reversed(drill_outcomes))
     assert res["rw"] == []
-
-
-def test_complete_mock_is_idempotent_against_double_submit_and_completed_attempt():
-    client = _FakeSupabaseClient()
-    uid = _uuid(1)
-    exam_id = _uuid(900)
-    rw_q = _make_question(_uuid(901), pool="mock", sub_skill="words_in_context", band=3)
-    math_q = _make_question(_uuid(902), pool="mock", sub_skill="linear_eq_one_var", band=3)
-    client.tables["questions"].extend(
-        [
-            _make_question_row(_uuid(901), pool="mock", sub_skill="words_in_context", band=3),
-            _make_question_row(_uuid(902), pool="mock", sub_skill="linear_eq_one_var", band=3),
-        ]
-    )
-
-    db = EasySATDB(client)
-    attempt = db.start_or_resume_mock(uid, exam_id, allow_retake=False, now=NOW)
-
-    first_res = db.complete_mock(
-        attempt,
-        rw_m1=[(rw_q, "A", True, 40)],
-        rw_m2=[(rw_q, "A", True, 40)],
-        math_m1=[(math_q, "A", True, 40)],
-        math_m2=[(math_q, "A", True, 40)],
-        now=NOW + timedelta(minutes=10),
-    )
-    assert first_res.apply_rating_updates is True
-    attempts_after_first = len(client.tables["attempts"])
-    snapshots_after_first = len(client.tables["score_snapshots"])
-    skills_after_first = {
-        k: v.model_dump() for k, v in db.get_skill_states(uid).items()
-    }
-
-    # Double-submit with stale in-memory MockAttempt (status still "in_progress")
-    second_res = db.complete_mock(
-        attempt,
-        rw_m1=[(rw_q, "A", True, 40)],
-        rw_m2=[(rw_q, "A", True, 40)],
-        math_m1=[(math_q, "A", True, 40)],
-        math_m2=[(math_q, "A", True, 40)],
-        now=NOW + timedelta(minutes=11),
-    )
-    assert second_res.apply_rating_updates is False
-    assert second_res.total_score == first_res.total_score
-    assert len(client.tables["attempts"]) == attempts_after_first
-    assert len(client.tables["score_snapshots"]) == snapshots_after_first
-    assert {k: v.model_dump() for k, v in db.get_skill_states(uid).items()} == skills_after_first
-
-    # Already-completed MockAttempt object also performs zero duplicate writes
-    completed_attempt = attempt.model_copy(update={"status": "completed", "current_stage": "done"})
-    third_res = db.complete_mock(
-        completed_attempt,
-        rw_m1=[(rw_q, "A", True, 40)],
-        rw_m2=[(rw_q, "A", True, 40)],
-        math_m1=[(math_q, "A", True, 40)],
-        math_m2=[(math_q, "A", True, 40)],
-        now=NOW + timedelta(minutes=12),
-    )
-    assert third_res.apply_rating_updates is False
-    assert len(client.tables["attempts"]) == attempts_after_first
-    assert len(client.tables["score_snapshots"]) == snapshots_after_first
-
-    abandoned = attempt.model_copy(update={"status": "abandoned"})
-    with pytest.raises(ValueError):
-        db.complete_mock(
-            abandoned,
-            rw_m1=[(rw_q, "A", True, 40)],
-            rw_m2=[(rw_q, "A", True, 40)],
-            math_m1=[(math_q, "A", True, 40)],
-            math_m2=[(math_q, "A", True, 40)],
-            now=NOW + timedelta(minutes=13),
-        )
 
 
 def test_count_drill_attempts_filters_mode_and_since():
@@ -1284,4 +1111,36 @@ def test_delete_user_account_strictly_parses_bytes_str_and_dict_responses():
         client.functions.invoke.return_value = bad_payload
         with pytest.raises(RuntimeError):
             db.delete_user_account("jwt-1")
+
+
+def test_migration_0002_optimizations_invariants():
+    opt_sql = Path("supabase/migrations/0002_optimizations.sql").read_text(encoding="utf-8").lower()
+    assert "diagnostic_state_json" in opt_sql
+    assert "idx_one_active_mock_per_user" in opt_sql
+    assert "where status = 'in_progress'" in opt_sql
+    assert "idx_attempts_user_mode_created" in opt_sql
+    assert "complete_mock_atomic" in opt_sql
+    assert "get_performance_diagnostics" in opt_sql
+
+
+def test_export_user_data_paginates_past_1000_attempts():
+    client = _FakeSupabaseClient()
+    db = EasySATDB(client)
+    client.tables["profiles"].append({"user_id": "u-1", "target_score": 1500})
+    client.tables["attempts"] = [
+        {
+            "id": _uuid(i),
+            "user_id": "u-1",
+            "question_id": _uuid(1),
+            "mode": "drill",
+            "selected_answer": "A",
+            "is_correct": True,
+            "elapsed_seconds": 30,
+            "created_at": (NOW + timedelta(seconds=i)).isoformat(),
+        }
+        for i in range(1050)
+    ]
+    exported = db.export_user_data("u-1")
+    assert len(exported["attempts"]) == 1050
+
 

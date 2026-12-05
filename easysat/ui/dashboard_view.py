@@ -2,15 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
 
 import pandas as pd
 import streamlit as st
 
 from easysat.db import EasySATDB
-from easysat.mock_engine import evaluate_mock_readiness
-from easysat.models import BluebookLog, ScoreEstimate, SkillState
+from easysat.models import BluebookLog, ScoreEstimate, SkillState, parse_utc
 from easysat.rating import estimate_scores
 from easysat.taxonomy import DOMAINS, SUBSKILLS
 
@@ -22,24 +21,6 @@ _TRAP_LABELS: dict[str, str] = {
     "wrong_punctuation": "Wrong Punctuation",
     "misread_prompt": "Misread Prompt",
 }
-
-
-def _parse_utc(value: Any) -> datetime:
-    if isinstance(value, datetime):
-        return (
-            value.replace(tzinfo=timezone.utc)
-            if value.tzinfo is None
-            else value.astimezone(timezone.utc)
-        )
-    if isinstance(value, str):
-        normalized = value[:-1] + "+00:00" if value.endswith("Z") else value
-        parsed = datetime.fromisoformat(normalized)
-        return (
-            parsed.replace(tzinfo=timezone.utc)
-            if parsed.tzinfo is None
-            else parsed.astimezone(timezone.utc)
-        )
-    return datetime.now(timezone.utc)
 
 
 def _rating_to_band(rating: float) -> float:
@@ -55,11 +36,11 @@ def _build_trend_dataframe(
         total = snap.get("total_score")
         if total is None:
             continue
-        entries.append((_parse_utc(snap.get("created_at")), "EasySAT Estimate", int(total)))
+        entries.append((parse_utc(snap.get("created_at")), "EasySAT Estimate", int(total)))
 
     for log in bluebook_logs:
         entries.append(
-            (_parse_utc(log.taken_at), "Official Bluebook", int(log.rw_score + log.math_score))
+            (parse_utc(log.taken_at), "Official Bluebook", int(log.rw_score + log.math_score))
         )
 
     if not entries:
@@ -315,29 +296,14 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     perf = db.get_performance_diagnostics(user_id)
     _render_domain_breakdown(skills, perf)
 
-    mock_attempts = db.list_mock_attempts(user_id)
-    completed_non_retake = [
-        ma for ma in mock_attempts if ma.status == "completed" and not ma.is_retake
-    ]
-    total_drills = db.count_drill_attempts(user_id)
-    if completed_non_retake:
-        last_mock_dt = max(
-            _parse_utc(ma.completed_at or ma.started_at) for ma in completed_non_retake
-        )
-        drills_since_last_mock = db.count_drill_attempts(user_id, since=last_mock_dt)
-    else:
-        drills_since_last_mock = total_drills
-    # shortcut: subskills_improved_50_since_last_mock=0 relies on the 30-drill threshold in v1, upgrade when score_snapshots persists per-subskill baseline Elo at mock completion
-    readiness = evaluate_mock_readiness(
-        diagnostic_completed=diagnostic_completed,
-        total_drills=total_drills,
-        completed_non_retake_mocks=len(completed_non_retake),
-        drills_since_last_mock=drills_since_last_mock,
-        subskills_improved_50_since_last_mock=0,
-    )
     with st.container(border=True):
-        st.subheader("Mock Exam Readiness")
-        st.write(readiness.reason)
-        if st.button("Open Timed Mocks", key="dash_open_mocks"):
-            st.session_state["current_page"] = "Timed Mocks"
+        st.subheader("Official Bluebook Companion")
+        if bluebook_logs:
+            latest = bluebook_logs[-1]
+            latest_total = int(latest.rw_score) + int(latest.math_score)
+            st.write(f"Logged {len(bluebook_logs)} official Bluebook test(s). Latest: {latest.test_name} ({latest_total}).")
+        else:
+            st.write("Take official practice tests in College Board's Bluebook app and log your scores here.")
+        if st.button("Open Bluebook Tracker", key="dash_open_bluebook"):
+            st.session_state["current_page"] = "Bluebook Tracker"
             st.rerun()
