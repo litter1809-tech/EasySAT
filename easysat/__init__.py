@@ -1,0 +1,1 @@
+"""EasySAT core domain package."""

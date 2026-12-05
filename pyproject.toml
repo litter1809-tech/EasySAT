@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "easysat"
+version = "0.1.0"
+description = "Adaptive Digital SAT prep app with Streamlit and Supabase"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.40,<2",
+    "supabase>=2.10,<3",
+    "pydantic>=2.9,<3",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["easysat*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
