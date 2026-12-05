@@ -115,7 +115,6 @@ def build_author_prompt(
 
 
 def _sanitize_item_for_blind_verify(item: dict[str, Any]) -> dict[str, Any]:
-    # Strict whitelist so no solution key, rationale, or distractor tag can leak.
     clean: dict[str, Any] = {field: item.get(field) for field in _SAFE_VERIFY_FIELDS}
     raw_choices = item.get("choices")
     if isinstance(raw_choices, list):

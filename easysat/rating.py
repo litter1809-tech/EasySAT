@@ -36,7 +36,7 @@ def _observed_score(is_correct: bool, clamped_elapsed: int, target_seconds: int)
 
 def clamp_elapsed_seconds(seconds: float) -> int:
     """Clamp elapsed question seconds to [0, 600] so AFK tabs never skew metrics."""
-    if seconds != seconds:  # NaN guard
+    if seconds != seconds:
         return 0
     return int(round(_clamp(float(seconds), 0.0, 600.0)))
 

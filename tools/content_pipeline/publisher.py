@@ -10,7 +10,7 @@ from typing import Any
 from dotenv import load_dotenv
 from supabase import Client, create_client
 
-from easysat.models import MicroLesson, MockExam, MockExamItem, Question
+from easysat.models import MicroLesson, Question
 
 
 def create_admin_client() -> Client:
@@ -60,39 +60,8 @@ def publish_drill_pack(admin_client: Any, path: Path) -> int:
     return len(rows)
 
 
-def publish_mock_pack(admin_client: Any, path: Path) -> dict[str, int]:
-    """Validate and upsert a mock exam pack (mock_exam, questions, items) idempotently."""
-    raw = _read_json(path)
-    if not isinstance(raw, dict) or "mock_exam" not in raw:
-        raise ValueError(f"Expected a mock pack JSON object in {path}")
-
-    exam = MockExam.model_validate(raw["mock_exam"])
-    questions = [Question.model_validate(q) for q in raw.get("questions", [])]
-    items = [MockExamItem.model_validate(it) for it in raw.get("items", [])]
-
-    admin_client.table("mock_exams").upsert(
-        [exam.model_dump(mode="json")], on_conflict="id"
-    ).execute()
-
-    question_rows = [_question_to_row(q) for q in questions]
-    if question_rows:
-        admin_client.table("questions").upsert(question_rows, on_conflict="id").execute()
-
-    item_rows = [it.model_dump(mode="json") for it in items]
-    if item_rows:
-        admin_client.table("mock_exam_items").upsert(
-            item_rows, on_conflict="mock_exam_id,section,module_key,position"
-        ).execute()
-
-    return {
-        "mock_exams": 1,
-        "questions": len(question_rows),
-        "mock_exam_items": len(item_rows),
-    }
-
-
 def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
-    """Publish all micro-lesson, drill, and mock seed JSON files from seed_dir."""
+    """Publish all micro-lesson and drill seed JSON files from seed_dir."""
     root = Path(seed_dir)
     if not root.is_dir():
         raise FileNotFoundError(f"Seed directory not found: {root}")
@@ -100,19 +69,14 @@ def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
     totals = {
         "micro_lessons": 0,
         "questions": 0,
-        "mock_exams": 0,
-        "mock_exam_items": 0,
     }
 
     lesson_files: list[Path] = []
     drill_files: list[Path] = []
-    mock_files: list[Path] = []
 
     for json_path in sorted(root.glob("*.json")):
         payload = _read_json(json_path)
-        if isinstance(payload, dict) and "mock_exam" in payload:
-            mock_files.append(json_path)
-        elif isinstance(payload, list):
+        if isinstance(payload, list):
             if payload and isinstance(payload[0], dict) and "rule_summary_md" in payload[0]:
                 lesson_files.append(json_path)
             else:
@@ -123,11 +87,5 @@ def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
 
     for path in drill_files:
         totals["questions"] += publish_drill_pack(admin_client, path)
-
-    for path in mock_files:
-        counts = publish_mock_pack(admin_client, path)
-        totals["mock_exams"] += counts["mock_exams"]
-        totals["questions"] += counts["questions"]
-        totals["mock_exam_items"] += counts["mock_exam_items"]
 
     return totals

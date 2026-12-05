@@ -152,64 +152,67 @@ def render_auth_gate(db: EasySATDB | None) -> None:
         signup_error = st.session_state.pop("auth_signup_error", None)
         if signup_error:
             st.error(signup_error)
-        st.text_input("Email", key="signup_email")
-        st.text_input(
-            "Password (minimum 8 characters)",
-            type="password",
-            key="signup_password",
-        )
-        st.text_input(
-            "Confirm Password",
-            type="password",
-            key="signup_confirm_password",
-        )
-        st.number_input(
-            "Target SAT Score",
-            min_value=400,
-            max_value=1600,
-            value=1500,
-            step=10,
-            key="signup_target_score",
-        )
-        st.checkbox(
-            "I am at least 13 years old and agree to the Terms of Service and Privacy Policy",
-            key="signup_tos_accepted",
-        )
-        st.button(
-            "Create Account",
-            type="primary",
-            key="signup_submit",
-            on_click=_handle_signup,
-            args=(db,),
-        )
+        with st.form("auth_signup_form", border=False):
+            st.text_input("Email", key="signup_email")
+            st.text_input(
+                "Password (minimum 8 characters)",
+                type="password",
+                key="signup_password",
+            )
+            st.text_input(
+                "Confirm Password",
+                type="password",
+                key="signup_confirm_password",
+            )
+            st.number_input(
+                "Target SAT Score",
+                min_value=400,
+                max_value=1600,
+                value=1500,
+                step=10,
+                key="signup_target_score",
+            )
+            st.checkbox(
+                "I am at least 13 years old and agree to the Terms of Service and Privacy Policy",
+                key="signup_tos_accepted",
+            )
+            st.form_submit_button(
+                "Create Account",
+                type="primary",
+                key="signup_submit",
+                on_click=_handle_signup,
+                args=(db,),
+            )
 
     with tab_login:
         login_error = st.session_state.pop("auth_login_error", None)
         if login_error:
             st.error(login_error)
-        st.text_input("Email", key="login_email")
-        st.text_input("Password", type="password", key="login_password")
-        st.button(
-            "Log In",
-            type="primary",
-            key="login_submit",
-            on_click=_handle_login,
-            args=(db,),
-        )
+        with st.form("auth_login_form", border=False):
+            st.text_input("Email", key="login_email")
+            st.text_input("Password", type="password", key="login_password")
+            st.form_submit_button(
+                "Log In",
+                type="primary",
+                key="login_submit",
+                on_click=_handle_login,
+                args=(db,),
+            )
 
     with tab_reset:
-        reset_email = st.text_input("Account Email", key="reset_email")
-        if st.button("Send Reset Link", key="reset_submit"):
-            clean_reset = reset_email.strip()
-            if not clean_reset or "@" not in clean_reset:
-                st.error("Please enter a valid email address.")
-            elif db is None:
-                st.error("Authentication service is unavailable until Supabase secrets are configured.")
-            else:
-                try:
-                    db.reset_password(clean_reset, redirect_to=_get_app_url_secret())
-                except Exception:
-                    pass
-                st.success(
-                    "If an account exists for that email, a password reset link has been sent."
-                )
+        with st.form("auth_reset_form", border=False):
+            reset_email = st.text_input("Account Email", key="reset_email")
+            if st.form_submit_button("Send Reset Link", key="reset_submit"):
+                clean_reset = reset_email.strip()
+                if not clean_reset or "@" not in clean_reset:
+                    st.error("Please enter a valid email address.")
+                elif db is None:
+                    st.error("Authentication service is unavailable until Supabase secrets are configured.")
+                else:
+                    try:
+                        db.reset_password(clean_reset, redirect_to=_get_app_url_secret())
+                    except Exception:
+                        pass
+                    st.success(
+                        "If an account exists for that email, a password reset link has been sent."
+                    )

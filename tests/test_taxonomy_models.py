@@ -7,9 +7,6 @@ from easysat.models import (
     BluebookLog,
     Choice,
     MicroLesson,
-    MockAttempt,
-    MockExam,
-    MockExamItem,
     Question,
     ReviewItem,
     ScoreEstimate,
@@ -270,26 +267,6 @@ def test_supporting_models_defaults_and_fields():
     assert review.interval_days == 1
     assert review.repetitions == 0
     assert review.status == "due"
-
-    exam = MockExam(id="m1", slug="smoke-1", title="Smoke Mock 1")
-    assert exam.rw_module_minutes == 32
-    assert exam.math_module_minutes == 35
-    assert exam.is_published is True
-
-    exam_item = MockExamItem(
-        mock_exam_id="m1",
-        section="rw",
-        module_key="m1",
-        position=1,
-        question_id="q1",
-    )
-    assert exam_item.position == 1
-
-    mock_attempt = MockAttempt(id="ma1", user_id="u1", mock_exam_id="m1", started_at=now)
-    assert mock_attempt.is_retake is False
-    assert mock_attempt.status == "in_progress"
-    assert mock_attempt.current_stage == "rw_m1"
-    assert mock_attempt.draft_answers_json == {}
 
     est = ScoreEstimate(unlocked=False, remaining_rw_to_unlock=6, remaining_math_to_unlock=6)
     assert est.unlocked is False

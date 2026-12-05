@@ -34,7 +34,14 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
     )
     st.link_button("Open Official Bluebook App", _BLUEBOOK_OFFICIAL_URL)
 
-    existing_logs = db.list_bluebook_logs(user_id)
+    use_cache = st.session_state.get("_test_db") is None
+    bb_cache = st.session_state.get("_bluebook_logs_cache")
+    if use_cache and isinstance(bb_cache, tuple) and bb_cache[0] == user_id:
+        existing_logs = bb_cache[1]
+    else:
+        existing_logs = db.list_bluebook_logs(user_id)
+        if use_cache:
+            st.session_state["_bluebook_logs_cache"] = (user_id, existing_logs)
     logged_names = {log.test_name for log in existing_logs}
 
     with st.container(border=True):
@@ -43,7 +50,7 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
             badge = "Logged" if test_name in logged_names else "Not logged"
             st.markdown(f"- **{test_name}** (`{badge}`): {guidance}")
 
-    with st.container(border=True):
+    with st.form("bluebook_log_form", border=True):
         st.markdown("**Log an Official Bluebook Score**")
         test_name = st.selectbox(
             "Official Bluebook Test",
@@ -84,7 +91,7 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
             "Notes & Takeaways (optional, plain text)",
             key="bb_notes",
         )
-        if st.button("Log Bluebook Score", type="primary", key="bb_submit"):
+        if st.form_submit_button("Log Bluebook Score", type="primary", key="bb_submit"):
             rw_int = int(rw_score)
             math_int = int(math_score)
             if taken_date is None:
@@ -108,6 +115,9 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
                 )
                 st.success(f"Logged {test_name} ({rw_int + math_int}).")
                 existing_logs = db.list_bluebook_logs(user_id)
+                if use_cache:
+                    st.session_state["_bluebook_logs_cache"] = (user_id, existing_logs)
+                st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
 
     if existing_logs:
         st.subheader("Logged Official Bluebook Scores")

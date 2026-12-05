@@ -10,7 +10,7 @@ import uuid
 import pytest
 
 from easysat.db import AuthResult, EasySATDB, create_supabase_client
-from easysat.models import Choice, MockAttempt, Question, ReviewItem, SkillState
+from easysat.models import Choice, Question, ReviewItem, SkillState
 from easysat.rating import update_skill_state
 from easysat.selector import select_next_drill
 from easysat.taxonomy import SUBSKILLS, subskills_for_section
@@ -704,72 +704,7 @@ def test_create_supabase_client_access_token_only_preserves_headers_and_authenti
     assert jwt_client.storage.session.headers["Authorization"] == "Bearer user-jwt-123"
 
 
-def test_get_recent_band13_outcomes_paginates_past_60_retake_rows():
-    client = _FakeSupabaseClient()
-    uid = _uuid(1)
-    exam_id = _uuid(700)
-    retake_id = _uuid(701)
-    q_drill_id = _uuid(702)
-    q_mock_id = _uuid(703)
-
-    client.tables["questions"].extend(
-        [
-            _make_question_row(q_drill_id, pool="drill", sub_skill="linear_eq_one_var", band=2),
-            _make_question_row(q_mock_id, pool="mock", sub_skill="linear_eq_one_var", band=2),
-        ]
-    )
-    client.tables["mock_attempts"].append(
-        {
-            "id": retake_id,
-            "user_id": uid,
-            "mock_exam_id": exam_id,
-            "is_retake": True,
-            "status": "completed",
-            "current_stage": "done",
-            "started_at": NOW.isoformat(),
-        }
-    )
-
-    # 6 older drill attempts (oldest -> newest among drills)
-    drill_outcomes = [True, False, True, False, True, True]
-    for i, ok in enumerate(drill_outcomes):
-        client.tables["attempts"].append(
-            {
-                "id": _uuid(710 + i),
-                "user_id": uid,
-                "question_id": q_drill_id,
-                "mode": "drill",
-                "mock_attempt_id": None,
-                "selected_answer": "A" if ok else "B",
-                "is_correct": ok,
-                "elapsed_seconds": 40,
-                "created_at": (NOW - timedelta(hours=10) + timedelta(minutes=i)).isoformat(),
-            }
-        )
-
-    # 65 newer Band 1-3 retake attempts that saturate a naive limit(60) query
-    for i in range(65):
-        client.tables["attempts"].append(
-            {
-                "id": _uuid(800 + i),
-                "user_id": uid,
-                "question_id": q_mock_id,
-                "mode": "mock",
-                "mock_attempt_id": retake_id,
-                "selected_answer": "B",
-                "is_correct": False,
-                "elapsed_seconds": 30,
-                "created_at": (NOW - timedelta(minutes=70 - i)).isoformat(),
-            }
-        )
-
-    db = EasySATDB(client)
-    res = db.get_recent_band13_outcomes(uid, limit=15)
-    assert res["math"] == list(reversed(drill_outcomes))
-    assert res["rw"] == []
-
-
-def test_count_drill_attempts_filters_mode_and_since():
+def test_count_drill_attempts_filters_mode():
     client = _FakeSupabaseClient()
     uid = _uuid(1)
     other_uid = _uuid(2)
@@ -783,14 +718,12 @@ def test_count_drill_attempts_filters_mode_and_since():
             {"id": _uuid(2), "user_id": uid, "question_id": _uuid(11), "mode": "drill", "created_at": t_cutoff.isoformat()},
             {"id": _uuid(3), "user_id": uid, "question_id": _uuid(12), "mode": "drill", "created_at": t_after.isoformat()},
             {"id": _uuid(4), "user_id": uid, "question_id": _uuid(13), "mode": "diagnostic", "created_at": t_after.isoformat()},
-            {"id": _uuid(5), "user_id": uid, "question_id": _uuid(14), "mode": "mock", "created_at": t_after.isoformat()},
             {"id": _uuid(6), "user_id": other_uid, "question_id": _uuid(15), "mode": "drill", "created_at": t_after.isoformat()},
         ]
     )
 
     db = EasySATDB(client)
     assert db.count_drill_attempts(uid) == 3
-    assert db.count_drill_attempts(uid, since=t_cutoff) == 1
     assert db.count_drill_attempts(other_uid) == 1
 
 
@@ -1011,12 +944,9 @@ def test_save_diagnostic_completion_preserves_and_incrementally_updates_prior_sk
     assert states["transitions"].rd == pytest.approx(175.0)
 
 
-def test_get_performance_diagnostics_computes_accuracy_and_rw_traps_excluding_retakes():
+def test_get_performance_diagnostics_computes_accuracy_and_rw_traps():
     client = _FakeSupabaseClient()
     uid = _uuid(1)
-    exam_id = _uuid(1300)
-    retake_id = _uuid(1301)
-    normal_mock_id = _uuid(1302)
 
     q_wic = _make_question_row(_uuid(1310), pool="drill", sub_skill="words_in_context", band=3)
     q_wic["choices_json"] = [
@@ -1026,48 +956,13 @@ def test_get_performance_diagnostics_computes_accuracy_and_rw_traps_excluding_re
         {"key": "D", "text": "Wrong 3", "trap_type": "too_extreme", "why_wrong": "Too strong."},
     ]
     q_math = _make_question_row(_uuid(1311), pool="drill", sub_skill="linear_eq_one_var", band=3)
-    q_mock_rw = _make_question_row(_uuid(1312), pool="mock", sub_skill="transitions", band=4)
-    q_mock_rw["choices_json"] = [
-        {"key": "A", "text": "Correct"},
-        {"key": "B", "text": "Wrong 1", "trap_type": "reverse_logic", "why_wrong": "Contrast flip."},
-        {"key": "C", "text": "Wrong 2", "trap_type": "half_true", "why_wrong": "Partial."},
-        {"key": "D", "text": "Wrong 3", "trap_type": "too_extreme", "why_wrong": "Extreme."},
-    ]
-    client.tables["questions"].extend([q_wic, q_math, q_mock_rw])
-    client.tables["mock_attempts"].extend(
-        [
-            {
-                "id": normal_mock_id,
-                "user_id": uid,
-                "mock_exam_id": exam_id,
-                "is_retake": False,
-                "status": "completed",
-                "current_stage": "done",
-                "started_at": NOW.isoformat(),
-            },
-            {
-                "id": retake_id,
-                "user_id": uid,
-                "mock_exam_id": exam_id,
-                "is_retake": True,
-                "status": "completed",
-                "current_stage": "done",
-                "started_at": NOW.isoformat(),
-            },
-        ]
-    )
+    client.tables["questions"].extend([q_wic, q_math])
     client.tables["attempts"].extend(
         [
-            # R&W drill: 1 correct, 1 reverse_logic miss, 1 out_of_scope miss
-            {"id": _uuid(1320), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "A", "is_correct": True, "elapsed_seconds": 30, "created_at": NOW.isoformat()},
-            {"id": _uuid(1321), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 35, "created_at": NOW.isoformat()},
-            {"id": _uuid(1322), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "C", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
-            # Math drill miss (must NOT appear in rw_trap_counts)
-            {"id": _uuid(1323), "user_id": uid, "question_id": q_math["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
-            # Non-retake R&W mock miss: reverse_logic
-            {"id": _uuid(1324), "user_id": uid, "question_id": q_mock_rw["id"], "mode": "mock", "mock_attempt_id": normal_mock_id, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 45, "created_at": NOW.isoformat()},
-            # Retake R&W mock miss: too_extreme (MUST be excluded from accuracy and rw_trap_counts)
-            {"id": _uuid(1325), "user_id": uid, "question_id": q_mock_rw["id"], "mode": "mock", "mock_attempt_id": retake_id, "selected_answer": "D", "is_correct": False, "elapsed_seconds": 25, "created_at": NOW.isoformat()},
+            {"id": _uuid(1320), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "selected_answer": "A", "is_correct": True, "elapsed_seconds": 30, "created_at": NOW.isoformat()},
+            {"id": _uuid(1321), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "selected_answer": "B", "is_correct": False, "elapsed_seconds": 35, "created_at": NOW.isoformat()},
+            {"id": _uuid(1322), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "selected_answer": "C", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
+            {"id": _uuid(1323), "user_id": uid, "question_id": q_math["id"], "mode": "drill", "selected_answer": "B", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
         ]
     )
 
@@ -1076,16 +971,14 @@ def test_get_performance_diagnostics_computes_accuracy_and_rw_traps_excluding_re
     assert diag["subskill_accuracy"] == {
         "words_in_context": (1, 3),
         "linear_eq_one_var": (0, 1),
-        "transitions": (0, 1),
     }
     assert diag["domain_accuracy"] == {
         "craft_and_structure": (1, 3),
         "algebra": (0, 1),
-        "expression_of_ideas": (0, 1),
     }
     assert list(diag["rw_trap_counts"].items()) == [
-        ("reverse_logic", 2),
         ("out_of_scope", 1),
+        ("reverse_logic", 1),
     ]
 
 
@@ -1116,10 +1009,7 @@ def test_delete_user_account_strictly_parses_bytes_str_and_dict_responses():
 def test_migration_0002_optimizations_invariants():
     opt_sql = Path("supabase/migrations/0002_optimizations.sql").read_text(encoding="utf-8").lower()
     assert "diagnostic_state_json" in opt_sql
-    assert "idx_one_active_mock_per_user" in opt_sql
-    assert "where status = 'in_progress'" in opt_sql
     assert "idx_attempts_user_mode_created" in opt_sql
-    assert "complete_mock_atomic" in opt_sql
     assert "get_performance_diagnostics" in opt_sql
 
 

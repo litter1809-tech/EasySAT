@@ -15,7 +15,6 @@ from tools.content_pipeline.publisher import (
     create_admin_client,
     publish_drill_pack,
     publish_micro_lessons,
-    publish_mock_pack,
     publish_seed_directory,
 )
 from tools.content_pipeline.validator import (
@@ -101,7 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_publish.add_argument("pack", type=Path, help="Path to pack JSON.")
     p_publish.add_argument(
         "--kind",
-        choices=["auto", "drills", "mock", "micro-lessons"],
+        choices=["auto", "drills", "micro-lessons"],
         default="auto",
     )
 
@@ -160,9 +159,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         kind = args.kind
         if kind == "auto":
             payload = json.loads(args.pack.read_text(encoding="utf-8"))
-            if isinstance(payload, dict) and "mock_exam" in payload:
-                kind = "mock"
-            elif (
+            if (
                 isinstance(payload, list)
                 and payload
                 and isinstance(payload[0], dict)
@@ -172,9 +169,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             else:
                 kind = "drills"
 
-        if kind == "mock":
-            result = publish_mock_pack(client, args.pack)
-        elif kind == "micro-lessons":
+        if kind == "micro-lessons":
             result = {"micro_lessons": publish_micro_lessons(client, args.pack)}
         else:
             result = {"questions": publish_drill_pack(client, args.pack)}

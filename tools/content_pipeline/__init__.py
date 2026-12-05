@@ -8,7 +8,6 @@ from tools.content_pipeline.publisher import (
     create_admin_client,
     publish_drill_pack,
     publish_micro_lessons,
-    publish_mock_pack,
     publish_seed_directory,
 )
 from tools.content_pipeline.validator import (
@@ -25,7 +24,6 @@ __all__ = [
     "normalize_question_text",
     "publish_drill_pack",
     "publish_micro_lessons",
-    "publish_mock_pack",
     "publish_seed_directory",
     "validate_draft_batch",
 ]

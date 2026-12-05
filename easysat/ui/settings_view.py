@@ -19,29 +19,28 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
         f"Terms v{profile.get('tos_version', TOS_VERSION)}"
     )
 
-    # 1. Target SAT Score
     st.subheader("Target Score")
     current_target = int(profile.get("target_score", 1500) or 1500)
     clamped_target = max(400, min(1600, current_target))
-    new_target = st.number_input(
-        "Target SAT Score",
-        min_value=400,
-        max_value=1600,
-        value=clamped_target,
-        step=10,
-        key="settings_target_score",
-    )
-    if st.button("Save Target Score", key="settings_save_target"):
-        try:
-            db.update_target_score(user["id"], int(new_target))
-            profile["target_score"] = int(new_target)
-            st.success("Target score updated.")
-        except Exception:
-            st.error("Unable to update target score. Please try again.")
+    with st.form("settings_target_form", border=False):
+        new_target = st.number_input(
+            "Target SAT Score",
+            min_value=400,
+            max_value=1600,
+            value=clamped_target,
+            step=10,
+            key="settings_target_score",
+        )
+        if st.form_submit_button("Save Target Score", key="settings_save_target"):
+            try:
+                db.update_target_score(user["id"], int(new_target))
+                profile["target_score"] = int(new_target)
+                st.success("Target score updated.")
+            except Exception:
+                st.error("Unable to update target score. Please try again.")
 
     st.divider()
 
-    # 2. Change Password
     st.subheader("Change Password")
     pw_notice = st.session_state.pop("settings_pw_notice", None)
     if pw_notice:
@@ -74,25 +73,25 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
                 "Unable to update password. Please sign in again and retry.",
             )
 
-    st.text_input(
-        "New Password (minimum 8 characters)",
-        type="password",
-        key="settings_new_password",
-    )
-    st.text_input(
-        "Confirm New Password",
-        type="password",
-        key="settings_confirm_password",
-    )
-    st.button(
-        "Update Password",
-        key="settings_update_pw",
-        on_click=_handle_password_update,
-    )
+    with st.form("settings_password_form", border=False):
+        st.text_input(
+            "New Password (minimum 8 characters)",
+            type="password",
+            key="settings_new_password",
+        )
+        st.text_input(
+            "Confirm New Password",
+            type="password",
+            key="settings_confirm_password",
+        )
+        st.form_submit_button(
+            "Update Password",
+            key="settings_update_pw",
+            on_click=_handle_password_update,
+        )
 
     st.divider()
 
-    # 3. Data Export
     st.subheader("Export Study Data")
     st.write("Download a JSON copy of your profile, attempts, skill ratings, and Bluebook logs.")
     if st.button("Prepare Export", key="settings_prepare_export"):
@@ -115,7 +114,6 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
 
     st.divider()
 
-    # 4. Log Out
     st.subheader("Session")
     if st.button("Log Out", key="settings_logout"):
         try:
@@ -127,27 +125,27 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
 
     st.divider()
 
-    # 5. Danger Zone: Permanent Account Deletion
     st.subheader("Delete Account")
     st.warning(
         "Deleting your account permanently removes your email login and all study data. "
         "This action cannot be undone."
     )
-    confirm_delete = st.text_input(
-        'Type "DELETE" to confirm account deletion',
-        key="settings_delete_confirm",
-    )
-    if st.button("Delete My Account", key="settings_delete_btn"):
-        if confirm_delete.strip() != "DELETE":
-            st.error('Please type "DELETE" exactly to confirm permanent account deletion.')
-        else:
-            token = str(st.session_state.get("access_token") or "")
-            try:
-                db.delete_user_account(token)
-            except ValueError:
-                st.error("Missing active session token. Please log in again before deleting.")
-            except Exception:
-                st.error("Unable to delete account right now. Please try again.")
+    with st.form("settings_delete_form", border=False):
+        confirm_delete = st.text_input(
+            'Type "DELETE" to confirm account deletion',
+            key="settings_delete_confirm",
+        )
+        if st.form_submit_button("Delete My Account", key="settings_delete_btn"):
+            if confirm_delete.strip() != "DELETE":
+                st.error('Please type "DELETE" exactly to confirm permanent account deletion.')
             else:
-                clear_auth_session_state()
-                st.rerun()
+                token = str(st.session_state.get("access_token") or "")
+                try:
+                    db.delete_user_account(token)
+                except ValueError:
+                    st.error("Missing active session token. Please log in again before deleting.")
+                except Exception:
+                    st.error("Unable to delete account right now. Please try again.")
+                else:
+                    clear_auth_session_state()
+                    st.rerun()

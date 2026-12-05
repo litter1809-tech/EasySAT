@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from uuid import UUID
 
-from easysat.models import MicroLesson, MockExam, MockExamItem, Question
+from easysat.models import MicroLesson, Question
 from easysat.spr import is_spr_correct, parse_spr
 from easysat.taxonomy import DOMAINS, SUBSKILLS, TRAP_TYPES
 from tools.content_pipeline.validator import normalize_question_text, validate_draft_batch

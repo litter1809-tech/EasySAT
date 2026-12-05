@@ -85,6 +85,7 @@ def get_db() -> EasySATDB | None:
         isinstance(cached, tuple)
         and len(cached) == 2
         and cached[0] == cache_key
+        and isinstance(cached[1], EasySATDB)
         and not _jwt_expiring_soon(access_token)
     ):
         return cached[1]

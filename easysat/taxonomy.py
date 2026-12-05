@@ -80,7 +80,6 @@ DOMAINS: dict[str, DomainSpec] = {
 }
 
 _RAW_SUBSKILLS: tuple[tuple[str, str, str, Literal["rw", "math"]], ...] = (
-    # Reading & Writing (11)
     ("words_in_context", "Words in Context", "craft_and_structure", "rw"),
     ("text_structure_purpose", "Text Structure and Purpose", "craft_and_structure", "rw"),
     ("cross_text_connections", "Cross-Text Connections", "craft_and_structure", "rw"),
@@ -92,7 +91,6 @@ _RAW_SUBSKILLS: tuple[tuple[str, str, str, Literal["rw", "math"]], ...] = (
     ("form_structure_sense", "Form, Structure, and Sense", "standard_english_conventions", "rw"),
     ("rhetorical_synthesis", "Rhetorical Synthesis", "expression_of_ideas", "rw"),
     ("transitions", "Transitions", "expression_of_ideas", "rw"),
-    # Math (19)
     ("linear_eq_one_var", "Linear Equations in One Variable", "algebra", "math"),
     ("linear_functions", "Linear Functions", "algebra", "math"),
     ("linear_eq_two_var", "Linear Equations in Two Variables", "algebra", "math"),

@@ -110,7 +110,6 @@ def create_supabase_client(
     refresh_token: str | None = None,
 ) -> Client:
     """Build a stateless per-session anon Supabase client for Streamlit reruns."""
-    # Disable auto-refresh timers and disk persistence so Streamlit reruns never leak threads or files.
     options = ClientOptions(
         auto_refresh_token=False,
         persist_session=False,
@@ -131,9 +130,6 @@ class EasySATDB:
     def __init__(self, client: Client) -> None:
         self.client = client
 
-    # ------------------------------------------------------------------
-    # Authentication
-    # ------------------------------------------------------------------
 
     def sign_up(
         self,
@@ -226,9 +222,6 @@ class EasySATDB:
     def sign_out(self) -> None:
         self.client.auth.sign_out()
 
-    # ------------------------------------------------------------------
-    # Profiles
-    # ------------------------------------------------------------------
 
     def get_profile(self, user_id: str) -> dict[str, Any]:
         resp = (
@@ -252,26 +245,37 @@ class EasySATDB:
         )
 
     def mark_diagnostic_completed(self, user_id: str) -> None:
-        (
-            self.client.table("profiles")
-            .update({"diagnostic_completed": True, "diagnostic_state_json": None})
-            .eq("user_id", user_id)
-            .execute()
-        )
+        try:
+            (
+                self.client.table("profiles")
+                .update({"diagnostic_completed": True, "diagnostic_state_json": None})
+                .eq("user_id", user_id)
+                .execute()
+            )
+        except Exception as exc:
+            if "PGRST204" not in str(exc):
+                raise
+            (
+                self.client.table("profiles")
+                .update({"diagnostic_completed": True})
+                .eq("user_id", user_id)
+                .execute()
+            )
 
     def save_diagnostic_progress(
         self, user_id: str, state_json: dict[str, Any] | None
     ) -> None:
-        (
-            self.client.table("profiles")
-            .update({"diagnostic_state_json": state_json})
-            .eq("user_id", user_id)
-            .execute()
-        )
+        try:
+            (
+                self.client.table("profiles")
+                .update({"diagnostic_state_json": state_json})
+                .eq("user_id", user_id)
+                .execute()
+            )
+        except Exception as exc:
+            if "PGRST204" not in str(exc):
+                raise
 
-    # ------------------------------------------------------------------
-    # Content & Adaptive State Queries
-    # ------------------------------------------------------------------
 
     def list_drill_questions(self, section: str | None = None) -> list[Question]:
         page_size = 1000
@@ -351,155 +355,77 @@ class EasySATDB:
                 latest[qid] = ts
         return latest
 
-    def _get_retake_mock_attempt_ids(self, user_id: str) -> set[str]:
-        resp = (
-            self.client.table("mock_attempts")
-            .select("id")
-            .eq("user_id", user_id)
-            .eq("is_retake", True)
-            .execute()
-        )
-        return {str(row["id"]) for row in (resp.data or []) if row.get("id")}
-
     def get_recent_band13_outcomes(
         self,
         user_id: str,
         limit: int = 15,
-        *,
-        retake_ids: set[str] | None = None,
     ) -> dict[str, list[bool]]:
         if limit <= 0:
             return {"rw": [], "math": []}
 
         outcomes: dict[str, list[bool]] = {"rw": [], "math": []}
-        if retake_ids is None:
-            retake_ids = self._get_retake_mock_attempt_ids(user_id)
-        page_size = max(limit * 4, 60)
-
         for sec in ("rw", "math"):
-            offset = 0
-            seen_ids: set[str] = set()
-            prev_page_ids: list[str] | None = None
-
-            while len(outcomes[sec]) < limit:
-                query = (
-                    self.client.table("attempts")
-                    .select("id, is_correct, mock_attempt_id, created_at, questions!inner(section, band)")
-                    .eq("user_id", user_id)
-                    .eq("questions.section", sec)
-                    .lte("questions.band", 3)
-                    .order("created_at", desc=True)
-                    .order("id", desc=True)
-                )
-                if offset == 0:
-                    query = query.limit(page_size)
-                else:
-                    query = query.range(offset, offset + page_size - 1)
-
-                rows = query.execute().data or []
-                if not rows:
+            rows = (
+                self.client.table("attempts")
+                .select("id, is_correct, created_at, questions!inner(section, band)")
+                .eq("user_id", user_id)
+                .eq("questions.section", sec)
+                .lte("questions.band", 3)
+                .order("created_at", desc=True)
+                .order("id", desc=True)
+                .limit(limit)
+                .execute()
+                .data
+                or []
+            )
+            for row in rows:
+                q_info = row.get("questions") or {}
+                if q_info.get("section") != sec:
+                    continue
+                band = q_info.get("band")
+                if band is None or band > 3:
+                    continue
+                outcomes[sec].append(bool(row["is_correct"]))
+                if len(outcomes[sec]) >= limit:
                     break
-
-                page_ids = [r["id"] for r in rows if r.get("id") is not None]
-                if page_ids and prev_page_ids is not None and page_ids == prev_page_ids:
-                    break
-                if page_ids:
-                    prev_page_ids = page_ids
-
-                for row in rows:
-                    row_id = row.get("id")
-                    if row_id is not None:
-                        if row_id in seen_ids:
-                            continue
-                        seen_ids.add(row_id)
-
-                    q_info = row.get("questions") or {}
-                    if q_info.get("section") != sec:
-                        continue
-                    band = q_info.get("band")
-                    if band is None or band > 3:
-                        continue
-                    if retake_ids and row.get("mock_attempt_id") in retake_ids:
-                        continue
-                    outcomes[sec].append(bool(row["is_correct"]))
-                    if len(outcomes[sec]) >= limit:
-                        break
-
-                if len(rows) < page_size:
-                    break
-                offset += page_size
 
         return outcomes
 
-    def get_attempt_counts(
-        self,
-        user_id: str,
-        *,
-        retake_ids: set[str] | None = None,
-    ) -> tuple[int, int]:
-        if retake_ids is None:
-            retake_ids = self._get_retake_mock_attempt_ids(user_id)
+    def get_attempt_counts(self, user_id: str) -> tuple[int, int]:
         counts: dict[str, int] = {"rw": 0, "math": 0}
-
         for sec in ("rw", "math"):
             resp = (
                 self.client.table("attempts")
-                .select("id, mock_attempt_id, questions!inner(section)", count="exact")
+                .select("id, questions!inner(section)", count="exact", head=True)
                 .eq("user_id", user_id)
                 .eq("questions.section", sec)
                 .execute()
             )
             raw_count = getattr(resp, "count", None)
             if type(raw_count) is int:
-                sec_count = raw_count
-                if retake_ids:
-                    retake_resp = (
-                        self.client.table("attempts")
-                        .select("id, questions!inner(section)", count="exact")
-                        .eq("user_id", user_id)
-                        .eq("questions.section", sec)
-                        .in_("mock_attempt_id", list(retake_ids))
-                        .execute()
-                    )
-                    retake_raw = getattr(retake_resp, "count", None)
-                    if type(retake_raw) is int:
-                        sec_count = max(0, sec_count - retake_raw)
-                    else:
-                        sec_count = max(0, sec_count - len(retake_resp.data or []))
+                counts[sec] = raw_count
             else:
-                sec_count = sum(
+                counts[sec] = sum(
                     1
                     for row in (resp.data or [])
                     if (row.get("questions") or {}).get("section") == sec
-                    and row.get("mock_attempt_id") not in retake_ids
                 )
-            counts[sec] = sec_count
-
         return counts["rw"], counts["math"]
 
-    def count_drill_attempts(
-        self, user_id: str, since: datetime | None = None
-    ) -> int:
-        query = (
+    def count_drill_attempts(self, user_id: str) -> int:
+        resp = (
             self.client.table("attempts")
             .select("id", count="exact", head=True)
             .eq("user_id", user_id)
             .eq("mode", "drill")
+            .execute()
         )
-        if since is not None:
-            query = query.gt("created_at", ensure_utc(since).isoformat())
-        resp = query.execute()
         raw_count = getattr(resp, "count", None)
         if type(raw_count) is int:
             return raw_count
         return len(resp.data or [])
 
-    def get_performance_diagnostics(
-        self,
-        user_id: str,
-        *,
-        retake_ids: set[str] | None = None,
-    ) -> dict[str, Any]:
+    def get_performance_diagnostics(self, user_id: str) -> dict[str, Any]:
         if hasattr(self.client, "rpc"):
             try:
                 rpc_resp = self.client.rpc("get_performance_diagnostics", {}).execute()
@@ -526,8 +452,6 @@ class EasySATDB:
             except Exception:
                 pass
 
-        if retake_ids is None:
-            retake_ids = self._get_retake_mock_attempt_ids(user_id)
         subskill_counts: dict[str, list[int]] = {}
         domain_counts: dict[str, list[int]] = {}
         trap_counter: Counter[str] = Counter()
@@ -541,7 +465,7 @@ class EasySATDB:
             query = (
                 self.client.table("attempts")
                 .select(
-                    "id, question_id, mock_attempt_id, selected_answer, is_correct, created_at, "
+                    "id, question_id, selected_answer, is_correct, created_at, "
                     "questions!inner(section, domain, sub_skill, choices_json)"
                 )
                 .eq("user_id", user_id)
@@ -569,9 +493,6 @@ class EasySATDB:
                     if row_id in seen_ids:
                         continue
                     seen_ids.add(row_id)
-
-                if retake_ids and row.get("mock_attempt_id") in retake_ids:
-                    continue
 
                 q_info = row.get("questions")
                 if not isinstance(q_info, dict):
@@ -618,9 +539,6 @@ class EasySATDB:
             "rw_trap_counts": ordered_traps,
         }
 
-    # ------------------------------------------------------------------
-    # Drills, Diagnostic, Flags, and Snapshots
-    # ------------------------------------------------------------------
 
     def _insert_score_snapshot_if_unlocked(
         self,
@@ -710,7 +628,6 @@ class EasySATDB:
         if existing_review is not None and review_item_id and existing_review.id == review_item_id:
             self._update_review_row(user_id, updated_review)
             if not is_correct and updated_review.question_id != question.id:
-                # Reset any pre-existing queue row for the newly missed isomorphic item without adding duplicate due entries.
                 iso_resp = (
                     self.client.table("review_queue")
                     .select("*")
@@ -747,6 +664,8 @@ class EasySATDB:
         elapsed_seconds: int,
         now: datetime | None = None,
         review_item_id: str | None = None,
+        current_state: SkillState | None = None,
+        drill_count_after: int | None = None,
     ) -> tuple[str, SkillState]:
         if question.pool != "drill":
             raise ValueError("Drill attempts can only record pool='drill' questions.")
@@ -775,24 +694,25 @@ class EasySATDB:
         if ins_resp and ins_resp.data:
             attempt_id = ins_resp.data[0].get("id", attempt_id)
 
-        skill_resp = (
-            self.client.table("user_skill_state")
-            .select("*")
-            .eq("user_id", user_id)
-            .eq("sub_skill", question.sub_skill)
-            .limit(1)
-            .execute()
-        )
-        skill_rows = skill_resp.data or []
-        current_state = (
-            SkillState.model_validate(skill_rows[0])
-            if skill_rows
-            else SkillState(
-                user_id=user_id,
-                sub_skill=question.sub_skill,
-                updated_at=now_dt,
+        if current_state is None:
+            skill_resp = (
+                self.client.table("user_skill_state")
+                .select("*")
+                .eq("user_id", user_id)
+                .eq("sub_skill", question.sub_skill)
+                .limit(1)
+                .execute()
             )
-        )
+            skill_rows = skill_resp.data or []
+            current_state = (
+                SkillState.model_validate(skill_rows[0])
+                if skill_rows
+                else SkillState(
+                    user_id=user_id,
+                    sub_skill=question.sub_skill,
+                    updated_at=now_dt,
+                )
+            )
         updated_state = update_skill_state(
             current_state,
             band=question.band,
@@ -811,7 +731,11 @@ class EasySATDB:
             user_id, question, is_correct, now_dt, review_item_id=review_item_id
         )
 
-        drill_count = self.count_drill_attempts(user_id)
+        drill_count = (
+            drill_count_after
+            if drill_count_after is not None
+            else self.count_drill_attempts(user_id)
+        )
         if drill_count > 0 and drill_count % 10 == 0:
             skills = self.get_skill_states(user_id)
             skills[updated_state.sub_skill] = updated_state
@@ -940,9 +864,6 @@ class EasySATDB:
             user_id, "diagnostic", skills, now_dt
         )
 
-    # ------------------------------------------------------------------
-    # Score Snapshots, Bluebook Logs, Export, and Account Deletion
-    # ------------------------------------------------------------------
 
     def list_score_snapshots(self, user_id: str) -> list[dict[str, Any]]:
         resp = (

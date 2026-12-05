@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -261,9 +262,38 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render the Home Dashboard with score estimates, trends, mastery, and readiness."""
     st.header("Dashboard")
 
-    skills = db.get_skill_states(user_id)
-    recent_b13 = db.get_recent_band13_outcomes(user_id)
-    rw_count, math_count = db.get_attempt_counts(user_id)
+    data_version = st.session_state.get("_data_version", 0)
+    use_cache = st.session_state.get("_test_db") is None
+    cache = st.session_state.get("_dashboard_cache")
+    if (
+        use_cache
+        and isinstance(cache, dict)
+        and cache.get("key") == (user_id, data_version)
+    ):
+        skills = cache["skills"]
+        recent_b13 = cache["recent_b13"]
+        rw_count, math_count = cache["counts"]
+        snapshots = cache["snapshots"]
+        bluebook_logs = cache["bluebook_logs"]
+        perf = cache["perf"]
+    else:
+        skills = db.get_skill_states(user_id)
+        recent_b13 = db.get_recent_band13_outcomes(user_id)
+        rw_count, math_count = db.get_attempt_counts(user_id)
+        snapshots = db.list_score_snapshots(user_id)
+        bluebook_logs = db.list_bluebook_logs(user_id)
+        perf = db.get_performance_diagnostics(user_id)
+        if use_cache:
+            st.session_state["_dashboard_cache"] = {
+                "key": (user_id, data_version),
+                "skills": skills,
+                "recent_b13": recent_b13,
+                "counts": (rw_count, math_count),
+                "snapshots": snapshots,
+                "bluebook_logs": bluebook_logs,
+                "perf": perf,
+            }
+
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
     target_score = int(profile.get("target_score", 1500) or 1500)
     diagnostic_completed = bool(profile.get("diagnostic_completed", False))
@@ -280,8 +310,6 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
         st.session_state["current_page"] = "Adaptive Drills"
         st.rerun()
 
-    snapshots = db.list_score_snapshots(user_id)
-    bluebook_logs = db.list_bluebook_logs(user_id)
     trend_df = _build_trend_dataframe(snapshots, bluebook_logs)
     if not trend_df.empty:
         st.subheader("Score Trend")
@@ -291,15 +319,33 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
             if trend_df[col].notna().any()
         ]
         if series_cols:
-            st.line_chart(trend_df, x="Date", y=series_cols)
+            melted = trend_df.melt(
+                id_vars=["Date"],
+                value_vars=series_cols,
+                var_name="Series",
+                value_name="Score",
+            ).dropna(subset=["Score"])
+            chart = (
+                alt.Chart(melted)
+                .mark_line(point=True)
+                .encode(
+                    x=alt.X("Date:N", sort=None, title="Date"),
+                    y=alt.Y(
+                        "Score:Q",
+                        scale=alt.Scale(domain=[400, 1600], clamp=True),
+                        title="Score (400–1600)",
+                    ),
+                    color=alt.Color("Series:N", title=""),
+                )
+            )
+            st.altair_chart(chart, use_container_width=True)
 
-    perf = db.get_performance_diagnostics(user_id)
     _render_domain_breakdown(skills, perf)
 
     with st.container(border=True):
         st.subheader("Official Bluebook Companion")
         if bluebook_logs:
-            latest = bluebook_logs[-1]
+            latest = bluebook_logs[0]
             latest_total = int(latest.rw_score) + int(latest.math_score)
             st.write(f"Logged {len(bluebook_logs)} official Bluebook test(s). Latest: {latest.test_name} ({latest_total}).")
         else:

@@ -17,7 +17,6 @@ from tools.content_pipeline.publisher import (
     create_admin_client,
     publish_drill_pack,
     publish_micro_lessons,
-    publish_mock_pack,
     publish_seed_directory,
 )
 from tools.content_pipeline.validator import (
@@ -325,40 +324,11 @@ def test_publisher_maps_choices_json_and_upserts_idempotently(tmp_path: Path):
     assert publish_micro_lessons(client, lessons_path) == 1
     assert len(client.store["micro_lessons"]) == 1
 
-    mock_q = {**SAMPLE_MCQ, "id": "44444444-4444-4444-8444-444444444444", "pool": "mock"}
-    mock_path = tmp_path / "smoke_mock.json"
-    mock_path.write_text(
-        json.dumps(
-            {
-                "mock_exam": {
-                    "id": "55555555-5555-4555-8555-555555555555",
-                    "slug": "smoke-1",
-                    "title": "Smoke 1",
-                },
-                "questions": [mock_q],
-                "items": [
-                    {
-                        "mock_exam_id": "55555555-5555-4555-8555-555555555555",
-                        "section": "math",
-                        "module_key": "m1",
-                        "position": 1,
-                        "question_id": mock_q["id"],
-                    }
-                ],
-            }
-        ),
-        encoding="utf-8",
-    )
-    mock_counts = publish_mock_pack(client, mock_path)
-    assert mock_counts == {"mock_exams": 1, "questions": 1, "mock_exam_items": 1}
-
-    # Seed directory publishes all three idempotently
+    # Seed directory publishes both idempotently
     client2 = _FakeAdminClient()
     summary = publish_seed_directory(client2, tmp_path)
     assert summary["micro_lessons"] == 1
-    assert summary["questions"] == 3
-    assert summary["mock_exams"] == 1
-    assert summary["mock_exam_items"] == 1
+    assert summary["questions"] == 2
 
 
 def test_create_admin_client_reads_env_vars(monkeypatch: pytest.MonkeyPatch):

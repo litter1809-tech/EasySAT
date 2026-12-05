@@ -99,6 +99,7 @@ def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
     diag_state["summary_estimate"] = estimate
     diag_state["current_question"] = None
     diag_state["completed"] = True
+    st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
 
 
 def _pick_next_diagnostic_question(db: EasySATDB, user_id: str, diag_state: dict) -> None:

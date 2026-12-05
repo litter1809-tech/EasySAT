@@ -35,16 +35,16 @@ _ERROR_REASON_LABELS: dict[str, str] = {
 }
 
 
-@st.cache_data(ttl=300, show_spinner=False)
-def _fetch_drill_questions_cached(_db: EasySATDB) -> list[dict]:
-    return [q.model_dump(mode="python") for q in _db.list_drill_questions()]
+@st.cache_resource(ttl=300, show_spinner=False)
+def _fetch_drill_questions_cached(_db: EasySATDB) -> list[Question]:
+    return _db.list_drill_questions()
 
 
 def get_cached_drill_questions(db: EasySATDB) -> list[Question]:
     """Return active drill questions, using a 5-minute shared cache in production."""
     if st.session_state.get("_test_db") is not None:
         return db.list_drill_questions()
-    return [Question.model_validate(row) for row in _fetch_drill_questions_cached(db)]
+    return _fetch_drill_questions_cached(db)
 
 
 def _handle_mcq_choice_click(
@@ -104,6 +104,15 @@ def _render_mcq_fragment(
         )
 
 
+@st.fragment
+def _render_spr_fragment(*, key_prefix: str, disabled: bool) -> None:
+    st.text_input(
+        "Student-Produced Response (max 5 chars, or 6 with leading '-')",
+        key=f"{key_prefix}_spr",
+        disabled=disabled,
+    )
+
+
 def _render_answer_input(
     question: Question,
     *,
@@ -120,12 +129,8 @@ def _render_answer_input(
         )
         return st.session_state.get(f"{key_prefix}_mcq"), ""
 
-    raw_spr = st.text_input(
-        "Student-Produced Response (max 5 chars, or 6 with leading '-')",
-        key=f"{key_prefix}_spr",
-        disabled=disabled,
-    )
-    return None, raw_spr
+    _render_spr_fragment(key_prefix=key_prefix, disabled=disabled)
+    return None, str(st.session_state.get(f"{key_prefix}_spr") or "")
 
 
 def render_question_workspace(
@@ -272,6 +277,26 @@ def _reset_active_item(drill_state: dict) -> None:
     drill_state["flag_saved"] = False
 
 
+def _ensure_drill_cache(db: EasySATDB, user_id: str, drill_state: dict) -> dict:
+    use_cache = st.session_state.get("_test_db") is None
+    cache = drill_state.get("db_cache")
+    if use_cache and isinstance(cache, dict):
+        return cache
+    rw_count, math_count = db.get_attempt_counts(user_id)
+    cache = {
+        "skills": db.get_skill_states(user_id),
+        "review_queue": db.get_review_queue(user_id),
+        "recent_attempts": db.get_recent_attempt_timestamps(user_id, days=14),
+        "recent_b13": db.get_recent_band13_outcomes(user_id),
+        "rw_count": rw_count,
+        "math_count": math_count,
+        "drill_count": db.count_drill_attempts(user_id) if use_cache else None,
+    }
+    if use_cache:
+        drill_state["db_cache"] = cache
+    return cache
+
+
 def _pick_question(
     db: EasySATDB,
     user_id: str,
@@ -281,11 +306,12 @@ def _pick_question(
     subskill_filter: str | None,
 ) -> None:
     questions = get_cached_drill_questions(db)
-    skills = db.get_skill_states(user_id)
-    review_queue = db.get_review_queue(user_id)
-    recent_attempts = db.get_recent_attempt_timestamps(user_id, days=14)
-    recent_b13 = db.get_recent_band13_outcomes(user_id)
-    rw_count, math_count = db.get_attempt_counts(user_id)
+    cache = _ensure_drill_cache(db, user_id, drill_state)
+    skills = cache["skills"]
+    review_queue = cache["review_queue"]
+    recent_attempts = cache["recent_attempts"]
+    recent_b13 = cache["recent_b13"]
+    rw_count, math_count = cache["rw_count"], cache["math_count"]
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
 
     capped_sections: set[str] = set()
@@ -312,6 +338,59 @@ def _pick_question(
     drill_state["selection_reason"] = selection.reason
     drill_state["review_item_id"] = selection.review_item_id
     drill_state["shown_at"] = datetime.now(timezone.utc)
+
+
+@st.fragment
+def _render_post_submit_feedback(
+    db: EasySATDB,
+    user_id: str,
+    question: Question,
+    drill_state: dict,
+) -> None:
+    is_correct = bool(drill_state["is_correct"])
+    attempt_id = drill_state.get("attempt_id")
+    if not is_correct and attempt_id:
+        st.markdown("**Why I missed this** *(optional)*")
+        saved_reason = drill_state.get("error_reason_saved")
+        reason_cols = st.columns(len(ERROR_REASONS))
+        def _save_error_reason(selected_reason: str) -> None:
+            db.update_attempt_error_reason(attempt_id, user_id, selected_reason)
+            drill_state["error_reason_saved"] = selected_reason
+
+        for idx, reason in enumerate(ERROR_REASONS):
+            label = _ERROR_REASON_LABELS[reason]
+            btn_type = "primary" if saved_reason == reason else "secondary"
+            with reason_cols[idx]:
+                st.button(
+                    label,
+                    key=f"drill_err_{reason}_{attempt_id}",
+                    type=btn_type,
+                    use_container_width=True,
+                    on_click=_save_error_reason,
+                    args=(reason,),
+                )
+        if saved_reason:
+            st.caption(f"Recorded miss reason: {_ERROR_REASON_LABELS[saved_reason]}")
+
+    lesson: MicroLesson | None = drill_state.get("micro_lesson")
+    if lesson is not None:
+        _render_micro_lesson_card(lesson)
+
+    nonce = drill_state["item_nonce"]
+    with st.expander("Flag confusing question", expanded=False):
+        with st.form(f"drill_flag_form_{question.id}_{nonce}", border=False):
+            flag_reason = st.text_input(
+                "What seemed confusing or off about this question?",
+                key=f"drill_flag_reason_{question.id}_{nonce}",
+            )
+            if st.form_submit_button("Submit Flag", key=f"drill_flag_btn_{question.id}_{nonce}"):
+                if not flag_reason.strip():
+                    st.warning("Please enter a short reason before submitting a flag.")
+                else:
+                    db.flag_question(user_id, question.id, flag_reason.strip())
+                    drill_state["flag_saved"] = True
+        if drill_state.get("flag_saved"):
+            st.success("Question flagged for review. Thank you!")
 
 
 def _render_post_submit(
@@ -341,47 +420,9 @@ def _render_post_submit(
     )
 
     render_three_block_explanation(question)
-
-    attempt_id = drill_state.get("attempt_id")
-    if not is_correct and attempt_id:
-        st.markdown("**Why I missed this** *(optional)*")
-        saved_reason = drill_state.get("error_reason_saved")
-        reason_cols = st.columns(len(ERROR_REASONS))
-        for idx, reason in enumerate(ERROR_REASONS):
-            label = _ERROR_REASON_LABELS[reason]
-            btn_type = "primary" if saved_reason == reason else "secondary"
-            with reason_cols[idx]:
-                if st.button(
-                    label,
-                    key=f"drill_err_{reason}_{attempt_id}",
-                    type=btn_type,
-                    use_container_width=True,
-                ):
-                    db.update_attempt_error_reason(attempt_id, user_id, reason)
-                    drill_state["error_reason_saved"] = reason
-                    st.rerun()
-        if saved_reason:
-            st.caption(f"Recorded miss reason: {_ERROR_REASON_LABELS[saved_reason]}")
-
-    lesson: MicroLesson | None = drill_state.get("micro_lesson")
-    if lesson is not None:
-        _render_micro_lesson_card(lesson)
+    _render_post_submit_feedback(db, user_id, question, drill_state)
 
     nonce = drill_state["item_nonce"]
-    with st.expander("Flag confusing question", expanded=False):
-        flag_reason = st.text_input(
-            "What seemed confusing or off about this question?",
-            key=f"drill_flag_reason_{question.id}_{nonce}",
-        )
-        if st.button("Submit Flag", key=f"drill_flag_btn_{question.id}_{nonce}"):
-            if not flag_reason.strip():
-                st.warning("Please enter a short reason before submitting a flag.")
-            else:
-                db.flag_question(user_id, question.id, flag_reason.strip())
-                drill_state["flag_saved"] = True
-        if drill_state.get("flag_saved"):
-            st.success("Question flagged for review. Thank you!")
-
     if st.button("Next Question", type="primary", key=f"drill_next_{nonce}"):
         drill_state["session_index"] += 1
         _reset_active_item(drill_state)
@@ -465,18 +506,41 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
                 st.error(err or "Please provide a valid answer.")
                 return
 
-            shown_at = drill_state.get("shown_at") or datetime.now(timezone.utc)
+            now_dt = datetime.now(timezone.utc)
+            shown_at = drill_state.get("shown_at") or now_dt
             elapsed_seconds = clamp_elapsed_seconds(
-                (datetime.now(timezone.utc) - shown_at).total_seconds()
+                (now_dt - shown_at).total_seconds()
             )
-            attempt_id, updated_state = db.record_drill_attempt(
-                user_id=user_id,
-                question=question,
-                selected_answer=answer,
-                is_correct=is_correct,
-                elapsed_seconds=elapsed_seconds,
-                review_item_id=drill_state.get("review_item_id"),
-            )
+            cache = drill_state.get("db_cache")
+            record_kwargs: dict = {
+                "user_id": user_id,
+                "question": question,
+                "selected_answer": answer,
+                "is_correct": is_correct,
+                "elapsed_seconds": elapsed_seconds,
+                "review_item_id": drill_state.get("review_item_id"),
+            }
+            if isinstance(cache, dict):
+                record_kwargs["current_state"] = cache["skills"].get(question.sub_skill)
+                if cache.get("drill_count") is not None:
+                    cache["drill_count"] += 1
+                    record_kwargs["drill_count_after"] = cache["drill_count"]
+            attempt_id, updated_state = db.record_drill_attempt(**record_kwargs)
+            if isinstance(cache, dict):
+                if isinstance(updated_state, SkillState):
+                    cache["skills"][question.sub_skill] = updated_state
+                cache["recent_attempts"][question.id] = now_dt
+                if question.section == "rw":
+                    cache["rw_count"] += 1
+                else:
+                    cache["math_count"] += 1
+                if question.band <= 3:
+                    sec_list = cache["recent_b13"].setdefault(question.section, [])
+                    sec_list.insert(0, bool(is_correct))
+                    del sec_list[15:]
+                if not is_correct or drill_state.get("review_item_id"):
+                    cache["review_queue"] = db.get_review_queue(user_id)
+            st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
             micro_lesson: MicroLesson | None = None
             if not is_correct and isinstance(updated_state, SkillState):
                 if updated_state.recent_misses_streak >= 2:

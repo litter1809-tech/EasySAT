@@ -169,49 +169,6 @@ class ReviewItem(BaseModel):
     status: Literal["due", "graduated"] = "due"
 
 
-class MockExam(BaseModel):
-    """Published 2-module adaptive mock exam blueprint."""
-
-    id: str
-    slug: str
-    title: str
-    description: str = ""
-    rw_module_minutes: int = 32
-    math_module_minutes: int = 35
-    sort_order: int = 0
-    is_published: bool = True
-
-
-class MockExamItem(BaseModel):
-    """Ordered question slot inside a mock exam module."""
-
-    mock_exam_id: str
-    section: Literal["rw", "math"]
-    module_key: Literal["m1", "m2_easy", "m2_hard"]
-    position: int
-    question_id: str
-
-
-class MockAttempt(BaseModel):
-    """Persisted timed mock-exam attempt state."""
-
-    id: str
-    user_id: str
-    mock_exam_id: str
-    is_retake: bool = False
-    status: Literal["in_progress", "completed", "abandoned"] = "in_progress"
-    current_stage: Literal["rw_m1", "rw_m2", "break", "math_m1", "math_m2", "done"] = "rw_m1"
-    stage_started_at: datetime | None = None
-    draft_answers_json: dict[str, dict] = Field(default_factory=dict)
-    rw_route: Literal["easy", "hard"] | None = None
-    math_route: Literal["easy", "hard"] | None = None
-    rw_score: int | None = None
-    math_score: int | None = None
-    total_score: int | None = None
-    started_at: datetime
-    completed_at: datetime | None = None
-
-
 class ScoreEstimate(BaseModel):
     """Estimated 400-1600 SAT score breakdown and unlock/cap diagnostics."""
 

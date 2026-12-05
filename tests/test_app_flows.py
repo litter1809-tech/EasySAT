@@ -868,11 +868,10 @@ def test_get_db_reads_secrets_and_tokens_when_not_in_test_mode():
         )
 
 
-def test_exam_widgets_svg_desmos_reference_sheet_and_timer():
+def test_exam_widgets_svg_desmos_and_reference_sheet():
     at = AppTest.from_string(
         """
 from easysat.ui.styles import (
-    render_countdown_timer,
     render_desmos_drawer,
     render_math_reference_sheet,
     render_svg,
@@ -880,11 +879,10 @@ from easysat.ui.styles import (
 render_svg('<svg viewBox="0 0 10 10" onload="evil()"><script>x</script><circle cx="5" cy="5" r="2"/></svg>')
 render_desmos_drawer("t_")
 render_math_reference_sheet()
-render_countdown_timer(90)
 """
     ).run()
     assert not at.exception
-    assert len(at.html) == 2
+    assert len(at.html) == 1
     rendered_svg = at.html[0].value.lower()
     assert "<circle" in rendered_svg
     assert "<script" not in rendered_svg
@@ -894,19 +892,6 @@ render_countdown_timer(90)
     assert any("desmos.com/calculator" in lb.url for lb in at.link_button)
     assert len(at.toggle) == 1
     assert "load desmos" in at.toggle[0].label.lower()
-
-    # Wall-clock timer JS must anchor to Date.now() + visibilitychange (no rem - 1 drift loop)
-    timer_docs = [
-        el.value
-        for el in at.html
-        if "Time Remaining:" in el.value
-    ]
-    assert timer_docs, "Expected rendered countdown timer html"
-    timer_js = timer_docs[0]
-    assert "Date.now()" in timer_js
-    assert "visibilitychange" in timer_js
-    assert "rem - 1" not in timer_js
-    assert "rem -= 1" not in timer_js
 
 
 def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():

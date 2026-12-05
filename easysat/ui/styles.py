@@ -243,6 +243,7 @@ def render_svg(svg_markup: str) -> None:
     st.html(f'<div class="easysat-svg">{clean}</div>')
 
 
+@st.fragment
 def render_desmos_drawer(key_prefix: str = "") -> None:
     """Render a collapsible Desmos Graphing Calculator drawer, lazy-loaded on demand."""
     with st.expander("Desmos Graphing Calculator", expanded=False):
@@ -297,70 +298,3 @@ def render_math_reference_sheet() -> None:
 - Circle arc: $360^\\circ = 2\\pi\\text{ rad}$; Triangle angle sum: $180^\\circ$
 """
             )
-
-
-def render_countdown_timer(
-    remaining_seconds: int,
-    *,
-    stage_key: str = "timer",
-    end_epoch_ms: int | None = None,
-) -> None:
-    """Render a lightweight client-side JS countdown widget initialized from UTC seconds."""
-    initial = max(0, int(remaining_seconds))
-    safe_id = re.sub(r"[^A-Za-z0-9_-]", "_", stage_key)
-    widget_id = f"easysat-timer-{safe_id}"
-    end_expr = str(int(end_epoch_ms)) if end_epoch_ms is not None else f"Date.now() + {initial} * 1000"
-    st.html(
-        f"""
-        <div id="{widget_id}" style="
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 1rem;
-            font-weight: 700;
-            padding: 0.45rem 0.85rem;
-            border-radius: 8px;
-            display: inline-block;
-            border: 1px solid #CBD5E1;
-            background: {'#FEE2E2' if initial <= 300 else '#EFF6FF'};
-            color: {'#991B1B' if initial <= 300 else '#1E3A5F'};
-        "></div>
-        <script>
-        (function() {{
-            const endMs = {end_expr};
-            const el = document.getElementById("{widget_id}");
-            if (!el) return;
-            let timer = null;
-            function computeRemaining() {{
-                return Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
-            }}
-            function render() {{
-                const rem = computeRemaining();
-                const mins = Math.floor(rem / 60);
-                const secs = rem % 60;
-                const mm = String(mins).padStart(2, "0");
-                const ss = String(secs).padStart(2, "0");
-                if (rem <= 0) {{
-                    el.style.background = "#FEE2E2";
-                    el.style.color = "#991B1B";
-                    el.textContent = "Time Remaining: 00:00 (Expired)";
-                    if (timer !== null) {{
-                        clearInterval(timer);
-                        timer = null;
-                    }}
-                }} else {{
-                    if (rem <= 300) {{
-                        el.style.background = "#FEE2E2";
-                        el.style.color = "#991B1B";
-                    }}
-                    el.textContent = "Time Remaining: " + mm + ":" + ss;
-                }}
-            }}
-            render();
-            if (computeRemaining() > 0) {{
-                timer = setInterval(render, 500);
-                document.addEventListener("visibilitychange", render);
-            }}
-        }})();
-        </script>
-        """,
-        unsafe_allow_javascript=True,
-    )
