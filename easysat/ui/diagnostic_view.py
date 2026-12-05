@@ -85,7 +85,8 @@ def _pick_next_diagnostic_question(db: EasySATDB, user_id: str, diag_state: dict
             return
         diag_state["math_exhausted"] = True
 
-    _complete_diagnostic(db, user_id, diag_state)
+    if diag_state["rw_results"] or diag_state["math_results"]:
+        _complete_diagnostic(db, user_id, diag_state)
 
 
 def _render_summary(diag_state: dict) -> None:

@@ -100,6 +100,7 @@ class _FakeQuery:
         self._op = "select"
         self._select_cols = ",".join(columns) if columns else "*"
         self._want_count = count == "exact"
+        self._head = bool(head)
         return self
 
     def insert(self, json: object, **kwargs: object) -> _FakeQuery:
@@ -120,6 +121,10 @@ class _FakeQuery:
 
     def eq(self, col: str, val: object) -> _FakeQuery:
         self._filters.append(("eq", col, val))
+        return self
+
+    def gt(self, col: str, val: object) -> _FakeQuery:
+        self._filters.append(("gt", col, val))
         return self
 
     def gte(self, col: str, val: object) -> _FakeQuery:
@@ -166,6 +171,8 @@ class _FakeQuery:
             cur = self._get_field(row, col)
             if op == "eq" and cur != val:
                 return False
+            if op == "gt" and (cur is None or str(cur) <= str(val)):
+                return False
             if op == "gte" and (cur is None or str(cur) < str(val)):
                 return False
             if op == "lte":
@@ -193,7 +200,7 @@ class _FakeQuery:
             elif self._offset:
                 matched = matched[self._offset :]
             return SimpleNamespace(
-                data=[dict(r) for r in matched],
+                data=[] if getattr(self, "_head", False) else [dict(r) for r in matched],
                 count=total_count if self._want_count else None,
             )
 
@@ -920,3 +927,29 @@ def test_complete_mock_is_idempotent_against_double_submit_and_completed_attempt
             math_m2=[(math_q, "A", True, 40)],
             now=NOW + timedelta(minutes=13),
         )
+
+
+def test_count_drill_attempts_filters_mode_and_since():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    other_uid = _uuid(2)
+    t_before = NOW - timedelta(hours=2)
+    t_cutoff = NOW - timedelta(hours=1)
+    t_after = NOW
+
+    client.tables["attempts"].extend(
+        [
+            {"id": _uuid(1), "user_id": uid, "question_id": _uuid(10), "mode": "drill", "created_at": t_before.isoformat()},
+            {"id": _uuid(2), "user_id": uid, "question_id": _uuid(11), "mode": "drill", "created_at": t_cutoff.isoformat()},
+            {"id": _uuid(3), "user_id": uid, "question_id": _uuid(12), "mode": "drill", "created_at": t_after.isoformat()},
+            {"id": _uuid(4), "user_id": uid, "question_id": _uuid(13), "mode": "diagnostic", "created_at": t_after.isoformat()},
+            {"id": _uuid(5), "user_id": uid, "question_id": _uuid(14), "mode": "mock", "created_at": t_after.isoformat()},
+            {"id": _uuid(6), "user_id": other_uid, "question_id": _uuid(15), "mode": "drill", "created_at": t_after.isoformat()},
+        ]
+    )
+
+    db = EasySATDB(client)
+    assert db.count_drill_attempts(uid) == 3
+    assert db.count_drill_attempts(uid, since=t_cutoff) == 1
+    assert db.count_drill_attempts(other_uid) == 1
+

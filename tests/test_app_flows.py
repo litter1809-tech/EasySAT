@@ -240,6 +240,22 @@ class FakeAppDB:
                 math += 1
         return rw, math
 
+    def count_drill_attempts(
+        self, user_id: str, since: datetime | None = None
+    ) -> int:
+        since_utc = (
+            since.replace(tzinfo=timezone.utc)
+            if (since is not None and since.tzinfo is None)
+            else (since.astimezone(timezone.utc) if since is not None else None)
+        )
+        return sum(
+            1
+            for att in self.attempts
+            if att["user_id"] == user_id
+            and att["mode"] == "drill"
+            and (since_utc is None or att["created_at"] > since_utc)
+        )
+
     def record_drill_attempt(
         self,
         user_id: str,
@@ -1166,6 +1182,96 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     _button_by_label(at.button, "Next Question").click().run()
     assert not at.exception
     assert "14 days" in _all_rendered_text(at)
+
+
+def test_diagnostic_empty_pool_shows_warning_without_completing_profile():
+    fake_db = FakeAppDB()
+    fake_db.questions = []
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=False)
+    at.session_state["current_page"] = "Baseline Diagnostic"
+    at.run()
+    assert not at.exception
+
+    assert fake_db.profiles["u-1"]["diagnostic_completed"] is False
+    assert len(fake_db.attempts) == 0
+    assert at.session_state["diag_state"]["completed"] is False
+    rendered = _all_rendered_text(at)
+    assert "No diagnostic drill questions are available right now." in rendered
+    assert "Diagnostic Complete" not in rendered
+
+
+def test_dashboard_mock_readiness_counts_only_drill_attempts_after_non_retake_mock():
+    fake_db = FakeAppDB()
+    t_diag = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+    t_old_drill = datetime(2026, 12, 2, 10, 0, tzinfo=timezone.utc)
+    t_mock_done = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+    t_new_drill = datetime(2026, 12, 4, 10, 0, tzinfo=timezone.utc)
+
+    rw_qs = [q for q in fake_db.questions if q.section == "rw"]
+    math_qs = [q for q in fake_db.questions if q.section == "math"]
+    fake_db.save_diagnostic_completion(
+        "u-1",
+        [(q, q.correct_answer, True, 45) for q in rw_qs[:6]],
+        [(q, q.correct_answer, True, 45) for q in math_qs[:6]],
+        now=t_diag,
+    )
+
+    for q in rw_qs[6:10]:
+        fake_db.record_drill_attempt("u-1", q, q.correct_answer, True, 40, now=t_old_drill)
+
+    mock_id = str(uuid.uuid4())
+    fake_db.mock_attempts.append(
+        MockAttempt(
+            id=mock_id,
+            user_id="u-1",
+            mock_exam_id=str(uuid.uuid4()),
+            is_retake=False,
+            status="completed",
+            current_stage="done",
+            rw_route="hard",
+            math_route="hard",
+            rw_score=650,
+            math_score=660,
+            total_score=1310,
+            started_at=t_mock_done - timedelta(minutes=30),
+            completed_at=t_mock_done,
+        )
+    )
+    for q in math_qs[6:10]:
+        fake_db.attempts.append(
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": "u-1",
+                "question_id": q.id,
+                "mode": "mock",
+                "mock_attempt_id": mock_id,
+                "selected_answer": q.correct_answer,
+                "is_correct": True,
+                "elapsed_seconds": 45,
+                "error_reason": None,
+                "created_at": t_mock_done,
+            }
+        )
+
+    for idx, q in enumerate(math_qs[10:13]):
+        fake_db.record_drill_attempt(
+            "u-1",
+            q,
+            q.correct_answer,
+            True,
+            40,
+            now=t_new_drill + timedelta(minutes=idx),
+        )
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+
+    rendered = _all_rendered_text(at)
+    assert "(3/30)" in rendered
+    assert "27 more drills" in rendered
+
 
 
 

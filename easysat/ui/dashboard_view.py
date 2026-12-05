@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from typing import Any
 
 import pandas as pd
@@ -10,7 +10,7 @@ import streamlit as st
 
 from easysat.db import EasySATDB
 from easysat.mock_engine import evaluate_mock_readiness
-from easysat.models import BluebookLog, MockAttempt, ScoreEstimate, SkillState
+from easysat.models import BluebookLog, ScoreEstimate, SkillState
 from easysat.rating import estimate_scores
 from easysat.taxonomy import DOMAINS, SUBSKILLS
 
@@ -75,57 +75,6 @@ def _build_trend_dataframe(
     for col in ("EasySAT Estimate", "Official Bluebook"):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     return df
-
-
-def _count_drill_attempts(
-    db: EasySATDB,
-    user_id: str,
-    total_attempts: int,
-    diagnostic_completed: bool,
-    completed_non_retake: list[MockAttempt],
-) -> tuple[int, int]:
-    last_mock_dt: datetime | None = None
-    if completed_non_retake:
-        last_mock_dt = max(
-            _parse_utc(ma.completed_at or ma.started_at) for ma in completed_non_retake
-        )
-
-    client = getattr(db, "client", None)
-    if client is not None and callable(getattr(client, "table", None)):
-        try:
-            total_resp = (
-                client.table("attempts")
-                .select("id", count="exact")
-                .eq("user_id", user_id)
-                .eq("mode", "drill")
-                .execute()
-            )
-            raw_total = getattr(total_resp, "count", None)
-            total_drills = (
-                raw_total if type(raw_total) is int else len(total_resp.data or [])
-            )
-            if last_mock_dt is None:
-                return total_drills, total_drills
-
-            cutoff = (last_mock_dt + timedelta(microseconds=1)).isoformat()
-            since_resp = (
-                client.table("attempts")
-                .select("id", count="exact")
-                .eq("user_id", user_id)
-                .eq("mode", "drill")
-                .gte("created_at", cutoff)
-                .execute()
-            )
-            raw_since = getattr(since_resp, "count", None)
-            since_last = (
-                raw_since if type(raw_since) is int else len(since_resp.data or [])
-            )
-            return total_drills, since_last
-        except Exception:
-            pass
-
-    fallback_drills = max(0, total_attempts - (16 if diagnostic_completed else 0))
-    return fallback_drills, fallback_drills
 
 
 def _render_score_section(
@@ -331,13 +280,15 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     completed_non_retake = [
         ma for ma in mock_attempts if ma.status == "completed" and not ma.is_retake
     ]
-    total_drills, drills_since_last_mock = _count_drill_attempts(
-        db,
-        user_id,
-        rw_count + math_count,
-        diagnostic_completed,
-        completed_non_retake,
-    )
+    total_drills = db.count_drill_attempts(user_id)
+    if completed_non_retake:
+        last_mock_dt = max(
+            _parse_utc(ma.completed_at or ma.started_at) for ma in completed_non_retake
+        )
+        drills_since_last_mock = db.count_drill_attempts(user_id, since=last_mock_dt)
+    else:
+        drills_since_last_mock = total_drills
+    # shortcut: subskills_improved_50_since_last_mock=0 relies on the 30-drill threshold in v1, upgrade when score_snapshots persists per-subskill baseline Elo at mock completion
     readiness = evaluate_mock_readiness(
         diagnostic_completed=diagnostic_completed,
         total_drills=total_drills,

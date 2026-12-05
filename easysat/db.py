@@ -457,6 +457,23 @@ class EasySATDB:
 
         return counts["rw"], counts["math"]
 
+    def count_drill_attempts(
+        self, user_id: str, since: datetime | None = None
+    ) -> int:
+        query = (
+            self.client.table("attempts")
+            .select("id", count="exact", head=True)
+            .eq("user_id", user_id)
+            .eq("mode", "drill")
+        )
+        if since is not None:
+            query = query.gt("created_at", _ensure_utc(since).isoformat())
+        resp = query.execute()
+        raw_count = getattr(resp, "count", None)
+        if type(raw_count) is int:
+            return raw_count
+        return len(resp.data or [])
+
     # ------------------------------------------------------------------
     # Drills, Diagnostic, Flags, and Snapshots
     # ------------------------------------------------------------------
@@ -590,19 +607,7 @@ class EasySATDB:
 
         self._sync_review_item(user_id, question, is_correct, now_dt)
 
-        drill_resp = (
-            self.client.table("attempts")
-            .select("id", count="exact")
-            .eq("user_id", user_id)
-            .eq("mode", "drill")
-            .execute()
-        )
-        raw_drill_count = getattr(drill_resp, "count", None)
-        drill_count = (
-            raw_drill_count
-            if type(raw_drill_count) is int
-            else len(drill_resp.data or [])
-        )
+        drill_count = self.count_drill_attempts(user_id)
         if drill_count > 0 and drill_count % 10 == 0:
             skills = self.get_skill_states(user_id)
             skills[updated_state.sub_skill] = updated_state
