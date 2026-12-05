@@ -11,6 +11,7 @@ from easysat.ui.auth_view import clear_auth_session_state, render_auth_gate
 from easysat.ui.dashboard_view import render_dashboard
 from easysat.ui.diagnostic_view import render_diagnostic
 from easysat.ui.drill_view import render_drill
+from easysat.ui.mock_view import render_mocks
 from easysat.ui.settings_view import render_settings
 from easysat.ui.styles import inject_exam_css
 
@@ -103,12 +104,6 @@ def _render_legal_page(body_md: str, *, authenticated: bool) -> None:
     back_label = "Back to Dashboard" if authenticated else "Back to Sign In"
     if st.button(back_label, key="legal_back_btn"):
         navigate_to("Dashboard" if authenticated else "Auth")
-
-
-# Placeholder view replaced by Task 10.
-def render_mocks(db: EasySATDB, user_id: str, profile: dict) -> None:
-    st.header("Timed Mocks")
-    st.info("Timed 2-module MST Mocks and Bluebook Tracker are coming in the next step.")
 
 
 def main() -> None:

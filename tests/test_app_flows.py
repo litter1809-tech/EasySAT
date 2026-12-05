@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -17,10 +18,13 @@ from easysat.legal import (
     TOS_VERSION,
     TRADEMARK_DISCLAIMER,
 )
+from easysat.mock_engine import MockScoreResult, finalize_mock
 from easysat.models import (
     BluebookLog,
     MicroLesson,
     MockAttempt,
+    MockExam,
+    MockExamItem,
     Question,
     ReviewItem,
     ScoreEstimate,
@@ -54,6 +58,14 @@ def _load_seed_micro_lessons() -> dict[str, MicroLesson]:
     return {lesson.sub_skill: lesson for lesson in lessons}
 
 
+def _load_seed_smoke_mock() -> tuple[MockExam, list[Question], list[MockExamItem]]:
+    raw = json.loads((SEED_ROOT / "smoke_mock.json").read_text(encoding="utf-8"))
+    exam = MockExam.model_validate(raw["mock_exam"])
+    questions = [Question.model_validate(row) for row in raw["questions"]]
+    items = [MockExamItem.model_validate(row) for row in raw["items"]]
+    return exam, questions, items
+
+
 class FakeAppDB:
     """In-memory EasySATDB double for Streamlit AppTest integration flows."""
 
@@ -61,6 +73,10 @@ class FakeAppDB:
         self.profiles: dict[str, dict] = {}
         self.questions: list[Question] = _load_seed_drill_questions()
         self.micro_lessons: dict[str, MicroLesson] = _load_seed_micro_lessons()
+        smoke_exam, smoke_questions, smoke_items = _load_seed_smoke_mock()
+        self.mock_exams: list[MockExam] = [smoke_exam]
+        self.mock_questions: dict[str, Question] = {q.id: q for q in smoke_questions}
+        self.mock_exam_items: list[MockExamItem] = smoke_items
         self.skill_states: dict[tuple[str, str], SkillState] = {}
         self.review_queue: dict[tuple[str, str], ReviewItem] = {}
         self.attempts: list[dict] = []
@@ -200,7 +216,7 @@ class FakeAppDB:
             for ma in self.mock_attempts
             if ma.user_id == user_id and ma.is_retake
         }
-        q_map = {q.id: q for q in self.questions}
+        q_map = {**{q.id: q for q in self.questions}, **self.mock_questions}
         outcomes: dict[str, list[bool]] = {"rw": [], "math": []}
         ordered = sorted(
             self.attempts,
@@ -225,7 +241,7 @@ class FakeAppDB:
             for ma in self.mock_attempts
             if ma.user_id == user_id and ma.is_retake
         }
-        q_map = {q.id: q for q in self.questions}
+        q_map = {**{q.id: q for q in self.questions}, **self.mock_questions}
         rw = 0
         math = 0
         for att in self.attempts:
@@ -420,8 +436,215 @@ class FakeAppDB:
             )
         return est
 
+    def list_mock_exams(self) -> list[MockExam]:
+        return sorted(
+            [exam for exam in self.mock_exams if exam.is_published],
+            key=lambda e: e.sort_order,
+        )
+
+    def get_mock_module_questions(
+        self, mock_exam_id: str, section: str, module_key: str
+    ) -> list[Question]:
+        items = sorted(
+            [
+                it
+                for it in self.mock_exam_items
+                if it.mock_exam_id == mock_exam_id
+                and it.section == section
+                and it.module_key == module_key
+            ],
+            key=lambda it: it.position,
+        )
+        return [
+            self.mock_questions[it.question_id]
+            for it in items
+            if it.question_id in self.mock_questions
+        ]
+
+    def start_or_resume_mock(
+        self,
+        user_id: str,
+        mock_exam_id: str,
+        allow_retake: bool = False,
+        now: datetime | None = None,
+    ) -> MockAttempt:
+        now_dt = now or datetime.now(timezone.utc)
+        existing = self.list_mock_attempts(user_id)
+        for ma in existing:
+            if ma.mock_exam_id == mock_exam_id and ma.status == "in_progress":
+                return ma
+        has_completed = any(
+            ma.mock_exam_id == mock_exam_id and ma.status == "completed"
+            for ma in existing
+        )
+        if has_completed and not allow_retake:
+            raise ValueError(
+                "Mock exam already completed; explicit retake confirmation is required."
+            )
+        attempt = MockAttempt(
+            id=str(uuid.uuid4()),
+            user_id=user_id,
+            mock_exam_id=mock_exam_id,
+            is_retake=has_completed,
+            status="in_progress",
+            current_stage="rw_m1",
+            stage_started_at=now_dt,
+            draft_answers_json={},
+            started_at=now_dt,
+        )
+        self.mock_attempts.append(attempt)
+        return attempt
+
+    def save_mock_draft(
+        self, mock_attempt_id: str, draft_answers: dict[str, dict]
+    ) -> None:
+        for idx, ma in enumerate(self.mock_attempts):
+            if ma.id == mock_attempt_id:
+                self.mock_attempts[idx] = ma.model_copy(
+                    update={"draft_answers_json": {k: dict(v) for k, v in draft_answers.items()}}
+                )
+                return
+
+    def advance_mock_stage(
+        self,
+        mock_attempt_id: str,
+        next_stage: str,
+        now: datetime | None = None,
+        rw_route: str | None = None,
+        math_route: str | None = None,
+    ) -> MockAttempt:
+        now_dt = now or datetime.now(timezone.utc)
+        for idx, ma in enumerate(self.mock_attempts):
+            if ma.id == mock_attempt_id:
+                updates: dict = {
+                    "current_stage": next_stage,
+                    "stage_started_at": now_dt,
+                }
+                if rw_route is not None:
+                    updates["rw_route"] = rw_route
+                if math_route is not None:
+                    updates["math_route"] = math_route
+                updated = ma.model_copy(update=updates)
+                self.mock_attempts[idx] = updated
+                return updated
+        raise KeyError(f"Unknown mock_attempt_id: {mock_attempt_id}")
+
+    def complete_mock(
+        self,
+        attempt: MockAttempt,
+        rw_m1: list[tuple[Question, str, bool, int]],
+        rw_m2: list[tuple[Question, str, bool, int]],
+        math_m1: list[tuple[Question, str, bool, int]],
+        math_m2: list[tuple[Question, str, bool, int]],
+        now: datetime | None = None,
+    ) -> MockScoreResult:
+        if attempt.status == "abandoned":
+            raise ValueError("Cannot complete an abandoned mock attempt.")
+        now_dt = now or datetime.now(timezone.utc)
+        result = finalize_mock(
+            attempt,
+            [(q, ok) for q, _, ok, _ in rw_m1],
+            [(q, ok) for q, _, ok, _ in rw_m2],
+            [(q, ok) for q, _, ok, _ in math_m1],
+            [(q, ok) for q, _, ok, _ in math_m2],
+        )
+        idx = next(
+            (i for i, ma in enumerate(self.mock_attempts) if ma.id == attempt.id and ma.status == "in_progress"),
+            None,
+        )
+        if idx is None:
+            return replace(result, apply_rating_updates=False)
+
+        self.mock_attempts[idx] = self.mock_attempts[idx].model_copy(
+            update={
+                "status": "completed",
+                "current_stage": "done",
+                "rw_route": result.rw_route,
+                "math_route": result.math_route,
+                "rw_score": result.rw_score,
+                "math_score": result.math_score,
+                "total_score": result.total_score,
+                "completed_at": now_dt,
+            }
+        )
+        all_items = [*rw_m1, *rw_m2, *math_m1, *math_m2]
+        for q, selected, is_correct, elapsed in all_items:
+            self.attempts.append(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": attempt.user_id,
+                    "question_id": q.id,
+                    "mode": "mock",
+                    "mock_attempt_id": attempt.id,
+                    "selected_answer": selected,
+                    "is_correct": bool(is_correct),
+                    "elapsed_seconds": clamp_elapsed_seconds(elapsed),
+                    "error_reason": None,
+                    "created_at": now_dt,
+                }
+            )
+        if result.apply_rating_updates:
+            for q, _, is_correct, elapsed in all_items:
+                cur = self.skill_states.get((attempt.user_id, q.sub_skill)) or SkillState(
+                    user_id=attempt.user_id,
+                    sub_skill=q.sub_skill,
+                    updated_at=now_dt,
+                )
+                self.skill_states[(attempt.user_id, q.sub_skill)] = update_skill_state(
+                    cur,
+                    band=q.band,
+                    is_correct=is_correct,
+                    elapsed_seconds=elapsed,
+                    target_seconds=q.target_seconds,
+                    now=now_dt,
+                    k_multiplier=1.5,
+                )
+            est = estimate_scores(
+                self.get_skill_states(attempt.user_id),
+                self.get_recent_band13_outcomes(attempt.user_id),
+                *self.get_attempt_counts(attempt.user_id),
+            )
+            self.score_snapshots.append(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": attempt.user_id,
+                    "source": "mock",
+                    "rw_score": result.rw_score,
+                    "math_score": result.math_score,
+                    "total_score": result.total_score,
+                    "uncertainty": est.total_uncertainty if est.unlocked and est.total_uncertainty is not None else 30,
+                    "created_at": now_dt.isoformat(),
+                }
+            )
+        return result
+
     def list_mock_attempts(self, user_id: str) -> list[MockAttempt]:
-        return [ma for ma in self.mock_attempts if ma.user_id == user_id]
+        attempts = [ma for ma in self.mock_attempts if ma.user_id == user_id]
+        attempts.sort(key=lambda ma: ma.started_at, reverse=True)
+        return attempts
+
+    def add_bluebook_log(
+        self,
+        user_id: str,
+        test_name: str,
+        rw_score: int,
+        math_score: int,
+        weak_domains: list[str],
+        notes: str,
+        taken_at: datetime,
+    ) -> BluebookLog:
+        log = BluebookLog(
+            id=str(uuid.uuid4()),
+            user_id=user_id,
+            test_name=test_name.strip(),
+            rw_score=rw_score,
+            math_score=math_score,
+            weak_domains=list(weak_domains),
+            notes=notes,
+            taken_at=taken_at,
+        )
+        self.bluebook_logs.append(log)
+        return log
 
     def list_score_snapshots(self, user_id: str) -> list[dict]:
         snaps = [dict(s) for s in self.score_snapshots if s["user_id"] == user_id]
@@ -1271,6 +1494,415 @@ def test_dashboard_mock_readiness_counts_only_drill_attempts_after_non_retake_mo
     rendered = _all_rendered_text(at)
     assert "(3/30)" in rendered
     assert "27 more drills" in rendered
+
+
+# ---------------------------------------------------------------------------
+# Part 3: Timed 2-Module MST Mocks, Retake Isolation, and Bluebook Tracker
+# ---------------------------------------------------------------------------
+
+
+def _complete_smoke_mock_via_ui(
+    at: AppTest,
+    fake_db: FakeAppDB,
+    *,
+    rw_m1_all_correct: bool = True,
+    math_m1_all_correct: bool = False,
+    miss_one_rw_m2: bool = True,
+    inject_pacing_outliers: bool = False,
+) -> None:
+    """Drive all 4 MST stages + break through AppTest UI."""
+    exam_id = fake_db.mock_exams[0].id
+
+    # Stage 1: R&W Module 1 (6 items)
+    rw_m1_qs = fake_db.get_mock_module_questions(exam_id, "rw", "m1")
+    assert len(rw_m1_qs) == 6
+    for idx, q in enumerate(rw_m1_qs):
+        page_text = _all_rendered_text(at)
+        assert "Core Takeaway" not in page_text
+        assert "Clean Solution" not in page_text
+        assert "Why Wrong Choices Fail" not in page_text
+        assert f"Band {q.band}" not in page_text
+
+        ans = (
+            q.correct_answer
+            if rw_m1_all_correct
+            else next(c.key for c in q.choices if c.key != q.correct_answer)
+        )
+        at.radio[0].set_value(ans).run()
+        assert not at.exception
+
+        if idx < len(rw_m1_qs) - 1:
+            _button_by_label(at.button, "Next Question").click().run()
+            assert not at.exception
+
+    _button_by_label(at.button, "Submit R&W Module 1").click().run()
+    assert not at.exception
+
+    # Stage 2: R&W Module 2 (routed hard or easy)
+    rw_mod_key = "m2_hard" if rw_m1_all_correct else "m2_easy"
+    rw_m2_qs = fake_db.get_mock_module_questions(exam_id, "rw", rw_mod_key)
+    assert rw_m2_qs[0].stimulus_md[:25] in _all_rendered_text(at)
+    for idx, q in enumerate(rw_m2_qs):
+        page_text = _all_rendered_text(at)
+        assert "Core Takeaway" not in page_text
+        assert "Why Wrong Choices Fail" not in page_text
+        if miss_one_rw_m2 and idx == 0:
+            ans = next(c.key for c in q.choices if c.key != q.correct_answer)
+        else:
+            ans = q.correct_answer
+        at.radio[0].set_value(ans).run()
+        assert not at.exception
+        if idx < len(rw_m2_qs) - 1:
+            _button_by_label(at.button, "Next Question").click().run()
+            assert not at.exception
+
+    _button_by_label(at.button, "Submit R&W Module 2").click().run()
+    assert not at.exception
+
+    # Break screen
+    break_text = _all_rendered_text(at)
+    assert "break" in break_text.lower()
+    assert "Core Takeaway" not in break_text
+    _button_by_label(at.button, "Continue to Math Module 1").click().run()
+    assert not at.exception
+
+    # Stage 3: Math Module 1 (includes MCQ + SPR + Desmos + Reference Sheet)
+    math_m1_qs = fake_db.get_mock_module_questions(exam_id, "math", "m1")
+    for idx, q in enumerate(math_m1_qs):
+        page_text = _all_rendered_text(at)
+        assert "Core Takeaway" not in page_text
+        assert any("desmos" in exp.label.lower() for exp in at.expander)
+        assert any("reference sheet" in exp.label.lower() for exp in at.expander)
+
+        if q.format == "mcq":
+            if math_m1_all_correct or idx == 0:
+                ans = q.correct_answer
+            else:
+                ans = next(c.key for c in q.choices if c.key != q.correct_answer)
+            at.radio[0].set_value(ans).run()
+        else:
+            if idx == 1:
+                # Verify malformed SPR ("1/0") shows inline validation error before valid answer
+                at.text_input[0].set_value("1/0").run()
+                assert not at.exception
+                assert any("zero" in e.value.lower() for e in at.error)
+            spr_val = q.correct_answer if math_m1_all_correct else "999"
+            at.text_input[0].set_value(spr_val).run()
+        assert not at.exception
+        if idx < len(math_m1_qs) - 1:
+            _button_by_label(at.button, "Next Question").click().run()
+            assert not at.exception
+
+    _button_by_label(at.button, "Submit Math Module 1").click().run()
+    assert not at.exception
+
+    # Stage 4: Math Module 2 (routed easy or hard)
+    math_mod_key = "m2_hard" if math_m1_all_correct else "m2_easy"
+    math_m2_qs = fake_db.get_mock_module_questions(exam_id, "math", math_mod_key)
+    for idx, q in enumerate(math_m2_qs):
+        page_text = _all_rendered_text(at)
+        assert "Core Takeaway" not in page_text
+
+        if inject_pacing_outliers and idx == 0 and "mock_ui_state" in at.session_state:
+            # Simulate >150s spent on Q1 before answering
+            at.session_state["mock_ui_state"]["q_shown_at"] = (
+                datetime.now(timezone.utc) - timedelta(seconds=165)
+            )
+        if inject_pacing_outliers and idx == 1:
+            # Simulate rushed <20s miss on Q2
+            if q.format == "mcq":
+                wrong = next(c.key for c in q.choices if c.key != q.correct_answer)
+                at.radio[0].set_value(wrong).run()
+            else:
+                at.text_input[0].set_value("999").run()
+        else:
+            if q.format == "mcq":
+                at.radio[0].set_value(q.correct_answer).run()
+            else:
+                at.text_input[0].set_value(q.correct_answer).run()
+        assert not at.exception
+        if idx < len(math_m2_qs) - 1:
+            _button_by_label(at.button, "Next Question").click().run()
+            assert not at.exception
+
+    _button_by_label(at.button, "Finish Mock Exam").click().run()
+    assert not at.exception
+
+
+def test_mocks_unready_user_sees_mastery_callout_drill_cta_and_soft_override():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=False)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+    assert not at.exception
+
+    text = _all_rendered_text(at)
+    lower = text.lower()
+    assert "memorization" in lower
+    assert "(0/16)" in text
+    assert not any(b.label == "Start Mock" for b in at.button)
+
+    # Prominent primary CTA routes straight to Adaptive Drills
+    drill_cta = _button_by_label(at.button, "Drill Weak Skills First (Recommended)")
+    drill_cta.click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+
+    # Returning to Timed Mocks and checking "Take Mock Anyway" reveals Start Mock
+    _button_by_label(at.sidebar.button, "Timed Mocks").click().run()
+    assert not at.exception
+    override_cb = next(c for c in at.checkbox if "take mock anyway" in c.label.lower())
+    override_cb.check().run()
+    assert not at.exception
+    _button_by_label(at.button, "Start Mock")
+
+
+def test_mock_full_4_stage_mst_runner_routing_pacing_and_report():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+    assert not at.exception
+
+    _button_by_label(at.button, "Start Mock").click().run()
+    assert not at.exception
+    assert len(fake_db.mock_attempts) == 1
+    attempt = fake_db.mock_attempts[0]
+    assert attempt.current_stage == "rw_m1"
+
+    # Question Navigator shows Unanswered initially; answering + flagging Q1 autosaves to draft_answers_json
+    assert any("Unanswered" in b.label for b in at.button)
+    rw_m1_q1 = fake_db.get_mock_module_questions(fake_db.mock_exams[0].id, "rw", "m1")[0]
+    at.radio[0].set_value(rw_m1_q1.correct_answer).run()
+    assert not at.exception
+    flag_cb = next(c for c in at.checkbox if "flag" in c.label.lower())
+    flag_cb.check().run()
+    assert not at.exception
+
+    saved_q1 = fake_db.mock_attempts[0].draft_answers_json[rw_m1_q1.id]
+    assert saved_q1["answer"] == rw_m1_q1.correct_answer
+    assert saved_q1["flagged"] is True
+    assert any("Answered" in b.label and "Flagged" in b.label for b in at.button)
+
+    # Jump via Question Navigator to Q3 and back to Q1 -> persisted answer & flag restore
+    q3_btn = next(b for b in at.button if b.label.startswith("Q3:"))
+    q3_btn.click().run()
+    assert not at.exception
+    rw_m1_q3 = fake_db.get_mock_module_questions(fake_db.mock_exams[0].id, "rw", "m1")[2]
+    assert rw_m1_q3.stimulus_md[:20] in _all_rendered_text(at)
+    q1_btn = next(b for b in at.button if b.label.startswith("Q1:"))
+    q1_btn.click().run()
+    assert not at.exception
+    assert at.radio[0].value == rw_m1_q1.correct_answer
+    assert next(c for c in at.checkbox if "flag" in c.label.lower()).value is True
+
+    # Complete all 4 stages: R&W routes Hard, Math routes Easy, plus pacing outliers
+    _complete_smoke_mock_via_ui(
+        at,
+        fake_db,
+        rw_m1_all_correct=True,
+        math_m1_all_correct=False,
+        miss_one_rw_m2=True,
+        inject_pacing_outliers=True,
+    )
+
+    finished = fake_db.mock_attempts[0]
+    assert finished.status == "completed"
+    assert finished.rw_route == "hard"
+    assert finished.math_route == "easy"
+    assert finished.total_score == (finished.rw_score or 0) + (finished.math_score or 0)
+    assert 400 <= (finished.total_score or 0) <= 1600
+    assert fake_db.get_review_queue("u-1") == []
+    assert len(fake_db.score_snapshots) == 1
+    assert fake_db.score_snapshots[0]["source"] == "mock"
+    assert len(fake_db.skill_states) > 0
+    assert all(
+        att["question_id"] in fake_db.mock_questions
+        for att in fake_db.attempts
+        if att["mode"] == "mock"
+    )
+
+    # Post-Mock Score Report displays scores, routing badges, pacing insights, priority drills, and 3-block review
+    report_text = _all_rendered_text(at)
+    assert str(finished.total_score) in report_text
+    assert "Routed to Hard Module 2" in report_text
+    assert "Routed to Easy Module 2" in report_text
+    assert "Retake (Practice Only)" not in report_text
+    assert "165s" in report_text or "Time Sinks" in report_text
+    assert "Rushed Misses" in report_text
+    assert "Core Takeaway" in report_text
+    assert "Clean Solution" in report_text
+    assert "Why Wrong Choices Fail" in report_text
+
+    # Clicking a priority sub-skill drill button routes cleanly to Adaptive Drills (pool='drill' only)
+    drill_sub_btn = next(b for b in at.button if b.label.startswith("Drill "))
+    drill_sub_btn.click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert all(
+        q.pool == "drill"
+        for q in [at.session_state["drill_state"]["current_question"]]
+        if q is not None
+    )
+
+
+def test_mock_utc_expiry_locks_inputs_and_submits_saved_draft():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+
+    _button_by_label(at.button, "Start Mock").click().run()
+    rw_m1_qs = fake_db.get_mock_module_questions(fake_db.mock_exams[0].id, "rw", "m1")
+    at.radio[0].set_value(rw_m1_qs[0].correct_answer).run()
+    assert not at.exception
+
+    # Expire stage_started_at in UTC (> 10 minutes ago for smoke mock)
+    expired_start = datetime.now(timezone.utc) - timedelta(minutes=11)
+    fake_db.mock_attempts[0] = fake_db.mock_attempts[0].model_copy(
+        update={"stage_started_at": expired_start}
+    )
+    at.run()
+    assert not at.exception
+
+    assert at.radio[0].disabled is True
+    assert not any(b.label == "Submit R&W Module 1" for b in at.button)
+    lock_btn = _button_by_label(at.button, "Lock & Advance Module")
+    lock_btn.click().run()
+    assert not at.exception
+
+    assert fake_db.mock_attempts[0].current_stage == "rw_m2"
+    assert fake_db.mock_attempts[0].rw_route == "easy"
+    assert fake_db.mock_attempts[0].draft_answers_json[rw_m1_qs[0].id]["answer"] == rw_m1_qs[0].correct_answer
+
+
+def test_completed_mock_requires_retake_confirmation_and_isolates_skill_state():
+    fake_db = FakeAppDB()
+    exam_id = fake_db.mock_exams[0].id
+    completed_at = datetime(2026, 12, 4, 15, 30, tzinfo=timezone.utc)
+    fake_db.mock_attempts.append(
+        MockAttempt(
+            id="mock-prev-1",
+            user_id="u-1",
+            mock_exam_id=exam_id,
+            is_retake=False,
+            status="completed",
+            current_stage="done",
+            rw_route="hard",
+            math_route="hard",
+            rw_score=690,
+            math_score=690,
+            total_score=1380,
+            started_at=completed_at - timedelta(minutes=25),
+            completed_at=completed_at,
+        )
+    )
+    fake_db.skill_states[("u-1", "words_in_context")] = SkillState(
+        user_id="u-1",
+        sub_skill="words_in_context",
+        rating=1420.0,
+        rd=120.0,
+        attempts_count=5,
+        updated_at=completed_at,
+    )
+    fake_db.score_snapshots.append(
+        {
+            "id": "snap-prev-1",
+            "user_id": "u-1",
+            "source": "mock",
+            "rw_score": 690,
+            "math_score": 690,
+            "total_score": 1380,
+            "uncertainty": 40,
+            "created_at": completed_at.isoformat(),
+        }
+    )
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+    assert not at.exception
+
+    # Mock #2+ readiness gate requires 30 drills -> override to inspect exam card
+    assert "(0/30)" in _all_rendered_text(at)
+    next(c for c in at.checkbox if "take mock anyway" in c.label.lower()).check().run()
+    assert not at.exception
+
+    lobby_text = _all_rendered_text(at)
+    assert "Completed — Score 1380 on 2026-12-04" in lobby_text
+
+    retake_btn = _button_by_label(at.button, "Start Retake (Practice Only)")
+    assert retake_btn.disabled is True
+
+    retake_cb = next(
+        c
+        for c in at.checkbox
+        if "inflates my score through memorization" in c.label.lower()
+    )
+    retake_cb.check().run()
+    assert not at.exception
+
+    retake_btn = _button_by_label(at.button, "Start Retake (Practice Only)")
+    assert retake_btn.disabled is False
+    retake_btn.click().run()
+    assert not at.exception
+
+    assert len(fake_db.mock_attempts) == 2
+    retake_attempt = fake_db.list_mock_attempts("u-1")[0]
+    assert retake_attempt.is_retake is True
+
+    skills_before = {k: v.model_dump() for k, v in fake_db.get_skill_states("u-1").items()}
+    snapshots_before = list(fake_db.score_snapshots)
+    counts_before = fake_db.get_attempt_counts("u-1")
+
+    _complete_smoke_mock_via_ui(
+        at,
+        fake_db,
+        rw_m1_all_correct=True,
+        math_m1_all_correct=True,
+        miss_one_rw_m2=False,
+    )
+
+    assert "Retake (Practice Only)" in _all_rendered_text(at)
+    assert {k: v.model_dump() for k, v in fake_db.get_skill_states("u-1").items()} == skills_before
+    assert fake_db.score_snapshots == snapshots_before
+    assert fake_db.get_attempt_counts("u-1") == counts_before
+
+
+def test_official_bluebook_companion_tracker_logs_safely_and_escapes_notes():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.run()
+    assert not at.exception
+
+    text = _all_rendered_text(at)
+    for num in range(4, 11):
+        assert f"Bluebook Practice Test {num}" in text
+    assert any(lb.url == "https://bluebook.app.collegeboard.org/" for lb in at.link_button)
+
+    at.selectbox(key="bb_test_name").select("Bluebook Practice Test 5")
+    at.number_input(key="bb_rw_score").set_value(680)
+    at.number_input(key="bb_math_score").set_value(710)
+    at.multiselect(key="bb_weak_domains").select("algebra")
+    at.text_area(key="bb_notes").set_value('<script>alert("xss")</script> Rushed final 3 grid-ins.')
+    at.button(key="bb_submit").click().run()
+    assert not at.exception
+
+    assert len(fake_db.bluebook_logs) == 1
+    log = fake_db.bluebook_logs[0]
+    assert log.test_name == "Bluebook Practice Test 5"
+    assert log.rw_score == 680
+    assert log.math_score == 710
+    assert log.weak_domains == ["algebra"]
+
+    rendered = _all_rendered_text(at)
+    assert "Bluebook Practice Test 5" in rendered
+    assert "1390" in rendered
+    assert "Rushed final 3 grid-ins." in rendered
+    assert "<script>" not in rendered
+    assert "&lt;script&gt;" in rendered
+
 
 
 
