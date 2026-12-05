@@ -93,6 +93,7 @@ class _FakeQuery:
         self._on_conflict: str = ""
         self._filters: list[tuple[str, str, object]] = []
         self._orders: list[tuple[str, bool]] = []
+        self._offset: int = 0
         self._limit: int | None = None
 
     def select(self, *columns: str, count: str | None = None, head: bool | None = None) -> _FakeQuery:
@@ -141,6 +142,11 @@ class _FakeQuery:
         self._limit = n
         return self
 
+    def range(self, start: int, end: int) -> _FakeQuery:
+        self._offset = start
+        self._limit = end - start + 1
+        return self
+
     def _enrich_row(self, row: dict) -> dict:
         out = dict(row)
         if self._table in {"attempts", "mock_exam_items"} and "questions" in self._select_cols:
@@ -183,7 +189,9 @@ class _FakeQuery:
                 matched.sort(key=lambda r: str(r.get(col) or ""), reverse=desc)
             total_count = len(matched)
             if self._limit is not None:
-                matched = matched[: self._limit]
+                matched = matched[self._offset : self._offset + self._limit]
+            elif self._offset:
+                matched = matched[self._offset :]
             return SimpleNamespace(
                 data=[dict(r) for r in matched],
                 count=total_count if self._want_count else None,
@@ -756,3 +764,159 @@ def test_bluebook_logs_export_excludes_secrets_and_delete_account():
     )
     assert fn_name == "delete-account"
     assert invoke_opts["headers"]["Authorization"] == "Bearer user-jwt-abc"
+
+
+# ---------------------------------------------------------------------------
+# Fix Round 1 regressions: access_token-only auth, retake pagination, idempotency
+# ---------------------------------------------------------------------------
+
+
+def test_create_supabase_client_access_token_only_preserves_headers_and_authenticates_postgrest():
+    anon_client = create_supabase_client("https://example.supabase.co", "anon-key")
+    assert "X-Client-Info" in anon_client.options.headers
+    assert anon_client.options.headers["Authorization"] == "Bearer anon-key"
+
+    jwt_client = create_supabase_client(
+        "https://example.supabase.co", "anon-key", access_token="user-jwt-123"
+    )
+    assert "X-Client-Info" in jwt_client.options.headers
+    assert jwt_client.postgrest.headers["Authorization"] == "Bearer user-jwt-123"
+    assert jwt_client.functions.headers["Authorization"] == "Bearer user-jwt-123"
+    assert jwt_client.storage.session.headers["Authorization"] == "Bearer user-jwt-123"
+
+
+def test_get_recent_band13_outcomes_paginates_past_60_retake_rows():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    exam_id = _uuid(700)
+    retake_id = _uuid(701)
+    q_drill_id = _uuid(702)
+    q_mock_id = _uuid(703)
+
+    client.tables["questions"].extend(
+        [
+            _make_question_row(q_drill_id, pool="drill", sub_skill="linear_eq_one_var", band=2),
+            _make_question_row(q_mock_id, pool="mock", sub_skill="linear_eq_one_var", band=2),
+        ]
+    )
+    client.tables["mock_attempts"].append(
+        {
+            "id": retake_id,
+            "user_id": uid,
+            "mock_exam_id": exam_id,
+            "is_retake": True,
+            "status": "completed",
+            "current_stage": "done",
+            "started_at": NOW.isoformat(),
+        }
+    )
+
+    # 6 older drill attempts (oldest -> newest among drills)
+    drill_outcomes = [True, False, True, False, True, True]
+    for i, ok in enumerate(drill_outcomes):
+        client.tables["attempts"].append(
+            {
+                "id": _uuid(710 + i),
+                "user_id": uid,
+                "question_id": q_drill_id,
+                "mode": "drill",
+                "mock_attempt_id": None,
+                "selected_answer": "A" if ok else "B",
+                "is_correct": ok,
+                "elapsed_seconds": 40,
+                "created_at": (NOW - timedelta(hours=10) + timedelta(minutes=i)).isoformat(),
+            }
+        )
+
+    # 65 newer Band 1-3 retake attempts that saturate a naive limit(60) query
+    for i in range(65):
+        client.tables["attempts"].append(
+            {
+                "id": _uuid(800 + i),
+                "user_id": uid,
+                "question_id": q_mock_id,
+                "mode": "mock",
+                "mock_attempt_id": retake_id,
+                "selected_answer": "B",
+                "is_correct": False,
+                "elapsed_seconds": 30,
+                "created_at": (NOW - timedelta(minutes=70 - i)).isoformat(),
+            }
+        )
+
+    db = EasySATDB(client)
+    res = db.get_recent_band13_outcomes(uid, limit=15)
+    assert res["math"] == list(reversed(drill_outcomes))
+    assert res["rw"] == []
+
+
+def test_complete_mock_is_idempotent_against_double_submit_and_completed_attempt():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    exam_id = _uuid(900)
+    rw_q = _make_question(_uuid(901), pool="mock", sub_skill="words_in_context", band=3)
+    math_q = _make_question(_uuid(902), pool="mock", sub_skill="linear_eq_one_var", band=3)
+    client.tables["questions"].extend(
+        [
+            _make_question_row(_uuid(901), pool="mock", sub_skill="words_in_context", band=3),
+            _make_question_row(_uuid(902), pool="mock", sub_skill="linear_eq_one_var", band=3),
+        ]
+    )
+
+    db = EasySATDB(client)
+    attempt = db.start_or_resume_mock(uid, exam_id, allow_retake=False, now=NOW)
+
+    first_res = db.complete_mock(
+        attempt,
+        rw_m1=[(rw_q, "A", True, 40)],
+        rw_m2=[(rw_q, "A", True, 40)],
+        math_m1=[(math_q, "A", True, 40)],
+        math_m2=[(math_q, "A", True, 40)],
+        now=NOW + timedelta(minutes=10),
+    )
+    assert first_res.apply_rating_updates is True
+    attempts_after_first = len(client.tables["attempts"])
+    snapshots_after_first = len(client.tables["score_snapshots"])
+    skills_after_first = {
+        k: v.model_dump() for k, v in db.get_skill_states(uid).items()
+    }
+
+    # Double-submit with stale in-memory MockAttempt (status still "in_progress")
+    second_res = db.complete_mock(
+        attempt,
+        rw_m1=[(rw_q, "A", True, 40)],
+        rw_m2=[(rw_q, "A", True, 40)],
+        math_m1=[(math_q, "A", True, 40)],
+        math_m2=[(math_q, "A", True, 40)],
+        now=NOW + timedelta(minutes=11),
+    )
+    assert second_res.apply_rating_updates is False
+    assert second_res.total_score == first_res.total_score
+    assert len(client.tables["attempts"]) == attempts_after_first
+    assert len(client.tables["score_snapshots"]) == snapshots_after_first
+    assert {k: v.model_dump() for k, v in db.get_skill_states(uid).items()} == skills_after_first
+
+    # Already-completed MockAttempt object also performs zero duplicate writes
+    completed_attempt = attempt.model_copy(update={"status": "completed", "current_stage": "done"})
+    third_res = db.complete_mock(
+        completed_attempt,
+        rw_m1=[(rw_q, "A", True, 40)],
+        rw_m2=[(rw_q, "A", True, 40)],
+        math_m1=[(math_q, "A", True, 40)],
+        math_m2=[(math_q, "A", True, 40)],
+        now=NOW + timedelta(minutes=12),
+    )
+    assert third_res.apply_rating_updates is False
+    assert len(client.tables["attempts"]) == attempts_after_first
+    assert len(client.tables["score_snapshots"]) == snapshots_after_first
+
+    abandoned = attempt.model_copy(update={"status": "abandoned"})
+    with pytest.raises(ValueError):
+        db.complete_mock(
+            abandoned,
+            rw_m1=[(rw_q, "A", True, 40)],
+            rw_m2=[(rw_q, "A", True, 40)],
+            math_m1=[(math_q, "A", True, 40)],
+            math_m2=[(math_q, "A", True, 40)],
+            now=NOW + timedelta(minutes=13),
+        )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from typing import Any
 import uuid
@@ -124,15 +124,17 @@ def create_supabase_client(
 ) -> Client:
     """Build a stateless per-session anon Supabase client for Streamlit reruns."""
     # Disable auto-refresh timers and disk persistence so Streamlit reruns never leak threads or files.
-    headers = {"Authorization": f"Bearer {access_token}"} if access_token and not refresh_token else {}
     options = ClientOptions(
         auto_refresh_token=False,
         persist_session=False,
-        headers=headers,
     )
+    if access_token and not refresh_token:
+        options.headers["Authorization"] = f"Bearer {access_token}"
     client = create_client(url, anon_key, options=options)
     if access_token and refresh_token:
         client.auth.set_session(access_token, refresh_token)
+    elif access_token:
+        client.postgrest.auth(access_token)
     return client
 
 
@@ -353,36 +355,65 @@ class EasySATDB:
     def get_recent_band13_outcomes(
         self, user_id: str, limit: int = 15
     ) -> dict[str, list[bool]]:
+        if limit <= 0:
+            return {"rw": [], "math": []}
+
         outcomes: dict[str, list[bool]] = {"rw": [], "math": []}
-        retake_ids: set[str] | None = None
+        retake_ids = self._get_retake_mock_attempt_ids(user_id)
+        page_size = max(limit * 4, 60)
 
         for sec in ("rw", "math"):
-            resp = (
-                self.client.table("attempts")
-                .select("is_correct, mock_attempt_id, created_at, questions!inner(section, band)")
-                .eq("user_id", user_id)
-                .eq("questions.section", sec)
-                .lte("questions.band", 3)
-                .order("created_at", desc=True)
-                .limit(max(limit * 4, 60))
-                .execute()
-            )
-            rows = resp.data or []
-            if retake_ids is None and any(r.get("mock_attempt_id") is not None for r in rows):
-                retake_ids = self._get_retake_mock_attempt_ids(user_id)
+            offset = 0
+            seen_ids: set[str] = set()
+            prev_page_ids: list[str] | None = None
 
-            for row in rows:
-                q_info = row.get("questions") or {}
-                if q_info.get("section") != sec:
-                    continue
-                band = q_info.get("band")
-                if band is None or band > 3:
-                    continue
-                if retake_ids and row.get("mock_attempt_id") in retake_ids:
-                    continue
-                outcomes[sec].append(bool(row["is_correct"]))
-                if len(outcomes[sec]) >= limit:
+            while len(outcomes[sec]) < limit:
+                query = (
+                    self.client.table("attempts")
+                    .select("id, is_correct, mock_attempt_id, created_at, questions!inner(section, band)")
+                    .eq("user_id", user_id)
+                    .eq("questions.section", sec)
+                    .lte("questions.band", 3)
+                    .order("created_at", desc=True)
+                    .order("id", desc=True)
+                )
+                if offset == 0:
+                    query = query.limit(page_size)
+                else:
+                    query = query.range(offset, offset + page_size - 1)
+
+                rows = query.execute().data or []
+                if not rows:
                     break
+
+                page_ids = [r["id"] for r in rows if r.get("id") is not None]
+                if page_ids and prev_page_ids is not None and page_ids == prev_page_ids:
+                    break
+                if page_ids:
+                    prev_page_ids = page_ids
+
+                for row in rows:
+                    row_id = row.get("id")
+                    if row_id is not None:
+                        if row_id in seen_ids:
+                            continue
+                        seen_ids.add(row_id)
+
+                    q_info = row.get("questions") or {}
+                    if q_info.get("section") != sec:
+                        continue
+                    band = q_info.get("band")
+                    if band is None or band > 3:
+                        continue
+                    if retake_ids and row.get("mock_attempt_id") in retake_ids:
+                        continue
+                    outcomes[sec].append(bool(row["is_correct"]))
+                    if len(outcomes[sec]) >= limit:
+                        break
+
+                if len(rows) < page_size:
+                    break
+                offset += page_size
 
         return outcomes
 
@@ -837,6 +868,9 @@ class EasySATDB:
         math_m2: list[tuple[Question, str, bool, int]],
         now: datetime | None = None,
     ) -> MockScoreResult:
+        if attempt.status == "abandoned":
+            raise ValueError("Cannot complete an abandoned mock attempt.")
+
         now_dt = _ensure_utc(now)
         result = finalize_mock(
             attempt,
@@ -845,6 +879,33 @@ class EasySATDB:
             [(q, ok) for q, _, ok, _ in math_m1],
             [(q, ok) for q, _, ok, _ in math_m2],
         )
+
+        if attempt.status != "in_progress":
+            return replace(result, apply_rating_updates=False)
+
+        # Claim the in_progress -> completed transition atomically before inserting attempts/ratings.
+        update_resp = (
+            self.client.table("mock_attempts")
+            .update(
+                {
+                    "status": "completed",
+                    "current_stage": "done",
+                    "rw_route": result.rw_route,
+                    "math_route": result.math_route,
+                    "rw_score": result.rw_score,
+                    "math_score": result.math_score,
+                    "total_score": result.total_score,
+                    "completed_at": now_dt.isoformat(),
+                }
+            )
+            .eq("id", attempt.id)
+            .eq("user_id", attempt.user_id)
+            .eq("status", "in_progress")
+            .execute()
+        )
+        updated_rows = update_resp.data if update_resp is not None else None
+        if not updated_rows:
+            return replace(result, apply_rating_updates=False)
 
         all_items = [*rw_m1, *rw_m2, *math_m1, *math_m2]
         if all_items:
@@ -863,25 +924,6 @@ class EasySATDB:
                 for q, selected, is_correct, elapsed in all_items
             ]
             self.client.table("attempts").insert(attempt_rows).execute()
-
-        (
-            self.client.table("mock_attempts")
-            .update(
-                {
-                    "status": "completed",
-                    "current_stage": "done",
-                    "rw_route": result.rw_route,
-                    "math_route": result.math_route,
-                    "rw_score": result.rw_score,
-                    "math_score": result.math_score,
-                    "total_score": result.total_score,
-                    "completed_at": now_dt.isoformat(),
-                }
-            )
-            .eq("id", attempt.id)
-            .eq("user_id", attempt.user_id)
-            .execute()
-        )
 
         # Retake isolation: retaken mocks never mutate user_skill_state or score_snapshots.
         if result.apply_rating_updates:
