@@ -199,6 +199,7 @@ def _new_drill_state(user_id: str) -> dict:
         "current_question": None,
         "exhausted_pool": False,
         "selection_reason": "",
+        "review_item_id": None,
         "shown_at": None,
         "submitted": False,
         "attempt_id": None,
@@ -217,6 +218,7 @@ def _reset_active_item(drill_state: dict) -> None:
     drill_state["current_question"] = None
     drill_state["exhausted_pool"] = False
     drill_state["selection_reason"] = ""
+    drill_state["review_item_id"] = None
     drill_state["shown_at"] = None
     drill_state["submitted"] = False
     drill_state["attempt_id"] = None
@@ -267,6 +269,7 @@ def _pick_question(
     drill_state["current_question"] = selection.question
     drill_state["exhausted_pool"] = selection.exhausted_pool
     drill_state["selection_reason"] = selection.reason
+    drill_state["review_item_id"] = selection.review_item_id
     drill_state["shown_at"] = datetime.now(timezone.utc)
 
 
@@ -431,6 +434,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
                 selected_answer=answer,
                 is_correct=is_correct,
                 elapsed_seconds=elapsed_seconds,
+                review_item_id=drill_state.get("review_item_id"),
             )
             micro_lesson: MicroLesson | None = None
             if not is_correct and isinstance(updated_state, SkillState):

@@ -10,7 +10,9 @@ import uuid
 import pytest
 
 from easysat.db import AuthResult, EasySATDB, create_supabase_client
-from easysat.models import Choice, MockAttempt, Question
+from easysat.models import Choice, MockAttempt, Question, ReviewItem, SkillState
+from easysat.rating import update_skill_state
+from easysat.selector import select_next_drill
 from easysat.taxonomy import SUBSKILLS, subskills_for_section
 
 SQL_PATH = Path("supabase/migrations/0001_initial_schema.sql")
@@ -952,4 +954,323 @@ def test_count_drill_attempts_filters_mode_and_since():
     assert db.count_drill_attempts(uid) == 3
     assert db.count_drill_attempts(uid, since=t_cutoff) == 1
     assert db.count_drill_attempts(other_uid) == 1
+
+
+# ---------------------------------------------------------------------------
+# Final Review Fix Wave regressions (Findings 1, 2, 3, 6)
+# ---------------------------------------------------------------------------
+
+
+def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_item():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    q_orig = _make_question(_uuid(1001), pool="drill", sub_skill="linear_eq_one_var", band=3)
+    q_iso1 = _make_question(_uuid(1002), pool="drill", sub_skill="linear_eq_one_var", band=3)
+    q_iso2 = _make_question(_uuid(1003), pool="drill", sub_skill="linear_eq_one_var", band=4)
+    q_iso3 = _make_question(_uuid(1004), pool="drill", sub_skill="linear_eq_one_var", band=3)
+    q_iso4 = _make_question(_uuid(1005), pool="drill", sub_skill="linear_eq_one_var", band=3)
+    all_qs = [q_orig, q_iso1, q_iso2, q_iso3, q_iso4]
+    client.tables["questions"].extend(
+        _make_question_row(q.id, pool="drill", sub_skill=q.sub_skill, band=q.band)
+        for q in all_qs
+    )
+
+    db = EasySATDB(client)
+
+    # Miss q_orig at t0 -> creates ReviewItem(rep=0, interval=1, due_at=t0+1d)
+    db.record_drill_attempt(uid, q_orig, "B", is_correct=False, elapsed_seconds=45, now=NOW)
+    queue = db.get_review_queue(uid)
+    assert len(queue) == 1
+    rev_id = queue[0].id
+    assert queue[0].question_id == q_orig.id
+    assert queue[0].repetitions == 0
+    assert queue[0].status == "due"
+
+    # At t1 = NOW + 2d, selector serves isomorphic q_iso1 with review_item_id=rev_id
+    t1 = NOW + timedelta(days=2)
+    sel1 = select_next_drill(
+        questions=all_qs,
+        skills=db.get_skill_states(uid),
+        review_queue=db.get_review_queue(uid),
+        recent_attempts={q_orig.id: NOW},
+        target_score=1500,
+        session_index=0,
+        now=t1,
+    )
+    assert sel1.reason == "spaced_review"
+    assert sel1.question is not None and sel1.question.id == q_iso1.id
+    assert sel1.review_item_id == rev_id
+
+    # Passing q_iso1 advances original ReviewItem (id=rev_id, question_id=q_orig.id) to rep=1, interval=4
+    db.record_drill_attempt(
+        uid,
+        sel1.question,
+        "A",
+        is_correct=True,
+        elapsed_seconds=30,
+        now=t1,
+        review_item_id=sel1.review_item_id,
+    )
+    queue = db.get_review_queue(uid)
+    assert len(queue) == 1
+    assert queue[0].id == rev_id
+    assert queue[0].question_id == q_orig.id
+    assert queue[0].repetitions == 1
+    assert queue[0].interval_days == 4
+    assert queue[0].due_at == t1 + timedelta(days=4)
+    assert queue[0].status == "due"
+
+    # Missing an isomorphic question (q_iso4) at t_miss resets original ReviewItem without duplicating due rows
+    t_miss = t1 + timedelta(days=4)
+    db.record_drill_attempt(
+        uid,
+        q_iso4,
+        "B",
+        is_correct=False,
+        elapsed_seconds=50,
+        now=t_miss,
+        review_item_id=rev_id,
+    )
+    queue = db.get_review_queue(uid)
+    assert len(queue) == 1
+    assert queue[0].id == rev_id
+    assert queue[0].question_id == q_orig.id
+    assert queue[0].repetitions == 0
+    assert queue[0].interval_days == 1
+    assert queue[0].due_at == t_miss + timedelta(days=1)
+    assert queue[0].status == "due"
+
+    # Pass 3 consecutive isomorphic reviews (rep 0 -> 1 -> 2 -> graduated)
+    t_p1 = t_miss + timedelta(days=1)
+    db.record_drill_attempt(uid, q_iso1, "A", True, 30, now=t_p1, review_item_id=rev_id)
+    assert db.get_review_queue(uid)[0].repetitions == 1
+    assert db.get_review_queue(uid)[0].interval_days == 4
+
+    t_p2 = t_p1 + timedelta(days=4)
+    db.record_drill_attempt(uid, q_iso2, "A", True, 30, now=t_p2, review_item_id=rev_id)
+    assert db.get_review_queue(uid)[0].repetitions == 2
+    assert db.get_review_queue(uid)[0].interval_days == 10
+
+    t_p3 = t_p2 + timedelta(days=10)
+    db.record_drill_attempt(uid, q_iso3, "A", True, 30, now=t_p3, review_item_id=rev_id)
+    grad = db.get_review_queue(uid)
+    assert len(grad) == 1
+    assert grad[0].id == rev_id
+    assert grad[0].question_id == q_orig.id
+    assert grad[0].repetitions == 3
+    assert grad[0].status == "graduated"
+
+
+def test_save_diagnostic_completion_preserves_and_incrementally_updates_prior_skill_states():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    client.tables["profiles"].append(
+        {"user_id": uid, "target_score": 1500, "diagnostic_completed": False, "tos_version": "1.0"}
+    )
+
+    prior_time = NOW - timedelta(days=2)
+    prior_wic = SkillState(
+        user_id=uid,
+        sub_skill="words_in_context",
+        rating=1480.0,
+        rd=90.0,
+        attempts_count=8,
+        recent_misses_streak=0,
+        avg_time_ratio=0.75,
+        updated_at=prior_time,
+    )
+    prior_untouched_math = SkillState(
+        user_id=uid,
+        sub_skill="circles",
+        rating=1525.0,
+        rd=85.0,
+        attempts_count=6,
+        recent_misses_streak=1,
+        avg_time_ratio=1.15,
+        updated_at=prior_time,
+    )
+    prior_zero_attempts = SkillState(
+        user_id=uid,
+        sub_skill="transitions",
+        rating=1250.0,
+        rd=200.0,
+        attempts_count=0,
+        recent_misses_streak=0,
+        avg_time_ratio=1.0,
+        updated_at=prior_time,
+    )
+    client.tables["user_skill_state"].extend(
+        [
+            {
+                "user_id": prior_wic.user_id,
+                "sub_skill": prior_wic.sub_skill,
+                "rating": prior_wic.rating,
+                "rd": prior_wic.rd,
+                "attempts_count": prior_wic.attempts_count,
+                "recent_misses_streak": prior_wic.recent_misses_streak,
+                "avg_time_ratio": prior_wic.avg_time_ratio,
+                "updated_at": prior_time.isoformat(),
+            },
+            {
+                "user_id": prior_untouched_math.user_id,
+                "sub_skill": prior_untouched_math.sub_skill,
+                "rating": prior_untouched_math.rating,
+                "rd": prior_untouched_math.rd,
+                "attempts_count": prior_untouched_math.attempts_count,
+                "recent_misses_streak": prior_untouched_math.recent_misses_streak,
+                "avg_time_ratio": prior_untouched_math.avg_time_ratio,
+                "updated_at": prior_time.isoformat(),
+            },
+            {
+                "user_id": prior_zero_attempts.user_id,
+                "sub_skill": prior_zero_attempts.sub_skill,
+                "rating": prior_zero_attempts.rating,
+                "rd": prior_zero_attempts.rd,
+                "attempts_count": prior_zero_attempts.attempts_count,
+                "recent_misses_streak": prior_zero_attempts.recent_misses_streak,
+                "avg_time_ratio": prior_zero_attempts.avg_time_ratio,
+                "updated_at": prior_time.isoformat(),
+            },
+        ]
+    )
+
+    rw_subs = ["words_in_context", "central_ideas", "inferences", "boundaries", "transitions", "rhetorical_synthesis"]
+    math_subs = ["linear_eq_one_var", "linear_functions", "systems_linear_eq", "percentages", "ratios_rates_proportions", "area_volume"]
+    rw_qs = [_make_question(_uuid(1100 + i), sub_skill=sub, band=4) for i, sub in enumerate(rw_subs)]
+    math_qs = [_make_question(_uuid(1200 + i), sub_skill=sub, band=4) for i, sub in enumerate(math_subs)]
+    for q in [*rw_qs, *math_qs]:
+        client.tables["questions"].append(_make_question_row(q.id, sub_skill=q.sub_skill, band=q.band))
+
+    db = EasySATDB(client)
+    db.save_diagnostic_completion(
+        uid,
+        rw_results=[(q, "A", True, 45) for q in rw_qs],
+        math_results=[(q, "A", True, 45) for q in math_qs],
+        now=NOW,
+    )
+
+    states = db.get_skill_states(uid)
+    assert len(states) == 30
+
+    # Tested sub-skill with prior attempts_count > 0 was incrementally updated, NOT clobbered
+    expected_wic = update_skill_state(
+        prior_wic, band=4, is_correct=True, elapsed_seconds=45, target_seconds=60, now=NOW
+    )
+    assert states["words_in_context"].attempts_count == 9
+    assert states["words_in_context"].rating == pytest.approx(expected_wic.rating)
+    assert states["words_in_context"].rd == pytest.approx(expected_wic.rd)
+    assert states["words_in_context"].avg_time_ratio == pytest.approx(expected_wic.avg_time_ratio)
+
+    # Untested sub-skill with prior attempts_count > 0 remained completely untouched
+    assert states["circles"].rating == pytest.approx(1525.0)
+    assert states["circles"].rd == pytest.approx(85.0)
+    assert states["circles"].attempts_count == 6
+    assert states["circles"].recent_misses_streak == 1
+    assert states["circles"].avg_time_ratio == pytest.approx(1.15)
+
+    # Zero-attempt sub-skill was freshly seeded from diagnostic
+    assert states["transitions"].attempts_count == 1
+    assert states["transitions"].rd == pytest.approx(175.0)
+
+
+def test_get_performance_diagnostics_computes_accuracy_and_rw_traps_excluding_retakes():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    exam_id = _uuid(1300)
+    retake_id = _uuid(1301)
+    normal_mock_id = _uuid(1302)
+
+    q_wic = _make_question_row(_uuid(1310), pool="drill", sub_skill="words_in_context", band=3)
+    q_wic["choices_json"] = [
+        {"key": "A", "text": "Correct"},
+        {"key": "B", "text": "Wrong 1", "trap_type": "reverse_logic", "why_wrong": "Flipped."},
+        {"key": "C", "text": "Wrong 2", "trap_type": "out_of_scope", "why_wrong": "Extra."},
+        {"key": "D", "text": "Wrong 3", "trap_type": "too_extreme", "why_wrong": "Too strong."},
+    ]
+    q_math = _make_question_row(_uuid(1311), pool="drill", sub_skill="linear_eq_one_var", band=3)
+    q_mock_rw = _make_question_row(_uuid(1312), pool="mock", sub_skill="transitions", band=4)
+    q_mock_rw["choices_json"] = [
+        {"key": "A", "text": "Correct"},
+        {"key": "B", "text": "Wrong 1", "trap_type": "reverse_logic", "why_wrong": "Contrast flip."},
+        {"key": "C", "text": "Wrong 2", "trap_type": "half_true", "why_wrong": "Partial."},
+        {"key": "D", "text": "Wrong 3", "trap_type": "too_extreme", "why_wrong": "Extreme."},
+    ]
+    client.tables["questions"].extend([q_wic, q_math, q_mock_rw])
+    client.tables["mock_attempts"].extend(
+        [
+            {
+                "id": normal_mock_id,
+                "user_id": uid,
+                "mock_exam_id": exam_id,
+                "is_retake": False,
+                "status": "completed",
+                "current_stage": "done",
+                "started_at": NOW.isoformat(),
+            },
+            {
+                "id": retake_id,
+                "user_id": uid,
+                "mock_exam_id": exam_id,
+                "is_retake": True,
+                "status": "completed",
+                "current_stage": "done",
+                "started_at": NOW.isoformat(),
+            },
+        ]
+    )
+    client.tables["attempts"].extend(
+        [
+            # R&W drill: 1 correct, 1 reverse_logic miss, 1 out_of_scope miss
+            {"id": _uuid(1320), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "A", "is_correct": True, "elapsed_seconds": 30, "created_at": NOW.isoformat()},
+            {"id": _uuid(1321), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 35, "created_at": NOW.isoformat()},
+            {"id": _uuid(1322), "user_id": uid, "question_id": q_wic["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "C", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
+            # Math drill miss (must NOT appear in rw_trap_counts)
+            {"id": _uuid(1323), "user_id": uid, "question_id": q_math["id"], "mode": "drill", "mock_attempt_id": None, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 40, "created_at": NOW.isoformat()},
+            # Non-retake R&W mock miss: reverse_logic
+            {"id": _uuid(1324), "user_id": uid, "question_id": q_mock_rw["id"], "mode": "mock", "mock_attempt_id": normal_mock_id, "selected_answer": "B", "is_correct": False, "elapsed_seconds": 45, "created_at": NOW.isoformat()},
+            # Retake R&W mock miss: too_extreme (MUST be excluded from accuracy and rw_trap_counts)
+            {"id": _uuid(1325), "user_id": uid, "question_id": q_mock_rw["id"], "mode": "mock", "mock_attempt_id": retake_id, "selected_answer": "D", "is_correct": False, "elapsed_seconds": 25, "created_at": NOW.isoformat()},
+        ]
+    )
+
+    db = EasySATDB(client)
+    diag = db.get_performance_diagnostics(uid)
+    assert diag["subskill_accuracy"] == {
+        "words_in_context": (1, 3),
+        "linear_eq_one_var": (0, 1),
+        "transitions": (0, 1),
+    }
+    assert diag["domain_accuracy"] == {
+        "craft_and_structure": (1, 3),
+        "algebra": (0, 1),
+        "expression_of_ideas": (0, 1),
+    }
+    assert list(diag["rw_trap_counts"].items()) == [
+        ("reverse_logic", 2),
+        ("out_of_scope", 1),
+    ]
+
+
+def test_delete_user_account_strictly_parses_bytes_str_and_dict_responses():
+    client = _FakeSupabaseClient()
+    db = EasySATDB(client)
+
+    client.functions.invoke.return_value = b'{"deleted": true}'
+    db.delete_user_account("jwt-1")
+
+    client.functions.invoke.return_value = '{"deleted": true}'
+    db.delete_user_account("jwt-1")
+
+    for bad_payload in (
+        b'{"deleted": false}',
+        '{"deleted": false}',
+        b"not-json",
+        "not-json",
+        {"deleted": False},
+        {},
+        None,
+    ):
+        client.functions.invoke.return_value = bad_payload
+        with pytest.raises(RuntimeError):
+            db.delete_user_account("jwt-1")
 

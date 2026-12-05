@@ -14,6 +14,15 @@ from easysat.models import BluebookLog, ScoreEstimate, SkillState
 from easysat.rating import estimate_scores
 from easysat.taxonomy import DOMAINS, SUBSKILLS
 
+_TRAP_LABELS: dict[str, str] = {
+    "out_of_scope": "Out of Scope",
+    "too_extreme": "Too Extreme",
+    "half_true": "Half-True",
+    "reverse_logic": "Reverse Logic",
+    "wrong_punctuation": "Wrong Punctuation",
+    "misread_prompt": "Misread Prompt",
+}
+
 
 def _parse_utc(value: Any) -> datetime:
     if isinstance(value, datetime):
@@ -166,8 +175,13 @@ def _render_score_section(
             )
 
 
-def _render_domain_breakdown(skills: dict[str, SkillState]) -> None:
+def _render_domain_breakdown(
+    skills: dict[str, SkillState], perf: dict[str, Any] | None = None
+) -> None:
     st.subheader("Domain & Sub-skill Mastery")
+    domain_accuracy: dict[str, tuple[int, int]] = (perf or {}).get("domain_accuracy") or {}
+    subskill_accuracy: dict[str, tuple[int, int]] = (perf or {}).get("subskill_accuracy") or {}
+    rw_trap_counts: dict[str, int] = (perf or {}).get("rw_trap_counts") or {}
     rw_col, math_col = st.columns(2)
 
     for spec in DOMAINS.values():
@@ -188,6 +202,12 @@ def _render_domain_breakdown(skills: dict[str, SkillState]) -> None:
             if attempted_states
             else None
         )
+        dom_acc = domain_accuracy.get(spec.slug)
+        if dom_acc and dom_acc[1] > 0:
+            dom_pct = round(100 * dom_acc[0] / dom_acc[1])
+            acc_text = f"{dom_pct}% ({dom_acc[0]}/{dom_acc[1]})"
+        else:
+            acc_text = "—"
 
         weak_subs = sorted(
             [
@@ -209,14 +229,23 @@ def _render_domain_breakdown(skills: dict[str, SkillState]) -> None:
             with st.container(border=True):
                 st.markdown(f"**{spec.label}**")
                 st.caption(
-                    f"{band_text} · Attempts: {total_attempts} · "
+                    f"{band_text} · Accuracy: {acc_text} · Attempts: {total_attempts} · "
                     f"Avg speed ratio: {speed_text} · Weaknesses: {weakness_text}"
                 )
                 with st.expander(f"Sub-skills ({len(domain_subs)})", expanded=False):
                     for sub in domain_subs:
                         st_obj = skills.get(sub.slug)
+                        sub_acc = subskill_accuracy.get(sub.slug)
+                        sub_acc_text = (
+                            f"{round(100 * sub_acc[0] / sub_acc[1])}% ({sub_acc[0]}/{sub_acc[1]})"
+                            if sub_acc and sub_acc[1] > 0
+                            else None
+                        )
                         if st_obj is None or st_obj.attempts_count == 0:
-                            st.caption(f"- {sub.label}: 0 attempts")
+                            if sub_acc_text:
+                                st.caption(f"- {sub.label}: Accuracy {sub_acc_text}")
+                            else:
+                                st.caption(f"- {sub.label}: 0 attempts")
                         else:
                             sub_band = _rating_to_band(st_obj.rating)
                             streak_note = (
@@ -224,8 +253,9 @@ def _render_domain_breakdown(skills: dict[str, SkillState]) -> None:
                                 if st_obj.recent_misses_streak > 0
                                 else ""
                             )
+                            acc_part = f"Accuracy {sub_acc_text}, " if sub_acc_text else ""
                             st.caption(
-                                f"- {sub.label}: Band {sub_band:.1f}, "
+                                f"- {sub.label}: Band {sub_band:.1f}, {acc_part}"
                                 f"{st_obj.attempts_count} attempts, "
                                 f"{st_obj.avg_time_ratio:.2f}x speed{streak_note}"
                             )
@@ -236,6 +266,14 @@ def _render_domain_breakdown(skills: dict[str, SkillState]) -> None:
                             st.session_state["drill_preset_subskill"] = sub.slug
                             st.session_state["current_page"] = "Adaptive Drills"
                             st.rerun()
+
+    if rw_trap_counts:
+        with st.container(border=True):
+            st.markdown("**Top R&W Trap Types Missed**")
+            for trap, count in list(rw_trap_counts.items())[:5]:
+                label = _TRAP_LABELS.get(trap, trap.replace("_", " ").title())
+                noun = "miss" if count == 1 else "misses"
+                st.markdown(f"- **{label}** (`{trap}`): {count} {noun}")
 
 
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
@@ -274,7 +312,8 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
         if series_cols:
             st.line_chart(trend_df, x="Date", y=series_cols)
 
-    _render_domain_breakdown(skills)
+    perf = db.get_performance_diagnostics(user_id)
+    _render_domain_breakdown(skills, perf)
 
     mock_attempts = db.list_mock_attempts(user_id)
     completed_non_retake = [

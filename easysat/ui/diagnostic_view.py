@@ -152,7 +152,11 @@ def render_diagnostic(db: EasySATDB, user_id: str) -> None:
         st.session_state["diag_state"] = diag_state
 
     if not diag_state["started"] and not diag_state["completed"]:
-        st.info("You have already completed the Baseline Diagnostic.")
+        st.info(
+            "You have already completed the Baseline Diagnostic. "
+            "If you retake it, your existing skill progress is preserved and diagnostic "
+            "answers incrementally refine your baseline without wiping prior ratings."
+        )
         cols = st.columns(3)
         with cols[0]:
             if st.button("View Dashboard", type="primary", key="diag_done_dash"):
@@ -171,6 +175,12 @@ def render_diagnostic(db: EasySATDB, user_id: str) -> None:
     if diag_state["completed"]:
         _render_summary(diag_state)
         return
+
+    if already_completed:
+        st.caption(
+            "Retake mode: existing skill progress is preserved and your diagnostic "
+            "answers incrementally refine your baseline."
+        )
 
     if diag_state.pop("paused", False):
         diag_state["shown_at"] = datetime.now(timezone.utc)

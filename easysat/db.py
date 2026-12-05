@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
+import json
 from typing import Any
 import uuid
 
@@ -27,6 +29,7 @@ from easysat.rating import (
     update_skill_state,
 )
 from easysat.selector import update_review_item
+from easysat.taxonomy import SUBSKILLS
 
 _VALID_STAGES = frozenset({"rw_m1", "rw_m2", "break", "math_m1", "math_m2", "done"})
 _SECRET_FIELDS = frozenset(
@@ -474,6 +477,98 @@ class EasySATDB:
             return raw_count
         return len(resp.data or [])
 
+    def get_performance_diagnostics(self, user_id: str) -> dict[str, Any]:
+        retake_ids = self._get_retake_mock_attempt_ids(user_id)
+        subskill_counts: dict[str, list[int]] = {}
+        domain_counts: dict[str, list[int]] = {}
+        trap_counter: Counter[str] = Counter()
+
+        page_size = 1000
+        offset = 0
+        seen_ids: set[str] = set()
+        prev_page_ids: list[str] | None = None
+
+        while True:
+            query = (
+                self.client.table("attempts")
+                .select(
+                    "id, question_id, mock_attempt_id, selected_answer, is_correct, created_at, "
+                    "questions!inner(section, domain, sub_skill, choices_json)"
+                )
+                .eq("user_id", user_id)
+                .order("created_at", desc=True)
+                .order("id", desc=True)
+            )
+            if offset == 0:
+                query = query.limit(page_size)
+            else:
+                query = query.range(offset, offset + page_size - 1)
+
+            rows = query.execute().data or []
+            if not rows:
+                break
+
+            page_ids = [r["id"] for r in rows if r.get("id") is not None]
+            if page_ids and prev_page_ids is not None and page_ids == prev_page_ids:
+                break
+            if page_ids:
+                prev_page_ids = page_ids
+
+            for row in rows:
+                row_id = row.get("id")
+                if row_id is not None:
+                    if row_id in seen_ids:
+                        continue
+                    seen_ids.add(row_id)
+
+                if retake_ids and row.get("mock_attempt_id") in retake_ids:
+                    continue
+
+                q_info = row.get("questions")
+                if not isinstance(q_info, dict):
+                    continue
+
+                sub_skill = q_info.get("sub_skill")
+                domain = q_info.get("domain") or (
+                    SUBSKILLS[sub_skill].domain if sub_skill in SUBSKILLS else None
+                )
+                is_correct = bool(row.get("is_correct"))
+
+                if isinstance(sub_skill, str) and sub_skill:
+                    bucket = subskill_counts.setdefault(sub_skill, [0, 0])
+                    bucket[1] += 1
+                    if is_correct:
+                        bucket[0] += 1
+
+                if isinstance(domain, str) and domain:
+                    dbucket = domain_counts.setdefault(domain, [0, 0])
+                    dbucket[1] += 1
+                    if is_correct:
+                        dbucket[0] += 1
+
+                if q_info.get("section") == "rw" and not is_correct:
+                    selected = row.get("selected_answer")
+                    choices = q_info.get("choices_json") or q_info.get("choices") or []
+                    for choice in choices:
+                        if isinstance(choice, dict) and choice.get("key") == selected:
+                            trap = choice.get("trap_type")
+                            if isinstance(trap, str) and trap.strip():
+                                trap_counter[trap.strip()] += 1
+                            break
+
+            if len(rows) < page_size:
+                break
+            offset += page_size
+
+        ordered_traps = dict(
+            sorted(trap_counter.items(), key=lambda kv: (-kv[1], kv[0]))
+        )
+        return {
+            "subskill_accuracy": {k: (v[0], v[1]) for k, v in subskill_counts.items()},
+            "domain_accuracy": {k: (v[0], v[1]) for k, v in domain_counts.items()},
+            "rw_trap_counts": ordered_traps,
+        }
+
     # ------------------------------------------------------------------
     # Drills, Diagnostic, Flags, and Snapshots
     # ------------------------------------------------------------------
@@ -507,35 +602,92 @@ class EasySATDB:
             )
         return estimate
 
+    def _update_review_row(self, user_id: str, item: ReviewItem) -> None:
+        (
+            self.client.table("review_queue")
+            .update(
+                {
+                    "interval_days": item.interval_days,
+                    "due_at": _ensure_utc(item.due_at).isoformat(),
+                    "repetitions": item.repetitions,
+                    "status": item.status,
+                }
+            )
+            .eq("id", item.id)
+            .eq("user_id", user_id)
+            .execute()
+        )
+
     def _sync_review_item(
         self,
         user_id: str,
         question: Question,
         is_correct: bool,
         now_dt: datetime,
+        review_item_id: str | None = None,
     ) -> None:
-        rq_resp = (
-            self.client.table("review_queue")
-            .select("*")
-            .eq("user_id", user_id)
-            .eq("question_id", question.id)
-            .limit(1)
-            .execute()
-        )
-        rq_rows = rq_resp.data or []
-        existing_review = ReviewItem.model_validate(rq_rows[0]) if rq_rows else None
+        existing_review: ReviewItem | None = None
+        if review_item_id:
+            by_id_resp = (
+                self.client.table("review_queue")
+                .select("*")
+                .eq("user_id", user_id)
+                .eq("id", review_item_id)
+                .limit(1)
+                .execute()
+            )
+            by_id_rows = by_id_resp.data or []
+            if by_id_rows:
+                existing_review = ReviewItem.model_validate(by_id_rows[0])
+
+        if existing_review is None:
+            rq_resp = (
+                self.client.table("review_queue")
+                .select("*")
+                .eq("user_id", user_id)
+                .eq("question_id", question.id)
+                .limit(1)
+                .execute()
+            )
+            rq_rows = rq_resp.data or []
+            existing_review = ReviewItem.model_validate(rq_rows[0]) if rq_rows else None
+
         updated_review = update_review_item(
             existing_review, user_id, question, is_correct, now_dt
         )
-        if updated_review is not None:
-            (
-                self.client.table("review_queue")
-                .upsert(
-                    _review_item_row(updated_review),
-                    on_conflict="user_id,question_id",
+        if updated_review is None:
+            return
+
+        if existing_review is not None and review_item_id and existing_review.id == review_item_id:
+            self._update_review_row(user_id, updated_review)
+            if not is_correct and updated_review.question_id != question.id:
+                # Reset any pre-existing queue row for the newly missed isomorphic item without adding duplicate due entries.
+                iso_resp = (
+                    self.client.table("review_queue")
+                    .select("*")
+                    .eq("user_id", user_id)
+                    .eq("question_id", question.id)
+                    .limit(1)
+                    .execute()
                 )
-                .execute()
+                iso_rows = iso_resp.data or []
+                if iso_rows:
+                    iso_existing = ReviewItem.model_validate(iso_rows[0])
+                    iso_reset = update_review_item(
+                        iso_existing, user_id, question, is_correct=False, now=now_dt
+                    )
+                    if iso_reset is not None:
+                        self._update_review_row(user_id, iso_reset)
+            return
+
+        (
+            self.client.table("review_queue")
+            .upsert(
+                _review_item_row(updated_review),
+                on_conflict="user_id,question_id",
             )
+            .execute()
+        )
 
     def record_drill_attempt(
         self,
@@ -545,6 +697,7 @@ class EasySATDB:
         is_correct: bool,
         elapsed_seconds: int,
         now: datetime | None = None,
+        review_item_id: str | None = None,
     ) -> tuple[str, SkillState]:
         if question.pool != "drill":
             raise ValueError("Drill attempts can only record pool='drill' questions.")
@@ -605,7 +758,9 @@ class EasySATDB:
             .execute()
         )
 
-        self._sync_review_item(user_id, question, is_correct, now_dt)
+        self._sync_review_item(
+            user_id, question, is_correct, now_dt, review_item_id=review_item_id
+        )
 
         drill_count = self.count_drill_attempts(user_id)
         if drill_count > 0 and drill_count % 10 == 0:
@@ -668,32 +823,56 @@ class EasySATDB:
             ]
             self.client.table("attempts").insert(attempt_rows).execute()
 
-        seeded_states: list[SkillState] = []
+        existing_skills = self.get_skill_states(user_id)
+        states_to_upsert: list[SkillState] = []
         for sec, sec_results in (("rw", rw_results), ("math", math_results)):
-            if sec_results:
-                seeded_states.extend(
-                    seed_section_skills_from_diagnostic(
-                        user_id,
-                        sec,
-                        [
-                            (
-                                q.sub_skill,
-                                q.band,
-                                is_correct,
-                                clamp_elapsed_seconds(elapsed),
-                                q.target_seconds,
-                            )
-                            for q, _, is_correct, elapsed in sec_results
-                        ],
-                        now_dt,
+            if not sec_results:
+                continue
+            seeded = seed_section_skills_from_diagnostic(
+                user_id,
+                sec,
+                [
+                    (
+                        q.sub_skill,
+                        q.band,
+                        is_correct,
+                        clamp_elapsed_seconds(elapsed),
+                        q.target_seconds,
                     )
+                    for q, _, is_correct, elapsed in sec_results
+                ],
+                now_dt,
+            )
+            results_by_sub: dict[str, list[tuple[Question, bool, int]]] = {}
+            for q, _, is_correct, elapsed in sec_results:
+                results_by_sub.setdefault(q.sub_skill, []).append(
+                    (q, is_correct, clamp_elapsed_seconds(elapsed))
                 )
 
-        if seeded_states:
+            for st in seeded:
+                prior = existing_skills.get(st.sub_skill)
+                if prior is not None and prior.attempts_count > 0:
+                    diag_items = results_by_sub.get(st.sub_skill)
+                    if diag_items:
+                        cur = prior
+                        for q, is_correct, clamped_elapsed in diag_items:
+                            cur = update_skill_state(
+                                cur,
+                                band=q.band,
+                                is_correct=is_correct,
+                                elapsed_seconds=clamped_elapsed,
+                                target_seconds=q.target_seconds,
+                                now=now_dt,
+                            )
+                        states_to_upsert.append(cur)
+                else:
+                    states_to_upsert.append(st)
+
+        if states_to_upsert:
             (
                 self.client.table("user_skill_state")
                 .upsert(
-                    [_skill_state_row(st) for st in seeded_states],
+                    [_skill_state_row(st) for st in states_to_upsert],
                     on_conflict="user_id,sub_skill",
                 )
                 .execute()
@@ -706,7 +885,7 @@ class EasySATDB:
         self.mark_diagnostic_completed(user_id)
 
         skills = self.get_skill_states(user_id)
-        for st in seeded_states:
+        for st in states_to_upsert:
             skills[st.sub_skill] = st
         return self._insert_score_snapshot_if_unlocked(
             user_id, "diagnostic", skills, now_dt
@@ -1109,5 +1288,17 @@ class EasySATDB:
                 "responseType": "json",
             },
         )
-        if isinstance(result, dict) and result.get("deleted") is not True:
+        parsed: Any = result
+        if isinstance(result, (bytes, bytearray)):
+            try:
+                parsed = json.loads(bytes(result).decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise RuntimeError("Account deletion did not complete.") from exc
+        elif isinstance(result, str):
+            try:
+                parsed = json.loads(result)
+            except json.JSONDecodeError as exc:
+                raise RuntimeError("Account deletion did not complete.") from exc
+
+        if not (isinstance(parsed, dict) and parsed.get("deleted") is True):
             raise RuntimeError("Account deletion did not complete.")

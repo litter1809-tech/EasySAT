@@ -320,9 +320,15 @@ def render_countdown_timer(remaining_seconds: int) -> None:
         "></div>
         <script>
         (function() {{
-            let rem = {initial};
+            const initialRemaining = {initial};
+            const endMs = Date.now() + initialRemaining * 1000;
             const el = document.getElementById("{widget_id}");
+            let timer = null;
+            function computeRemaining() {{
+                return Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
+            }}
             function render() {{
+                const rem = computeRemaining();
                 const mins = Math.floor(rem / 60);
                 const secs = rem % 60;
                 const mm = String(mins).padStart(2, "0");
@@ -331,6 +337,10 @@ def render_countdown_timer(remaining_seconds: int) -> None:
                     el.style.background = "#FEE2E2";
                     el.style.color = "#991B1B";
                     el.textContent = "Time Remaining: 00:00 (Expired)";
+                    if (timer !== null) {{
+                        clearInterval(timer);
+                        timer = null;
+                    }}
                 }} else {{
                     if (rem <= 300) {{
                         el.style.background = "#FEE2E2";
@@ -340,12 +350,9 @@ def render_countdown_timer(remaining_seconds: int) -> None:
                 }}
             }}
             render();
-            if (rem > 0) {{
-                const timer = setInterval(function() {{
-                    rem = Math.max(0, rem - 1);
-                    render();
-                    if (rem <= 0) clearInterval(timer);
-                }}, 1000);
+            if (initialRemaining > 0) {{
+                timer = setInterval(render, 500);
+                document.addEventListener("visibilitychange", render);
             }}
         }})();
         </script>

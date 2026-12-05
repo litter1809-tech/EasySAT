@@ -238,9 +238,6 @@ def _sync_active_widget_inputs(
                         changed = True
                 else:
                     spr_error = parsed.error or "Please enter a valid SPR answer."
-                    if entry.get("answer") is not None:
-                        entry["answer"] = None
-                        changed = True
 
         if flag_key in st.session_state:
             widget_flag = bool(st.session_state[flag_key])
@@ -279,6 +276,7 @@ def _render_question_navigator(
     now_utc: datetime,
     *,
     expired: bool,
+    spr_error: str | None = None,
 ) -> None:
     stage = attempt.current_stage
     answered_count = sum(1 for item in questions if (draft_answers.get(item.id) or {}).get("answer"))
@@ -314,13 +312,14 @@ def _render_question_navigator(
                     disabled=expired,
                     use_container_width=True,
                 ):
-                    _flush_active_question_time(
-                        db, attempt.id, draft_answers, questions[q_idx].id, ui_state, now_utc
-                    )
-                    ui_state["q_idx"] = idx
-                    ui_state["active_q_id"] = questions[idx].id
-                    ui_state["q_shown_at"] = now_utc
-                    st.rerun()
+                    if not (spr_error and not expired):
+                        _flush_active_question_time(
+                            db, attempt.id, draft_answers, questions[q_idx].id, ui_state, now_utc
+                        )
+                        ui_state["q_idx"] = idx
+                        ui_state["active_q_id"] = questions[idx].id
+                        ui_state["q_shown_at"] = now_utc
+                        st.rerun()
 
 
 def _render_active_stage(db: EasySATDB, exam: MockExam, attempt: MockAttempt) -> None:
@@ -416,6 +415,7 @@ def _render_active_stage(db: EasySATDB, exam: MockExam, attempt: MockAttempt) ->
         ui_state,
         now_utc,
         expired=expired,
+        spr_error=spr_error,
     )
 
     st.checkbox("Flag question for review", key=f"{key_prefix}_flag", disabled=expired)
@@ -449,11 +449,12 @@ def _render_active_stage(db: EasySATDB, exam: MockExam, attempt: MockAttempt) ->
             disabled=(q_idx == 0),
             use_container_width=True,
         ):
-            _flush_active_question_time(db, attempt.id, draft_answers, q.id, ui_state, now_utc)
-            ui_state["q_idx"] = q_idx - 1
-            ui_state["active_q_id"] = questions[q_idx - 1].id
-            ui_state["q_shown_at"] = now_utc
-            st.rerun()
+            if not spr_error:
+                _flush_active_question_time(db, attempt.id, draft_answers, q.id, ui_state, now_utc)
+                ui_state["q_idx"] = q_idx - 1
+                ui_state["active_q_id"] = questions[q_idx - 1].id
+                ui_state["q_shown_at"] = now_utc
+                st.rerun()
     with nav_cols[1]:
         if st.button(
             "Next Question",
@@ -461,11 +462,12 @@ def _render_active_stage(db: EasySATDB, exam: MockExam, attempt: MockAttempt) ->
             disabled=(q_idx >= len(questions) - 1),
             use_container_width=True,
         ):
-            _flush_active_question_time(db, attempt.id, draft_answers, q.id, ui_state, now_utc)
-            ui_state["q_idx"] = q_idx + 1
-            ui_state["active_q_id"] = questions[q_idx + 1].id
-            ui_state["q_shown_at"] = now_utc
-            st.rerun()
+            if not spr_error:
+                _flush_active_question_time(db, attempt.id, draft_answers, q.id, ui_state, now_utc)
+                ui_state["q_idx"] = q_idx + 1
+                ui_state["active_q_id"] = questions[q_idx + 1].id
+                ui_state["q_shown_at"] = now_utc
+                st.rerun()
     with nav_cols[2]:
         if st.button(
             submit_label,
@@ -473,10 +475,11 @@ def _render_active_stage(db: EasySATDB, exam: MockExam, attempt: MockAttempt) ->
             key=f"mock_submit_{attempt.id}_{stage}",
             use_container_width=True,
         ):
-            saved = _flush_active_question_time(
-                db, attempt.id, draft_answers, q.id, ui_state, now_utc
-            )
-            _advance_or_complete_stage(db, exam, attempt, saved, now_utc)
+            if not spr_error:
+                saved = _flush_active_question_time(
+                    db, attempt.id, draft_answers, q.id, ui_state, now_utc
+                )
+                _advance_or_complete_stage(db, exam, attempt, saved, now_utc)
 
 
 def _render_score_report(

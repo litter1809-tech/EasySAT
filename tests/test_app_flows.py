@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import json
@@ -256,6 +257,46 @@ class FakeAppDB:
                 math += 1
         return rw, math
 
+    def get_performance_diagnostics(self, user_id: str) -> dict:
+        retake_ids = {
+            ma.id
+            for ma in self.mock_attempts
+            if ma.user_id == user_id and ma.is_retake
+        }
+        q_map = {**{q.id: q for q in self.questions}, **self.mock_questions}
+        subskill_counts: dict[str, list[int]] = {}
+        domain_counts: dict[str, list[int]] = {}
+        trap_counter: Counter[str] = Counter()
+        for att in self.attempts:
+            if att["user_id"] != user_id or att.get("mock_attempt_id") in retake_ids:
+                continue
+            q = q_map.get(att["question_id"])
+            if q is None:
+                continue
+            is_correct = bool(att["is_correct"])
+            sb = subskill_counts.setdefault(q.sub_skill, [0, 0])
+            sb[1] += 1
+            if is_correct:
+                sb[0] += 1
+            db = domain_counts.setdefault(q.domain, [0, 0])
+            db[1] += 1
+            if is_correct:
+                db[0] += 1
+            if q.section == "rw" and not is_correct and q.choices:
+                selected = att.get("selected_answer")
+                for choice in q.choices:
+                    if choice.key == selected and choice.trap_type:
+                        trap_counter[choice.trap_type] += 1
+                        break
+        ordered_traps = dict(
+            sorted(trap_counter.items(), key=lambda kv: (-kv[1], kv[0]))
+        )
+        return {
+            "subskill_accuracy": {k: (v[0], v[1]) for k, v in subskill_counts.items()},
+            "domain_accuracy": {k: (v[0], v[1]) for k, v in domain_counts.items()},
+            "rw_trap_counts": ordered_traps,
+        }
+
     def count_drill_attempts(
         self, user_id: str, since: datetime | None = None
     ) -> int:
@@ -280,6 +321,7 @@ class FakeAppDB:
         is_correct: bool,
         elapsed_seconds: int,
         now: datetime | None = None,
+        review_item_id: str | None = None,
     ) -> tuple[str, SkillState]:
         if question.pool != "drill":
             raise ValueError("Drill attempts can only record pool='drill' questions.")
@@ -315,12 +357,34 @@ class FakeAppDB:
         )
         self.skill_states[(user_id, question.sub_skill)] = updated_state
 
-        existing_review = self.review_queue.get((user_id, question.id))
+        existing_review: ReviewItem | None = None
+        if review_item_id:
+            for (uid, _), item in self.review_queue.items():
+                if uid == user_id and item.id == review_item_id:
+                    existing_review = item
+                    break
+        if existing_review is None:
+            existing_review = self.review_queue.get((user_id, question.id))
+
         updated_review = update_review_item(
             existing_review, user_id, question, is_correct, now_dt
         )
         if updated_review is not None:
-            self.review_queue[(user_id, question.id)] = updated_review
+            self.review_queue[(user_id, updated_review.question_id)] = updated_review
+            if (
+                not is_correct
+                and existing_review is not None
+                and review_item_id
+                and existing_review.id == review_item_id
+                and updated_review.question_id != question.id
+            ):
+                iso_existing = self.review_queue.get((user_id, question.id))
+                if iso_existing is not None:
+                    iso_reset = update_review_item(
+                        iso_existing, user_id, question, is_correct=False, now=now_dt
+                    )
+                    if iso_reset is not None:
+                        self.review_queue[(user_id, question.id)] = iso_reset
 
         drill_count = sum(
             1
@@ -388,23 +452,45 @@ class FakeAppDB:
                 }
             )
         for sec, sec_results in (("rw", rw_results), ("math", math_results)):
-            if sec_results:
-                seeded = seed_section_skills_from_diagnostic(
-                    user_id,
-                    sec,
-                    [
-                        (
-                            q.sub_skill,
-                            q.band,
-                            is_correct,
-                            clamp_elapsed_seconds(elapsed),
-                            q.target_seconds,
-                        )
-                        for q, _, is_correct, elapsed in sec_results
-                    ],
-                    now_dt,
+            if not sec_results:
+                continue
+            seeded = seed_section_skills_from_diagnostic(
+                user_id,
+                sec,
+                [
+                    (
+                        q.sub_skill,
+                        q.band,
+                        is_correct,
+                        clamp_elapsed_seconds(elapsed),
+                        q.target_seconds,
+                    )
+                    for q, _, is_correct, elapsed in sec_results
+                ],
+                now_dt,
+            )
+            results_by_sub: dict[str, list[tuple[Question, bool, int]]] = {}
+            for q, _, is_correct, elapsed in sec_results:
+                results_by_sub.setdefault(q.sub_skill, []).append(
+                    (q, is_correct, clamp_elapsed_seconds(elapsed))
                 )
-                for st_obj in seeded:
+            for st_obj in seeded:
+                prior = self.skill_states.get((user_id, st_obj.sub_skill))
+                if prior is not None and prior.attempts_count > 0:
+                    diag_items = results_by_sub.get(st_obj.sub_skill)
+                    if diag_items:
+                        cur = prior
+                        for q, is_correct, clamped_elapsed in diag_items:
+                            cur = update_skill_state(
+                                cur,
+                                band=q.band,
+                                is_correct=is_correct,
+                                elapsed_seconds=clamped_elapsed,
+                                target_seconds=q.target_seconds,
+                                now=now_dt,
+                            )
+                        self.skill_states[(user_id, st_obj.sub_skill)] = cur
+                else:
                     self.skill_states[(user_id, st_obj.sub_skill)] = st_obj
         for q, _, is_correct, _ in all_results:
             if not is_correct:
@@ -978,6 +1064,19 @@ render_countdown_timer(90)
     assert any("reference sheet" in b.label.lower() for b in at.expander)
     assert any("desmos.com/calculator" in lb.url for lb in at.link_button)
     assert len(at.toggle) == 1
+
+    # Wall-clock timer JS must anchor to Date.now() + visibilitychange (no rem - 1 drift loop)
+    timer_docs = [
+        getattr(el.proto, "srcdoc", "")
+        for el in at.get("iframe")
+        if "Time Remaining:" in getattr(el.proto, "srcdoc", "")
+    ]
+    assert timer_docs, "Expected rendered countdown timer iframe srcdoc"
+    timer_js = timer_docs[0]
+    assert "Date.now()" in timer_js
+    assert "visibilitychange" in timer_js
+    assert "rem - 1" not in timer_js
+    assert "rem -= 1" not in timer_js
 
 
 def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
@@ -1923,6 +2022,304 @@ def test_bluebook_tracker_cleared_date_shows_validation_error_without_crashing()
     assert not at.exception
     assert len(fake_db.bluebook_logs) == 0
     assert any("valid test date" in err.value.lower() for err in at.error)
+
+
+# ---------------------------------------------------------------------------
+# Final Review Fix Wave UI regressions (Findings 1, 2, 3, 5)
+# ---------------------------------------------------------------------------
+
+
+def test_drill_isomorphic_spaced_review_advances_original_review_item():
+    fake_db = FakeAppDB()
+    q_orig = next(q for q in fake_db.questions if q.sub_skill == "words_in_context")
+    q_iso = q_orig.model_copy(
+        update={
+            "id": "10000000-0000-4000-8000-000000009901",
+            "stimulus_md": "Isomorphic passage about urban architecture and daylighting.",
+            "prompt_md": "Which choice most logically completes the isomorphic text?",
+        }
+    )
+    fake_db.questions = [q_orig, q_iso]
+
+    now_utc = datetime.now(timezone.utc)
+    fake_db.attempts.append(
+        {
+            "id": "att-prev-1",
+            "user_id": "u-1",
+            "question_id": q_orig.id,
+            "mode": "drill",
+            "mock_attempt_id": None,
+            "selected_answer": next(c.key for c in q_orig.choices if c.key != q_orig.correct_answer),
+            "is_correct": False,
+            "elapsed_seconds": 45,
+            "error_reason": None,
+            "created_at": now_utc - timedelta(days=2),
+        }
+    )
+    due_item = ReviewItem(
+        id="rev-iso-1",
+        user_id="u-1",
+        question_id=q_orig.id,
+        sub_skill=q_orig.sub_skill,
+        band=q_orig.band,
+        interval_days=1,
+        due_at=now_utc - timedelta(hours=3),
+        repetitions=0,
+        status="due",
+    )
+    fake_db.review_queue[("u-1", q_orig.id)] = due_item
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    # Selector should surface q_iso for spaced_review and store review_item_id in drill_state
+    assert "Isomorphic passage" in _all_rendered_text(at)
+    assert at.session_state["drill_state"]["current_question"].id == q_iso.id
+    assert at.session_state["drill_state"].get("review_item_id") == due_item.id
+
+    # Passing q_iso advances the original due_item (id=rev-iso-1, question_id=q_orig.id)
+    at.radio[0].set_value(q_iso.correct_answer)
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+
+    queue = fake_db.get_review_queue("u-1")
+    assert len(queue) == 1
+    assert queue[0].id == due_item.id
+    assert queue[0].question_id == q_orig.id
+    assert queue[0].repetitions == 1
+    assert queue[0].interval_days == 4
+    assert queue[0].status == "due"
+
+
+def test_diagnostic_retake_preserves_existing_skill_states_and_shows_note():
+    fake_db = FakeAppDB()
+    # Exclude circles so it remains untested during retake, while words_in_context is tested
+    fake_db.questions = [q for q in fake_db.questions if q.sub_skill != "circles"]
+
+    prior_time = datetime.now(timezone.utc) - timedelta(days=3)
+    prior_circles = SkillState(
+        user_id="u-1",
+        sub_skill="circles",
+        rating=1540.0,
+        rd=82.0,
+        attempts_count=7,
+        recent_misses_streak=1,
+        avg_time_ratio=1.12,
+        updated_at=prior_time,
+    )
+    # Also seed the very first R&W band-4 question so diagnostic definitely tests it
+    first_rw = min(
+        (q for q in fake_db.questions if q.section == "rw"),
+        key=lambda q: (abs(q.band - 4), q.id),
+    )
+    prior_tested = SkillState(
+        user_id="u-1",
+        sub_skill=first_rw.sub_skill,
+        rating=1490.0,
+        rd=95.0,
+        attempts_count=9,
+        recent_misses_streak=0,
+        avg_time_ratio=0.78,
+        updated_at=prior_time,
+    )
+    fake_db.skill_states[("u-1", "circles")] = prior_circles
+    fake_db.skill_states[("u-1", first_rw.sub_skill)] = prior_tested
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Baseline Diagnostic"
+    at.run()
+    assert not at.exception
+
+    # Retake screen explains existing skill progress is preserved
+    pre_retake_text = _all_rendered_text(at).lower()
+    assert "preserved" in pre_retake_text
+    assert "refine" in pre_retake_text
+
+    _button_by_label(at.button, "Retake Baseline Diagnostic").click().run()
+    assert not at.exception
+
+    tested_diag_qs: list[Question] = []
+    for _ in range(16):
+        cur_q = at.session_state["diag_state"]["current_question"]
+        if cur_q is not None:
+            tested_diag_qs.append(cur_q)
+        if len(at.radio) > 0:
+            at.radio[0].set_value("A")
+        else:
+            at.text_input[0].set_value("5")
+        _button_by_label(at.button, "Submit Answer").click().run()
+        assert not at.exception
+
+    assert fake_db.skill_states[("u-1", "circles")] == prior_circles
+    assert any(q.sub_skill == first_rw.sub_skill for q in tested_diag_qs)
+    updated_tested = fake_db.skill_states[("u-1", first_rw.sub_skill)]
+    assert updated_tested.attempts_count > prior_tested.attempts_count
+    assert updated_tested.rd < prior_tested.rd
+    assert abs(updated_tested.rating - prior_tested.rating) < 80.0
+
+
+def test_dashboard_renders_domain_subskill_accuracy_and_top_rw_traps():
+    fake_db = FakeAppDB()
+    q_wic = next(q for q in fake_db.questions if q.sub_skill == "words_in_context")
+    q_wic_custom = q_wic.model_copy(
+        update={
+            "choices": [
+                c.model_copy(update={"trap_type": "reverse_logic"})
+                if c.key == "B"
+                else c.model_copy(update={"trap_type": "out_of_scope"})
+                if c.key == "D"
+                else c
+                for c in (q_wic.choices or [])
+            ],
+            "correct_answer": "A",
+        }
+    )
+    q_math = next(q for q in fake_db.questions if q.sub_skill == "linear_eq_one_var" and q.format == "mcq")
+    q_retake_rw = next(
+        q for q in fake_db.mock_questions.values() if q.section == "rw" and q.format == "mcq"
+    )
+    q_retake_custom = q_retake_rw.model_copy(
+        update={
+            "choices": [
+                c.model_copy(update={"trap_type": "wrong_punctuation"})
+                if c.key != q_retake_rw.correct_answer
+                else c
+                for c in (q_retake_rw.choices or [])
+            ]
+        }
+    )
+    fake_db.questions = [q_wic_custom, q_math]
+    fake_db.mock_questions[q_retake_custom.id] = q_retake_custom
+
+    now_utc = datetime.now(timezone.utc)
+    # 2 R&W misses on reverse_logic, 1 miss on out_of_scope, 1 correct (25% accuracy on words_in_context)
+    fake_db.record_drill_attempt("u-1", q_wic_custom, "A", True, 30, now=now_utc - timedelta(minutes=10))
+    fake_db.record_drill_attempt("u-1", q_wic_custom, "B", False, 35, now=now_utc - timedelta(minutes=9))
+    fake_db.record_drill_attempt("u-1", q_wic_custom, "B", False, 35, now=now_utc - timedelta(minutes=8))
+    fake_db.record_drill_attempt("u-1", q_wic_custom, "D", False, 35, now=now_utc - timedelta(minutes=7))
+    # 2 Math correct (100% accuracy on linear_eq_one_var)
+    fake_db.record_drill_attempt("u-1", q_math, q_math.correct_answer, True, 30, now=now_utc - timedelta(minutes=6))
+    fake_db.record_drill_attempt("u-1", q_math, q_math.correct_answer, True, 30, now=now_utc - timedelta(minutes=5))
+
+    # Add a retake mock attempt missing wrong_punctuation -> MUST be excluded from accuracy and traps
+    retake_id = "mock-retake-dash-1"
+    fake_db.mock_attempts.append(
+        MockAttempt(
+            id=retake_id,
+            user_id="u-1",
+            mock_exam_id=fake_db.mock_exams[0].id,
+            is_retake=True,
+            status="completed",
+            current_stage="done",
+            started_at=now_utc - timedelta(minutes=3),
+            completed_at=now_utc - timedelta(minutes=1),
+        )
+    )
+    wrong_retake_key = next(
+        c.key for c in (q_retake_custom.choices or []) if c.key != q_retake_custom.correct_answer
+    )
+    fake_db.attempts.append(
+        {
+            "id": "att-retake-trap-1",
+            "user_id": "u-1",
+            "question_id": q_retake_custom.id,
+            "mode": "mock",
+            "mock_attempt_id": retake_id,
+            "selected_answer": wrong_retake_key,
+            "is_correct": False,
+            "elapsed_seconds": 30,
+            "error_reason": None,
+            "created_at": now_utc - timedelta(minutes=1),
+        }
+    )
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Dashboard"
+    at.run()
+    assert not at.exception
+
+    text = _all_rendered_text(at)
+    assert "25%" in text
+    assert "100%" in text
+    assert "Top R&W Trap Types Missed" in text
+    assert "reverse_logic" in text
+    assert "out_of_scope" in text
+    assert "wrong_punctuation" not in text
+
+
+def test_mock_invalid_spr_blocks_navigation_and_submit_and_preserves_draft():
+    fake_db = FakeAppDB()
+    exam_id = fake_db.mock_exams[0].id
+    # Start directly in math_m1 at Q2 (SPR item)
+    attempt = fake_db.start_or_resume_mock("u-1", exam_id, allow_retake=False)
+    attempt = fake_db.advance_mock_stage(
+        attempt.id, "math_m1", now=datetime.now(timezone.utc), rw_route="hard"
+    )
+    math_m1_qs = fake_db.get_mock_module_questions(exam_id, "math", "m1")
+    spr_q2 = math_m1_qs[1]
+    assert spr_q2.format == "spr"
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Timed Mocks"
+    at.session_state["mock_ui_state"] = {
+        "attempt_id": attempt.id,
+        "stage": "math_m1",
+        "q_idx": 1,
+        "active_q_id": spr_q2.id,
+        "q_shown_at": datetime.now(timezone.utc),
+    }
+    at.run()
+    assert not at.exception
+
+    # Save valid draft answer first
+    at.text_input[0].set_value("5").run()
+    assert not at.exception
+    assert fake_db.mock_attempts[0].draft_answers_json[spr_q2.id]["answer"] == "5"
+
+    # Enter malformed SPR ("1/0") and immediately click Next Question -> blocked, error visible, draft kept
+    at.text_input[0].set_value("1/0")
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    assert any("zero" in e.value.lower() for e in at.error)
+    assert at.session_state["mock_ui_state"]["q_idx"] == 1
+    assert fake_db.mock_attempts[0].current_stage == "math_m1"
+    assert fake_db.mock_attempts[0].draft_answers_json[spr_q2.id]["answer"] == "5"
+
+    # Clicking Previous Question, Navigator Q1, or Submit Math Module 1 also blocks while invalid SPR remains
+    _button_by_label(at.button, "Previous Question").click().run()
+    assert not at.exception
+    assert any("zero" in e.value.lower() for e in at.error)
+    assert at.session_state["mock_ui_state"]["q_idx"] == 1
+
+    q1_nav = next(b for b in at.button if b.label.startswith("Q1:"))
+    q1_nav.click().run()
+    assert not at.exception
+    assert any("zero" in e.value.lower() for e in at.error)
+    assert at.session_state["mock_ui_state"]["q_idx"] == 1
+
+    _button_by_label(at.button, "Submit Math Module 1").click().run()
+    assert not at.exception
+    assert any("zero" in e.value.lower() for e in at.error)
+    assert fake_db.mock_attempts[0].current_stage == "math_m1"
+    assert fake_db.mock_attempts[0].draft_answers_json[spr_q2.id]["answer"] == "5"
+
+    # Entering overlength SPR ("0.333333") also blocks Next Question
+    at.text_input[0].set_value("0.333333")
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    assert at.error
+    assert at.session_state["mock_ui_state"]["q_idx"] == 1
+    assert fake_db.mock_attempts[0].draft_answers_json[spr_q2.id]["answer"] == "5"
+
+    # Fixing to valid SPR allows advancing to Q3
+    at.text_input[0].set_value("12")
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    assert not at.error
+    assert at.session_state["mock_ui_state"]["q_idx"] == 2
+    assert fake_db.mock_attempts[0].draft_answers_json[spr_q2.id]["answer"] == "12"
 
 
 
