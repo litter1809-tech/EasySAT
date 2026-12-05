@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import re
+import xml.etree.ElementTree as ET
 
 import streamlit as st
 import streamlit.components.v1 as components
@@ -17,24 +18,88 @@ _ALLOWED_BR_TAG_RE = re.compile(
     flags=re.IGNORECASE,
 )
 
-_DANGEROUS_SVG_BLOCK_RE = re.compile(
-    r"<(script|foreignobject|iframe|object|embed)\b[^>]*>.*?</\1\s*>|"
-    r"<(script|foreignobject|iframe|object|embed)\b[^>]*/?>",
-    flags=re.IGNORECASE | re.DOTALL,
+_SVG_NAMESPACE = "http://www.w3.org/2000/svg"
+_DOCTYPE_OR_ENTITY_RE = re.compile(r"<!(?:DOCTYPE|ENTITY)\b", flags=re.IGNORECASE)
+_URL_FUNC_RE = re.compile(r"url\s*\(", flags=re.IGNORECASE)
+_SAFE_LOCAL_REF_RE = re.compile(r"none|url\(#[-A-Za-z0-9_]+\)")
+
+_ALLOWED_SVG_TAGS = frozenset(
+    {
+        "svg",
+        "g",
+        "path",
+        "line",
+        "rect",
+        "circle",
+        "ellipse",
+        "polygon",
+        "polyline",
+        "text",
+        "tspan",
+        "defs",
+        "marker",
+        "title",
+        "desc",
+    }
 )
-_EVENT_HANDLER_ATTR_RE = re.compile(
-    r"""(?:^|[\s/])on[a-z0-9_-]*\s*=\s*(?:"[^"]*"|'[^']*'|[^\s/>]+)""",
-    flags=re.IGNORECASE,
-)
-_UNSAFE_URI_TOKEN_RE = re.compile(
-    r"(?:j\s*a\s*v\s*a\s*s\s*c\s*r\s*i\s*p\s*t|"
-    r"v\s*b\s*s\s*c\s*r\s*i\s*p\s*t|"
-    r"d\s*a\s*t\s*a)\s*:",
-    flags=re.IGNORECASE,
-)
-_ANY_URI_ATTR_RE = re.compile(
-    r"""\s+(?:xlink:)?(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s/>]+))""",
-    flags=re.IGNORECASE,
+_ALLOWED_SVG_ATTRS = frozenset(
+    {
+        "viewBox",
+        "width",
+        "height",
+        "preserveAspectRatio",
+        "id",
+        "class",
+        "role",
+        "aria-label",
+        "aria-hidden",
+        "focusable",
+        "x",
+        "y",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "cx",
+        "cy",
+        "r",
+        "rx",
+        "ry",
+        "d",
+        "points",
+        "dx",
+        "dy",
+        "transform",
+        "fill",
+        "fill-opacity",
+        "fill-rule",
+        "stroke",
+        "stroke-width",
+        "stroke-dasharray",
+        "stroke-dashoffset",
+        "stroke-linecap",
+        "stroke-linejoin",
+        "stroke-opacity",
+        "opacity",
+        "vector-effect",
+        "font-family",
+        "font-size",
+        "font-style",
+        "font-weight",
+        "text-anchor",
+        "dominant-baseline",
+        "alignment-baseline",
+        "letter-spacing",
+        "refX",
+        "refY",
+        "markerWidth",
+        "markerHeight",
+        "markerUnits",
+        "orient",
+        "marker-end",
+        "marker-start",
+        "marker-mid",
+    }
 )
 
 DESMOS_CB_TESTING_URL = "https://www.desmos.com/testing/cb-sat-ap/graphing"
@@ -111,35 +176,76 @@ def sanitize_stimulus_html(text: str) -> str:
     )
 
 
-def _strip_unsafe_uri_attr(match: re.Match[str]) -> str:
-    raw_val = match.group(1) or match.group(2) or match.group(3) or ""
-    decoded = html.unescape(raw_val)
-    compact = re.sub(r"[\x00-\x20]+", "", decoded)
-    if re.search(r"(?:javascript|vbscript|data):", compact, flags=re.IGNORECASE):
-        return ""
-    return match.group(0)
+def _local_svg_tag(tag: str) -> str | None:
+    if tag.startswith("{"):
+        ns, local = tag[1:].split("}", 1)
+        if ns != _SVG_NAMESPACE:
+            return None
+        return local.lower()
+    return tag.lower()
+
+
+def _sanitize_svg_element(src: ET.Element, *, is_root: bool = False) -> ET.Element | None:
+    tag_name = _local_svg_tag(src.tag)
+    if tag_name is None or tag_name not in _ALLOWED_SVG_TAGS:
+        return None
+    if is_root and tag_name != "svg":
+        return None
+
+    clean_attrib: dict[str, str] = {}
+    if is_root and src.tag.startswith(f"{{{_SVG_NAMESPACE}}}"):
+        clean_attrib["xmlns"] = _SVG_NAMESPACE
+
+    for attr_name, attr_val in src.attrib.items():
+        if attr_name.startswith("{") or attr_name not in _ALLOWED_SVG_ATTRS:
+            continue
+        if attr_name in {"marker-end", "marker-start", "marker-mid"}:
+            if not _SAFE_LOCAL_REF_RE.fullmatch(attr_val.strip()):
+                continue
+        elif attr_name != "aria-label" and _URL_FUNC_RE.search(attr_val):
+            continue
+        clean_attrib[attr_name] = attr_val
+
+    dst = ET.Element(tag_name, clean_attrib)
+    dst.text = src.text
+
+    last_kept: ET.Element | None = None
+    for child in src:
+        clean_child = _sanitize_svg_element(child, is_root=False)
+        if clean_child is not None:
+            dst.append(clean_child)
+            last_kept = clean_child
+        elif child.tail:
+            if last_kept is not None:
+                last_kept.tail = (last_kept.tail or "") + child.tail
+            else:
+                dst.text = (dst.text or "") + child.tail
+
+    return dst
 
 
 def sanitize_svg(svg_markup: str) -> str:
-    """Strip scripts, foreignObject/iframe tags, on* handlers, and unsafe URI schemes."""
+    """Parse SVG strictly as XML and allowlist static SVG tags and safe attributes."""
     if not svg_markup:
         return ""
-    clean = svg_markup
-    while True:
-        next_clean = _DANGEROUS_SVG_BLOCK_RE.sub("", clean)
-        if next_clean == clean:
-            break
-        clean = next_clean
-    clean = _EVENT_HANDLER_ATTR_RE.sub(" ", clean)
-    clean = _ANY_URI_ATTR_RE.sub(_strip_unsafe_uri_attr, clean)
-    clean = _UNSAFE_URI_TOKEN_RE.sub("", clean)
-    return clean.strip()
+    stripped = svg_markup.strip()
+    if not stripped or _DOCTYPE_OR_ENTITY_RE.search(stripped):
+        return ""
+    try:
+        root = ET.fromstring(stripped)
+    except ET.ParseError:
+        return ""
+
+    clean_root = _sanitize_svg_element(root, is_root=True)
+    if clean_root is None:
+        return ""
+    return ET.tostring(clean_root, encoding="unicode", method="xml")
 
 
 def render_svg(svg_markup: str) -> None:
     """Render sanitized inline SVG diagram markup safely."""
     clean = sanitize_svg(svg_markup)
-    if not clean or "<svg" not in clean.lower():
+    if not clean:
         return
     st.html(f'<div class="easysat-svg">{clean}</div>')
 

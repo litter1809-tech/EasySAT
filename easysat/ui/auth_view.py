@@ -16,6 +16,13 @@ _PASSWORD_WIDGET_KEYS = (
 )
 
 
+def _reset_auth_password_inputs() -> None:
+    """Overwrite auth password widget values with empty strings before rerun."""
+    for key in ("signup_password", "signup_confirm_password", "login_password"):
+        if key in st.session_state:
+            st.session_state[key] = ""
+
+
 def _clear_password_keys() -> None:
     for key in _PASSWORD_WIDGET_KEYS:
         st.session_state.pop(key, None)
@@ -36,6 +43,83 @@ def _get_app_url_secret() -> str | None:
     return str(raw).strip() if raw else None
 
 
+def _handle_signup(db: EasySATDB | None) -> None:
+    clean_email = str(st.session_state.get("signup_email", "")).strip()
+    password = str(st.session_state.get("signup_password", ""))
+    confirm_password = str(st.session_state.get("signup_confirm_password", ""))
+    target_score = int(st.session_state.get("signup_target_score", 1500))
+    accepted_tos = bool(st.session_state.get("signup_tos_accepted", False))
+    _reset_auth_password_inputs()
+
+    if not accepted_tos:
+        st.session_state["auth_signup_error"] = (
+            "You must confirm that you are at least 13 years old and agree to the "
+            "Terms of Service and Privacy Policy."
+        )
+        return
+    if not clean_email or "@" not in clean_email:
+        st.session_state["auth_signup_error"] = "Please enter a valid email address."
+        return
+    if len(password) < 8:
+        st.session_state["auth_signup_error"] = "Password must be at least 8 characters."
+        return
+    if password != confirm_password:
+        st.session_state["auth_signup_error"] = "Passwords do not match."
+        return
+    if db is None:
+        st.session_state["auth_signup_error"] = (
+            "Authentication service is unavailable until Supabase secrets are configured."
+        )
+        return
+
+    res = db.sign_up(
+        clean_email,
+        password,
+        target_score=target_score,
+        tos_version=TOS_VERSION,
+    )
+    if not res.ok:
+        st.session_state["auth_signup_error"] = res.error or "Unable to create account."
+        return
+    if res.needs_email_confirmation or not res.access_token:
+        st.session_state["auth_success_notice"] = (
+            "Account created! Check your email inbox and click the confirmation "
+            "link before logging in."
+        )
+        return
+
+    _clear_password_keys()
+    st.session_state["user"] = {"id": res.user_id, "email": res.email}
+    st.session_state["access_token"] = res.access_token
+    if res.refresh_token:
+        st.session_state["refresh_token"] = res.refresh_token
+    st.session_state.pop("current_page", None)
+
+
+def _handle_login(db: EasySATDB | None) -> None:
+    clean_email = str(st.session_state.get("login_email", "")).strip()
+    password = str(st.session_state.get("login_password", ""))
+    _reset_auth_password_inputs()
+
+    if db is None:
+        st.session_state["auth_login_error"] = (
+            "Authentication service is unavailable until Supabase secrets are configured."
+        )
+        return
+
+    res = db.sign_in(clean_email, password)
+    if not res.ok or not res.access_token or not res.user_id:
+        st.session_state["auth_login_error"] = "Invalid email or password"
+        return
+
+    _clear_password_keys()
+    st.session_state["user"] = {"id": res.user_id, "email": res.email}
+    st.session_state["access_token"] = res.access_token
+    if res.refresh_token:
+        st.session_state["refresh_token"] = res.refresh_token
+    st.session_state.pop("current_page", None)
+
+
 def render_auth_gate(db: EasySATDB | None) -> None:
     """Render required upfront Sign Up / Log In / Reset Password gate."""
     st.title("EasySAT")
@@ -54,6 +138,10 @@ def render_auth_gate(db: EasySATDB | None) -> None:
             "`SUPABASE_ANON_KEY` in `.streamlit/secrets.toml` to enable sign up and log in."
         )
 
+    expired_notice = st.session_state.pop("auth_error_notice", None)
+    if expired_notice:
+        st.warning(expired_notice)
+
     notice = st.session_state.pop("auth_success_notice", None)
     if notice:
         st.success(notice)
@@ -61,18 +149,21 @@ def render_auth_gate(db: EasySATDB | None) -> None:
     tab_signup, tab_login, tab_reset = st.tabs(["Sign Up", "Log In", "Reset Password"])
 
     with tab_signup:
-        email = st.text_input("Email", key="signup_email")
-        password = st.text_input(
+        signup_error = st.session_state.pop("auth_signup_error", None)
+        if signup_error:
+            st.error(signup_error)
+        st.text_input("Email", key="signup_email")
+        st.text_input(
             "Password (minimum 8 characters)",
             type="password",
             key="signup_password",
         )
-        confirm_password = st.text_input(
+        st.text_input(
             "Confirm Password",
             type="password",
             key="signup_confirm_password",
         )
-        target_score = st.number_input(
+        st.number_input(
             "Target SAT Score",
             min_value=400,
             max_value=1600,
@@ -80,70 +171,31 @@ def render_auth_gate(db: EasySATDB | None) -> None:
             step=10,
             key="signup_target_score",
         )
-        accepted_tos = st.checkbox(
+        st.checkbox(
             "I am at least 13 years old and agree to the Terms of Service and Privacy Policy",
             key="signup_tos_accepted",
         )
-
-        if st.button("Create Account", type="primary", key="signup_submit"):
-            clean_email = email.strip()
-            if not accepted_tos:
-                st.error(
-                    "You must confirm that you are at least 13 years old and agree to the "
-                    "Terms of Service and Privacy Policy."
-                )
-            elif not clean_email or "@" not in clean_email:
-                st.error("Please enter a valid email address.")
-            elif len(password) < 8:
-                st.error("Password must be at least 8 characters.")
-            elif password != confirm_password:
-                st.error("Passwords do not match.")
-            elif db is None:
-                st.error("Authentication service is unavailable until Supabase secrets are configured.")
-            else:
-                res = db.sign_up(
-                    clean_email,
-                    password,
-                    target_score=int(target_score),
-                    tos_version=TOS_VERSION,
-                )
-                if not res.ok:
-                    st.error(res.error or "Unable to create account.")
-                elif res.needs_email_confirmation or not res.access_token:
-                    _clear_password_keys()
-                    st.session_state["auth_success_notice"] = (
-                        "Account created! Check your email inbox and click the confirmation "
-                        "link before logging in."
-                    )
-                    st.rerun()
-                else:
-                    _clear_password_keys()
-                    st.session_state["user"] = {"id": res.user_id, "email": res.email}
-                    st.session_state["access_token"] = res.access_token
-                    if res.refresh_token:
-                        st.session_state["refresh_token"] = res.refresh_token
-                    st.session_state.pop("current_page", None)
-                    st.rerun()
+        st.button(
+            "Create Account",
+            type="primary",
+            key="signup_submit",
+            on_click=_handle_signup,
+            args=(db,),
+        )
 
     with tab_login:
-        login_email = st.text_input("Email", key="login_email")
-        login_password = st.text_input("Password", type="password", key="login_password")
-
-        if st.button("Log In", type="primary", key="login_submit"):
-            if db is None:
-                st.error("Authentication service is unavailable until Supabase secrets are configured.")
-            else:
-                res = db.sign_in(login_email.strip(), login_password)
-                if not res.ok or not res.access_token or not res.user_id:
-                    st.error("Invalid email or password")
-                else:
-                    _clear_password_keys()
-                    st.session_state["user"] = {"id": res.user_id, "email": res.email}
-                    st.session_state["access_token"] = res.access_token
-                    if res.refresh_token:
-                        st.session_state["refresh_token"] = res.refresh_token
-                    st.session_state.pop("current_page", None)
-                    st.rerun()
+        login_error = st.session_state.pop("auth_login_error", None)
+        if login_error:
+            st.error(login_error)
+        st.text_input("Email", key="login_email")
+        st.text_input("Password", type="password", key="login_password")
+        st.button(
+            "Log In",
+            type="primary",
+            key="login_submit",
+            on_click=_handle_login,
+            args=(db,),
+        )
 
     with tab_reset:
         reset_email = st.text_input("Account Email", key="reset_email")

@@ -20,6 +20,24 @@ NAV_PAGES: tuple[str, ...] = (
 )
 
 
+def _sync_rotated_tokens(client: object) -> None:
+    """Persist rotated access/refresh tokens returned by Supabase client.auth.get_session()."""
+    auth = getattr(client, "auth", None)
+    get_session = getattr(auth, "get_session", None)
+    if not callable(get_session):
+        return
+    session_res = get_session()
+    session_obj = getattr(session_res, "session", session_res)
+    if session_obj is None:
+        return
+    new_access = getattr(session_obj, "access_token", None)
+    new_refresh = getattr(session_obj, "refresh_token", None)
+    if isinstance(new_access, str) and new_access:
+        st.session_state["access_token"] = new_access
+    if isinstance(new_refresh, str) and new_refresh:
+        st.session_state["refresh_token"] = new_refresh
+
+
 def get_db() -> EasySATDB | None:
     """Return injected test DB or construct a per-session anon Supabase DB client."""
     test_db = st.session_state.get("_test_db")
@@ -37,13 +55,25 @@ def get_db() -> EasySATDB | None:
 
     access_token = st.session_state.get("access_token")
     refresh_token = st.session_state.get("refresh_token")
-    client = create_supabase_client(
-        url,
-        anon_key,
-        access_token=access_token,
-        refresh_token=refresh_token,
-    )
-    return EasySATDB(client)
+    try:
+        client = create_supabase_client(
+            url,
+            anon_key,
+            access_token=access_token,
+            refresh_token=refresh_token,
+        )
+        if access_token or refresh_token:
+            _sync_rotated_tokens(client)
+        return EasySATDB(client)
+    except Exception:
+        if access_token or refresh_token or st.session_state.get("user"):
+            clear_auth_session_state()
+            st.session_state["auth_error_notice"] = "Session expired — please log in again"
+            try:
+                return EasySATDB(create_supabase_client(url, anon_key))
+            except Exception:
+                return None
+        return None
 
 
 def navigate_to(page_name: str) -> None:
@@ -123,7 +153,15 @@ def main() -> None:
         return
 
     user_id = str(user["id"])
-    profile = db.get_profile(user_id) or dict(
+    try:
+        fetched_profile = db.get_profile(user_id)
+    except Exception:
+        clear_auth_session_state()
+        st.session_state["auth_error_notice"] = "Session expired — please log in again"
+        st.rerun()
+        return
+
+    profile = fetched_profile or dict(
         st.session_state.get("profile")
         or {"user_id": user_id, "target_score": 1500, "diagnostic_completed": False}
     )

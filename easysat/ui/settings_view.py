@@ -50,36 +50,45 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
             st.success(msg)
         else:
             st.error(msg)
-    new_pw = st.text_input(
-        "New Password (minimum 8 characters)",
-        type="password",
-        key="settings_new_password",
-    )
-    confirm_pw = st.text_input(
-        "Confirm New Password",
-        type="password",
-        key="settings_confirm_password",
-    )
-    if st.button("Update Password", key="settings_update_pw"):
+
+    def _handle_password_update() -> None:
+        new_pw = str(st.session_state.get("settings_new_password", ""))
+        confirm_pw = str(st.session_state.get("settings_confirm_password", ""))
+        st.session_state["settings_new_password"] = ""
+        st.session_state["settings_confirm_password"] = ""
         if len(new_pw) < 8:
             st.session_state["settings_pw_notice"] = (
                 "error",
                 "Password must be at least 8 characters.",
             )
-        elif new_pw != confirm_pw:
+            return
+        if new_pw != confirm_pw:
             st.session_state["settings_pw_notice"] = ("error", "Passwords do not match.")
-        else:
-            try:
-                db.update_password(new_pw)
-                st.session_state["settings_pw_notice"] = ("success", "Password updated.")
-            except Exception:
-                st.session_state["settings_pw_notice"] = (
-                    "error",
-                    "Unable to update password. Please sign in again and retry.",
-                )
-        st.session_state.pop("settings_new_password", None)
-        st.session_state.pop("settings_confirm_password", None)
-        st.rerun()
+            return
+        try:
+            db.update_password(new_pw)
+            st.session_state["settings_pw_notice"] = ("success", "Password updated.")
+        except Exception:
+            st.session_state["settings_pw_notice"] = (
+                "error",
+                "Unable to update password. Please sign in again and retry.",
+            )
+
+    st.text_input(
+        "New Password (minimum 8 characters)",
+        type="password",
+        key="settings_new_password",
+    )
+    st.text_input(
+        "Confirm New Password",
+        type="password",
+        key="settings_confirm_password",
+    )
+    st.button(
+        "Update Password",
+        key="settings_update_pw",
+        on_click=_handle_password_update,
+    )
 
     st.divider()
 

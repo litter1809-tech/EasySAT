@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -35,6 +36,7 @@ class FakeAppDB:
         self.delete_account_tokens: list[str] = []
         self.next_sign_up_result: AuthResult | None = None
         self.next_sign_in_result: AuthResult | None = None
+        self.get_profile_error: Exception | None = None
 
     def sign_up(
         self,
@@ -87,6 +89,8 @@ class FakeAppDB:
         self.sign_out_calls += 1
 
     def get_profile(self, user_id: str) -> dict:
+        if self.get_profile_error is not None:
+            raise self.get_profile_error
         return dict(self.profiles.get(user_id, {}))
 
     def update_target_score(self, user_id: str, target_score: int) -> None:
@@ -144,25 +148,30 @@ def test_stimulus_and_svg_sanitizers_strip_xss_vectors():
     assert "<u onclick" not in safe
     assert "<iframe" not in safe
 
-    dirty_svg = (
+    # Malformed XML/HTML SVG payloads are rejected outright
+    malformed_svg = (
         '<svg viewBox="0 0 100 100" onload="alert(1)">'
         "<script>alert(2)</script>"
         "<scr<script>alert(2)</script>ipt>alert(2)</script>"
         '<a xlink:href="javascript:alert(3)"><circle cx="50" cy="50" r="10" onclick="evil()"/></a>'
-        '<a href="&#106;avascript:alert(5)">x</a>'
-        '<image href="data:text/html,<script>alert(4)</script>"/>'
         "</svg>"
     )
-    safe_svg = sanitize_svg(dirty_svg)
+    assert sanitize_svg(malformed_svg) == ""
+
+    # Valid XML containing <script> and on*= strips unsafe tags/attrs while keeping geometry
+    valid_xml_dirty_svg = (
+        '<svg viewBox="0 0 100 100" onload="alert(1)">'
+        "<script>alert(2)</script>"
+        '<circle cx="50" cy="50" r="10" onclick="evil()"/>'
+        "</svg>"
+    )
+    safe_svg = sanitize_svg(valid_xml_dirty_svg)
     lower_svg = safe_svg.lower()
     assert "<svg" in lower_svg
     assert "<circle" in lower_svg
     assert "<script" not in lower_svg
     assert "onload" not in lower_svg
     assert "onclick" not in lower_svg
-    assert "javascript:" not in lower_svg
-    assert "&#106;avascript:" not in lower_svg
-    assert "data:" not in lower_svg
 
 
 def test_unauthenticated_visitor_works_without_secrets_and_shows_signup_gate():
@@ -180,7 +189,7 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     at.run()
     assert not at.exception
 
-    # Attempt signup with unchecked 13+ / ToS box -> blocked before calling db.sign_up
+    # Attempt signup with unchecked 13+ / ToS box -> blocked and clears password keys
     at.text_input(key="signup_email").set_value("student@example.com")
     at.text_input(key="signup_password").set_value("strongpass1")
     at.text_input(key="signup_confirm_password").set_value("strongpass1")
@@ -188,8 +197,10 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert not at.exception
     assert len(fake_db.sign_up_calls) == 0
     assert any("13" in e.value or "terms" in e.value.lower() for e in at.error)
+    assert at.session_state["signup_password"] == ""
+    assert at.session_state["signup_confirm_password"] == ""
 
-    # Check ToS box but provide < 8 char password -> blocked before calling db.sign_up
+    # Check ToS box but provide < 8 char password -> blocked and clears password keys
     at.checkbox(key="signup_tos_accepted").check()
     at.text_input(key="signup_password").set_value("short7")
     at.text_input(key="signup_confirm_password").set_value("short7")
@@ -197,6 +208,18 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert not at.exception
     assert len(fake_db.sign_up_calls) == 0
     assert any("8" in e.value for e in at.error)
+    assert at.session_state["signup_password"] == ""
+    assert at.session_state["signup_confirm_password"] == ""
+
+    # Mismatched confirm password -> blocked and clears password keys
+    at.text_input(key="signup_password").set_value("strongpass1")
+    at.text_input(key="signup_confirm_password").set_value("different1")
+    at.button(key="signup_submit").click().run()
+    assert not at.exception
+    assert len(fake_db.sign_up_calls) == 0
+    assert any("match" in e.value.lower() for e in at.error)
+    assert at.session_state["signup_password"] == ""
+    assert at.session_state["signup_confirm_password"] == ""
 
     # Valid signup -> calls db.sign_up and shows verification message
     at.text_input(key="signup_password").set_value("strongpass1")
@@ -218,13 +241,14 @@ def test_login_generic_error_and_successful_login_without_password_in_session_st
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Failed login shows generic error
+    # Failed login shows generic error and clears login_password
     at.text_input(key="login_email").set_value("student@example.com")
     at.text_input(key="login_password").set_value("wrongpass1")
     at.button(key="login_submit").click().run()
     assert not at.exception
     assert any("Invalid email or password" in e.value for e in at.error)
     assert "user" not in at.session_state
+    assert at.session_state["login_password"] == ""
 
     # Successful login sets user + tokens and clears password from session_state
     fake_db.profiles["u-1"] = {
@@ -397,4 +421,120 @@ render_countdown_timer(90)
     assert any("reference sheet" in b.label.lower() for b in at.expander)
     assert any("desmos.com/calculator" in lb.url for lb in at.link_button)
     assert len(at.toggle) == 1
+
+
+def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
+    # Malformed HTML5 / XML bypass vectors must be rejected completely
+    rejected_vectors = [
+        '<svg><a/href="&#106;avascript:alert(1)"><circle/></a></svg>',
+        '<svg><a id="x"href="&#106;avascript:alert(1)"><circle/></a></svg>',
+        '<svg viewBox="0 0 10 10"onload="alert(1)"><circle cx="5" cy="5" r="2"/></svg>',
+        '<svg onload="a"onclick="b"><circle cx="5" cy="5" r="2"/></svg>',
+        '<svg><circle cx="5" cy="5" r="2"/></svg><img src="x" onerror="alert(1)">',
+        '<!DOCTYPE svg [<!ENTITY xxe "boom">]><svg><text>&xxe;</text></svg>',
+    ]
+    for payload in rejected_vectors:
+        assert sanitize_svg(payload) == ""
+
+    # Valid XML wrapping disallowed SMIL/style/HTML elements drops disallowed elements & attrs
+    smil_payload = (
+        '<svg viewBox="0 0 100 100">'
+        '<animate attributeName="href" to="javascript:alert(1)"/>'
+        '<set attributeName="onmouseover" to="alert(1)"/>'
+        "<style>body{display:none}</style>"
+        "<foreignObject><div>evil</div></foreignObject>"
+        '<img src="x" onerror="alert(1)"/>'
+        '<circle cx="50" cy="50" r="10"/>'
+        "</svg>"
+    )
+    cleaned = sanitize_svg(smil_payload)
+    lower = cleaned.lower()
+    assert "<circle" in lower
+    for forbidden in ("animate", "set", "style", "foreignobject", "img", "onerror", "javascript:"):
+        assert forbidden not in lower
+
+    # Valid text labels containing "Data:" must survive intact
+    labeled = '<svg viewBox="0 0 100 40"><text x="5" y="20">Data: Trial 1</text></svg>'
+    assert "Data: Trial 1" in sanitize_svg(labeled)
+
+    # All 7 seed SVGs pass sanitize_svg cleanly with geometry intact
+    seed_root = Path(__file__).resolve().parent.parent / "content" / "seed"
+    drills = json.loads((seed_root / "starter_drills.json").read_text(encoding="utf-8"))
+    mock_pack = json.loads((seed_root / "smoke_mock.json").read_text(encoding="utf-8"))
+    seed_svgs = [q["svg_markup"] for q in [*drills, *mock_pack["questions"]] if q.get("svg_markup")]
+    assert len(seed_svgs) == 7
+    for raw_svg in seed_svgs:
+        sanitized = sanitize_svg(raw_svg)
+        assert sanitized.startswith("<svg")
+        assert "viewBox=" in sanitized
+
+
+def test_get_db_syncs_rotated_tokens_and_handles_expired_session():
+    import app as easysat_app
+
+    fake_secrets = {"SUPABASE_URL": "https://proj.supabase.co", "SUPABASE_ANON_KEY": "anon-key"}
+    rotated_session = SimpleNamespace(access_token="new-acc", refresh_token="new-ref")
+    client_with_rotated = SimpleNamespace(
+        auth=SimpleNamespace(get_session=lambda: rotated_session)
+    )
+    state_rotated = {
+        "user": {"id": "u-1", "email": "s@example.com"},
+        "access_token": "old-acc",
+        "refresh_token": "old-ref",
+    }
+
+    with (
+        patch.object(easysat_app.st, "secrets", fake_secrets),
+        patch.object(easysat_app.st, "session_state", state_rotated),
+        patch("app.create_supabase_client", return_value=client_with_rotated),
+    ):
+        db = easysat_app.get_db()
+        assert db is not None
+        assert state_rotated["access_token"] == "new-acc"
+        assert state_rotated["refresh_token"] == "new-ref"
+
+    # Expired session during set_session clears auth state and falls back to anon client
+    anon_client = SimpleNamespace(auth=SimpleNamespace(get_session=lambda: None))
+    state_expired = {
+        "user": {"id": "u-1", "email": "s@example.com"},
+        "access_token": "expired-acc",
+        "refresh_token": "expired-ref",
+    }
+
+    def fake_factory(url, key, access_token=None, refresh_token=None):
+        if access_token or refresh_token:
+            raise RuntimeError("Invalid Refresh Token: Already Used")
+        return anon_client
+
+    with (
+        patch.object(easysat_app.st, "secrets", fake_secrets),
+        patch.object(easysat_app.st, "session_state", state_expired),
+        patch("app.create_supabase_client", side_effect=fake_factory),
+    ):
+        db = easysat_app.get_db()
+        assert db is not None
+        assert db.client is anon_client
+        assert "user" not in state_expired
+        assert "access_token" not in state_expired
+        assert "refresh_token" not in state_expired
+        assert "session expired" in state_expired.get("auth_error_notice", "").lower()
+
+
+def test_expired_profile_fetch_clears_session_and_returns_to_auth_gate():
+    fake_db = FakeAppDB()
+    fake_db.get_profile_error = RuntimeError("JWT expired")
+
+    at = AppTest.from_file(APP_PATH, default_timeout=10)
+    at.session_state["_test_db"] = fake_db
+    at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
+    at.session_state["access_token"] = "expired-jwt"
+    at.run()
+
+    assert not at.exception
+    assert "user" not in at.session_state
+    assert "access_token" not in at.session_state
+    warnings = "\n".join(w.value for w in at.warning)
+    assert "session expired" in warnings.lower()
+    assert "save your progress" in "\n".join(m.value for m in at.markdown).lower()
+
 
