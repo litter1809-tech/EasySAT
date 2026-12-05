@@ -481,6 +481,17 @@ def test_list_drill_questions_isolates_pool_and_maps_choices_json():
     assert math_only[0].accepted_spr_answers == ["5", "5.0"]
 
 
+def test_list_drill_questions_paginates_past_1000_rows():
+    client = _FakeSupabaseClient()
+    for i in range(1050):
+        client.tables["questions"].append(
+            _make_question_row(_uuid(1000 + i), pool="drill", sub_skill="linear_eq_one_var", band=4)
+        )
+    db = EasySATDB(client)
+    drills = db.list_drill_questions()
+    assert len(drills) == 1050
+
+
 def test_record_drill_attempt_updates_skill_review_and_snapshot_milestone():
     client = _FakeSupabaseClient()
     uid = _uuid(1)

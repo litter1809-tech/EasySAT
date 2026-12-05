@@ -280,23 +280,34 @@ class EasySATDB:
     # ------------------------------------------------------------------
 
     def list_drill_questions(self, section: str | None = None) -> list[Question]:
-        query = (
-            self.client.table("questions")
-            .select("*")
-            .eq("pool", "drill")
-            .eq("status", "active")
-        )
-        if section is not None:
-            query = query.eq("section", section)
-        resp = query.execute()
-        questions = [_row_to_question(row) for row in (resp.data or [])]
-        return [
-            q
-            for q in questions
-            if q.pool == "drill"
-            and q.status == "active"
-            and (section is None or q.section == section)
-        ]
+        page_size = 1000
+        offset = 0
+        questions: list[Question] = []
+        while True:
+            query = (
+                self.client.table("questions")
+                .select("*")
+                .eq("pool", "drill")
+                .eq("status", "active")
+            )
+            if section is not None:
+                query = query.eq("section", section)
+            resp = query.order("id").range(offset, offset + page_size - 1).execute()
+            rows = resp.data or []
+            if not rows:
+                break
+            for row in rows:
+                q = _row_to_question(row)
+                if (
+                    q.pool == "drill"
+                    and q.status == "active"
+                    and (section is None or q.section == section)
+                ):
+                    questions.append(q)
+            if len(rows) < page_size:
+                break
+            offset += page_size
+        return questions
 
     def get_micro_lesson(self, sub_skill: str) -> MicroLesson | None:
         resp = (
