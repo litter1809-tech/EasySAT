@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
+import uuid
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -15,19 +17,57 @@ from easysat.legal import (
     TOS_VERSION,
     TRADEMARK_DISCLAIMER,
 )
+from easysat.models import (
+    BluebookLog,
+    MicroLesson,
+    MockAttempt,
+    Question,
+    ReviewItem,
+    ScoreEstimate,
+    SkillState,
+)
+from easysat.rating import (
+    clamp_elapsed_seconds,
+    estimate_scores,
+    seed_section_skills_from_diagnostic,
+    update_skill_state,
+)
+from easysat.selector import update_review_item
+from easysat.taxonomy import DOMAINS, ERROR_REASONS, SUBSKILLS
 from easysat.ui.styles import (
     sanitize_stimulus_html,
     sanitize_svg,
 )
 
 APP_PATH = Path(__file__).resolve().parent.parent / "app.py"
+SEED_ROOT = Path(__file__).resolve().parent.parent / "content" / "seed"
+
+
+def _load_seed_drill_questions() -> list[Question]:
+    raw = json.loads((SEED_ROOT / "starter_drills.json").read_text(encoding="utf-8"))
+    return [Question.model_validate(row) for row in raw]
+
+
+def _load_seed_micro_lessons() -> dict[str, MicroLesson]:
+    raw = json.loads((SEED_ROOT / "micro_lessons.json").read_text(encoding="utf-8"))
+    lessons = [MicroLesson.model_validate(row) for row in raw]
+    return {lesson.sub_skill: lesson for lesson in lessons}
 
 
 class FakeAppDB:
-    """In-memory EasySATDB double for Streamlit AppTest authentication and settings flows."""
+    """In-memory EasySATDB double for Streamlit AppTest integration flows."""
 
     def __init__(self) -> None:
         self.profiles: dict[str, dict] = {}
+        self.questions: list[Question] = _load_seed_drill_questions()
+        self.micro_lessons: dict[str, MicroLesson] = _load_seed_micro_lessons()
+        self.skill_states: dict[tuple[str, str], SkillState] = {}
+        self.review_queue: dict[tuple[str, str], ReviewItem] = {}
+        self.attempts: list[dict] = []
+        self.mock_attempts: list[MockAttempt] = []
+        self.score_snapshots: list[dict] = []
+        self.bluebook_logs: list[BluebookLog] = []
+        self.question_flags: dict[tuple[str, str], dict] = {}
         self.sign_up_calls: list[dict] = []
         self.sign_in_calls: list[dict] = []
         self.reset_calls: list[dict] = []
@@ -101,12 +141,290 @@ class FakeAppDB:
         )
         profile["target_score"] = int(target_score)
 
+    def mark_diagnostic_completed(self, user_id: str) -> None:
+        profile = self.profiles.setdefault(
+            user_id, {"user_id": user_id, "target_score": 1500}
+        )
+        profile["diagnostic_completed"] = True
+
+    def list_drill_questions(self, section: str | None = None) -> list[Question]:
+        return [
+            q
+            for q in self.questions
+            if q.pool == "drill"
+            and q.status == "active"
+            and (section is None or q.section == section)
+        ]
+
+    def get_micro_lesson(self, sub_skill: str) -> MicroLesson | None:
+        return self.micro_lessons.get(sub_skill)
+
+    def get_skill_states(self, user_id: str) -> dict[str, SkillState]:
+        return {
+            sub: state
+            for (uid, sub), state in self.skill_states.items()
+            if uid == user_id
+        }
+
+    def get_review_queue(self, user_id: str) -> list[ReviewItem]:
+        items = [
+            item
+            for (uid, _), item in self.review_queue.items()
+            if uid == user_id
+        ]
+        return sorted(items, key=lambda item: item.due_at)
+
+    def get_recent_attempt_timestamps(
+        self, user_id: str, days: int = 14
+    ) -> dict[str, datetime]:
+        cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+        latest: dict[str, datetime] = {}
+        for att in self.attempts:
+            if att["user_id"] != user_id:
+                continue
+            ts = att["created_at"]
+            if ts < cutoff:
+                continue
+            qid = att["question_id"]
+            if qid not in latest or ts > latest[qid]:
+                latest[qid] = ts
+        return latest
+
+    def get_recent_band13_outcomes(
+        self, user_id: str, limit: int = 15
+    ) -> dict[str, list[bool]]:
+        if limit <= 0:
+            return {"rw": [], "math": []}
+        retake_ids = {
+            ma.id
+            for ma in self.mock_attempts
+            if ma.user_id == user_id and ma.is_retake
+        }
+        q_map = {q.id: q for q in self.questions}
+        outcomes: dict[str, list[bool]] = {"rw": [], "math": []}
+        ordered = sorted(
+            self.attempts,
+            key=lambda a: (a["created_at"], a["id"]),
+            reverse=True,
+        )
+        for att in ordered:
+            if att["user_id"] != user_id or att.get("mock_attempt_id") in retake_ids:
+                continue
+            q = q_map.get(att["question_id"])
+            if q is None or q.band > 3:
+                continue
+            if len(outcomes[q.section]) < limit:
+                outcomes[q.section].append(bool(att["is_correct"]))
+            if len(outcomes["rw"]) >= limit and len(outcomes["math"]) >= limit:
+                break
+        return outcomes
+
+    def get_attempt_counts(self, user_id: str) -> tuple[int, int]:
+        retake_ids = {
+            ma.id
+            for ma in self.mock_attempts
+            if ma.user_id == user_id and ma.is_retake
+        }
+        q_map = {q.id: q for q in self.questions}
+        rw = 0
+        math = 0
+        for att in self.attempts:
+            if att["user_id"] != user_id or att.get("mock_attempt_id") in retake_ids:
+                continue
+            q = q_map.get(att["question_id"])
+            if q is None:
+                continue
+            if q.section == "rw":
+                rw += 1
+            elif q.section == "math":
+                math += 1
+        return rw, math
+
+    def record_drill_attempt(
+        self,
+        user_id: str,
+        question: Question,
+        selected_answer: str,
+        is_correct: bool,
+        elapsed_seconds: int,
+        now: datetime | None = None,
+    ) -> tuple[str, SkillState]:
+        if question.pool != "drill":
+            raise ValueError("Drill attempts can only record pool='drill' questions.")
+        now_dt = now or datetime.now(timezone.utc)
+        clamped_elapsed = clamp_elapsed_seconds(elapsed_seconds)
+        attempt_id = str(uuid.uuid4())
+        self.attempts.append(
+            {
+                "id": attempt_id,
+                "user_id": user_id,
+                "question_id": question.id,
+                "mode": "drill",
+                "mock_attempt_id": None,
+                "selected_answer": selected_answer,
+                "is_correct": bool(is_correct),
+                "elapsed_seconds": clamped_elapsed,
+                "error_reason": None,
+                "created_at": now_dt,
+            }
+        )
+        cur_state = self.skill_states.get((user_id, question.sub_skill)) or SkillState(
+            user_id=user_id,
+            sub_skill=question.sub_skill,
+            updated_at=now_dt,
+        )
+        updated_state = update_skill_state(
+            cur_state,
+            band=question.band,
+            is_correct=is_correct,
+            elapsed_seconds=clamped_elapsed,
+            target_seconds=question.target_seconds,
+            now=now_dt,
+        )
+        self.skill_states[(user_id, question.sub_skill)] = updated_state
+
+        existing_review = self.review_queue.get((user_id, question.id))
+        updated_review = update_review_item(
+            existing_review, user_id, question, is_correct, now_dt
+        )
+        if updated_review is not None:
+            self.review_queue[(user_id, question.id)] = updated_review
+
+        drill_count = sum(
+            1
+            for a in self.attempts
+            if a["user_id"] == user_id and a["mode"] == "drill"
+        )
+        if drill_count > 0 and drill_count % 10 == 0:
+            est = estimate_scores(
+                self.get_skill_states(user_id),
+                self.get_recent_band13_outcomes(user_id),
+                *self.get_attempt_counts(user_id),
+            )
+            if est.unlocked:
+                self.score_snapshots.append(
+                    {
+                        "id": str(uuid.uuid4()),
+                        "user_id": user_id,
+                        "source": "drill_milestone",
+                        "rw_score": est.rw_score,
+                        "math_score": est.math_score,
+                        "total_score": est.total_score,
+                        "uncertainty": est.total_uncertainty,
+                        "created_at": now_dt.isoformat(),
+                    }
+                )
+        return attempt_id, updated_state
+
+    def update_attempt_error_reason(
+        self, attempt_id: str, user_id: str, reason: str
+    ) -> None:
+        for att in self.attempts:
+            if att["id"] == attempt_id and att["user_id"] == user_id:
+                att["error_reason"] = reason
+                break
+
+    def flag_question(self, user_id: str, question_id: str, reason: str) -> None:
+        self.question_flags[(user_id, question_id)] = {
+            "user_id": user_id,
+            "question_id": question_id,
+            "reason": reason.strip(),
+        }
+
+    def save_diagnostic_completion(
+        self,
+        user_id: str,
+        rw_results: list[tuple[Question, str, bool, int]],
+        math_results: list[tuple[Question, str, bool, int]],
+        now: datetime | None = None,
+    ) -> ScoreEstimate:
+        now_dt = now or datetime.now(timezone.utc)
+        all_results = [*rw_results, *math_results]
+        for q, selected, is_correct, elapsed in all_results:
+            self.attempts.append(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": user_id,
+                    "question_id": q.id,
+                    "mode": "diagnostic",
+                    "mock_attempt_id": None,
+                    "selected_answer": selected,
+                    "is_correct": bool(is_correct),
+                    "elapsed_seconds": clamp_elapsed_seconds(elapsed),
+                    "error_reason": None,
+                    "created_at": now_dt,
+                }
+            )
+        for sec, sec_results in (("rw", rw_results), ("math", math_results)):
+            if sec_results:
+                seeded = seed_section_skills_from_diagnostic(
+                    user_id,
+                    sec,
+                    [
+                        (
+                            q.sub_skill,
+                            q.band,
+                            is_correct,
+                            clamp_elapsed_seconds(elapsed),
+                            q.target_seconds,
+                        )
+                        for q, _, is_correct, elapsed in sec_results
+                    ],
+                    now_dt,
+                )
+                for st_obj in seeded:
+                    self.skill_states[(user_id, st_obj.sub_skill)] = st_obj
+        for q, _, is_correct, _ in all_results:
+            if not is_correct:
+                existing_review = self.review_queue.get((user_id, q.id))
+                updated_review = update_review_item(
+                    existing_review, user_id, q, is_correct=False, now=now_dt
+                )
+                if updated_review is not None:
+                    self.review_queue[(user_id, q.id)] = updated_review
+
+        self.mark_diagnostic_completed(user_id)
+        est = estimate_scores(
+            self.get_skill_states(user_id),
+            self.get_recent_band13_outcomes(user_id),
+            *self.get_attempt_counts(user_id),
+        )
+        if est.unlocked:
+            self.score_snapshots.append(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": user_id,
+                    "source": "diagnostic",
+                    "rw_score": est.rw_score,
+                    "math_score": est.math_score,
+                    "total_score": est.total_score,
+                    "uncertainty": est.total_uncertainty,
+                    "created_at": now_dt.isoformat(),
+                }
+            )
+        return est
+
+    def list_mock_attempts(self, user_id: str) -> list[MockAttempt]:
+        return [ma for ma in self.mock_attempts if ma.user_id == user_id]
+
+    def list_score_snapshots(self, user_id: str) -> list[dict]:
+        snaps = [dict(s) for s in self.score_snapshots if s["user_id"] == user_id]
+        snaps.sort(key=lambda s: str(s["created_at"]))
+        return snaps
+
+    def list_bluebook_logs(self, user_id: str) -> list[BluebookLog]:
+        logs = [log for log in self.bluebook_logs if log.user_id == user_id]
+        logs.sort(key=lambda log: log.taken_at, reverse=True)
+        return logs
+
     def export_user_data(self, user_id: str) -> dict:
         return {
             "exported_at": "2026-12-05T12:00:00+00:00",
             "profile": self.get_profile(user_id),
-            "attempts": [],
-            "bluebook_logs": [],
+            "attempts": [dict(a) for a in self.attempts if a["user_id"] == user_id],
+            "bluebook_logs": [
+                log.model_dump(mode="json") for log in self.list_bluebook_logs(user_id)
+            ],
         }
 
     def delete_user_account(self, access_token: str) -> None:
@@ -536,5 +854,319 @@ def test_expired_profile_fetch_clears_session_and_returns_to_auth_gate():
     warnings = "\n".join(w.value for w in at.warning)
     assert "session expired" in warnings.lower()
     assert "save your progress" in "\n".join(m.value for m in at.markdown).lower()
+
+
+# ---------------------------------------------------------------------------
+# Part 2: Dashboard, Baseline Diagnostic, and Targeted Adaptive Drill UI
+# ---------------------------------------------------------------------------
+
+
+def _all_rendered_text(at: AppTest) -> str:
+    parts = [
+        *(el.value for el in at.markdown),
+        *(el.value for el in at.caption),
+        *(el.value for el in at.header),
+        *(el.value for el in at.subheader),
+        *(el.value for el in at.title),
+        *(el.value for el in at.text),
+        *(el.value for el in at.info),
+        *(el.value for el in at.warning),
+        *(el.value for el in at.success),
+        *(el.value for el in at.error),
+    ]
+    for m in at.metric:
+        parts.append(f"{m.label} {m.value} {m.delta}")
+    return "\n".join(parts)
+
+
+def _setup_authenticated_app(fake_db: FakeAppDB, user_id: str = "u-1", *, diagnostic_completed: bool = False) -> AppTest:
+    fake_db.profiles[user_id] = {
+        "user_id": user_id,
+        "target_score": 1500,
+        "diagnostic_completed": diagnostic_completed,
+        "tos_version": "1.0",
+    }
+    at = AppTest.from_file(APP_PATH, default_timeout=15)
+    at.session_state["_test_db"] = fake_db
+    at.session_state["user"] = {"id": user_id, "email": "student@example.com"}
+    at.session_state["access_token"] = "jwt-test-1"
+    return at
+
+
+def test_new_user_dashboard_shows_locked_score_and_baseline_diagnostic_cta():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=False)
+    at.run()
+    assert not at.exception
+
+    text = _all_rendered_text(at)
+    lower = text.lower()
+    assert "locked" in lower
+    assert "6" in text
+    assert "baseline diagnostic" in lower
+
+    diag_cta = _button_by_label(at.button, "Start Baseline Diagnostic")
+    _button_by_label(at.button, "Start Targeted Practice")
+    _button_by_label(at.button, "Open Timed Mocks")
+
+    for spec in DOMAINS.values():
+        assert spec.label in text
+
+    # Clicking the Baseline Diagnostic CTA routes straight to Baseline Diagnostic
+    diag_cta.click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Baseline Diagnostic"
+
+
+def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashboard():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=False)
+    at.session_state["current_page"] = "Baseline Diagnostic"
+    at.run()
+    assert not at.exception
+
+    # Unlock explanation & Pause/Skip to Drills option must be visible upfront
+    intro_text = _all_rendered_text(at).lower()
+    assert "12" in intro_text and "6" in intro_text
+    _button_by_label(at.button, "Pause & Go to Drills")
+
+    # Complete all 16 adaptive diagnostic items (8 R&W then 8 Math)
+    for step_idx in range(16):
+        page_text = _all_rendered_text(at)
+        assert "Core Takeaway" not in page_text
+        assert "Clean Solution" not in page_text
+        assert "Why Wrong Choices Fail" not in page_text
+
+        if len(at.radio) > 0:
+            at.radio[0].set_value("A")
+        else:
+            assert len(at.text_input) > 0
+            at.text_input[0].set_value("5")
+        _button_by_label(at.button, "Submit Answer").click().run()
+        assert not at.exception
+
+    assert fake_db.profiles["u-1"]["diagnostic_completed"] is True
+    assert len(fake_db.attempts) == 16
+    assert sum(1 for a in fake_db.attempts if a["mode"] == "diagnostic") == 16
+    assert len(fake_db.skill_states) == len(SUBSKILLS)
+    assert len(fake_db.score_snapshots) == 1
+
+    summary_text = _all_rendered_text(at)
+    assert "Diagnostic Complete" in summary_text
+    assert "±" in summary_text
+
+    # Add a Bluebook log and >=5 Band 1-3 misses to verify trend chart + Band 1-3 cap warning on Dashboard
+    fake_db.bluebook_logs.append(
+        BluebookLog(
+            id="bb-1",
+            user_id="u-1",
+            test_name="Bluebook Practice Test 4",
+            rw_score=640,
+            math_score=660,
+            weak_domains=["algebra"],
+            notes="Baseline official check",
+            taken_at=datetime.now(timezone.utc) - timedelta(days=1),
+        )
+    )
+    b13_math = [q for q in fake_db.questions if q.section == "math" and q.band <= 3][:5]
+    for q in b13_math:
+        fake_db.record_drill_attempt("u-1", q, "wrong", is_correct=False, elapsed_seconds=45)
+
+    _button_by_label(at.button, "View Dashboard").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Dashboard"
+
+    dash_text = _all_rendered_text(at)
+    assert "±" in dash_text
+    assert "1500" in dash_text
+    assert len(at.progress) >= 1
+    assert "band 1–3" in dash_text.lower() or "band 1-3" in dash_text.lower()
+
+
+def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanation_and_flag():
+    fake_db = FakeAppDB()
+    # Keep 1 Math SPR item (percentages, Band 2) and 1 R&W MCQ item (words_in_context, Band 2)
+    spr_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000039")
+    rw_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000001")
+    fake_db.questions = [spr_q, rw_q]
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    # Switch filter to Math -> picks spr_q without exposing domain/sub-skill/band in filter or card
+    at.selectbox(key="drill_focus_filter").select("Math").run()
+    assert not at.exception
+
+    before_text = _all_rendered_text(at)
+    assert "Band 2" not in before_text
+    assert DOMAINS[spr_q.domain].label not in before_text
+    assert SUBSKILLS[spr_q.sub_skill].label not in before_text
+    assert any("desmos" in exp.label.lower() for exp in at.expander)
+    assert any("reference sheet" in exp.label.lower() for exp in at.expander)
+
+    # Malformed SPR ("1/0") shows inline validation error WITHOUT recording an attempt
+    at.text_input[0].set_value("1/0")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert len(fake_db.attempts) == 0
+    assert any("zero" in err.value.lower() for err in at.error)
+
+    # Valid SPR ("64") records attempt and reveals Band, Domain, Sub-skill, and all 3 explanation blocks
+    at.text_input[0].set_value("64")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert len(fake_db.attempts) == 1
+    assert fake_db.attempts[0]["is_correct"] is True
+    assert 0 <= fake_db.attempts[0]["elapsed_seconds"] <= 600
+
+    after_spr_text = _all_rendered_text(at)
+    assert "Band 2" in after_spr_text
+    assert DOMAINS[spr_q.domain].label in after_spr_text
+    assert SUBSKILLS[spr_q.sub_skill].label in after_spr_text
+    assert "Core Takeaway" in after_spr_text
+    assert "Clean Solution" in after_spr_text
+    assert "Why Wrong Choices Fail" in after_spr_text
+
+    # Switch to Reading & Writing -> test strikethrough, wrong MCQ submit, distractor traps, error reason, and flag
+    at.selectbox(key="drill_focus_filter").select("Reading & Writing").run()
+    assert not at.exception
+    before_rw = _all_rendered_text(at)
+    assert "Band 2" not in before_rw
+    assert DOMAINS[rw_q.domain].label not in before_rw
+    assert "Nadia Okafor" in before_rw
+
+    # Toggle a strikethrough checkbox -> stays unsubmitted on same question
+    assert len(at.checkbox) >= 4
+    at.checkbox[0].check().run()
+    assert not at.exception
+    assert len(fake_db.attempts) == 1
+
+    # Pick wrong answer "A" and submit
+    at.radio[0].set_value("A")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert len(fake_db.attempts) == 2
+    attempt_id = fake_db.attempts[1]["id"]
+
+    after_rw_text = _all_rendered_text(at)
+    assert "Core Takeaway" in after_rw_text
+    assert "Clean Solution" in after_rw_text
+    assert "Why Wrong Choices Fail" in after_rw_text
+    assert "reverse_logic" in after_rw_text
+    assert "Contradicts the goal" in after_rw_text
+    assert "Why I missed this" in after_rw_text
+
+    # Click 1-click error reason button for "trap_choice"
+    trap_btn = [b for b in at.button if "trap" in b.label.lower()][0]
+    trap_btn.click().run()
+    assert not at.exception
+    assert fake_db.attempts[1]["error_reason"] == "trap_choice"
+
+    # Flag confusing question safely (XSS payload does not break or render raw script)
+    assert any("flag confusing question" in exp.label.lower() for exp in at.expander)
+    flag_inputs = [ti for ti in at.text_input if "confusing" in ti.label.lower()]
+    assert flag_inputs
+    flag_inputs[0].set_value("<script>alert(1)</script> Ambiguous wording")
+    _button_by_label(at.button, "Submit Flag").click().run()
+    assert not at.exception
+    assert ("u-1", rw_q.id) in fake_db.question_flags
+    assert "<script>" not in _all_rendered_text(at)
+
+
+def test_drill_two_consecutive_misses_triggers_inline_quick_concept_card():
+    fake_db = FakeAppDB()
+    # Keep 2 questions on words_in_context so consecutive misses hit the same sub-skill
+    wic_questions = [q for q in fake_db.questions if q.sub_skill == "words_in_context"]
+    assert len(wic_questions) == 2
+    fake_db.questions = wic_questions
+    lesson = fake_db.get_micro_lesson("words_in_context")
+    assert lesson is not None
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    # Miss #1: streak becomes 1 -> no Quick Concept Card yet
+    first_prompt = _all_rendered_text(at)
+    q1 = next(q for q in wic_questions if q.stimulus_md[:25] in first_prompt)
+    wrong_1 = next(c.key for c in q1.choices if c.key != q1.correct_answer)
+    at.radio[0].set_value(wrong_1)
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert fake_db.skill_states[("u-1", "words_in_context")].recent_misses_streak == 1
+    assert "Quick Concept Card" not in _all_rendered_text(at)
+
+    # Advance to Question #2 and miss again: streak becomes 2 -> inline Quick Concept Card appears
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    second_prompt = _all_rendered_text(at)
+    q2 = next(q for q in wic_questions if q.stimulus_md[:25] in second_prompt)
+    wrong_2 = next(c.key for c in q2.choices if c.key != q2.correct_answer)
+    at.radio[0].set_value(wrong_2)
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+
+    assert fake_db.skill_states[("u-1", "words_in_context")].recent_misses_streak == 2
+    rendered = _all_rendered_text(at)
+    assert "Quick Concept Card" in rendered
+    assert lesson.title in rendered
+    assert lesson.rule_summary_md in rendered
+    assert lesson.common_trap_md in rendered
+
+
+def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
+    fake_db = FakeAppDB()
+    # Question 27 (linear_functions) includes both inline SVG and a Desmos Shortcut tip
+    svg_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000027")
+    assert svg_q.svg_markup and svg_q.desmos_tip
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=False)
+    at.session_state["current_page"] = "Baseline Diagnostic"
+    at.run()
+    assert not at.exception
+
+    # Answer 1 diagnostic item, pause to Drills, then return and verify progress persisted (2 of 16)
+    at.radio[0].set_value("A")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert "Question 2 of 16" in at.progress[0].proto.text
+    _button_by_label(at.button, "Pause & Go to Drills").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+
+    _button_by_label(at.sidebar.button, "Baseline Diagnostic").click().run()
+    assert not at.exception
+    assert len(at.session_state["diag_state"]["rw_results"]) == 1
+
+    # Jump from Dashboard sub-skill practice button into Specific Sub-skill drill (circles -> 1 question -> pool exhausted on next)
+    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    assert not at.exception
+    _button_by_label(at.button, "Practice Linear Functions").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert at.selectbox(key="drill_focus_filter").value == "Specific Sub-skill"
+    assert at.selectbox(key="drill_subskill_filter").value == "linear_functions"
+
+    # Restrict questions to just svg_q so SVG + Desmos Shortcut + pool exhaustion are deterministic
+    fake_db.questions = [svg_q]
+    at.session_state["drill_state"]["current_question"] = None
+    at.run()
+    assert not at.exception
+    assert any("<svg" in h.value.lower() for h in at.html)
+
+    at.radio[0].set_value(svg_q.correct_answer)
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert "Desmos Shortcut" in _all_rendered_text(at)
+    assert svg_q.desmos_tip in _all_rendered_text(at)
+
+    # Advancing with only 1 question in the pool surfaces the polite 14-day pool_exhausted notice
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    assert "14 days" in _all_rendered_text(at)
+
+
 
 

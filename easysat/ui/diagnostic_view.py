@@ -1,0 +1,263 @@
+"""16-question adaptive Baseline Diagnostic UI (8 R&W then 8 Math)."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+import streamlit as st
+
+from easysat.db import EasySATDB
+from easysat.models import Question, ScoreEstimate
+from easysat.rating import clamp_elapsed_seconds
+from easysat.selector import select_next_diagnostic
+from easysat.ui.drill_view import render_question_workspace, validate_and_grade_answer
+
+_SECTION_TARGET_ITEMS = 8
+
+
+def _new_diag_state(user_id: str, *, started: bool) -> dict:
+    return {
+        "user_id": user_id,
+        "started": started,
+        "paused": False,
+        "completed": False,
+        "item_nonce": 0,
+        "target_band": 4,
+        "miss_streak": 0,
+        "rw_exhausted": False,
+        "math_exhausted": False,
+        "rw_results": [],
+        "math_results": [],
+        "completed_ids": set(),
+        "covered_rw_domains": [],
+        "covered_math_domains": [],
+        "current_question": None,
+        "shown_at": None,
+        "summary_estimate": None,
+    }
+
+
+def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
+    estimate = db.save_diagnostic_completion(
+        user_id,
+        diag_state["rw_results"],
+        diag_state["math_results"],
+    )
+    if isinstance(st.session_state.get("profile"), dict):
+        st.session_state["profile"]["diagnostic_completed"] = True
+    diag_state["summary_estimate"] = estimate
+    diag_state["current_question"] = None
+    diag_state["completed"] = True
+
+
+def _pick_next_diagnostic_question(db: EasySATDB, user_id: str, diag_state: dict) -> None:
+    pool = db.list_drill_questions()
+    rw_done = len(diag_state["rw_results"])
+    math_done = len(diag_state["math_results"])
+
+    if rw_done < _SECTION_TARGET_ITEMS and not diag_state["rw_exhausted"]:
+        q = select_next_diagnostic(
+            questions=pool,
+            completed_ids=diag_state["completed_ids"],
+            section="rw",
+            covered_domains=diag_state["covered_rw_domains"],
+            target_band=diag_state["target_band"],
+        )
+        if q is not None:
+            diag_state["current_question"] = q
+            diag_state["shown_at"] = datetime.now(timezone.utc)
+            return
+        diag_state["rw_exhausted"] = True
+        diag_state["target_band"] = 4
+        diag_state["miss_streak"] = 0
+
+    if math_done < _SECTION_TARGET_ITEMS and not diag_state["math_exhausted"]:
+        q = select_next_diagnostic(
+            questions=pool,
+            completed_ids=diag_state["completed_ids"],
+            section="math",
+            covered_domains=diag_state["covered_math_domains"],
+            target_band=diag_state["target_band"],
+        )
+        if q is not None:
+            diag_state["current_question"] = q
+            diag_state["shown_at"] = datetime.now(timezone.utc)
+            return
+        diag_state["math_exhausted"] = True
+
+    _complete_diagnostic(db, user_id, diag_state)
+
+
+def _render_summary(diag_state: dict) -> None:
+    rw_results = diag_state["rw_results"]
+    math_results = diag_state["math_results"]
+    rw_correct = sum(1 for _, _, ok, _ in rw_results if ok)
+    math_correct = sum(1 for _, _, ok, _ in math_results if ok)
+
+    st.success("Diagnostic Complete! Your adaptive skill profile has been calibrated.")
+    with st.container(border=True):
+        st.subheader("Baseline Diagnostic Summary")
+        acc_cols = st.columns(2)
+        acc_cols[0].metric("Reading & Writing Accuracy", f"{rw_correct} / {len(rw_results)}")
+        acc_cols[1].metric("Math Accuracy", f"{math_correct} / {len(math_results)}")
+
+        estimate: ScoreEstimate | None = diag_state.get("summary_estimate")
+        if estimate is not None and estimate.unlocked:
+            score_cols = st.columns(3)
+            score_cols[0].metric(
+                "Estimated Total Score",
+                f"{estimate.total_score} ± {estimate.total_uncertainty}",
+            )
+            score_cols[1].metric(
+                "Reading & Writing",
+                f"{estimate.rw_score} ± {estimate.rw_uncertainty}",
+            )
+            score_cols[2].metric(
+                "Math",
+                f"{estimate.math_score} ± {estimate.math_uncertainty}",
+            )
+        elif estimate is not None:
+            st.info(
+                f"Estimated Score unlocks after ≥12 total items (≥6 R&W and ≥6 Math). "
+                f"Remaining: {estimate.remaining_rw_to_unlock} R&W, "
+                f"{estimate.remaining_math_to_unlock} Math."
+            )
+
+    nav_cols = st.columns(2)
+    with nav_cols[0]:
+        if st.button("View Dashboard", type="primary", key="diag_summary_dash"):
+            st.session_state["current_page"] = "Dashboard"
+            st.rerun()
+    with nav_cols[1]:
+        if st.button("Start Targeted Practice", key="diag_summary_drills"):
+            st.session_state["current_page"] = "Adaptive Drills"
+            st.rerun()
+
+
+def render_diagnostic(db: EasySATDB, user_id: str) -> None:
+    """Render the 16-question adaptive Baseline Diagnostic (8 R&W + 8 Math)."""
+    st.header("Baseline Diagnostic")
+    st.caption(
+        "16 adaptive questions (8 Reading & Writing, then 8 Math) with explanations hidden "
+        "for speed. Your Estimated Score unlocks after ≥12 total items (≥6 R&W and ≥6 Math)."
+    )
+
+    profile = db.get_profile(user_id)
+    already_completed = bool(profile.get("diagnostic_completed", False))
+
+    diag_state = st.session_state.get("diag_state")
+    if not isinstance(diag_state, dict) or diag_state.get("user_id") != user_id:
+        diag_state = _new_diag_state(user_id, started=not already_completed)
+        st.session_state["diag_state"] = diag_state
+
+    if not diag_state["started"] and not diag_state["completed"]:
+        st.info("You have already completed the Baseline Diagnostic.")
+        cols = st.columns(3)
+        with cols[0]:
+            if st.button("View Dashboard", type="primary", key="diag_done_dash"):
+                st.session_state["current_page"] = "Dashboard"
+                st.rerun()
+        with cols[1]:
+            if st.button("Go to Adaptive Drills", key="diag_done_drills"):
+                st.session_state["current_page"] = "Adaptive Drills"
+                st.rerun()
+        with cols[2]:
+            if st.button("Retake Baseline Diagnostic", key="diag_retake_btn"):
+                st.session_state["diag_state"] = _new_diag_state(user_id, started=True)
+                st.rerun()
+        return
+
+    if diag_state["completed"]:
+        _render_summary(diag_state)
+        return
+
+    if diag_state.pop("paused", False):
+        diag_state["shown_at"] = datetime.now(timezone.utc)
+
+    top_col1, top_col2 = st.columns([3, 1])
+    with top_col2:
+        if st.button("Pause & Go to Drills", key="diag_pause_skip", use_container_width=True):
+            diag_state["paused"] = True
+            st.session_state["current_page"] = "Adaptive Drills"
+            st.rerun()
+
+    if diag_state["current_question"] is None:
+        _pick_next_diagnostic_question(db, user_id, diag_state)
+        if diag_state["completed"]:
+            _render_summary(diag_state)
+            return
+
+    question: Question | None = diag_state.get("current_question")
+    if question is None:
+        st.warning("No diagnostic drill questions are available right now.")
+        return
+
+    answered_total = len(diag_state["rw_results"]) + len(diag_state["math_results"])
+    section_label = "Reading & Writing" if question.section == "rw" else "Math"
+    section_idx = (
+        len(diag_state["rw_results"]) + 1
+        if question.section == "rw"
+        else len(diag_state["math_results"]) + 1
+    )
+    with top_col1:
+        st.progress(
+            min(1.0, answered_total / (2 * _SECTION_TARGET_ITEMS)),
+            text=(
+                f"Question {answered_total + 1} of {2 * _SECTION_TARGET_ITEMS} — "
+                f"{section_label} ({section_idx}/{_SECTION_TARGET_ITEMS})"
+            ),
+        )
+
+    nonce = diag_state["item_nonce"]
+    selected_mcq, raw_spr = render_question_workspace(
+        question,
+        key_prefix=f"diag_{question.id}_{nonce}",
+        disabled=False,
+        allow_strikethrough=True,
+    )
+
+    if st.button("Submit Answer", type="primary", key=f"diag_submit_{question.id}_{nonce}"):
+        valid, answer, is_correct, err = validate_and_grade_answer(
+            question, selected_mcq, raw_spr
+        )
+        if not valid or answer is None:
+            st.error(err or "Please provide a valid answer.")
+            return
+
+        shown_at = diag_state.get("shown_at") or datetime.now(timezone.utc)
+        elapsed_seconds = clamp_elapsed_seconds(
+            (datetime.now(timezone.utc) - shown_at).total_seconds()
+        )
+        entry = (question, answer, is_correct, elapsed_seconds)
+
+        if question.section == "rw":
+            diag_state["rw_results"].append(entry)
+            diag_state["covered_rw_domains"].append(question.domain)
+        else:
+            diag_state["math_results"].append(entry)
+            diag_state["covered_math_domains"].append(question.domain)
+
+        diag_state["completed_ids"].add(question.id)
+        if is_correct:
+            diag_state["miss_streak"] = 0
+            step = 2 if elapsed_seconds <= 0.75 * question.target_seconds else 1
+        else:
+            diag_state["miss_streak"] += 1
+            step = -2 if diag_state["miss_streak"] >= 2 else -1
+        diag_state["target_band"] = max(1, min(7, diag_state["target_band"] + step))
+
+        if (
+            question.section == "rw"
+            and len(diag_state["rw_results"]) >= _SECTION_TARGET_ITEMS
+        ):
+            diag_state["target_band"] = 4
+            diag_state["miss_streak"] = 0
+
+        diag_state["item_nonce"] += 1
+        diag_state["current_question"] = None
+        if (
+            len(diag_state["rw_results"]) >= _SECTION_TARGET_ITEMS
+            and len(diag_state["math_results"]) >= _SECTION_TARGET_ITEMS
+        ):
+            _complete_diagnostic(db, user_id, diag_state)
+        st.rerun()
