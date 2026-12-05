@@ -1,0 +1,2031 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Working with fragile medieval parchment, conservator Nadia Okafor chose a gentle dry-cleaning sponge so that the faded iron-gall ink would remain ______ throughout the restoration.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "illegible",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Contradicts the goal of protecting faded ink with a gentle method."
+      },
+      {
+        "key": "B",
+        "text": "obsolete",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means outdated, which does not fit physical ink preservation."
+      },
+      {
+        "key": "C",
+        "text": "intact",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "volatile",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means unstable or prone to change, opposite of preserving the ink."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Intact\" means undamaged and aligns with choosing a gentle sponge to protect fragile ink.",
+    "explanation_steps": "1. Clue: Nadia chooses a gentle dry-cleaning sponge for fragile ink.\n2. The blank must mean whole or undamaged.\n3. 'Intact' matches that exact meaning.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "craft_and_structure-words_in_context-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000002",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Although early twentieth-century architectural critics dismissed exposed exterior trusswork as purely ornamental, structural engineer Fazlur Khan demonstrated that perimeter steel bracing could fulfill a decidedly ______ role, stiffening supertall towers against lateral wind loads.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "superfluous",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means unnecessary, echoing 'purely ornamental' instead of contrasting with it."
+      },
+      {
+        "key": "B",
+        "text": "utilitarian",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "ephemeral",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means short-lived, unrelated to resisting lateral wind loads."
+      },
+      {
+        "key": "D",
+        "text": "ostentatious",
+        "trap_type": "half_true",
+        "why_wrong": "Means showy or decorative, repeating the critics' initial dismissal."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Although\" signals a contrast with \"purely ornamental,\" pointing to a practical, functional role: \"utilitarian.\"",
+    "explanation_steps": "1. 'Although' contrasts 'purely ornamental' with Khan's structural finding.\n2. Bracing skyscrapers against wind is functional, not decorative.\n3. 'Utilitarian' means practical and functional.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "craft_and_structure-words_in_context-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000003",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "For decades, glaciologists assumed meltwater on the Greenland Ice Sheet drained only slowly through porous snow. However, recent dye-tracer experiments reveal that summer meltwater carves vertical shafts—called moulins—that funnel surface water to the bedrock in hours, accelerating seasonal ice flow.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main purpose of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "To explain how new measurements overturned an earlier view of meltwater drainage",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "To argue that Greenland's glaciers stop moving during summer months",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly states summer drainage accelerates ice flow."
+      },
+      {
+        "key": "C",
+        "text": "To compare the chemical composition of dye tracers with porous snow",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Chemical composition of the dye is never discussed."
+      },
+      {
+        "key": "D",
+        "text": "To warn coastal planners about rising winter snowfall totals",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Coastal planners and winter snowfall are outside the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sentence 1 states an old assumption, and 'However' introduces dye-tracer evidence showing faster drainage.",
+    "explanation_steps": "1. Sentence 1 gives the decades-old belief (slow drainage).\n2. Sentence 2 uses 'However' to introduce rapid moulin drainage.\n3. Together they show new findings overturning an earlier view.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000004",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "In her 2021 acoustic study of historic concert halls, acoustician Linnea Lindqvist measured sound decay in empty rooms as well as in packed performances. <u>She found that wool-upholstered seats mimicked the sound absorption of seated listeners closely enough to keep reverberation times nearly constant regardless of crowd size.</u> Designers now specify dense mohair fabrics in new halls to stabilize acoustics during rehearsals.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It questions the reliability of reverberation sensors used in older halls.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence reports a material finding rather than questioning equipment."
+      },
+      {
+        "key": "B",
+        "text": "It describes a flaw that forced engineers to remove upholstered seating.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The upholstery succeeded in stabilizing sound rather than failing."
+      },
+      {
+        "key": "C",
+        "text": "It argues that empty rehearsal rooms sound brighter than sold-out halls.",
+        "trap_type": "too_extreme",
+        "why_wrong": "It states reverberation stays nearly constant regardless of crowd size."
+      },
+      {
+        "key": "D",
+        "text": "It presents the empirical finding that explains why halls adopt a specific fabric.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined finding links wool upholstery to stable reverberation, motivating designers' fabric choice in the final sentence.",
+    "explanation_steps": "1. Sentence 1 introduces Lindqvist's measurements.\n2. The underlined sentence gives her key result about wool seats absorbing sound like listeners.\n3. Sentence 3 shows designers applying that exact result.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000005",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nSociologist Priya Nair argues that bicycle-share programs succeed mainly when stations sit within a three-minute walk of subway entrances. In her analysis of twelve metropolitan networks, riders treated shared bikes as 'last-mile' connectors rather than standalone recreational vehicles.\n\n**Text 2**\nUrban planner Mateo Silva contends that station proximity to transit hubs explains only part of bike-share adoption. Comparing neighborhoods with identical subway access, Silva found that protected, curb-separated bike lanes doubled daily ridership even when docking stations sat farther from rail exits.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Silva (Text 2) most likely respond to Nair's argument (Text 1)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By denying that subway commuters ever use shared bicycles for short trips",
+        "trap_type": "too_extreme",
+        "why_wrong": "Silva says transit proximity explains 'only part' of adoption, not none."
+      },
+      {
+        "key": "B",
+        "text": "By claiming that recreational riders outnumber commuters in all twelve cities",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Silva never compares recreational riders with commuters."
+      },
+      {
+        "key": "C",
+        "text": "By emphasizing that safe street infrastructure can outweigh proximity to subway stops",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "By agreeing that stations more than three minutes from subways rarely attract riders",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Silva found protected lanes doubled ridership even with stations farther from exits."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Silva grants transit proximity is only partial and shows protected bike lanes double ridership even farther from subways.",
+    "explanation_steps": "1. Text 1 emphasizes 3-minute proximity to subway entrances.\n2. Text 2 finds protected bike lanes double ridership even farther from exits.\n3. Silva would stress safe street design over station distance alone.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000006",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nClassicist Miriam Osei proposes that Roman port warehouses at Ostia relied on standardized ceramic amphorae primarily because uniform shapes allowed dockworkers to stack cargo tightly in ship holds, maximizing grain and oil volume per voyage.\n\n**Text 2**\nExcavating submerged hulls near Ostia, maritime archaeologist Henrik Lind notes that surviving ship timbers carry custom wooden dunnage racks built around irregular gaps rather than tight amphora grids. However, stamped clay seals on the amphora rims reveal that customs officials assessed import duties by counting uniform containers of fixed capacity, sparing clerks from weighing individual vessels.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, both Osei and Lind would most likely agree with which statement about standardized amphorae?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "They offered practical advantages for Mediterranean maritime trade around Ostia.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Their uniform dimensions were dictated mainly by custom-built wooden dunnage racks.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 says dunnage racks accommodated irregular gaps rather than uniform grids."
+      },
+      {
+        "key": "C",
+        "text": "They eliminated the need for stamped clay seals at Roman port warehouses.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 explains customs officials actively relied on stamped clay seals."
+      },
+      {
+        "key": "D",
+        "text": "Their primary benefit was maximizing cargo density inside merchant ship hulls.",
+        "trap_type": "half_true",
+        "why_wrong": "Only Osei claims hull stacking density; Lind's hull evidence undercuts that."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Osei credits packing efficiency and Lind credits fast customs counting, so both see standardization as practically useful in Ostia trade.",
+    "explanation_steps": "1. Osei (Text 1): uniform amphorae helped stack cargo efficiently.\n2. Lind (Text 2): hull racks held irregular gaps, but uniform capacity sped up tax counting.\n3. Common ground: both identify practical trade benefits.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000007",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 1,
+    "format": "mcq",
+    "stimulus_md": "Beekeepers in cool northern valleys often paint hive roofs dark charcoal and face entrances southeast. Dark paint absorbs early morning sunlight, warming the cluster inside, while a southeast opening lets bees catch the first rays and begin foraging hours earlier than shaded colonies.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Bees prefer foraging on dark flowers during chilly northern afternoons.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Flower color and afternoon foraging are never mentioned."
+      },
+      {
+        "key": "B",
+        "text": "Hive paint color and orientation help northern honeybees warm up and forage earlier.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Northern beekeepers harvest twice as much honey as southern beekeepers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No comparison to southern honey yields appears in the text."
+      },
+      {
+        "key": "D",
+        "text": "Charcoal paint shields wooden hives from winter rainstorms.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text discusses absorbing sunlight for warmth, not waterproofing."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Both hive practices—dark roof paint and southeast openings—warm bees earlier so they start foraging sooner.",
+    "explanation_steps": "1. Practice 1: dark paint absorbs sunlight to warm the cluster.\n2. Practice 2: southeast entrance lets bees catch early rays to forage sooner.\n3. Choice B summarizes both details accurately.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "information_and_ideas-central_ideas-b1",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000008",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "Unlike rigid glass-fiber optics, hydrogel optical threads stretch to twice their length without snapping while still guiding pulses of red laser light. Biomedical engineers embed these pliable strands inside flexible knee braces so physical therapists can monitor joint bending in real time without irritating patients' skin or restricting motion.",
+    "svg_markup": null,
+    "prompt_md": "According to the text, why are hydrogel optical threads well suited for wearable knee braces?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "They carry brighter laser signals over longer spans than commercial glass fibers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Signal brightness and long-distance transmission are not stated."
+      },
+      {
+        "key": "B",
+        "text": "They automatically repair torn cartilage inside an injured knee.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The threads monitor bending rather than healing tissue."
+      },
+      {
+        "key": "C",
+        "text": "They cost far less to manufacture than nylon brace fabric.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Manufacturing cost is never mentioned."
+      },
+      {
+        "key": "D",
+        "text": "They bend and stretch comfortably while continuing to transmit optical signals.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage directly pairs the threads' stretchiness and skin comfort with their ability to keep guiding laser pulses.",
+    "explanation_steps": "1. Hydrogel threads stretch up to 2x length while guiding laser pulses.\n2. That lets therapists monitor joint motion without skin irritation or restriction.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-central_ideas-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000009",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Leafcutter ants do not eat the leaves they harvest; instead, they chew fresh foliage into a damp mulch that feeds subterranean gardens of *Leucoagaricus* fungus. When researchers offered leafcutter colonies rose petals treated with a mild plant fungicide, workers initially carried the petals underground, yet within forty-eight hours stopped gathering rose petals altogether and dumped the treated scraps in outside refuse piles—even though the ants themselves suffered no ill effects from touching the chemical.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The ants rejected the petals because the fungicide soured the leaf sap they drank.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The first sentence states the ants do not eat leaves directly."
+      },
+      {
+        "key": "B",
+        "text": "Rose petals naturally lack the nutrients needed to support any ant colony.",
+        "trap_type": "half_true",
+        "why_wrong": "Workers initially harvested the petals and only rejected them after fungicide exposure."
+      },
+      {
+        "key": "C",
+        "text": "The ants detected that the fungicide harmed their fungal crop and adjusted their foraging.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Touching the fungicide paralyzed the workers that carried petals into the nest.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly states the ants suffered no ill effects from contact."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Since the ants rely on the fungus rather than eating leaves directly and were unharmed themselves, discarding the petals points to protecting their fungal garden.",
+    "explanation_steps": "1. Ants feed harvested foliage to *Leucoagaricus* fungus.\n2. Fungicide did not harm the ants directly, yet they dumped treated petals within 48 hours.\n3. Therefore, they reacted to harm done to their fungal crop.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-inferences-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000010",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Astronomers searching for earthlike exoplanets often track periodic dips in a star's brightness caused when an orbiting planet crosses in front of it. However, dark magnetic starspots rotating across a star's surface produce brightness dips of similar depth and duration. Because active red dwarf stars frequently maintain long-lived starspot clusters near their equators—the same alignment where transiting planets appear—astronomers analyzing a single transit cycle risk mistaking stellar activity for an orbiting world unless ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "they verify the signal using an independent method unaffected by surface starspots",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "they observe strictly stars that rotate without an equator",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Every rotating star has an equator."
+      },
+      {
+        "key": "C",
+        "text": "they confirm that the brightness dip occurs at irregular intervals",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Irregular timing indicates shifting spots rather than a steady planetary orbit."
+      },
+      {
+        "key": "D",
+        "text": "they wait for the red dwarf's magnetic field to vanish permanently",
+        "trap_type": "too_extreme",
+        "why_wrong": "Active stars do not permanently lose their magnetic fields on observational timescales."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "When starspots mimic a single planetary transit, astronomers need an independent confirmation method immune to starspots.",
+    "explanation_steps": "1. Starspots near red dwarf equators mimic transit dips in depth and duration.\n2. Single-cycle brightness data alone cannot separate spots from planets.\n3. Confirming via an independent, spot-immune method resolves the ambiguity.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000011",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Historian Clara Vance argues that nineteenth-century lighthouse keepers' logbooks, far from being dry weather tallies, reveal deep personal pride in maintaining an unbroken beam during coastal storms.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from a keeper's logbook most effectively illustrates Vance's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"October 4: Wind southwest at twenty knots; barometric pressure falling steadily since noon.\"",
+        "trap_type": "half_true",
+        "why_wrong": "Shows a routine weather tally, the opposite of personal pride."
+      },
+      {
+        "key": "B",
+        "text": "\"November 12: Gale shattered the outer pane at midnight, yet I shielded the lamp with canvas and kept the beacon burning till dawn.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "\"December 1: Received forty gallons of lard oil and three spare brass wicks from the supply schooner.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Logs routine supplies without mentioning storm effort or pride."
+      },
+      {
+        "key": "D",
+        "text": "\"January 19: Painted the spiral iron staircase and swept grit from the lower storeroom floor.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Routine maintenance lacks the storm-beam dedication Vance describes."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice B directly illustrates a keeper bravely defending the light through a severe storm to keep the beam unbroken.",
+    "explanation_steps": "1. Vance's claim requires personal pride in keeping the beam lit during storms.\n2. Only Choice B describes a storm emergency and the keeper's determined effort till dawn.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000012",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "To test whether adding crushed basalt rock dust increases corn yield in acidic soil, agronomists monitored four test plots over one season.\n\n| Plot | Basalt Applied (tons/acre) | Harvested Corn (bushels/acre) |\n| --- | --- | --- |\n| Plot 1 | 0 | 142 |\n| Plot 2 | 2 | 156 |\n| Plot 3 | 4 | 168 |\n| Plot 4 | 6 | 167 |",
+    "svg_markup": null,
+    "prompt_md": "A researcher concludes that applying basalt rock dust raises corn yield, though gains plateau above 4 tons per acre. Which comparison from the table best supports this conclusion?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Plot 1 produced 142 bushels per acre without basalt, whereas Plot 2 received 2 tons per acre.",
+        "trap_type": "half_true",
+        "why_wrong": "Omits Plot 2's yield and gives no evidence of a plateau above 4 tons."
+      },
+      {
+        "key": "B",
+        "text": "Plot 4 produced 167 bushels per acre, which was lower than Plot 1's harvest of 142 bushels per acre.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "167 is higher than 142, not lower."
+      },
+      {
+        "key": "C",
+        "text": "Corn harvest declined steadily from Plot 1 to Plot 4 as more basalt was added.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Yield rose from 142 to 156 to 168 before leveling at 167."
+      },
+      {
+        "key": "D",
+        "text": "Yield climbed from 142 to 168 bushels per acre up to 4 tons of basalt, then stayed virtually flat at 167 bushels per acre at 6 tons.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice D cites exact values showing both the rise from 0 to 4 tons (142 -> 168) and the plateau at 6 tons (167).",
+    "explanation_steps": "1. Compare Plot 1 (0 tons -> 142) through Plot 3 (4 tons -> 168): steady rise.\n2. Compare Plot 3 (168) to Plot 4 (6 tons -> 167): gains plateau.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000013",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 1,
+    "format": "mcq",
+    "stimulus_md": "Botanist Dr. Mei-Ling Zhou cataloged over four hundred alpine moss specimens during her <u>expedition; she</u> pressed each sample between sheets of acid-free cotton paper.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "expedition, she",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a comma splice between two independent clauses."
+      },
+      {
+        "key": "B",
+        "text": "expedition she",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused run-on sentence with no punctuation between clauses."
+      },
+      {
+        "key": "C",
+        "text": "expedition; she",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "expedition, because she",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Subordinating with 'because' turns the second clause into a mismatched reason."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Both parts are complete independent clauses, so a semicolon joins them cleanly without a comma splice.",
+    "explanation_steps": "1. Clause 1 ('Botanist... expedition') can stand alone.\n2. Clause 2 ('she pressed... paper') can also stand alone.\n3. Join two independent clauses with a semicolon.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b1",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000014",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "Designed by marine engineer Elena Novak, the autonomous reef glider tracks water temperature across shallow lagoons without disturbing coral <u>polyps—making</u> it ideal for long-term monitoring.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "polyps, making",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "polyps; making",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot link a main clause to a participial phrase."
+      },
+      {
+        "key": "C",
+        "text": "polyps. Making",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a sentence fragment ('Making it ideal for long-term monitoring.')."
+      },
+      {
+        "key": "D",
+        "text": "polyps: making",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon does not precede a trailing participial modifier."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "A comma correctly connects the main clause to the trailing participial phrase ('making it ideal...').",
+    "explanation_steps": "1. The first part is an independent clause ending at 'polyps'.\n2. 'making it ideal...' is a participial phrase, not a full sentence.\n3. Use a comma rather than a semicolon, colon, or period.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-boundaries-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000015",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "By analyzing microscopic pollen grains trapped inside ancient clay bricks, archaeobotanists can reconstruct the seasonal crops grown near a settlement; <u>consequently they can</u> pinpoint the time of year when the bricks were molded.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "consequently they can",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Introductory conjunctive adverb 'consequently' needs a comma after it."
+      },
+      {
+        "key": "B",
+        "text": "consequently, they can",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "consequently; they can",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Placing a semicolon right after 'consequently' isolates the adverb as a fragment."
+      },
+      {
+        "key": "D",
+        "text": "consequently, they, can",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Places an invalid comma between subject 'they' and verb 'can'."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "After a semicolon, an introductory conjunctive adverb like 'consequently' requires a comma before the subject 'they.'",
+    "explanation_steps": "1. The semicolon separates the two independent clauses.\n2. 'Consequently' opens the second clause and must be followed by a comma.\n3. Avoid splitting subject 'they' from verb 'can'.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "standard_english_conventions-boundaries-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000016",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A curated collection of rare astrolabes and brass compasses from seventeenth-century Seville <u>are currently</u> displayed in the maritime museum's newly renovated west wing.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "are currently",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Plural verb 'are' disagrees with the singular subject 'collection'."
+      },
+      {
+        "key": "B",
+        "text": "were currently",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Plural past verb 'were' disagrees with singular 'collection' and 'currently'."
+      },
+      {
+        "key": "C",
+        "text": "have been currently",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Plural 'have' disagrees with singular subject 'collection'."
+      },
+      {
+        "key": "D",
+        "text": "is currently",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Cross out 'of rare astrolabes and brass compasses'; the singular subject 'collection' requires singular 'is currently.'",
+    "explanation_steps": "1. Identify the main subject: 'collection' (singular).\n2. Ignore plural objects inside 'of... compasses'.\n3. Pair 'collection' with singular present verb 'is'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000017",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Having spent three winters mapping subterranean lava tubes on Mount Etna, <u>the thermal imaging equipment was finally calibrated by volcanologist Marco Bellini</u> to detect hidden gas vents.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "the thermal imaging equipment was finally calibrated by volcanologist Marco Bellini",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Dangling modifier: equipment did not spend three winters mapping caves."
+      },
+      {
+        "key": "B",
+        "text": "volcanologist Marco Bellini finally calibrated the thermal imaging equipment",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "it was volcanologist Marco Bellini who finally calibrated the thermal imaging equipment",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Places dummy subject 'it' directly after the participial modifier."
+      },
+      {
+        "key": "D",
+        "text": "there was thermal imaging equipment finally calibrated by volcanologist Marco Bellini",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Dummy subject 'there' leaves the opening modifier dangling."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The opening phrase ('Having spent three winters...') must immediately precede the person who did the mapping: Marco Bellini.",
+    "explanation_steps": "1. Ask who spent three winters mapping lava tubes: volcanologist Marco Bellini.\n2. Place 'volcanologist Marco Bellini' right after the comma.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000018",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In 1927, weaver and theorist Anni Albers rejected rigid decorative templates in favor of experimental cotton-and-cellophane textiles; by 1949, her geometric wall hangings <u>had earned</u> a solo exhibition at New York's Museum of Modern Art.",
+    "svg_markup": null,
+    "prompt_md": "Which choice replaces the underlined portion so that the text conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "had earned",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "will have earned",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Future perfect clashes with the historical time marker 'by 1949'."
+      },
+      {
+        "key": "C",
+        "text": "earn",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Simple present fails to sequence a completed event prior to 1949."
+      },
+      {
+        "key": "D",
+        "text": "are earning",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Present progressive contradicts the completed past milestone 'by 1949'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The historical milestone 'by 1949' indicates an achievement completed up to a past year, requiring past perfect 'had earned.'",
+    "explanation_steps": "1. Notice 'by 1949' sets a past completion point.\n2. Past perfect 'had earned' matches an accomplishment reached by that past date.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000019",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "While researching urban cooling, a student took the following notes:\n- Pale-colored asphalt reflects up to 35% of incoming solar radiation.\n- Conventional dark asphalt reflects only about 5% to 10% of incoming solar radiation.\n- Phoenix, Arizona, coated 36 miles of residential streets with pale reflective sealant in 2020.\n- Afternoon road-surface temperatures dropped by an average of 10.5 degrees Fahrenheit on treated streets.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to emphasize how effective Phoenix's pale road coating was at lowering street temperatures. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Conventional dark asphalt reflects only about 5% to 10% of sunlight, whereas pale asphalt reflects up to 35%.",
+        "trap_type": "half_true",
+        "why_wrong": "Compares reflectance rates without citing Phoenix's street temperature drop."
+      },
+      {
+        "key": "B",
+        "text": "In 2020, Phoenix coated 36 miles of residential streets with a pale sealant.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions Phoenix's project but omits the temperature reduction showing effectiveness."
+      },
+      {
+        "key": "C",
+        "text": "After Phoenix applied pale reflective sealant to 36 miles of streets in 2020, afternoon road temperatures fell by an average of 10.5 degrees Fahrenheit.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Researchers note that pale-colored asphalt reflects up to 35% of incoming solar radiation.",
+        "trap_type": "half_true",
+        "why_wrong": "Omits both Phoenix and the measured cooling outcome."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only Choice C connects Phoenix's 2020 reflective coating directly to the 10.5-degree reduction in road temperature.",
+    "explanation_steps": "1. Identify the goal: emphasize Phoenix's effectiveness at lowering street temperatures.\n2. Choice C includes Phoenix's action and the 10.5°F drop.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000020",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "While researching historic bridges, a student took the following notes:\n- The Iron Bridge in Shropshire, England, opened in 1781.\n- It was the first major bridge in the world constructed from cast iron.\n- Engineer Abraham Darby III cast its interlocking ribs without bolts or rivets.\n- Traditional stone bridges of the era required massive stone piers that narrowed river channels.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to contrast the construction of the Iron Bridge with traditional bridges of the same period. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Opened in 1781 in Shropshire, England, the Iron Bridge was designed by Abraham Darby III.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions only the Iron Bridge with no contrast against traditional stone bridges."
+      },
+      {
+        "key": "B",
+        "text": "Abraham Darby III assembled the Iron Bridge's cast-iron ribs without bolts or rivets.",
+        "trap_type": "half_true",
+        "why_wrong": "Focuses solely on the Iron Bridge's ribs and omits traditional bridges."
+      },
+      {
+        "key": "C",
+        "text": "Traditional eighteenth-century bridges relied on massive stone piers that narrowed river channels.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions traditional bridges alone and omits the Iron Bridge."
+      },
+      {
+        "key": "D",
+        "text": "Unlike traditional bridges built on massive river-narrowing stone piers, the 1781 Iron Bridge used interlocking cast-iron ribs.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "The goal demands a construction contrast; Choice D directly opposes massive stone piers against interlocking cast-iron ribs.",
+    "explanation_steps": "1. Goal: contrast Iron Bridge construction vs. traditional era bridges.\n2. Choice D explicitly sets traditional stone piers against cast-iron ribs.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000021",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "While researching atmospheric dust, a student took the following notes:\n- Windstorms carry roughly 182 million tons of phosphorus-rich dust from the Sahara Desert across the Atlantic each year.\n- About 27.7 million tons settle over the Amazon Basin.\n- Tropical rains regularly wash phosphorus—an essential plant nutrient—out of Amazonian soils.\n- Geochemist Hongbin Yu used satellite lidar from 2007 to 2013 to quantify the annual dust transfer.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain how Saharan dust compensates for nutrient loss in the Amazon Basin, while citing how the transfer was measured. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Roughly 182 million tons of Saharan dust blow across the Atlantic yearly, with 27.7 million tons reaching South America.",
+        "trap_type": "half_true",
+        "why_wrong": "Omits both Amazon phosphorus loss and the satellite lidar measurement."
+      },
+      {
+        "key": "B",
+        "text": "Because tropical rains leach phosphorus from Amazonian soils, the roughly 27.7 million tons of nutrient-rich Saharan dust measured via satellite lidar by Hongbin Yu help replenish the basin.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Geochemist Hongbin Yu analyzed satellite lidar data collected from 2007 to 2013 to track Atlantic windstorms.",
+        "trap_type": "half_true",
+        "why_wrong": "Cites Yu's measurement method but skips the Amazon nutrient compensation."
+      },
+      {
+        "key": "D",
+        "text": "Amazonian soils lose vital phosphorus to heavy rainfall, though the Sahara sends millions of tons of dust westward each year.",
+        "trap_type": "half_true",
+        "why_wrong": "Leaves out how the dust compensates and omits Yu's satellite lidar citation."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only Choice B fulfills both parts of the goal: showing how Saharan dust replaces rain-leached phosphorus and citing Yu's satellite lidar.",
+    "explanation_steps": "1. Constraint 1: explain compensation for rain-leached phosphorus in the Amazon.\n2. Constraint 2: cite Hongbin Yu's satellite lidar measurement.\n3. Choice B satisfies both accurately.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000022",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 1,
+    "format": "mcq",
+    "stimulus_md": "Many backyard birders hang red feeders filled with sugar water to attract hummingbirds during spring migration. ______, flowering native vines such as trumpet honeysuckle provide both nectar and tiny insects for protein.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Similarly,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, though native vines also serve to nourish hummingbirds."
+      },
+      {
+        "key": "C",
+        "text": "Consequently,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Planting native vines is a parallel option, not a result caused by plastic feeders."
+      },
+      {
+        "key": "D",
+        "text": "Specifically,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Vines are a related alternative, not a narrower subset of sugar feeders."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Both sentences describe parallel ways to attract and feed hummingbirds, so the similarity transition 'Similarly' fits.",
+    "explanation_steps": "1. Sentence 1: sugar-water feeders attract hummingbirds.\n2. Sentence 2: native vines also supply nectar and protein.\n3. Parallel idea -> 'Similarly,'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b1",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000023",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Early cast-iron cookstoves radiated uneven heat and consumed large piles of split firewood. ______, nineteenth-century inventor Jordan Mott patented a narrow coal grate that slowed combustion and held steady baking temperatures for hours.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "For instance,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Mott's improved grate contrasts with early stoves rather than illustrating them."
+      },
+      {
+        "key": "B",
+        "text": "Likewise,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Mott's invention fixed the fuel problem instead of repeating it."
+      },
+      {
+        "key": "C",
+        "text": "In response,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Regardless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies ignoring a condition rather than engineering a solution to it."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sentence 1 states a heating flaw and Sentence 2 describes Mott's invention created to solve it, so 'In response' fits.",
+    "explanation_steps": "1. Sentence 1: problem (uneven heat, wasted firewood).\n2. Sentence 2: solution (coal grate holding steady heat).\n3. Problem -> solution requires 'In response,'.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-transitions-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000024",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Conventional acoustic foam absorbs high-frequency chatter effectively because sound waves lose energy weaving through open pores. Low-frequency traffic rumble, ______, passes straight through thin foam sheets due to its much longer wavelengths.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "therefore,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies cause-and-effect rather than opposite behavior across frequencies."
+      },
+      {
+        "key": "B",
+        "text": "for example,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Low-frequency rumble is a counterexample, not an instance of absorption."
+      },
+      {
+        "key": "C",
+        "text": "moreover,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals reinforcement instead of contrast."
+      },
+      {
+        "key": "D",
+        "text": "by contrast,",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "High-frequency noise is absorbed while low-frequency rumble passes straight through, requiring the contrast marker 'by contrast.'",
+    "explanation_steps": "1. Sentence 1: high frequencies are absorbed by foam.\n2. Sentence 2: low frequencies pass straight through.\n3. Direct opposition requires 'by contrast,'.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "expression_of_ideas-transitions-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000025",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 1,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $4x - 7 = 21$, what is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "3.5",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracted 7 from 21 to get 14, then divided by 4."
+      },
+      {
+        "key": "B",
+        "text": "7",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "14",
+        "trap_type": "arithmetic",
+        "why_wrong": "Stopped at 2x = 14 or misdivided 28 by 2."
+      },
+      {
+        "key": "D",
+        "text": "28",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solved for 4x instead of x."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Add 7 to both sides to get 4x = 28, then divide by 4 to find x = 7.",
+    "explanation_steps": "1. $4x - 7 = 21 \\implies 4x = 28$.\n2. $x = 28 / 4 = 7$.",
+    "desmos_tip": "Graph y = 4x - 7 and y = 21; click their intersection at x = 7.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_eq_one_var-b1",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000026",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 5,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In the equation $5(2x - 3) + 7 = 2(kx - 4)$, $k$ is a constant. If the equation has infinitely many solutions, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "5",
+    "accepted_spr_answers": [
+      "5"
+    ],
+    "explanation_core": "An equation has infinitely many solutions when both sides simplify to identical x-coefficients and identical constants.",
+    "explanation_steps": "1. Expand left side: $10x - 15 + 7 = 10x - 8$.\n2. Expand right side: $2kx - 8$.\n3. Constants match ($-8 = -8$), so set $2k = 10 \\implies k = 5$.",
+    "desmos_tip": "Enter 5(2x-3)+7 = 2(kx-4) with a slider for k and align the two lines until they coincide.",
+    "target_seconds": 70,
+    "blueprint_tag": "algebra-linear_eq_one_var-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000027",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": "<svg viewBox=\"0 0 260 250\" role=\"img\" aria-label=\"Line graph through (0, 3) and (2, -1)\"><g stroke=\"#cbd5e1\" stroke-width=\"1\"><line x1=\"20\" y1=\"20\" x2=\"220\" y2=\"20\"/><line x1=\"20\" y1=\"50\" x2=\"220\" y2=\"50\"/><line x1=\"20\" y1=\"80\" x2=\"220\" y2=\"80\"/><line x1=\"20\" y1=\"110\" x2=\"220\" y2=\"110\"/><line x1=\"20\" y1=\"170\" x2=\"220\" y2=\"170\"/><line x1=\"20\" y1=\"200\" x2=\"220\" y2=\"200\"/><line x1=\"20\" y1=\"230\" x2=\"220\" y2=\"230\"/><line x1=\"20\" y1=\"20\" x2=\"20\" y2=\"230\"/><line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"230\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"230\"/><line x1=\"180\" y1=\"20\" x2=\"180\" y2=\"230\"/><line x1=\"220\" y1=\"20\" x2=\"220\" y2=\"230\"/></g><g stroke=\"#111827\" stroke-width=\"1.5\"><line x1=\"15\" y1=\"140\" x2=\"235\" y2=\"140\"/><line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"238\"/></g><line x1=\"40\" y1=\"20\" x2=\"180\" y2=\"230\" stroke=\"#111827\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"50\" r=\"4\" fill=\"#111827\"/><circle cx=\"140\" cy=\"170\" r=\"4\" fill=\"#111827\"/><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#111827\"><text x=\"238\" y=\"144\">x</text><text x=\"56\" y=\"10\">y</text><text x=\"48\" y=\"153\">0</text><text x=\"97\" y=\"153\">1</text><text x=\"137\" y=\"153\">2</text><text x=\"177\" y=\"153\">3</text><text x=\"45\" y=\"54\">3</text><text x=\"45\" y=\"114\">1</text><text x=\"41\" y=\"174\">-1</text><text x=\"68\" y=\"47\" font-weight=\"bold\">(0, 3)</text><text x=\"148\" y=\"168\" font-weight=\"bold\">(2, -1)</text></g></svg>",
+    "prompt_md": "The graph of $y = f(x)$ is shown in the $xy$-plane. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = 2x + 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Used a positive slope even though the line decreases from left to right."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -\\frac{1}{2}x + 3$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Inverted slope as run/rise instead of rise/run."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = -2x + 3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = -2x + 1.5$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Used the x-intercept 1.5 as the y-intercept b."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use y-intercept b = 3 from (0, 3) and compute slope m = (-1 - 3) / (2 - 0) = -2.",
+    "explanation_steps": "1. The y-intercept at $(0, 3)$ gives $b = 3$.\n2. Slope from $(0, 3)$ to $(2, -1)$ is $\\frac{-1 - 3}{2 - 0} = -2$.\n3. Thus $f(x) = -2x + 3$.",
+    "desmos_tip": "Plot the table (0, 3) and (2, -1) with y_1 ~ m x_1 + b to read m = -2 and b = 3.",
+    "target_seconds": 60,
+    "blueprint_tag": "algebra-linear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000028",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 6,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "For a linear function $g$, $g(3) = 11$ and $g(7) = 29$. What is the value of $g(10)$?",
+    "choices": null,
+    "correct_answer": "42.5",
+    "accepted_spr_answers": [
+      "42.5",
+      "85/2"
+    ],
+    "explanation_core": "Find the constant rate of change between x = 3 and x = 7, then step 3 more units from x = 7 to x = 10.",
+    "explanation_steps": "1. Slope $m = \\frac{29 - 11}{7 - 3} = \\frac{18}{4} = 4.5$.\n2. $g(10) = g(7) + 4.5(10 - 7) = 29 + 13.5 = 42.5$.",
+    "desmos_tip": "Put (3, 11) and (7, 29) into a Desmos table, run y_1 ~ m x_1 + b, and evaluate m*10 + b.",
+    "target_seconds": 75,
+    "blueprint_tag": "algebra-linear_functions-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000029",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In the $xy$-plane, line $\\ell$ has equation $4x - 5y = 20$, and line $m$ is perpendicular to line $\\ell$. What is the slope of line $m$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-\\frac{5}{4}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{4}{5}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Found the slope of line l rather than the perpendicular line m."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{5}{4}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Took the reciprocal without flipping the sign."
+      },
+      {
+        "key": "D",
+        "text": "$-\\frac{4}{5}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Negated line l's slope without taking the reciprocal."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Rewrite 4x - 5y = 20 to read slope 4/5, then take the negative reciprocal -5/4 for the perpendicular line.",
+    "explanation_steps": "1. $-5y = -4x + 20 \\implies y = \\frac{4}{5}x - 4$, so $m_\\ell = \\frac{4}{5}$.\n2. Perpendicular slope $m_m = -\\frac{1}{4/5} = -\\frac{5}{4}$.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "algebra-linear_eq_two_var-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000030",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 4,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Consider the system of equations:\n\n$$\\begin{cases} 3x + 2y = 19 \\\\ 2x + 3y = 16 \\end{cases}$$\n\nWhat is the value of $x + y$?",
+    "choices": null,
+    "correct_answer": "7",
+    "accepted_spr_answers": [
+      "7"
+    ],
+    "explanation_core": "Add the two equations directly to isolate 5(x + y) = 35, then divide by 5.",
+    "explanation_steps": "1. Add equations: $(3x + 2y) + (2x + 3y) = 19 + 16 \\implies 5x + 5y = 35$.\n2. Divide by $5$: $x + y = 7$.",
+    "desmos_tip": "Graph 3x+2y=19 and 2x+3y=16, click intersection (5, 2), then add 5 + 2 = 7.",
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-systems_linear_eq-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000031",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A cargo van weighs $4{,}200$ pounds empty and has a total weight limit of $8{,}000$ pounds. Each shipping crate weighs $95$ pounds. Which inequality represents all possible numbers of crates $c$ the van can carry without exceeding its limit?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$95c \\le 8{,}000$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Omitted the 4,200-pound empty weight of the van."
+      },
+      {
+        "key": "B",
+        "text": "$4{,}200c + 95 \\le 8{,}000$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplied the fixed van weight by c instead of the crate weight."
+      },
+      {
+        "key": "C",
+        "text": "$4{,}200 + 95c \\ge 8{,}000$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Used >= instead of <= for 'without exceeding'."
+      },
+      {
+        "key": "D",
+        "text": "$4{,}200 + 95c \\le 8{,}000$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Total weight equals fixed van weight (4,200) plus crate weight (95c), which must be at most (<=) 8,000.",
+    "explanation_steps": "1. Total weight $= 4{,}200 + 95c$.\n2. 'Without exceeding' means $\\le 8{,}000$: $4{,}200 + 95c \\le 8{,}000$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_inequalities-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000032",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": "<svg viewBox=\"0 0 280 250\" role=\"img\" aria-label=\"Parabola with vertex at (2, -2) and y-intercept at (0, 6)\"><g stroke=\"#cbd5e1\" stroke-width=\"1\"><line x1=\"30\" y1=\"48\" x2=\"250\" y2=\"48\"/><line x1=\"30\" y1=\"92\" x2=\"250\" y2=\"92\"/><line x1=\"30\" y1=\"136\" x2=\"250\" y2=\"136\"/><line x1=\"30\" y1=\"224\" x2=\"250\" y2=\"224\"/><line x1=\"95\" y1=\"25\" x2=\"95\" y2=\"238\"/><line x1=\"140\" y1=\"25\" x2=\"140\" y2=\"238\"/><line x1=\"185\" y1=\"25\" x2=\"185\" y2=\"238\"/><line x1=\"230\" y1=\"25\" x2=\"230\" y2=\"238\"/></g><g stroke=\"#111827\" stroke-width=\"1.5\"><line x1=\"25\" y1=\"180\" x2=\"260\" y2=\"180\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"242\"/></g><path d=\"M 50 48 Q 140 400 230 48\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"48\" r=\"4\" fill=\"#111827\"/><circle cx=\"95\" cy=\"180\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"140\" cy=\"224\" r=\"4\" fill=\"#111827\"/><circle cx=\"185\" cy=\"180\" r=\"3.5\" fill=\"#111827\"/><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#111827\"><text x=\"263\" y=\"184\">x</text><text x=\"46\" y=\"14\">y</text><text x=\"92\" y=\"194\">1</text><text x=\"137\" y=\"194\">2</text><text x=\"182\" y=\"194\">3</text><text x=\"58\" y=\"50\" font-weight=\"bold\">(0, 6)</text><text x=\"148\" y=\"228\" font-weight=\"bold\">(2, -2)</text></g></svg>",
+    "prompt_md": "The graph of quadratic function $h(x) = a(x - h)^2 + k$ has vertex $(2, -2)$ and passes through $(0, 6)$ as shown. Which equation defines $h(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$h(x) = (x - 2)^2 - 2$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Assumed a = 1 without plugging in the point (0, 6)."
+      },
+      {
+        "key": "B",
+        "text": "$h(x) = 2(x - 2)^2 - 2$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$h(x) = 2(x + 2)^2 - 2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Used (x + 2) instead of (x - 2) for vertex x-coordinate h = 2."
+      },
+      {
+        "key": "D",
+        "text": "$h(x) = -2(x - 2)^2 - 2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Used a negative leading coefficient, which would open downward."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute vertex (2, -2) into vertex form and solve for a using point (0, 6).",
+    "explanation_steps": "1. Vertex $(2, -2)$ gives $h(x) = a(x - 2)^2 - 2$.\n2. Plug in $(0, 6)$: $6 = a(0 - 2)^2 - 2 \\implies 8 = 4a \\implies a = 2$.\n3. Thus $h(x) = 2(x - 2)^2 - 2$.",
+    "desmos_tip": "Enter y = a(x-2)^2 - 2 with a slider for a until the curve passes through (0, 6).",
+    "target_seconds": 65,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000033",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The population $P$ of a bacterial culture doubles every $3$ hours. At $t = 0$ hours, the population is $250$. In the model $P(t) = 250(16)^{t/d}$, where $d$ is a positive constant and $t$ is measured in hours, what is the value of $d$?",
+    "choices": null,
+    "correct_answer": "12",
+    "accepted_spr_answers": [
+      "12"
+    ],
+    "explanation_core": "A base of 16 equals 2^4 (four doublings), and four 3-hour doubling periods take 12 hours.",
+    "explanation_steps": "1. Doubling every $3$ hours gives $P(t) = 250(2)^{t/3}$.\n2. Rewrite $16^{t/d} = (2^4)^{t/d} = 2^{4t/d}$.\n3. Set $4/d = 1/3 \\implies d = 12$.",
+    "desmos_tip": "Graph y = 250*2^(x/3) and y = 250*16^(x/d) with a slider for d; the curves overlap at d = 12.",
+    "target_seconds": 80,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000034",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In the $xy$-plane, the graphs of $y = x^2 - 4x + 7$ and $y = 2x + c$ intersect at exactly one point. What is the value of the constant $c$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "2",
+        "trap_type": "sign_error",
+        "why_wrong": "Used 36 - 28 - 4c = 0 instead of 36 - 28 + 4c = 0."
+      },
+      {
+        "key": "B",
+        "text": "3",
+        "trap_type": "arithmetic",
+        "why_wrong": "Forgot to subtract 2x from -4x before computing the discriminant."
+      },
+      {
+        "key": "C",
+        "text": "-2",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "7",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Set the constant term 7 - c = 0 instead of the discriminant b^2 - 4ac = 0."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate both expressions and set the quadratic discriminant b^2 - 4ac equal to zero for a single tangent point.",
+    "explanation_steps": "1. $x^2 - 4x + 7 = 2x + c \\implies x^2 - 6x + (7 - c) = 0$.\n2. One intersection requires $(-6)^2 - 4(1)(7 - c) = 0$.\n3. $36 - 28 + 4c = 0 \\implies 4c = -8 \\implies c = -2$.",
+    "desmos_tip": "Graph y = x^2 - 4x + 7 and y = 2x + c with slider c until the line touches the parabola at one point.",
+    "target_seconds": 75,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000035",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What is the sum of all real solutions to the equation $2x - 7 = \\sqrt{6x - 17}$?",
+    "choices": null,
+    "correct_answer": "5.5",
+    "accepted_spr_answers": [
+      "5.5",
+      "11/2"
+    ],
+    "explanation_core": "Square both sides to get candidate roots, then test each in the original equation to discard any extraneous root.",
+    "explanation_steps": "1. Square both sides: $(2x - 7)^2 = 6x - 17 \\implies 4x^2 - 34x + 66 = 0 \\implies 2x^2 - 17x + 33 = 0$.\n2. Factor: $(2x - 11)(x - 3) = 0 \\implies x = 5.5$ or $x = 3$.\n3. Check $x = 3$: $2(3) - 7 = -1 \\neq \\sqrt{1} = 1$ (extraneous). Only $x = 5.5$ works ($4 = 4$), so sum is $5.5$.",
+    "desmos_tip": "Graph y = 2x - 7 and y = sqrt(6x - 17); there is only one intersection at x = 5.5.",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000036",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $(3x^2 - 5x + 2) - (x^2 - 8x + 6)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2x^2 + 3x - 4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$2x^2 - 13x - 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracted 8x instead of distributing the minus sign to -8x."
+      },
+      {
+        "key": "C",
+        "text": "$2x^2 + 3x + 8$",
+        "trap_type": "sign_error",
+        "why_wrong": "Added +6 instead of subtracting 6 from 2."
+      },
+      {
+        "key": "D",
+        "text": "$2x^2 - 13x + 8$",
+        "trap_type": "sign_error",
+        "why_wrong": "Failed to distribute the minus sign to -8x and +6."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Distribute the negative sign across every term in the second parenthesis, then combine like terms.",
+    "explanation_steps": "1. $3x^2 - 5x + 2 - x^2 + 8x - 6$.\n2. Combine: $(3 - 1)x^2 + (-5 + 8)x + (2 - 6) = 2x^2 + 3x - 4$.",
+    "desmos_tip": "Graph the original expression and each choice; only Choice A overlaps everywhere.",
+    "target_seconds": 50,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000037",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "For $x > 2$, which expression is equivalent to $\\frac{4}{x - 2} - \\frac{2}{x + 2}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{2}{x^2 - 4}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Subtracted 4 - 2 directly without finding a common denominator."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{2x + 4}{x^2 - 4}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Distributed -2(x - 2) as -2x - 4 instead of -2x + 4."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{6x + 4}{x^2 - 4}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Added 4x + 2x instead of subtracting 2x."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{2x + 12}{x^2 - 4}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Combine over common denominator (x - 2)(x + 2) = x^2 - 4 and distribute the minus sign onto -2(x - 2).",
+    "explanation_steps": "1. $\\frac{4(x + 2) - 2(x - 2)}{(x - 2)(x + 2)} = \\frac{4x + 8 - 2x + 4}{x^2 - 4}$.\n2. Simplify numerator: $2x + 12$, giving $\\frac{2x + 12}{x^2 - 4}$.",
+    "desmos_tip": "Test x = 3: 4/1 - 2/5 = 3.6; only (2*3 + 12)/(9 - 4) = 18/5 = 3.6 matches.",
+    "target_seconds": 70,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000038",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 1,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A cyclist rides at a constant speed of $18$ miles per hour. At this rate, how many miles does the cyclist travel in $40$ minutes?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "9",
+        "trap_type": "arithmetic",
+        "why_wrong": "Used 30 minutes (0.5 hour) instead of 40 minutes."
+      },
+      {
+        "key": "B",
+        "text": "12",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "27",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divided 18 by 2/3 instead of multiplying."
+      },
+      {
+        "key": "D",
+        "text": "720",
+        "trap_type": "unit_error",
+        "why_wrong": "Multiplied miles/hour directly by 40 minutes without converting to hours."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Convert 40 minutes to 2/3 hour, then multiply by the speed of 18 mph.",
+    "explanation_steps": "1. $40\\text{ min} = \\frac{40}{60}\\text{ hr} = \\frac{2}{3}\\text{ hr}$.\n2. Distance $= 18 \\times \\frac{2}{3} = 12$ miles.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b1",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000039",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "During a clearance sale, a desk lamp's price is reduced by $25\\%$ to $48$ dollars. What was the original price of the lamp, in dollars, before the discount?",
+    "choices": null,
+    "correct_answer": "64",
+    "accepted_spr_answers": [
+      "64"
+    ],
+    "explanation_core": "A 25% discount leaves 75% (0.75) of the original price, so divide 48 by 0.75.",
+    "explanation_steps": "1. $0.75 \\times P = 48$.\n2. $P = 48 / 0.75 = 64$ dollars.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000040",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Data Set A consists of the five integers $12, 14, 15, 17, 22$. Data Set B is created by replacing $22$ with $42$. How do the median and mean of Data Set B compare to those of Data Set A?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both the median and the mean stay the same.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Raising the maximum increases the sum and thus raises the mean."
+      },
+      {
+        "key": "B",
+        "text": "The median increases, and the mean stays the same.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Swapped how outliers affect median vs. mean."
+      },
+      {
+        "key": "C",
+        "text": "The median stays the same, and the mean increases.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Both the median and the mean increase.",
+        "trap_type": "formula_misuse",
+        "why_wrong": "The middle 3rd value stays 15 in both ordered sets."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The middle value (3rd of 5) stays 15, while raising the largest value increases the sum and mean from 16 to 20.",
+    "explanation_steps": "1. Median of both sorted lists is the 3rd term: $15$.\n2. Mean rises from $80/5 = 16$ to $100/5 = 20$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b3",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000041",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": "<svg viewBox=\"0 0 280 240\" role=\"img\" aria-label=\"Scatterplot with line of best fit and point at (6, 20)\"><g stroke=\"#cbd5e1\" stroke-width=\"1\"><line x1=\"45\" y1=\"172.5\" x2=\"255\" y2=\"172.5\"/><line x1=\"45\" y1=\"135\" x2=\"255\" y2=\"135\"/><line x1=\"45\" y1=\"97.5\" x2=\"255\" y2=\"97.5\"/><line x1=\"45\" y1=\"60\" x2=\"255\" y2=\"60\"/><line x1=\"97\" y1=\"30\" x2=\"97\" y2=\"210\"/><line x1=\"149\" y1=\"30\" x2=\"149\" y2=\"210\"/><line x1=\"201\" y1=\"30\" x2=\"201\" y2=\"210\"/><line x1=\"253\" y1=\"30\" x2=\"253\" y2=\"210\"/></g><g stroke=\"#111827\" stroke-width=\"1.5\"><line x1=\"45\" y1=\"210\" x2=\"262\" y2=\"210\"/><line x1=\"45\" y1=\"25\" x2=\"45\" y2=\"210\"/></g><line x1=\"45\" y1=\"172.5\" x2=\"227\" y2=\"67.5\" stroke=\"#111827\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/><circle cx=\"71\" cy=\"150\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"97\" cy=\"150\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"123\" cy=\"120\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"149\" cy=\"120\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"175\" cy=\"97.5\" r=\"3.5\" fill=\"#111827\"/><circle cx=\"201\" cy=\"60\" r=\"4.5\" fill=\"#111827\"/><circle cx=\"201\" cy=\"82.5\" r=\"3\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.5\"/><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#111827\"><text x=\"265\" y=\"214\">x</text><text x=\"41\" y=\"18\">y</text><text x=\"41\" y=\"224\">0</text><text x=\"93\" y=\"224\">2</text><text x=\"145\" y=\"224\">4</text><text x=\"197\" y=\"224\">6</text><text x=\"249\" y=\"224\">8</text><text x=\"26\" y=\"176\">5</text><text x=\"21\" y=\"139\">10</text><text x=\"21\" y=\"101\">15</text><text x=\"21\" y=\"64\">20</text><text x=\"208\" y=\"58\" font-weight=\"bold\">(6, 20)</text><text x=\"208\" y=\"88\">(6, 17)</text></g></svg>",
+    "prompt_md": "The scatterplot shows six measurements along with a line of best fit passing through $(0, 5)$ and $(6, 17)$. For the data point at $x = 6$, which lies at $(6, 20)$, what is the difference between the actual $y$-value and the $y$-value predicted by the line of best fit?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "1",
+        "trap_type": "arithmetic",
+        "why_wrong": "Misread the vertical grid scale."
+      },
+      {
+        "key": "B",
+        "text": "2",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reported the slope of the line instead of the residual at x = 6."
+      },
+      {
+        "key": "C",
+        "text": "17",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reported the predicted y-value rather than the difference."
+      },
+      {
+        "key": "D",
+        "text": "3",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Subtract the line's predicted y-value (17) from the actual plotted y-value (20) at x = 6.",
+    "explanation_steps": "1. At $x = 6$, actual $y = 20$ and predicted $y = 17$.\n2. Difference $= 20 - 17 = 3$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000042",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 5,
+    "format": "spr",
+    "stimulus_md": "A community center surveyed 120 members about their preferred weekend class.\n\n| Age Group | Yoga | Swimming | Cycling | Total |\n| --- | --- | --- | --- | --- |\n| Under 30 | 18 | 14 | 18 | 50 |\n| 30 or older | 22 | 26 | 22 | 70 |\n| Total | 40 | 40 | 40 | 120 |",
+    "svg_markup": null,
+    "prompt_md": "If one member who prefers Swimming is selected at random, what is the probability that this member is Under 30?",
+    "choices": null,
+    "correct_answer": "7/20",
+    "accepted_spr_answers": [
+      "7/20",
+      "0.35",
+      ".35"
+    ],
+    "explanation_core": "Condition on the Swimming column total (40) rather than the grand total (120), then divide 14 by 40.",
+    "explanation_steps": "1. Total members preferring Swimming $= 40$.\n2. Of those, $14$ are Under 30.\n3. $P(\\text{Under 30} \\mid \\text{Swimming}) = \\frac{14}{40} = \\frac{7}{20} = 0.35$.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b5",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000043",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A city transit agency surveyed a random sample of $800$ registered subway riders and found that $62\\%$ support extending weekend train hours, with an associated margin of error of $\\pm 3.5\\%$ at the $95\\%$ confidence level. Which statement is best supported by this survey?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It is plausible that between 58.5% and 65.5% of all registered subway riders in the city support extending weekend train hours.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Exactly 62% of all residents in the city support extending weekend train hours.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Ignores margin of error and generalizes past subway riders to all city residents."
+      },
+      {
+        "key": "C",
+        "text": "Extending weekend train hours will cause subway ridership to grow by at least 58.5%.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Confuses voter support percentage with a causal ridership increase."
+      },
+      {
+        "key": "D",
+        "text": "At least 65.5% of registered subway riders definitely oppose extending weekend hours.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the upper bound of support as guaranteed opposition."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Apply 62% +/- 3.5% -> [58.5%, 65.5%] as a plausible interval strictly for the sampled population (registered subway riders).",
+    "explanation_steps": "1. Interval: $62\\% - 3.5\\% = 58.5\\%$ to $62\\% + 3.5\\% = 65.5\\%$.\n2. Random sample generalizes only to registered subway riders, not all residents.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000044",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "To evaluate whether background classical music improves short-term memory, a researcher recruited $90$ college psychology students who volunteered for extra credit and randomly assigned half to study a word list with music playing and half in silence. The music group scored $12\\%$ higher on average ($p < 0.01$). What is the most valid conclusion?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Background classical music improves short-term memory for all adult learners worldwide.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Participants were volunteers from one college, not a random sample of all adults."
+      },
+      {
+        "key": "B",
+        "text": "Among students similar to the volunteers in this study, listening to background classical music caused higher word-list recall.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "No valid conclusion can be drawn because students volunteered rather than being randomly sampled.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Random assignment still allows a causal conclusion for the study's volunteer group."
+      },
+      {
+        "key": "D",
+        "text": "Students who naturally have stronger memories prefer listening to classical music while studying.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Random assignment removes self-selection between the music and silence groups."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Random assignment establishes cause-and-effect, while volunteer sampling limits generalization to similar students.",
+    "explanation_steps": "1. Random assignment -> causal claim is valid.\n2. Non-random volunteer pool -> generalize only to similar college students, not all adults.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000045",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A cylindrical water tank has a circular base with diameter $10$ feet and a height of $6$ feet. What is the volume of the tank, in cubic feet?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$60\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Used lateral surface area pi*d*h instead of cylinder volume."
+      },
+      {
+        "key": "B",
+        "text": "$250\\pi$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplied 25 by 10 instead of height 6."
+      },
+      {
+        "key": "C",
+        "text": "$150\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$600\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Plugged the diameter 10 into pi*r^2*h without halving to radius 5."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Halve diameter 10 to radius r = 5, then compute V = pi * r^2 * h = 150*pi.",
+    "explanation_steps": "1. Radius $r = 10 / 2 = 5$ ft.\n2. Volume $V = \\pi (5^2)(6) = 150\\pi$ cubic feet.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b2",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000046",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": "<svg viewBox=\"0 0 280 200\" role=\"img\" aria-label=\"Parallel lines l1 and l2 forming triangle ABC\"><g stroke=\"#111827\" stroke-width=\"1.8\" fill=\"none\"><line x1=\"25\" y1=\"55\" x2=\"255\" y2=\"55\"/><line x1=\"25\" y1=\"165\" x2=\"255\" y2=\"165\"/><line x1=\"140\" y1=\"55\" x2=\"75\" y2=\"165\"/><line x1=\"140\" y1=\"55\" x2=\"210\" y2=\"165\"/></g><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#111827\"><text x=\"10\" y=\"59\" font-style=\"italic\">l₁</text><text x=\"10\" y=\"169\" font-style=\"italic\">l₂</text><text x=\"136\" y=\"45\" font-weight=\"bold\">A</text><text x=\"68\" y=\"182\" font-weight=\"bold\">B</text><text x=\"207\" y=\"182\" font-weight=\"bold\">C</text><text x=\"95\" y=\"72\">48°</text><text x=\"134\" y=\"90\">x°</text><text x=\"168\" y=\"158\">67°</text></g></svg>",
+    "prompt_md": "In the figure above, lines $\\ell_1$ and $\\ell_2$ are parallel. What is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "65",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "48",
+        "trap_type": "copied_constant",
+        "why_wrong": "Copied the 48-degree angle instead of solving for the third angle."
+      },
+      {
+        "key": "C",
+        "text": "115",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Summed 48 + 67 without subtracting from 180."
+      },
+      {
+        "key": "D",
+        "text": "132",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Subtracted only 48 from 180 and omitted the 67-degree angle."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Alternate interior angles give angle B = 48 deg, so x = 180 - 48 - 67 = 65.",
+    "explanation_steps": "1. Since $\\ell_1 \\parallel \\ell_2$, alternate interior angles give $\\angle B = 48^\\circ$.\n2. Triangle angle sum: $x + 48 + 67 = 180 \\implies x = 65$.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b4",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000047",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 6,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": "<svg viewBox=\"0 0 280 210\" role=\"img\" aria-label=\"Right triangle ABC with right angle at C, AC=8, AB=17\"><polygon points=\"55,45 55,170 235,170\" fill=\"none\" stroke=\"#111827\" stroke-width=\"2.2\"/><polyline points=\"55,154 71,154 71,170\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.5\"/><g font-family=\"sans-serif\" font-size=\"12\" fill=\"#111827\"><text x=\"48\" y=\"37\" font-weight=\"bold\">A</text><text x=\"242\" y=\"175\" font-weight=\"bold\">B</text><text x=\"43\" y=\"184\" font-weight=\"bold\">C</text><text x=\"34\" y=\"112\">8</text><text x=\"150\" y=\"98\">17</text></g></svg>",
+    "prompt_md": "In right triangle $ABC$ shown above, $\\angle C = 90^\\circ$, $AC = 8$, and $AB = 17$. What is the value of $\\tan A$?",
+    "choices": null,
+    "correct_answer": "15/8",
+    "accepted_spr_answers": [
+      "15/8",
+      "1.875"
+    ],
+    "explanation_core": "Find opposite leg BC = 15 via the 8-15-17 Pythagorean triple, then compute tan A = opposite / adjacent = 15/8.",
+    "explanation_steps": "1. $BC = \\sqrt{17^2 - 8^2} = \\sqrt{289 - 64} = \\sqrt{225} = 15$.\n2. $\\tan A = \\frac{\\text{opp}}{\\text{adj}} = \\frac{BC}{AC} = \\frac{15}{8} = 1.875$.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b6",
+    "status": "active"
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000048",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In the $xy$-plane, a circle is defined by the equation $x^2 + 8x + y^2 - 10y = 8$. What is the area of the circle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$8\\pi$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Used the right-hand side 8 as r^2 without completing the square."
+      },
+      {
+        "key": "B",
+        "text": "$14\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computed circumference 2*pi*r instead of area pi*r^2."
+      },
+      {
+        "key": "C",
+        "text": "$25\\pi$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Missed adding +16 or +8 when computing r^2."
+      },
+      {
+        "key": "D",
+        "text": "$49\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Complete the square on x and y by adding 16 and 25 to both sides, giving r^2 = 49 and area = 49*pi.",
+    "explanation_steps": "1. $(x^2 + 8x + 16) + (y^2 - 10y + 25) = 8 + 16 + 25$.\n2. $(x + 4)^2 + (y - 5)^2 = 49$, so $r^2 = 49$.\n3. Area $= \\pi r^2 = 49\\pi$.",
+    "desmos_tip": "Graph x^2 + 8x + y^2 - 10y = 8 in Desmos to inspect its top and bottom points (height = 14, so r = 7).",
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  }
+]

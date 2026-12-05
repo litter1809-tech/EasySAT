@@ -1,0 +1,212 @@
+[
+  {
+    "sub_skill": "words_in_context",
+    "title": "Precise Word Choice From Context Clues",
+    "rule_summary_md": "Predict your own word for the blank using the sentence's contrast, cause, or restatement clues before looking at the choices. The correct word must match both the literal meaning and the exact tone of the passage.",
+    "worked_example_md": "**Sentence:** *Far from being ______, the historian's footnotes were remarkably thorough.*  \n**Clue:** \"Far from being\" signals contrast with \"remarkably thorough.\"  \n**Match:** *cursory* (superficial), not *scholarly* or *exhaustive*.",
+    "common_trap_md": "Picking a familiar word that sounds academic or matches the topic, even though it reverses or ignores the sentence's contrast signal."
+  },
+  {
+    "sub_skill": "text_structure_purpose",
+    "title": "Identify Function and Flow Across Sentences",
+    "rule_summary_md": "Ask what job the underlined sentence or whole passage performs for the author's main point: does it introduce a puzzle, offer an explanation, give an example, or qualify an earlier claim?",
+    "worked_example_md": "**Passage flow:** *Claim that tidal turbines harm fish -> recent tracking study shows fish swim around blades.*  \n**Purpose of Sentence 2:** Presents empirical evidence that undermines the concern raised in Sentence 1.",
+    "common_trap_md": "Choosing an answer that accurately describes one detail inside the text while misstating why the author included the whole section."
+  },
+  {
+    "sub_skill": "cross_text_connections",
+    "title": "Compare Two Authors' Claims Directly",
+    "rule_summary_md": "Summarize Text 1's core claim and Text 2's core claim in five words each before reading options. Focus strictly on the point where both texts address the same phenomenon.",
+    "worked_example_md": "**Text 1:** *Urban parks cool neighborhoods mainly via tree shade.*  \n**Text 2:** *Reflective roofs cool cities faster than small parks do.*  \n**Relationship:** Text 2 argues an alternative strategy outperforms the park approach emphasized in Text 1.",
+    "common_trap_md": "Inventing a disagreement on a detail only one text mentions, or exaggerating a mild qualification into complete rejection."
+  },
+  {
+    "sub_skill": "central_ideas",
+    "title": "Distill Main Point Without Adding Claims",
+    "rule_summary_md": "Identify the topic plus what the passage specifically proves or explains about it. Eliminate choices that are too narrow (only one example) or too broad (beyond the passage's scope).",
+    "worked_example_md": "**Passage:** *Researchers trained dogs to detect invasive beetles by scent in orchard bark, cutting inspection time by half.*  \n**Main Idea:** Scent-trained dogs speed up detection of invasive orchard beetles.",
+    "common_trap_md": "Attractively phrased general statements (\"dogs are the best pest-control tool\") that go beyond what the passage states."
+  },
+  {
+    "sub_skill": "inferences",
+    "title": "Follow Textual Logic One Step Forward",
+    "rule_summary_md": "Read the final premises carefully and ask what must follow if every stated fact is true. A valid SAT inference connects two explicit clues without introducing outside assumptions.",
+    "worked_example_md": "**Premises:** *Species A pollinates only at dusk; streetlights near farms delay dusk foraging by an hour, cutting pollination visits.*  \n**Conclusion:** Reducing artificial lighting near farms could help restore Species A's pollination visits.",
+    "common_trap_md": "Absolute words like *always*, *never*, *proves*, or *impossible* when the passage only supports a modest trend or likely cause."
+  },
+  {
+    "sub_skill": "command_evidence_textual",
+    "title": "Match Hypothesis With Direct Textual Proof",
+    "rule_summary_md": "State the researcher's or critic's specific claim in plain words, then test each quote or finding to see whether it directly confirms (or challenges) every part of that claim.",
+    "worked_example_md": "**Claim:** *The novel portrays rural rail expansion as isolating rather than unifying.*  \n**Best Quote:** A passage showing neighbors stopped visiting once express trains bypassed their town.",
+    "common_trap_md": "Picking a vivid quote about the same setting or character that actually illustrates the opposite point or an unrelated theme."
+  },
+  {
+    "sub_skill": "command_evidence_quantitative",
+    "title": "Verify Every Number in Table or Graph Claims",
+    "rule_summary_md": "Read the row headers, column headers, and units first. Eliminate any choice whose numbers contradict the table, confuse rates with totals, or fail to support the prompt's specific claim.",
+    "worked_example_md": "**Table:** *Site A: 40% survival (n=50); Site B: 75% survival (n=50).*  \n**Check:** Saying Site B had nearly double Site A's survival rate matches 75% vs. 40%.",
+    "common_trap_md": "Choosing a statement that reads data accurately from the table but fails to support the specific conclusion requested by the question."
+  },
+  {
+    "sub_skill": "boundaries",
+    "title": "Join Clauses and Punctuate Modifiers Cleanly",
+    "rule_summary_md": "Check whether each side of the punctuation mark is an independent clause (complete sentence) or a dependent phrase. Two independent clauses need a period, semicolon, colon (when second explains first), or comma + FANBOYS conjunction.",
+    "worked_example_md": "**Draft:** *The sensor recorded low pressure, however, the valve remained shut.*  \n**Fix:** *The sensor recorded low pressure; however, the valve remained shut.* (Avoids comma splice before conjunctive adverb *however*.)",
+    "common_trap_md": "Joining two complete sentences with just a comma and a transition word like *however* or *therefore* (a comma splice)."
+  },
+  {
+    "sub_skill": "form_structure_sense",
+    "title": "Match Verbs, Pronouns, and Modifiers to Subjects",
+    "rule_summary_md": "Cross out prepositional phrases and nonessential clauses between a subject and its verb to verify singular/plural agreement. Also check that an introductory modifier immediately precedes the noun it describes.",
+    "worked_example_md": "**Draft:** *Walking past the archive, the bronze plaques caught Leo's eye.*  \n**Fix:** *Walking past the archive, Leo noticed the bronze plaques.* (*Leo* was walking, not the plaques.)",
+    "common_trap_md": "Matching the verb to the closest plural noun inside a prepositional phrase (e.g., *collection of rare coins* **is**, not *are*)."
+  },
+  {
+    "sub_skill": "rhetorical_synthesis",
+    "title": "Satisfy Every Constraint of the Stated Goal",
+    "rule_summary_md": "Read the goal in the prompt before reading the bulleted notes. Underline every requirement (for example: emphasize a contrast, introduce a scientist, cite a measurement) and eliminate any choice that misses even one constraint or misstates a note.",
+    "worked_example_md": "**Goal:** *Emphasize the difference in lifespan between two trees.*  \n**Choice must:** Mention *both* trees and explicitly compare their lifespans, not just describe one tree's height.",
+    "common_trap_md": "A smooth, factual sentence built from the notes that answers the wrong rhetorical goal (for instance, summarizing similarity instead of contrast)."
+  },
+  {
+    "sub_skill": "transitions",
+    "title": "Choose Logical Connectors Between Sentences",
+    "rule_summary_md": "Ignore the choices at first and determine the logical link between Sentence 1 and Sentence 2: continuation (*moreover*), contrast (*however*), cause/effect (*consequently*), or illustration (*for example*). Pick the transition matching that exact relation.",
+    "worked_example_md": "**S1:** *Early clay pipes cracked under frost.*  \n**S2:** *______, engineers switched to glazed stoneware.*  \n**Link:** Cause -> Effect, so *Therefore* or *Consequently* fits.",
+    "common_trap_md": "Confusing a sequence word like *next* or *meanwhile* with a causal word like *therefore*, or picking *however* when Sentence 2 actually supports Sentence 1."
+  },
+  {
+    "sub_skill": "linear_eq_one_var",
+    "title": "Isolate Variables and Spot No/Infinite Solutions",
+    "rule_summary_md": "Clear fractions first by multiplying the entire equation by the common denominator, then collect variable terms on one side. For parameter questions, $ax + b = cx + d$ has no solution when $a = c$ and $b \\neq d$, and infinitely many solutions when $a = c$ and $b = d$.",
+    "worked_example_md": "**Problem:** If $3(2x - 1) = kx + 5$ has no solution, find $k$.  \n**Step:** $6x - 3 = kx + 5$. Match $x$-coefficients while constants differ ($-3 \\neq 5$): $k = 6$.",
+    "common_trap_md": "Solving for $x$ when the question asks for an expression like $2x + 3$ or $x - 4$, or forgetting to distribute a negative sign."
+  },
+  {
+    "sub_skill": "linear_functions",
+    "title": "Interpret Slope as Rate and Intercept as Start",
+    "rule_summary_md": "In $f(x) = mx + b$, $m$ is the constant change in output per $1$-unit increase in $x$, and $b$ is the starting output when $x = 0$. Given two points $(x_1, y_1)$ and $(x_2, y_2)$, compute $m = (y_2 - y_1)/(x_2 - x_1)$ first.",
+    "worked_example_md": "**Model:** $C(h) = 45h + 60$ for repair cost in dollars after $h$ hours.  \n**Meaning:** $60$ is the base diagnostic fee ($h = 0$), and $45$ is the hourly labor rate.",
+    "common_trap_md": "Swapping the meaning of slope and $y$-intercept, or putting $\\Delta x / \\Delta y$ upside down when computing slope."
+  },
+  {
+    "sub_skill": "linear_eq_two_var",
+    "title": "Use Standard Form Intercepts and Perpendicular Slopes",
+    "rule_summary_md": "Convert $Ax + By = C$ to $y = -(A/B)x + C/B$ to read slope $m = -A/B$ directly. Parallel lines share the same slope; perpendicular lines have negative-reciprocal slopes ($m_1 m_2 = -1$).",
+    "worked_example_md": "**Problem:** Find the slope perpendicular to $3x - 2y = 8$.  \n**Step:** Rewrite as $y = \\frac{3}{2}x - 4$, so $m_1 = \\frac{3}{2}$ and $m_{\\perp} = -\\frac{2}{3}$.",
+    "common_trap_md": "Using $A$ directly as the slope of $Ax + By = C$, or forgetting the negative sign when taking the perpendicular reciprocal."
+  },
+  {
+    "sub_skill": "systems_linear_eq",
+    "title": "Eliminate Variables or Match Slope Ratios Fast",
+    "rule_summary_md": "Add or subtract equations directly when the prompt asks for a combination like $x + y$ or $2x - y$. For a system with no solution, set the $x$ and $y$ coefficient ratios equal while keeping the constant ratio different.",
+    "worked_example_md": "**System:** $2x + 3y = 10$ and $4x + ky = 15$ has no solution.  \n**Step:** Match ratios $\\frac{2}{4} = \\frac{3}{k} \\neq \\frac{10}{15}$, which gives $k = 6$.",
+    "common_trap_md": "Doing long substitution for $x$ and $y$ individually when adding the two equations solves for the target sum in one line."
+  },
+  {
+    "sub_skill": "linear_inequalities",
+    "title": "Flip Signs on Negatives and Test Boundary Regions",
+    "rule_summary_md": "Multiply or divide both sides by a negative number -> reverse the inequality sign. For two-variable inequalities like $y > mx + b$, shade above the line ($y$ greater) and use a dashed line for strict inequalities ($<, >$).",
+    "worked_example_md": "**Problem:** Solve $-3x + 4 \\le 13$.  \n**Step:** $-3x \\le 9$, then divide by $-3$ and flip: $x \\ge -3$.",
+    "common_trap_md": "Forgetting to flip the inequality sign after dividing by a negative, or treating strict ($<$) as inclusive ($\\le$) at boundary points."
+  },
+  {
+    "sub_skill": "nonlinear_functions",
+    "title": "Read Vertex, Roots, and Exponential Multipliers",
+    "rule_summary_md": "For vertex form $y = a(x - h)^2 + k$, the vertex is $(h, k)$ and axis of symmetry is $x = h$. For exponential $y = P(r)^{t/d}$, $P$ is the initial value at $t = 0$ and $r$ is the growth/decay factor every $d$ units of $t$.",
+    "worked_example_md": "**Model:** $P(t) = 200(1.08)^{t/4}$.  \n**Meaning:** Population starts at $200$ ($t=0$) and increases by $8\\%$ every $4$ years.",
+    "common_trap_md": "Reading $(x + 3)^2$ as having vertex $x = +3$ instead of $x = -3$, or misreading $1.08$ as a $108\\%$ increase instead of $8\\%$."
+  },
+  {
+    "sub_skill": "nonlinear_eq_systems",
+    "title": "Use Factoring, Discriminant, and Vieta Shortcuts",
+    "rule_summary_md": "For $ax^2 + bx + c = 0$, the discriminant $\\Delta = b^2 - 4ac$ determines real solution counts ($\\Delta > 0$: two; $\\Delta = 0$: one; $\\Delta < 0$: zero), and the sum of roots is $-b/a$ while the product is $c/a$.",
+    "worked_example_md": "**Problem:** Find the sum of all solutions to $2x^2 - 10x + 7 = 0$.  \n**Step:** By Vieta's formula, sum $= -b/a = -(-10)/2 = 5$.",
+    "common_trap_md": "Squaring an equation with radicals (like $\\sqrt{x+2} = x - 4$) and forgetting to plug solutions back in to drop extraneous roots."
+  },
+  {
+    "sub_skill": "equivalent_expressions",
+    "title": "Factor, Combine Fractions, and Check With Test Values",
+    "rule_summary_md": "Use standard identities ($a^2 - b^2 = (a-b)(a+b)$) and common denominators carefully, distributing negatives across entire numerators. You can always double-check equivalence by plugging in a clean test value like $x = 2$.",
+    "worked_example_md": "**Expression:** $\\frac{x}{x-1} - \\frac{1}{x+1}$.  \n**Step:** Common denominator $(x-1)(x+1)$ gives $\\frac{x(x+1) - 1(x-1)}{x^2 - 1} = \\frac{x^2 + 1}{x^2 - 1}$.",
+    "common_trap_md": "Canceling terms across addition instead of factors (e.g., simplifying $(x+3)/x$ to $3$), or dropping the negative sign when subtracting a numerator."
+  },
+  {
+    "sub_skill": "ratios_rates_proportions",
+    "title": "Track Units Explicitly With Conversion Factors",
+    "rule_summary_md": "Write units next to every number and multiply by conversion fractions so unwanted units cancel diagonally. For squared or cubed units (area or volume), square or cube the linear scale factor.",
+    "worked_example_md": "**Convert:** $18$ square feet to square inches ($1\\text{ ft} = 12\\text{ in}$).  \n**Step:** $18 \\times 12^2 = 18 \\times 144 = 2592\\text{ in}^2$.",
+    "common_trap_md": "Multiplying area or volume by a linear conversion factor ($12$) instead of squaring ($144$) or cubing ($1728$)."
+  },
+  {
+    "sub_skill": "percentages",
+    "title": "Chain Multipliers and Solve Backward With Division",
+    "rule_summary_md": "A $p\\%$ increase multiplies by $(1 + p/100)$ and a $p\\%$ decrease multiplies by $(1 - p/100)$. To recover an original price before a discount or tax, divide by the multiplier—never add the percentage back.",
+    "worked_example_md": "**Problem:** After a $20\\%$ discount, a jacket costs $64$ dollars. Find the original price.  \n**Step:** $0.80 \\cdot P = 64 \\implies P = 64 / 0.80 = 80$ dollars.",
+    "common_trap_md": "Taking $20\\%$ of the *new* price ($64 + 12.80 = 76.80$) instead of dividing by $0.80$, or adding successive percent changes directly."
+  },
+  {
+    "sub_skill": "one_var_data",
+    "title": "Compare Mean, Median, and Spread Under Outliers",
+    "rule_summary_md": "The median is the middle ordered value and resists extreme outliers; the mean equals sum divided by count and shifts toward outliers. Standard deviation measures typical distance from the mean: tighter clusters have smaller standard deviation.",
+    "worked_example_md": "**Data:** $\\{4, 5, 6, 7, 8\\}$ vs. $\\{4, 5, 6, 7, 50\\}$.  \n**Effect:** Changing $8$ to $50$ leaves the median at $6$ while increasing both the mean and standard deviation.",
+    "common_trap_md": "Finding the median before sorting the data, or thinking that a larger mean automatically means a larger standard deviation."
+  },
+  {
+    "sub_skill": "two_var_data",
+    "title": "Read Line of Best Fit Values and Residuals",
+    "rule_summary_md": "A line of best fit gives the *predicted* value $\\hat{y}$ at a given $x$, while a plotted point gives the *actual* observed value $y$. The vertical gap $|y - \\hat{y}|$ is the residual.",
+    "worked_example_md": "**Check:** At $x = 5$, line predicts $\\hat{y} = 18$, and actual dot sits at $y = 21$.  \n**Result:** Actual exceeds predicted by $21 - 18 = 3$.",
+    "common_trap_md": "Swapping observed dots with predicted values on the line, or misreading axes that do not start at zero."
+  },
+  {
+    "sub_skill": "probability",
+    "title": "Restrict the Denominator in Conditional Probability",
+    "rule_summary_md": "For $P(A \\mid B)$ (\"probability of $A$ given $B$\"), the denominator is ONLY the count in group $B$, not the grand total of the entire table. Always locate the \"given\" condition first.",
+    "worked_example_md": "**Table:** Out of $60$ juniors, $18$ take art. Total students $= 150$.  \n**Find $P(\\text{Art} \\mid \\text{Junior})$:** Denominator is $60$ juniors, so $18/60 = 0.3$.",
+    "common_trap_md": "Dividing by the grand total ($150$) instead of the conditional subgroup total ($60$)."
+  },
+  {
+    "sub_skill": "inference_margin_error",
+    "title": "Apply Margin of Error to Random Sample Estimates",
+    "rule_summary_md": "If a random sample estimates a proportion $p$ with margin of error $m$, plausible population values lie in $[p - m, p + m]$. Larger random samples reduce margin of error; results generalize only to the sampled population.",
+    "worked_example_md": "**Survey:** $54\\%$ of a random sample of voters support a bond, margin of error $\\pm 3\\%$.  \n**Inference:** Plausible population support lies between $51\\%$ and $57\\%$.",
+    "common_trap_md": "Claiming a result applies to a wider population (all adults nationwide when only city commuters were sampled) or treating the margin as exact certainty."
+  },
+  {
+    "sub_skill": "evaluating_claims",
+    "title": "Distinguish Random Sampling From Random Assignment",
+    "rule_summary_md": "Random *selection* from a population supports generalizing to that population. Random *assignment* of participants to treatment vs. control groups supports cause-and-effect conclusions.",
+    "worked_example_md": "**Study:** Volunteers at one clinic are randomly assigned to Drug X or placebo, and Drug X patients improve faster.  \n**Valid claim:** Drug X caused faster improvement for clinic volunteers (not necessarily all adults).",
+    "common_trap_md": "Inferring causation from an observational survey without random assignment, or generalizing a convenience sample to everyone."
+  },
+  {
+    "sub_skill": "area_volume",
+    "title": "Use Exact Dimensions and Scale Volume by Cube of Ratio",
+    "rule_summary_md": "Convert diameter to radius ($r = d/2$) before applying circle, cylinder, or sphere formulas. For similar 3D solids with linear scale factor $k$, surface area scales by $k^2$ and volume scales by $k^3$.",
+    "worked_example_md": "**Problem:** Cylinder A has radius $r$ and height $h$. Cylinder B has radius $2r$ and height $2h$.  \n**Ratio:** Linear dimensions double ($k = 2$), so Volume B is $2^3 = 8$ times Volume A.",
+    "common_trap_md": "Plugging diameter $d$ directly into $\\pi r^2 h$ instead of halving it to $r$, or scaling volume by $k$ instead of $k^3$."
+  },
+  {
+    "sub_skill": "lines_angles_triangles",
+    "title": "Use Triangle Angle Sums, Parallel Lines, and Similarity",
+    "rule_summary_md": "Interior angles of a triangle sum to $180^\\circ$; an exterior angle equals the sum of the two remote interior angles. When two triangles share two equal angles (AA), corresponding sides are strictly proportional.",
+    "worked_example_md": "**Parallel lines:** A transversal forms an acute angle of $52^\\circ$.  \n**Rule:** Every acute angle formed by those parallel lines is $52^\\circ$, and every obtuse angle is $180^\\circ - 52^\\circ = 128^\\circ$.",
+    "common_trap_md": "Matching non-corresponding sides in similar triangles, or assuming two lines are parallel without markings or stated equality."
+  },
+  {
+    "sub_skill": "right_triangles_trig",
+    "title": "Use SOH-CAH-TOA, Special Triangles, and Cofunctions",
+    "rule_summary_md": "Remember $\\sin \\theta = \\text{opp}/\\text{hyp}$, $\\cos \\theta = \\text{adj}/\\text{hyp}$, $\\tan \\theta = \\text{opp}/\\text{adj}$, and the cofunction identity $\\sin x = \\cos(90^\\circ - x)$ in any right triangle. Check $30$-$60$-$90$ ($1:\\sqrt{3}:2$) and $45$-$45$-$90$ ($1:1:\\sqrt{2}$) ratios before computing.",
+    "worked_example_md": "**Problem:** In right triangle $ABC$ with $\\angle C = 90^\\circ$, $\\sin A = 5/13$. Find $\\cos B$.  \n**Shortcut:** Since $A + B = 90^\\circ$, $\\cos B = \\sin A = 5/13$.",
+    "common_trap_md": "Using the hypotenuse for tangent, or forgetting to adjust which leg is \"opposite\" vs. \"adjacent\" when switching acute angles."
+  },
+  {
+    "sub_skill": "circles",
+    "title": "Complete the Square and Proportion Arcs by Angle",
+    "rule_summary_md": "A circle with center $(h, k)$ and radius $r$ satisfies $(x - h)^2 + (y - k)^2 = r^2$; complete the square on $x$ and $y$ by adding $(b/2)^2$ to both sides. Arc length and sector area are the fraction $\\theta / 360^\\circ$ (or $\\theta / 2\\pi$) of total circumference $2\\pi r$ and area $\\pi r^2$.",
+    "worked_example_md": "**Equation:** $x^2 - 6x + y^2 + 4y = 12$.  \n**Step:** Add $9 + 4 = 13$ to both sides: $(x-3)^2 + (y+2)^2 = 25$, so center is $(3, -2)$ and radius is $5$.",
+    "common_trap_md": "Reading the right-hand side ($25$) as radius $r$ instead of $r^2$, or flipping the signs of $(h, k)$ in $(x - h)^2 + (y - k)^2$."
+  }
+]
