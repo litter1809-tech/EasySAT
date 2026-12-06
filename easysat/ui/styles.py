@@ -213,11 +213,24 @@ def escape_currency_dollars(text: str, *, html_entity: bool = True) -> str:
     return "".join(out)
 
 
+_MATH_SPAN_RE = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$\n]+\$")
+
+
+def _unescape_math_entities(match: re.Match[str]) -> str:
+    return (
+        match.group(0)
+        .replace("&amp;", "&")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+    )
+
+
 def sanitize_stimulus_html(text: str) -> str:
     """Escape HTML, then restore strictly plain <u>, <em>, <strong>, and <br> tags."""
     if not text:
         return ""
     escaped = escape_currency_dollars(html.escape(text, quote=False))
+    escaped = _MATH_SPAN_RE.sub(_unescape_math_entities, escaped)
     restored = _ALLOWED_INLINE_TAG_RE.sub(
         lambda m: f"<{m.group(1)}{m.group(2).lower()}>",
         escaped,
