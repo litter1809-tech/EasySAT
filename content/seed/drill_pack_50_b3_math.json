@@ -1,0 +1,2026 @@
+[
+  {
+    "id": "868a4310-8ec8-4895-b690-85df0f59f432",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $4(2x - 3) + 5 = 3x + 18$, what is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$3$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $5$ instead of adding $7$ after distributing gives $5x = 15$."
+      },
+      {
+        "key": "B",
+        "text": "$5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{11}{5}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding $12$ to $18$ incorrectly or dropping the $-12$ sign yields $\\frac{11}{5}$."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{25}{11}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding $3x$ to $8x$ instead of subtracting $3x$ gives $11x = 25$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Distribute $4$ to get $8x - 12 + 5 = 3x + 18$, which simplifies to $5x = 25$, so $x = 5$.",
+    "explanation_steps": "1. Distribute $4$: $8x - 12 + 5 = 3x + 18$.\n2. Combine like terms: $8x - 7 = 3x + 18$.\n3. Subtract $3x$ and add $7$: $5x = 25$, so $x = 5$.",
+    "desmos_tip": "Graph $y = 4(2x - 3) + 5$ and $y = 3x + 18$ in Desmos; the $x$-coordinate of the intersection is $5$.",
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-linear_eq_one_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "ff7a55bc-06da-45f9-884b-910fc4ce9f0e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $\\frac{2}{3}n - 7 = \\frac{1}{2}n + 1$, what is the value of $3n$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$48$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $n$, not $3n$."
+      },
+      {
+        "key": "B",
+        "text": "$144$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$16$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Dividing $48$ by $3$ instead of multiplying by $3$ gives $16$."
+      },
+      {
+        "key": "D",
+        "text": "$36$",
+        "trap_type": "sign_error",
+        "why_wrong": "Using $1 - 7 = -6$ instead of $1 + 7 = 8$ gives $\\frac{1}{6}n = -6$ or $n = 12$, leading to $36$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Combining the $n$ terms gives $\\frac{1}{6}n = 8$, so $n = 48$ and $3n = 144$.",
+    "explanation_steps": "1. Subtract $\\frac{1}{2}n$ and add $7$ to both sides: $\\left(\\frac{2}{3} - \\frac{1}{2}\\right)n = 8$.\n2. Simplify $\\frac{1}{6}n = 8$, so $n = 48$.\n3. Multiply by $3$: $3n = 3(48) = 144$.",
+    "desmos_tip": "Type the equation in Desmos to find $x = 48$, then multiply $48$ by $3$.",
+    "target_seconds": 65,
+    "blueprint_tag": "algebra-linear_eq_one_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "6678e99d-e542-4009-9127-925bb271364c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In the equation $5(x + k) = 5x + 35$, $k$ is a constant. If the equation has infinitely many solutions, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "7",
+    "accepted_spr_answers": [
+      "7"
+    ],
+    "explanation_core": "Distributing $5$ gives $5x + 5k = 5x + 35$. For infinitely many solutions, $5k = 35$, so $k = 7$.",
+    "explanation_steps": "1. Expand the left side: $5x + 5k = 5x + 35$.\n2. Subtract $5x$ from both sides: $5k = 35$.\n3. Divide by $5$ to get $k = 7$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_eq_one_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "0ffded75-62ae-41b6-a4a6-a9b316fc1267",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A linear function $f$ satisfies $f(2) = 11$ and $f(6) = 23$. What is the value of $f(10)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$31$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adding $8$ instead of $12$ for the $4$-unit step gives $23 + 8 = 31$."
+      },
+      {
+        "key": "B",
+        "text": "$35$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$38$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Using slope $4$ instead of $3$ gives $23 + 15 = 38$."
+      },
+      {
+        "key": "D",
+        "text": "$46$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Doubling $f(6) = 23$ ignores the non-zero $y$-intercept."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The slope is $\\frac{23 - 11}{6 - 2} = 3$. Increasing $x$ by $4$ from $6$ to $10$ adds $3(4) = 12$, giving $23 + 12 = 35$.",
+    "explanation_steps": "1. Find the slope: $m = \\frac{23 - 11}{6 - 2} = \\frac{12}{4} = 3$.\n2. Use point-slope form: $f(x) = 3(x - 2) + 11 = 3x + 5$.\n3. Evaluate at $x = 10$: $f(10) = 3(10) + 5 = 35$.",
+    "desmos_tip": "Enter the points $(2, 11)$ and $(6, 23)$ in a Desmos table and run $y_1 \\sim mx_1 + b$.",
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-linear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "9053336b-195b-4092-9a14-4a1feef2cafe",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A community pool is drained at a constant rate. The volume $V(t)$, in gallons, of water remaining in the pool $t$ minutes after draining begins is modeled by $V(t) = 18{,}000 - 150t$.",
+    "svg_markup": null,
+    "prompt_md": "What is the best interpretation of $150$ in this context?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The pool initially holds $150$ gallons of water.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The initial volume is $V(0) = 18{,}000$ gallons, not $150$."
+      },
+      {
+        "key": "B",
+        "text": "The pool is completely empty after $150$ minutes.",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "The pool empties at $t = \\frac{18{,}000}{150} = 120$ minutes."
+      },
+      {
+        "key": "C",
+        "text": "The volume of water decreases by $150$ gallons each minute.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "The volume of water increases by $150$ gallons each minute.",
+        "trap_type": "sign_error",
+        "why_wrong": "The coefficient of $t$ is $-150$, so the volume decreases rather than increases."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "In $V(t) = 18{,}000 - 150t$, the slope $-150$ means the volume decreases by $150$ gallons per minute.",
+    "explanation_steps": "1. Identify the linear model $V(t) = b + mt$, where $b = 18{,}000$ and $m = -150$.\n2. The slope $m = -150$ represents the rate of change in gallons per minute.\n3. Thus, $150$ gallons of water leave the pool each minute.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "e2ea860c-bcd8-4ed0-aec3-40a5985ad7f7",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The function $g$ is defined by $g(x) = \\frac{3}{4}x - 9$. For what value of $x$ is $g(x) = 12$?",
+    "choices": null,
+    "correct_answer": "28",
+    "accepted_spr_answers": [
+      "28"
+    ],
+    "explanation_core": "Setting $\\frac{3}{4}x - 9 = 12$ gives $\\frac{3}{4}x = 21$, so $x = 21 \\cdot \\frac{4}{3} = 28$.",
+    "explanation_steps": "1. Set $g(x) = 12$: $\\frac{3}{4}x - 9 = 12$.\n2. Add $9$ to both sides: $\\frac{3}{4}x = 21$.\n3. Multiply both sides by $\\frac{4}{3}$: $x = 28$.",
+    "desmos_tip": "Graph $y = \\frac{3}{4}x - 9$ and $y = 12$ in Desmos and click their intersection.",
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "bc50068e-97a6-4047-9f6d-44befdaefff7",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Line $p$ in the $xy$-plane passes through the point $(4, -1)$ and is perpendicular to the line $2x + 5y = 10$. What is the equation of line $p$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$y = -\\frac{2}{5}x + \\frac{3}{5}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This uses the parallel slope $-\\frac{2}{5}$ instead of the negative reciprocal."
+      },
+      {
+        "key": "B",
+        "text": "$y = \\frac{5}{2}x - 11$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$y = -\\frac{5}{2}x + 9$",
+        "trap_type": "sign_error",
+        "why_wrong": "Taking the reciprocal without negating the slope gives $-\\frac{5}{2}$."
+      },
+      {
+        "key": "D",
+        "text": "$y = \\frac{2}{5}x - \\frac{13}{5}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Negating the original slope without taking its reciprocal gives $\\frac{2}{5}$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The given line has slope $-\\frac{2}{5}$, so line $p$ has slope $\\frac{5}{2}$. Using $(4, -1)$ gives $-1 = \\frac{5}{2}(4) + b$, so $b = -11$.",
+    "explanation_steps": "1. Rewrite $2x + 5y = 10$ as $y = -\\frac{2}{5}x + 2$, which has slope $-\\frac{2}{5}$.\n2. The perpendicular slope is the negative reciprocal, $\\frac{5}{2}$.\n3. Substitute $(4, -1)$ into $y = \\frac{5}{2}x + b$: $-1 = 10 + b$, so $b = -11$.",
+    "desmos_tip": "Graph the original line and each candidate in Desmos to verify perpendicularity and that $(4, -1)$ lies on the line.",
+    "target_seconds": 70,
+    "blueprint_tag": "algebra-linear_eq_two_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "1cdaab34-5af0-45a6-84b8-e491ff3c6ff6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A baker buys $x$ bags of flour at $\\$6$ per bag and $y$ cartons of butter at $\\$9$ per carton, spending a total of $\\$108$.",
+    "svg_markup": null,
+    "prompt_md": "Which equation models this situation, and how many cartons of butter does the baker buy if the baker buys $6$ bags of flour?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6x + 9y = 108$; $8$ cartons",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$6x + 9y = 108$; $12$ cartons",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Dividing $108$ by $9$ ignores the cost of the $6$ bags of flour."
+      },
+      {
+        "key": "C",
+        "text": "$9x + 6y = 108$; $9$ cartons",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This swaps the unit prices of flour and butter."
+      },
+      {
+        "key": "D",
+        "text": "$6x + 9y = 108$; $6$ cartons",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $36$ from $108$ gives $72$, and $\\frac{72}{9} = 8$, not $6$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Total cost is $6x + 9y = 108$. Substituting $x = 6$ gives $36 + 9y = 108$, so $9y = 72$ and $y = 8$.",
+    "explanation_steps": "1. Write the cost equation: $6x + 9y = 108$.\n2. Substitute $x = 6$: $6(6) + 9y = 108$.\n3. Solve for $y$: $9y = 72$, so $y = 8$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-linear_eq_two_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "89c7977e-9dd8-4124-9767-f874e5c6b30b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The graph of $3x - 4y = 24$ in the $xy$-plane intersects the $x$-axis at $(a, 0)$ and the $y$-axis at $(0, b)$. What is the value of $a - b$?",
+    "choices": null,
+    "correct_answer": "14",
+    "accepted_spr_answers": [
+      "14"
+    ],
+    "explanation_core": "Setting $y = 0$ gives $3x = 24$, so $a = 8$. Setting $x = 0$ gives $-4y = 24$, so $b = -6$. Thus $a - b = 8 - (-6) = 14$.",
+    "explanation_steps": "1. Find the $x$-intercept by setting $y = 0$: $3a = 24 \\implies a = 8$.\n2. Find the $y$-intercept by setting $x = 0$: $-4b = 24 \\implies b = -6$.\n3. Compute $a - b = 8 - (-6) = 14$.",
+    "desmos_tip": "Graph $3x - 4y = 24$ in Desmos and click the $x$- and $y$-intercepts.",
+    "target_seconds": 60,
+    "blueprint_tag": "algebra-linear_eq_two_var-b3",
+    "status": "active"
+  },
+  {
+    "id": "280fa200-030c-469e-88cc-ed0957200b72",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "$$\\begin{cases} 3x + 2y = 19 \\\\ 5x - 2y = 21 \\end{cases}$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is the solution to the system of equations above, what is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $x$ alone, not $x + y$."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $y$ alone, not $x + y$."
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computing $y = -3$ or misadding $5 + 3$ gives $8$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Adding the two equations eliminates $y$ to give $8x = 40$, so $x = 5$. Substituting $x = 5$ gives $15 + 2y = 19$, so $y = 2$ and $x + y = 7$.",
+    "explanation_steps": "1. Add the two equations: $(3x + 5x) + (2y - 2y) = 19 + 21 \\implies 8x = 40$, so $x = 5$.\n2. Substitute $x = 5$ into $3x + 2y = 19$: $15 + 2y = 19 \\implies y = 2$.\n3. Add $x$ and $y$: $5 + 2 = 7$.",
+    "desmos_tip": "Graph both equations in Desmos to find the intersection $(5, 2)$, then add $5 + 2$.",
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-systems_linear_eq-b3",
+    "status": "active"
+  },
+  {
+    "id": "9f1774dc-d777-4755-83aa-3980c5ed8152",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "$$\\begin{cases} 4x - 6y = 14 \\\\ kx - 9y = 21 \\end{cases}$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$-6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Using the opposite sign gives $-6$, which creates intersecting lines instead of identical lines."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{8}{3}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Multiplying $4$ by $\\frac{2}{3}$ instead of $\\frac{3}{2}$ gives $\\frac{8}{3}$."
+      },
+      {
+        "key": "D",
+        "text": "$12$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Doubling $6$ instead of scaling by $\\frac{3}{2}$ gives $12$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "For infinitely many solutions, the second equation must be $\\frac{3}{2}$ times the first. Since $-6 \\cdot \\frac{3}{2} = -9$ and $14 \\cdot \\frac{3}{2} = 21$, $k = 4 \\cdot \\frac{3}{2} = 6$.",
+    "explanation_steps": "1. Compare the $y$-coefficients and constants: $\\frac{-9}{-6} = \\frac{3}{2}$ and $\\frac{21}{14} = \\frac{3}{2}$.\n2. For the equations to be equivalent, $\\frac{k}{4} = \\frac{3}{2}$.\n3. Solve for $k$: $k = 6$.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "algebra-systems_linear_eq-b3",
+    "status": "active"
+  },
+  {
+    "id": "345d49ea-e99b-42ea-bcac-fa3474c8565c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "A museum sold $140$ tickets on Saturday. Adult tickets cost $\\$15$ each and student tickets cost $\\$9$ each, and total ticket sales were $\\$1{,}770$.",
+    "svg_markup": null,
+    "prompt_md": "How many adult tickets did the museum sell on Saturday?",
+    "choices": null,
+    "correct_answer": "85",
+    "accepted_spr_answers": [
+      "85"
+    ],
+    "explanation_core": "Let $a$ be adult tickets and $s$ be student tickets: $a + s = 140$ and $15a + 9s = 1770$. Substituting $s = 140 - a$ gives $6a = 510$, so $a = 85$.",
+    "explanation_steps": "1. Set up the system: $a + s = 140$ and $15a + 9s = 1770$.\n2. Multiply the first equation by $9$: $9a + 9s = 1260$.\n3. Subtract from the second equation: $6a = 510$, so $a = 85$.",
+    "desmos_tip": "Graph $x + y = 140$ and $15x + 9y = 1770$ in Desmos and read the $x$-coordinate.",
+    "target_seconds": 70,
+    "blueprint_tag": "algebra-systems_linear_eq-b3",
+    "status": "active"
+  },
+  {
+    "id": "aa0fe88e-4b36-4c01-bac0-0237ec8bad0c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which of the following represents all values of $x$ that satisfy the inequality $7 - 3x \\ge 22$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$x \\ge -5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Dividing by $-3$ without flipping the inequality sign gives $x \\ge -5$."
+      },
+      {
+        "key": "B",
+        "text": "$x \\le -5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$x \\le -\\frac{29}{3}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding $7$ to $22$ instead of subtracting $7$ gives $-3x \\ge 29$."
+      },
+      {
+        "key": "D",
+        "text": "$x \\ge 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Dropping the negative sign on $-5$ and failing to flip the inequality gives $x \\ge 5$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Subtracting $7$ gives $-3x \\ge 15$. Dividing by $-3$ reverses the inequality sign, yielding $x \\le -5$.",
+    "explanation_steps": "1. Subtract $7$ from both sides: $-3x \\ge 15$.\n2. Divide by $-3$ and flip the inequality sign: $x \\le -5$.",
+    "desmos_tip": "Graph $y = 7 - 3x$ and $y = 22$ in Desmos; see where the line is at or above $22$.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_inequalities-b3",
+    "status": "active"
+  },
+  {
+    "id": "6521be4b-25e5-4705-aac2-05435bc4839c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A delivery truck can carry at most $2{,}400$ pounds of cargo. The driver already loaded $360$ pounds of supplies and will load $b$ identical boxes weighing $45$ pounds each.",
+    "svg_markup": null,
+    "prompt_md": "Which inequality represents all possible numbers of boxes $b$ the driver can load without exceeding the weight limit?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$45b + 360 \\le 2{,}400$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$45b + 360 \\ge 2{,}400$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "At most $2{,}400$ pounds means less than or equal to $2{,}400$, not greater than or equal to."
+      },
+      {
+        "key": "C",
+        "text": "$360b + 45 \\le 2{,}400$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This multiplies the existing $360$ pounds by $b$ instead of the $45$-pound box weight."
+      },
+      {
+        "key": "D",
+        "text": "$45b - 360 \\le 2{,}400$",
+        "trap_type": "sign_error",
+        "why_wrong": "The $360$ pounds of supplies add to the total weight, not subtract from it."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The total weight is $45b + 360$, and 'at most $2{,}400$' translates to $\\le 2{,}400$, giving $45b + 360 \\le 2{,}400$.",
+    "explanation_steps": "1. Express the weight of $b$ boxes: $45b$.\n2. Add the existing supplies: $45b + 360$.\n3. Apply the 'at most $2{,}400$' limit: $45b + 360 \\le 2{,}400$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_inequalities-b3",
+    "status": "active"
+  },
+  {
+    "id": "3ed5674b-800f-4813-a045-f604368027d6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "A tutor charges $\\$35$ per hour plus a one-time $\\$20$ materials fee. A student has a budget of at most $\\$300$ for tutoring.",
+    "svg_markup": null,
+    "prompt_md": "What is the maximum whole number of hours of tutoring the student can afford?",
+    "choices": null,
+    "correct_answer": "8",
+    "accepted_spr_answers": [
+      "8"
+    ],
+    "explanation_core": "Solving $35h + 20 \\le 300$ gives $35h \\le 280$, so $h \\le 8$. The maximum whole number of hours is $8$.",
+    "explanation_steps": "1. Write the budget inequality: $35h + 20 \\le 300$.\n2. Subtract $20$: $35h \\le 280$.\n3. Divide by $35$: $h \\le 8$, so the maximum is $8$ hours.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_inequalities-b3",
+    "status": "active"
+  },
+  {
+    "id": "ce0471ab-b460-40c9-ac94-0a4b157f1f18",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "$$h(x) = 2(x - 3)^2 - 8$$",
+    "svg_markup": null,
+    "prompt_md": "What is the minimum value of the function $h$ defined above?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the $x$-coordinate of the vertex, not the minimum $y$-value."
+      },
+      {
+        "key": "C",
+        "text": "$-3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Misreading $(x - 3)^2$ as having vertex $x = -3$ and confusing $x$ with $y$ gives $-3$."
+      },
+      {
+        "key": "D",
+        "text": "$10$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Evaluating $h(0) = 2(9) - 8 = 10$ gives the $y$-intercept, not the minimum."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The quadratic is in vertex form $a(x - h)^2 + k$ with $a = 2 > 0$ and vertex $(3, -8)$, so its minimum value is $-8$.",
+    "explanation_steps": "1. Identify vertex form $h(x) = a(x - 3)^2 + (-8)$ with $a = 2 > 0$.\n2. Since $(x - 3)^2 \\ge 0$ for all real $x$, the minimum occurs when $x = 3$.\n3. At $x = 3$, $h(3) = 2(0)^2 - 8 = -8$.",
+    "desmos_tip": "Graph $y = 2(x - 3)^2 - 8$ in Desmos and click the vertex to read its $y$-coordinate.",
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "9ae6823b-f01a-442b-b082-cf4347a1cbe5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A colony of bacteria is modeled by $P(t) = 400(1.12)^t$, where $P(t)$ is the population $t$ hours after observation begins.",
+    "svg_markup": null,
+    "prompt_md": "By what percentage does the bacteria population increase each hour?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$1.12\\%$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This uses the entire growth factor $1.12$ as a percentage instead of subtracting $1$."
+      },
+      {
+        "key": "B",
+        "text": "$12\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$112\\%$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Writing $1.12$ as $112\\%$ gives the new total relative to the previous hour, not the percent increase."
+      },
+      {
+        "key": "D",
+        "text": "$400\\%$",
+        "trap_type": "copied_constant",
+        "why_wrong": "The initial population is $400$, not the hourly percent increase."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "In $P(t) = a(1 + r)^t$, the growth factor $1 + r = 1.12$ gives $r = 0.12$, which is a $12\\%$ increase per hour.",
+    "explanation_steps": "1. Compare $P(t) = 400(1.12)^t$ to $P(t) = P_0(1 + r)^t$.\n2. Set $1 + r = 1.12$, so $r = 0.12$.\n3. Convert $0.12$ to a percent: $12\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "fcbb7043-6619-4ffb-af14-900347276a98",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "$$f(x) = x^2 - 5x + 6$$",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $f(7) - f(2)$?",
+    "choices": null,
+    "correct_answer": "20",
+    "accepted_spr_answers": [
+      "20"
+    ],
+    "explanation_core": "Evaluating gives $f(7) = 49 - 35 + 6 = 20$ and $f(2) = 4 - 10 + 6 = 0$, so $f(7) - f(2) = 20 - 0 = 20$.",
+    "explanation_steps": "1. Compute $f(7) = 7^2 - 5(7) + 6 = 49 - 35 + 6 = 20$.\n2. Compute $f(2) = 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0$.\n3. Subtract: $20 - 0 = 20$.",
+    "desmos_tip": "Define $f(x) = x^2 - 5x + 6$ in Desmos and evaluate $f(7) - f(2)$ directly.",
+    "target_seconds": 50,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b3",
+    "status": "active"
+  },
+  {
+    "id": "985db3df-af88-4700-b615-a0251e212b1d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What is the sum of the solutions to the equation $x^2 - 7x - 18 = 0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-7$",
+        "trap_type": "sign_error",
+        "why_wrong": "For $ax^2 + bx + c = 0$, the sum of roots is $-\\frac{b}{a}$, not $\\frac{b}{a}$."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-18$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This is the product of the roots, not the sum."
+      },
+      {
+        "key": "D",
+        "text": "$11$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $9 - 2$ gives $7$, whereas adding $9 + 2$ gives $11$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Factoring gives $(x - 9)(x + 2) = 0$, so the solutions are $9$ and $-2$, whose sum is $9 + (-2) = 7$.",
+    "explanation_steps": "1. Factor $x^2 - 7x - 18 = 0$ into $(x - 9)(x + 2) = 0$.\n2. Set each factor to zero: $x = 9$ or $x = -2$.\n3. Add the solutions: $9 + (-2) = 7$.",
+    "desmos_tip": "Graph $y = x^2 - 7x - 18$ in Desmos to read the $x$-intercepts $9$ and $-2$.",
+    "target_seconds": 50,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
+    "status": "active"
+  },
+  {
+    "id": "1f8d7d0d-70e4-4d14-9025-17a46dcd5687",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "$$\\begin{cases} y = x^2 - 4 \\\\ y = 3x \\end{cases}$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is a solution to the system of equations above and $x > 0$, what is the value of $y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the positive $x$-value, not the corresponding $y$-value."
+      },
+      {
+        "key": "B",
+        "text": "$12$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-3$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the $y$-value for the negative solution $x = -1$."
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Squaring $x = 4$ without subtracting $4$ gives $16$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Setting $x^2 - 4 = 3x$ gives $x^2 - 3x - 4 = (x - 4)(x + 1) = 0$. Since $x > 0$, $x = 4$ and $y = 3(4) = 12$.",
+    "explanation_steps": "1. Substitute $y = 3x$ into $y = x^2 - 4$: $3x = x^2 - 4$.\n2. Rearrange and factor: $x^2 - 3x - 4 = (x - 4)(x + 1) = 0$.\n3. Since $x > 0$, take $x = 4$, giving $y = 3(4) = 12$.",
+    "desmos_tip": "Graph $y = x^2 - 4$ and $y = 3x$ in Desmos and click the intersection with $x > 0$.",
+    "target_seconds": 65,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
+    "status": "active"
+  },
+  {
+    "id": "8ff61bd8-f93d-4de5-8a5a-a3d0eaa19688",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What is the positive solution to the equation $\\sqrt{3x + 10} = x$?",
+    "choices": null,
+    "correct_answer": "5",
+    "accepted_spr_answers": [
+      "5"
+    ],
+    "explanation_core": "Squaring both sides gives $3x + 10 = x^2$, or $(x - 5)(x + 2) = 0$. Checking $x = 5$ gives $\\sqrt{25} = 5$, so $x = 5$.",
+    "explanation_steps": "1. Square both sides: $3x + 10 = x^2$.\n2. Rearrange and factor: $x^2 - 3x - 10 = (x - 5)(x + 2) = 0$.\n3. Since $x$ must be non-negative, check $x = 5$: $\\sqrt{3(5) + 10} = 5$.",
+    "desmos_tip": "Graph $y = \\sqrt{3x + 10}$ and $y = x$ in Desmos; their intersection is $(5, 5)$.",
+    "target_seconds": 65,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
+    "status": "active"
+  },
+  {
+    "id": "a22f6e3d-d828-47ab-ac75-ba5abfc21ae6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $(3x^2 - 4x + 7) - (x^2 + 5x - 2)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2x^2 + x + 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding $5x$ and $-2$ instead of distributing the minus sign gives $+x + 5$."
+      },
+      {
+        "key": "B",
+        "text": "$2x^2 - 9x + 9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2x^2 - 9x + 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracting $2$ instead of subtracting $-2$ gives $7 - 2 = 5$."
+      },
+      {
+        "key": "D",
+        "text": "$4x^2 + x + 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding the two polynomials instead of subtracting gives $4x^2 + x + 5$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Distributing the negative sign gives $3x^2 - 4x + 7 - x^2 - 5x + 2 = 2x^2 - 9x + 9$.",
+    "explanation_steps": "1. Distribute the minus sign: $3x^2 - 4x + 7 - x^2 - 5x + 2$.\n2. Combine like terms: $(3 - 1)x^2 + (-4 - 5)x + (7 + 2) = 2x^2 - 9x + 9$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b3",
+    "status": "active"
+  },
+  {
+    "id": "5c0972b3-02c0-4b00-b537-035e43638c17",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $\\frac{(2x^3 y^{-2})^3}{4x^5 y^{-4}}$, where $x \\neq 0$ and $y \\neq 0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{2x^4}{y^2}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{x^4}{2y^2}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Cubing $2$ gives $8$, not $2$; $\\frac{8}{4} = 2$, not $\\frac{1}{2}$."
+      },
+      {
+        "key": "C",
+        "text": "$2x^4 y^2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracting $-4$ from $-6$ gives $-2$, not $+2$."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{2x}{y^2}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Adding exponents $3 + 3 = 6$ instead of multiplying $3 \\cdot 3 = 9$ gives $x^{6-5} = x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The numerator is $8x^9 y^{-6}$. Dividing by $4x^5 y^{-4}$ gives $2x^{9-5} y^{-6 - (-4)} = 2x^4 y^{-2} = \\frac{2x^4}{y^2}$.",
+    "explanation_steps": "1. Apply the power of a product: $(2x^3 y^{-2})^3 = 8x^9 y^{-6}$.\n2. Divide coefficients: $\\frac{8}{4} = 2$.\n3. Subtract exponents: $x^{9-5} = x^4$ and $y^{-6 - (-4)} = y^{-2}$, giving $\\frac{2x^4}{y^2}$.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b3",
+    "status": "active"
+  },
+  {
+    "id": "fa8f1532-6f7d-41d0-8289-4399f7ce4b18",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $4x^2 - 25y^2$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(2x - 5y)^2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Squaring $(2x - 5y)$ produces a middle term $-20xy$, not a difference of squares."
+      },
+      {
+        "key": "B",
+        "text": "$(4x - 25y)(x + y)$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "The coefficients $4$ and $25$ must be square-rooted to $2$ and $5$."
+      },
+      {
+        "key": "C",
+        "text": "$(2x - 5y)(2x + 5y)$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$(2x - 25y)(2x + y)$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This expands to $4x^2 - 48xy - 25y^2$, which is not equivalent."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using the difference of squares identity $a^2 - b^2 = (a - b)(a + b)$ with $a = 2x$ and $b = 5y$ gives $(2x - 5y)(2x + 5y)$.",
+    "explanation_steps": "1. Rewrite each term as a square: $(2x)^2 - (5y)^2$.\n2. Apply $a^2 - b^2 = (a - b)(a + b)$: $(2x - 5y)(2x + 5y)$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b3",
+    "status": "active"
+  },
+  {
+    "id": "91477484-9cc5-4dc1-ba58-68be711dca6b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A trail mix recipe uses almonds, raisins, and chocolate chips in the ratio $5 : 3 : 2$ by weight.",
+    "svg_markup": null,
+    "prompt_md": "If a batch of trail mix contains $45$ ounces of almonds, how many total ounces of trail mix are in the batch?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$27$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the weight of the raisins alone, not the total batch."
+      },
+      {
+        "key": "B",
+        "text": "$90$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$18$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the weight of the chocolate chips alone."
+      },
+      {
+        "key": "D",
+        "text": "$100$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Using a scale factor of $10$ instead of $9$ gives $10(10) = 100$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The ratio parts sum to $5 + 3 + 2 = 10$. Since $5$ parts equal $45$ ounces, each part is $9$ ounces, and the total is $10 \\times 9 = 90$ ounces.",
+    "explanation_steps": "1. Sum the ratio parts: $5 + 3 + 2 = 10$.\n2. Find the value of one part: $\\frac{45}{5} = 9$ ounces.\n3. Multiply by total parts: $10 \\times 9 = 90$ ounces.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b3",
+    "status": "active"
+  },
+  {
+    "id": "e3af4dd2-175d-4e63-b662-c7ce24dcbda3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A cyclist rides at a constant speed of $18$ miles per hour.",
+    "svg_markup": null,
+    "prompt_md": "At this speed, how many feet per second is the cyclist traveling? ($1\\text{ mile} = 5{,}280\\text{ feet}$)",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$26.4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$15.8$",
+        "trap_type": "unit_error",
+        "why_wrong": "Dividing by $6{,}000$ or miscomputing $\\frac{18 \\times 5280}{3600}$ gives $15.8$."
+      },
+      {
+        "key": "C",
+        "text": "$1{,}584$",
+        "trap_type": "unit_error",
+        "why_wrong": "Converting hours to minutes ($60$) instead of seconds ($3{,}600$) gives $1{,}584$ feet per minute."
+      },
+      {
+        "key": "D",
+        "text": "$12.3$",
+        "trap_type": "unit_error",
+        "why_wrong": "Inverting the conversion factor or multiplying by $\\frac{3600}{5280}$ gives $12.3$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply $18$ miles/hour by $\\frac{5{,}280\\text{ ft}}{1\\text{ mi}}$ and divide by $3{,}600\\text{ sec/hr}$: $\\frac{18 \\times 5{,}280}{3{,}600} = 26.4$ feet per second.",
+    "explanation_steps": "1. Convert miles to feet: $18 \\times 5{,}280 = 95{,}040$ feet per hour.\n2. Convert hours to seconds: $1\\text{ hour} = 3{,}600$ seconds.\n3. Divide: $\\frac{95{,}040}{3{,}600} = 26.4$ feet per second.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b3",
+    "status": "active"
+  },
+  {
+    "id": "433ae27c-c411-4ac6-b0d2-ab439a0c45c8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "On a blueprint, a scale of $0.5$ inches represents $12$ feet.",
+    "svg_markup": null,
+    "prompt_md": "A rectangular courtyard is $4.5$ inches long on the blueprint. What is the actual length of the courtyard, in feet?",
+    "choices": null,
+    "correct_answer": "108",
+    "accepted_spr_answers": [
+      "108"
+    ],
+    "explanation_core": "Since $0.5$ inches represents $12$ feet, $1$ inch represents $24$ feet. Thus, $4.5$ inches represents $4.5 \\times 24 = 108$ feet.",
+    "explanation_steps": "1. Find the scale per inch: $\\frac{12\\text{ ft}}{0.5\\text{ in}} = 24$ feet per inch.\n2. Multiply by the blueprint length: $4.5 \\times 24 = 108$ feet.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b3",
+    "status": "active"
+  },
+  {
+    "id": "dc5625f1-60dd-46ae-9778-dfdaf355e7f3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A jacket originally priced at $\\$120$ is discounted by $25\\%$. A shopper then uses a coupon that takes an additional $10\\%$ off the discounted price. What is the final price of the jacket, before tax?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\$78$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $35\\%$ directly from $\\$120$ gives $\\$78$, ignoring that the $10\\%$ applies to $\\$90$."
+      },
+      {
+        "key": "B",
+        "text": "$\\$81$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$\\$84$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Discounting by $30\\%$ instead of successive $25\\%$ and $10\\%$ discounts gives $\\$84$."
+      },
+      {
+        "key": "D",
+        "text": "$\\$90$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the price after the first $25\\%$ discount only."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "After a $25\\%$ discount, the price is $120(0.75) = \\$90$. After an additional $10\\%$ off, the final price is $90(0.90) = \\$81$.",
+    "explanation_steps": "1. Apply the $25\\%$ discount: $120 \\times (1 - 0.25) = 90$.\n2. Apply the $10\\%$ coupon to $\\$90$: $90 \\times (1 - 0.10) = 81$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b3",
+    "status": "active"
+  },
+  {
+    "id": "5a18a9ad-289e-48a0-b0ea-577db456d956",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The price of a concert ticket increased from $\\$64$ to $\\$80$. By what percentage did the price increase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$16\\%$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the dollar increase ($\\$16$), not the percent increase."
+      },
+      {
+        "key": "B",
+        "text": "$20\\%$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Dividing the $\\$16$ increase by the new price $\\$80$ instead of the original price $\\$64$ gives $20\\%$."
+      },
+      {
+        "key": "C",
+        "text": "$25\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$80\\%$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This is the new price rather than the percent change."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The increase is $80 - 64 = 16$. Dividing by the original price $64$ gives $\\frac{16}{64} = 0.25 = 25\\%$.",
+    "explanation_steps": "1. Find the amount of increase: $80 - 64 = 16$.\n2. Divide by the original price: $\\frac{16}{64} = 0.25$.\n3. Convert to a percentage: $25\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b3",
+    "status": "active"
+  },
+  {
+    "id": "cbfc7ba6-639d-4c63-9d1c-ab14bd52da98",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "After a $15\\%$ discount, a laptop costs $\\$680$. What was the original price of the laptop, in dollars, before the discount?",
+    "choices": null,
+    "correct_answer": "800",
+    "accepted_spr_answers": [
+      "800"
+    ],
+    "explanation_core": "A $15\\%$ discount leaves $85\\%$ of the original price: $0.85p = 680$, so $p = \\frac{680}{0.85} = 800$.",
+    "explanation_steps": "1. Set up the equation: $0.85p = 680$.\n2. Divide both sides by $0.85$: $p = \\frac{680}{0.85} = 800$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b3",
+    "status": "active"
+  },
+  {
+    "id": "daf0443d-6b62-4c38-a6b0-e6cd06edfaea",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A student's first $5$ quiz scores are $82, 86, 88, 91,$ and $93$.",
+    "svg_markup": null,
+    "prompt_md": "If a $6$th quiz score of $40$ is added to the data set, how do the mean and median change?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both the mean and the median decrease, and the mean decreases by more than the median.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Both the mean and the median decrease, and the median decreases by more than the mean.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "An extreme low outlier pulls the mean down much more than the median."
+      },
+      {
+        "key": "C",
+        "text": "The mean decreases, while the median stays the same.",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adding a $6$th value shifts the median from $88$ to $\\frac{86 + 88}{2} = 87$, so it decreases."
+      },
+      {
+        "key": "D",
+        "text": "The mean stays the same, while the median decreases.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Adding a score of $40$ lowers the average significantly from $88$ to $80$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The mean drops from $88$ to $80$ (a decrease of $8$), while the median drops from $88$ to $\\frac{86+88}{2} = 87$ (a decrease of $1$).",
+    "explanation_steps": "1. Original mean: $\\frac{82+86+88+91+93}{5} = 88$; original median: $88$.\n2. New mean: $\\frac{440+40}{6} = 80$ (down $8$); new median: $\\frac{86+88}{2} = 87$ (down $1$).\n3. Both decrease, and the mean decreases by more.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b3",
+    "status": "active"
+  },
+  {
+    "id": "eb783237-8144-4c1b-9da4-2606b88dbd02",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "A basketball team scored the following numbers of points in $6$ games: $68, 74, 79, 82, 85,$ and $x$.",
+    "svg_markup": null,
+    "prompt_md": "If the mean number of points scored per game across all $6$ games is $78$, what is the value of $x$?",
+    "choices": null,
+    "correct_answer": "80",
+    "accepted_spr_answers": [
+      "80"
+    ],
+    "explanation_core": "The total points across $6$ games is $6 \\times 78 = 468$. The first $5$ games sum to $388$, so $x = 468 - 388 = 80$.",
+    "explanation_steps": "1. Multiply the mean by $6$: $6 \\times 78 = 468$.\n2. Sum the known scores: $68 + 74 + 79 + 82 + 85 = 388$.\n3. Subtract: $x = 468 - 388 = 80$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b3",
+    "status": "active"
+  },
+  {
+    "id": "8c95f816-4343-46bf-a204-2baf6b767328",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A biologist models the relationship between the temperature $x$ (in $^{\\circ}\\text{C}$) and the chirping rate $y$ (in chirps per minute) of a cricket species using the line of best fit $y = 4.2x - 36$ for $15 \\le x \\le 30$.",
+    "svg_markup": null,
+    "prompt_md": "Based on the model, what is the predicted increase in chirping rate for a $5^{\\circ}\\text{C}$ increase in temperature?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4.2$ chirps per minute",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the predicted increase for a $1^{\\circ}\\text{C}$ increase, not $5^{\\circ}\\text{C}$."
+      },
+      {
+        "key": "B",
+        "text": "$21$ chirps per minute",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-15$ chirps per minute",
+        "trap_type": "copied_constant",
+        "why_wrong": "Evaluating $y$ at $x = 5$ gives $-15$, which is outside the domain and not a rate of change."
+      },
+      {
+        "key": "D",
+        "text": "$36$ chirps per minute",
+        "trap_type": "copied_constant",
+        "why_wrong": "This is the magnitude of the $y$-intercept, not the change for $5^{\\circ}\\text{C}$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The slope is $4.2$ chirps per minute per $^{\\circ}\\text{C}$. For a $5^{\\circ}\\text{C}$ increase, the predicted increase is $4.2 \\times 5 = 21$ chirps per minute.",
+    "explanation_steps": "1. Identify the slope of the line of best fit: $4.2$.\n2. Multiply the slope by the temperature change: $4.2 \\times 5 = 21$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b3",
+    "status": "active"
+  },
+  {
+    "id": "6fcec30f-8ef5-4b3c-b6d4-a0155dd66b0b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A scatterplot shows the relationship between weekly study hours $x$ and exam score $y$ for $12$ students. The line of best fit is $y = 3.5x + 62$. One student who studied $6$ hours scored $88$ on the exam.",
+    "svg_markup": null,
+    "prompt_md": "What is the residual (actual minus predicted score) for this student?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computing predicted minus actual ($83 - 88$) reverses the sign."
+      },
+      {
+        "key": "B",
+        "text": "$5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$26$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting the $y$-intercept $62$ from $88$ ignores the $3.5x$ term."
+      },
+      {
+        "key": "D",
+        "text": "$83$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the predicted score, not the residual."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The predicted score at $x = 6$ is $3.5(6) + 62 = 83$. The residual is actual minus predicted: $88 - 83 = 5$.",
+    "explanation_steps": "1. Calculate the predicted score: $y = 3.5(6) + 62 = 21 + 62 = 83$.\n2. Compute residual = actual $-$ predicted: $88 - 83 = 5$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b3",
+    "status": "active"
+  },
+  {
+    "id": "37d1c18c-3e2f-4a4b-a09e-7caa2b0cb7b3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A survey asked $120$ commuters about their preferred way to travel to work. The results are shown in the table below.\n\n| Transport | Morning Shift | Afternoon Shift | Total |\n|---|---|---|---|\n| Train | $36$ | $24$ | $60$ |\n| Bus | $18$ | $12$ | $30$ |\n| Bike | $21$ | $9$ | $30$ |\n| Total | $75$ | $45$ | $120$ |",
+    "svg_markup": null,
+    "prompt_md": "If one commuter from the Afternoon Shift is selected at random, what is the probability that the commuter prefers the train?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{5}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Dividing $24$ by the grand total $120$ instead of the Afternoon Shift total $45$ gives $\\frac{1}{5}$."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{2}{5}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Dividing $24$ by the Train total $60$ finds the probability of Afternoon Shift given Train."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{8}{15}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{12}{25}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Dividing $36$ by $75$ gives the probability for the Morning Shift instead."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Out of $45$ Afternoon Shift commuters, $24$ prefer the train, so the conditional probability is $\\frac{24}{45} = \\frac{8}{15}$.",
+    "explanation_steps": "1. Restrict the denominator to Afternoon Shift commuters: $45$.\n2. Count Afternoon Shift commuters who prefer the train: $24$.\n3. Simplify: $\\frac{24}{45} = \\frac{8}{15}$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b3",
+    "status": "active"
+  },
+  {
+    "id": "ce701bc2-9240-47c6-bdef-2da57a184408",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A jar contains $9$ red marbles, $6$ blue marbles, and $5$ green marbles.",
+    "svg_markup": null,
+    "prompt_md": "If one marble is chosen at random from the jar, what is the probability that the marble is NOT red?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{9}{20}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This is the probability of choosing a red marble, not the complement."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{11}{20}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{3}{10}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the probability of choosing a blue marble only."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{6}{11}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Dividing blue marbles by non-red marbles gives $\\frac{6}{11}$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "There are $9 + 6 + 5 = 20$ total marbles, and $6 + 5 = 11$ are not red, so the probability is $\\frac{11}{20}$.",
+    "explanation_steps": "1. Find total marbles: $9 + 6 + 5 = 20$.\n2. Count non-red marbles: $6 + 5 = 11$.\n3. Divide: $\\frac{11}{20}$.",
+    "desmos_tip": null,
+    "target_seconds": 40,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b3",
+    "status": "active"
+  },
+  {
+    "id": "9f56c987-85a2-4e15-a6b6-b5fcd5f0a461",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A random sample of $500$ registered voters in a city found that $62\\%$ support a new park bond, with an associated margin of error of $\\pm 4\\%$ at the $95\\%$ confidence level.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following is the most plausible value for the true percentage of all registered voters in the city who support the park bond?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$54\\%$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "$54\\%$ lies outside the plausible interval $58\\%$ to $66\\%$."
+      },
+      {
+        "key": "B",
+        "text": "$57\\%$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "$57\\%$ is below the lower bound $62\\% - 4\\% = 58\\%$."
+      },
+      {
+        "key": "C",
+        "text": "$65\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$68\\%$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "$68\\%$ is above the upper bound $62\\% + 4\\% = 66\\%$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The confidence interval is $62\\% \\pm 4\\%$, or $58\\%$ to $66\\%$. Only $65\\%$ falls within this plausible range.",
+    "explanation_steps": "1. Subtract and add the margin of error: $62\\% - 4\\% = 58\\%$ and $62\\% + 4\\% = 66\\%$.\n2. Check which choice lies between $58\\%$ and $66\\%$: only $65\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b3",
+    "status": "active"
+  },
+  {
+    "id": "e67e4a7c-fa14-463e-bb1b-6fc7f6a75f05",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In a random sample of $200$ adults in a town, $136$ reported reading at least one book per month. The town has $15{,}000$ adult residents.",
+    "svg_markup": null,
+    "prompt_md": "Based on the sample, what is the best estimate for the total number of adults in the town who read at least one book per month?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$9{,}600$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Using $64\\%$ instead of $68\\%$ gives $9{,}600$."
+      },
+      {
+        "key": "B",
+        "text": "$10{,}200$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$11{,}000$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Rounding $\\frac{136}{200}$ up to $0.73$ gives an overestimate."
+      },
+      {
+        "key": "D",
+        "text": "$4{,}800$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This estimates the number who do not read at least one book per month ($32\\%$)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The sample proportion is $\\frac{136}{200} = 0.68$. Multiplying by $15{,}000$ gives $0.68 \\times 15{,}000 = 10{,}200$.",
+    "explanation_steps": "1. Compute the sample proportion: $\\frac{136}{200} = 0.68$.\n2. Multiply by the population size: $0.68 \\times 15{,}000 = 10{,}200$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b3",
+    "status": "active"
+  },
+  {
+    "id": "c25c5375-d5ef-4a69-b91d-d2ca4b60b9cf",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "To estimate the proportion of all students at a large high school who favor extending lunch by $10$ minutes, a principal surveys the first $80$ students who arrive at the library before school.",
+    "svg_markup": null,
+    "prompt_md": "Why is this sampling method unlikely to produce a valid estimate for all students at the high school?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The sample size of $80$ is too small to calculate a percentage.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "A random sample of $80$ can yield a valid estimate; the flaw is how the students were chosen."
+      },
+      {
+        "key": "B",
+        "text": "Students who arrive at the library before school may not represent the entire student body.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "The principal should have surveyed teachers as well as students.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The target population is all students, not teachers."
+      },
+      {
+        "key": "D",
+        "text": "A $10$-minute extension is too small to measure accurately.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The length of the lunch extension does not affect sampling bias."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Surveying only early library arrivals is a convenience sample that introduces selection bias and may not represent all students.",
+    "explanation_steps": "1. Identify the target population: all students at the high school.\n2. Note that early library visitors are a non-random subgroup.\n3. Because this subgroup may differ from the whole school, the sample is biased.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b3",
+    "status": "active"
+  },
+  {
+    "id": "160d1ddd-e55b-4fd4-8a6c-cbbbdf82804a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In an observational study, researchers found that adults who drink green tea daily have lower average stress levels than adults who do not drink green tea.",
+    "svg_markup": null,
+    "prompt_md": "Which conclusion is best supported by this study?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Drinking green tea daily causes lower stress levels in all adults.",
+        "trap_type": "too_extreme",
+        "why_wrong": "An observational study without random assignment cannot establish causation."
+      },
+      {
+        "key": "B",
+        "text": "There is a negative association between daily green tea consumption and stress levels among the adults studied.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Adults with high stress levels should stop drinking coffee and switch to green tea.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The study did not test coffee or an intervention."
+      },
+      {
+        "key": "D",
+        "text": "Every adult who drinks green tea daily has a low stress level.",
+        "trap_type": "too_extreme",
+        "why_wrong": "A lower group average does not mean every individual has low stress."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because this is an observational study (no random assignment), it supports an association between green tea and lower stress, not causation.",
+    "explanation_steps": "1. Note that the study is observational, not a randomized experiment.\n2. Observational studies can show correlation/association but cannot prove cause and effect.\n3. Therefore, only the association claim is supported.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b3",
+    "status": "active"
+  },
+  {
+    "id": "a2df42e6-4f16-45ec-8769-6a5aa5c889da",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A right circular cylinder has a radius of $4$ centimeters and a height of $9$ centimeters.",
+    "svg_markup": null,
+    "prompt_md": "What is the volume of the cylinder, in cubic centimeters?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$36\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Using $r$ instead of $r^2$ in $\\pi r^2 h$ gives $4 \\cdot 9\\pi = 36\\pi$."
+      },
+      {
+        "key": "B",
+        "text": "$72\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Using $2\\pi r h$ computes lateral surface area instead of volume."
+      },
+      {
+        "key": "C",
+        "text": "$144\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$324\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Squaring the height $9$ instead of the radius $4$ gives $9^2 \\cdot 4\\pi = 324\\pi$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The volume of a cylinder is $V = \\pi r^2 h = \\pi (4^2)(9) = 144\\pi$ cubic centimeters.",
+    "explanation_steps": "1. Use the cylinder volume formula: $V = \\pi r^2 h$.\n2. Substitute $r = 4$ and $h = 9$: $V = \\pi(16)(9) = 144\\pi$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b3",
+    "status": "active"
+  },
+  {
+    "id": "c540b82c-0f48-42a8-8a40-d73e013d3269",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A rectangular prism has length $10$ inches, width $6$ inches, and volume $240$ cubic inches.",
+    "svg_markup": null,
+    "prompt_md": "What is the total surface area of the rectangular prism, in square inches?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$124$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computing $lw + lh + wh = 60 + 40 + 24 = 124$ forgets to double for all $6$ faces."
+      },
+      {
+        "key": "B",
+        "text": "$248$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$240$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This is the volume, not the surface area."
+      },
+      {
+        "key": "D",
+        "text": "$180$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Omitting the two $6 \\times 10$ faces or miscalculating gives $180$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "First find height $h = \\frac{240}{10 \\cdot 6} = 4$. Then surface area is $2(10\\cdot 6 + 10\\cdot 4 + 6\\cdot 4) = 2(124) = 248$ square inches.",
+    "explanation_steps": "1. Find height: $h = \\frac{240}{10 \\times 6} = 4$ inches.\n2. Compute surface area: $2(lw + lh + wh) = 2(60 + 40 + 24) = 2(124) = 248$.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b3",
+    "status": "active"
+  },
+  {
+    "id": "e3bad115-0bd4-4745-86a8-fbe8f16fd59d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "A trapezoid has parallel bases of lengths $11$ meters and $17$ meters, and an area of $112$ square meters.",
+    "svg_markup": null,
+    "prompt_md": "What is the height of the trapezoid, in meters?",
+    "choices": null,
+    "correct_answer": "8",
+    "accepted_spr_answers": [
+      "8"
+    ],
+    "explanation_core": "Using $A = \\frac{b_1 + b_2}{2}h$, we get $112 = \\frac{11 + 17}{2}h = 14h$, so $h = \\frac{112}{14} = 8$ meters.",
+    "explanation_steps": "1. Substitute into $A = \\frac{b_1 + b_2}{2}h$: $112 = \\frac{11 + 17}{2}h$.\n2. Simplify: $112 = 14h$.\n3. Divide by $14$: $h = 8$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b3",
+    "status": "active"
+  },
+  {
+    "id": "dd3b9bab-5e64-470f-a60d-d672e9684e12",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In $\\triangle ABC$, the measure of $\\angle A$ is $42^{\\circ}$ and the measure of $\\angle B$ is $73^{\\circ}$. Side $BC$ is extended past $C$ to point $D$.",
+    "svg_markup": null,
+    "prompt_md": "What is the measure, in degrees, of the exterior angle $\\angle ACD$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$65^{\\circ}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the measure of the interior angle $\\angle ACB$, not the exterior angle $\\angle ACD$."
+      },
+      {
+        "key": "B",
+        "text": "$115^{\\circ}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$107^{\\circ}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $73^{\\circ}$ from $180^{\\circ}$ ignores $\\angle A$."
+      },
+      {
+        "key": "D",
+        "text": "$138^{\\circ}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracting $42^{\\circ}$ from $180^{\\circ}$ ignores $\\angle B$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "By the Exterior Angle Theorem, $m\\angle ACD = m\\angle A + m\\angle B = 42^{\\circ} + 73^{\\circ} = 115^{\\circ}$.",
+    "explanation_steps": "1. Find interior $\\angle ACB = 180^{\\circ} - 42^{\\circ} - 73^{\\circ} = 65^{\\circ}$.\n2. Since $\\angle ACB$ and $\\angle ACD$ form a linear pair, $m\\angle ACD = 180^{\\circ} - 65^{\\circ} = 115^{\\circ}$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b3",
+    "status": "active"
+  },
+  {
+    "id": "d9080510-d257-479a-aaed-092f2bbe7545",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Two parallel lines are cut by a transversal. One of the acute interior angles formed has a measure of $(3x + 15)^{\\circ}$, and its corresponding angle has a measure of $(5x - 21)^{\\circ}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$18$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$23.25$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Setting the corresponding angles supplementary ($3x + 15 + 5x - 21 = 180$) instead of equal gives $23.25$."
+      },
+      {
+        "key": "C",
+        "text": "$3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adding $15$ and $-21$ incorrectly gives $2x = 6$, or $x = 3$."
+      },
+      {
+        "key": "D",
+        "text": "$69$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the measure of the angle in degrees, not the value of $x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Corresponding angles formed by parallel lines are congruent, so $3x + 15 = 5x - 21$, which gives $2x = 36$ and $x = 18$.",
+    "explanation_steps": "1. Set the corresponding angles equal: $3x + 15 = 5x - 21$.\n2. Subtract $3x$ and add $21$: $36 = 2x$.\n3. Divide by $2$: $x = 18$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b3",
+    "status": "active"
+  },
+  {
+    "id": "3f5655cb-3f3d-4730-bc37-4f209faa0908",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Triangles $PQR$ and $XYZ$ are similar, where $P$ corresponds to $X$, $Q$ corresponds to $Y$, and $R$ corresponds to $Z$. In $\\triangle PQR$, $PQ = 12$ and $QR = 15$. In $\\triangle XYZ$, $XY = 20$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of $\\overline{YZ}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$9$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Multiplying $15$ by $\\frac{12}{20}$ instead of $\\frac{20}{12}$ gives $9$."
+      },
+      {
+        "key": "B",
+        "text": "$23$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adding the difference $20 - 12 = 8$ to $15$ instead of scaling proportionally gives $23$."
+      },
+      {
+        "key": "C",
+        "text": "$25$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Using an incorrect scale factor gives $16$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The scale factor from $\\triangle PQR$ to $\\triangle XYZ$ is $\\frac{XY}{PQ} = \\frac{20}{12} = \\frac{5}{3}$, so $YZ = 15 \\cdot \\frac{5}{3} = 25$.",
+    "explanation_steps": "1. Set up the similarity proportion: $\\frac{XY}{PQ} = \\frac{YZ}{QR}$.\n2. Substitute known lengths: $\\frac{20}{12} = \\frac{YZ}{15}$.\n3. Solve for $YZ$: $YZ = 15 \\cdot \\frac{5}{3} = 25$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b3",
+    "status": "active"
+  },
+  {
+    "id": "25db7e04-3a0b-492d-98ae-29364e2dce1b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In right triangle $ABC$, $\\angle C = 90^{\\circ}$, $AB = 17$, and $BC = 8$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\cos A$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{8}{17}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is $\\sin A$ (opposite over hypotenuse), not $\\cos A$."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{15}{17}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{8}{15}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is $\\tan A$ (opposite over adjacent), not $\\cos A$."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{15}{8}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is $\\tan B$, not $\\cos A$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "By the Pythagorean theorem, $AC = \\sqrt{17^2 - 8^2} = \\sqrt{225} = 15$. Thus $\\cos A = \\frac{\\text{adjacent}}{\\text{hypotenuse}} = \\frac{15}{17}$.",
+    "explanation_steps": "1. Find leg $AC$: $AC = \\sqrt{17^2 - 8^2} = \\sqrt{289 - 64} = \\sqrt{225} = 15$.\n2. Identify the side adjacent to $\\angle A$: $AC = 15$, and hypotenuse $AB = 17$.\n3. Compute $\\cos A = \\frac{15}{17}$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b3",
+    "status": "active"
+  },
+  {
+    "id": "96b51a4e-f0f3-4c92-b877-e5bdc6e45a10",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 3,
+    "format": "spr",
+    "stimulus_md": "In right triangle $DEF$, $\\angle E = 90^{\\circ}$ and $\\sin D = \\frac{5}{13}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\cos F$?",
+    "choices": null,
+    "correct_answer": "5/13",
+    "accepted_spr_answers": [
+      "5/13"
+    ],
+    "explanation_core": "Since $\\angle D$ and $\\angle F$ are complementary acute angles in a right triangle, $\\cos F = \\sin D = \\frac{5}{13}$.",
+    "explanation_steps": "1. In right $\\triangle DEF$, $\\angle D + \\angle F = 90^{\\circ}$.\n2. By the cofunction identity, $\\cos F = \\sin(90^{\\circ} - F) = \\sin D = \\frac{5}{13}$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b3",
+    "status": "active"
+  },
+  {
+    "id": "9506e315-e963-4f83-9d49-ffa1d3b73af3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A circle in the $xy$-plane has the equation $(x + 4)^2 + (y - 7)^2 = 49$.",
+    "svg_markup": null,
+    "prompt_md": "What are the coordinates of the center and the radius of this circle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Center $(-4, 7)$, radius $7$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Center $(4, -7)$, radius $7$",
+        "trap_type": "sign_error",
+        "why_wrong": "The signs inside $(x - h)^2 + (y - k)^2$ are reversed when reading $(h, k)$."
+      },
+      {
+        "key": "C",
+        "text": "Center $(-4, 7)$, radius $49$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "The right side of the equation is $r^2 = 49$, so $r = \\sqrt{49} = 7$, not $49$."
+      },
+      {
+        "key": "D",
+        "text": "Center $(4, -7)$, radius $49$",
+        "trap_type": "sign_error",
+        "why_wrong": "This reverses both center signs and forgets to take the square root of $49$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "In standard form $(x - h)^2 + (y - k)^2 = r^2$, $(x + 4)^2 + (y - 7)^2 = 7^2$ gives center $(-4, 7)$ and radius $7$.",
+    "explanation_steps": "1. Rewrite $(x + 4)^2 + (y - 7)^2 = 49$ as $(x - (-4))^2 + (y - 7)^2 = 7^2$.\n2. Read the center $(h, k) = (-4, 7)$ and radius $r = 7$.",
+    "desmos_tip": "Graph $(x + 4)^2 + (y - 7)^2 = 49$ in Desmos to visually confirm the center and radius.",
+    "target_seconds": 40,
+    "blueprint_tag": "geometry_trigonometry-circles-b3",
+    "status": "active"
+  },
+  {
+    "id": "e464adbc-7676-4d2a-a47c-e891f9880cd1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A circle has a radius of $12$ centimeters.",
+    "svg_markup": null,
+    "prompt_md": "What is the length, in centimeters, of an arc intercepted by a central angle of $60^{\\circ}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Using radius $12$ in $\\pi r$ instead of $2\\pi r$ gives $2\\pi$."
+      },
+      {
+        "key": "B",
+        "text": "$4\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$24\\pi$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the circumference of the entire circle ($360^{\\circ}$), not the $60^{\\circ}$ arc."
+      },
+      {
+        "key": "D",
+        "text": "$6\\pi$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Dividing the circumference by $4$ instead of $6$ gives $6\\pi$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "A $60^{\\circ}$ angle is $\\frac{60}{360} = \\frac{1}{6}$ of the circle. The circumference is $2\\pi(12) = 24\\pi$, so the arc length is $\\frac{1}{6}(24\\pi) = 4\\pi$.",
+    "explanation_steps": "1. Find the fraction of the circle: $\\frac{60^{\\circ}}{360^{\\circ}} = \\frac{1}{6}$.\n2. Compute the circumference: $C = 2\\pi(12) = 24\\pi$.\n3. Multiply: $\\frac{1}{6} \\times 24\\pi = 4\\pi$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-circles-b3",
+    "status": "active"
+  }
+]

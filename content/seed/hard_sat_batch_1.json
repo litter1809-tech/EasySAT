@@ -1,0 +1,857 @@
+[
+  {
+    "id": "823864bc-8e22-4170-9a20-9ed31d8c985a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = 2x^2 - kx + 15$$\n$$y = 4x - 3$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a negative constant. If the system has exactly one real solution $(x_0, y_0)$, what is the value of $k + y_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-31$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$-19$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Adds k and x_0 (-16 + -3) instead of k and y_0."
+      },
+      {
+        "key": "C",
+        "text": "$-7$",
+        "trap_type": "sign_error",
+        "why_wrong": "Pairs k = -16 with the wrong sign for x_0, giving y_0 = 9."
+      },
+      {
+        "key": "D",
+        "text": "$17$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses k = 8 instead of the required negative value k = -16."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set the equations equal, apply discriminant = 0 with k < 0 to find k = -16, then solve for y_0 = -15.",
+    "explanation_steps": "1. Equate expressions: $2x^2 - (k + 4)x + 18 = 0$.\n2. For one real solution, $\\Delta = (k + 4)^2 - 4(2)(18) = 0$, so $(k + 4)^2 = 144$ and $k + 4 = \\pm 12$.\n3. Since $k < 0$, $k = -16$. Substituting gives $2(x + 3)^2 = 0$, so $x_0 = -3$.\n4. Then $y_0 = 4(-3) - 3 = -15$, and $k + y_0 = -16 + (-15) = -31$.",
+    "desmos_tip": "Graph both equations with slider k < 0 to confirm tangency at (-3, -15) when k = -16.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "92c1b749-76a4-47e7-acc0-8421b0b3fdc1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the parabola $y = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants, reaches its minimum value at $x = \\frac{5}{2}$ and passes through $(0, 7)$ and $(1, 1)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the minimum $y$-value of the parabola?",
+    "choices": null,
+    "correct_answer": "-19/8",
+    "accepted_spr_answers": [
+      "-19/8",
+      "-2.375"
+    ],
+    "explanation_core": "Write y = a(x - 5/2)^2 + k, substitute (0, 7) and (1, 1) to solve for a = 3/2, then compute k = -19/8.",
+    "explanation_steps": "1. Use vertex form $y = a\\left(x - \\frac{5}{2}\\right)^2 + k$.\n2. At $(0, 7)$: $\\frac{25}{4}a + k = 7$. At $(1, 1)$: $\\frac{9}{4}a + k = 1$.\n3. Subtracting yields $4a = 6$, so $a = \\frac{3}{2}$.\n4. Substitute back: $k = 1 - \\frac{9}{4}\\left(\\frac{3}{2}\\right) = 1 - \\frac{27}{8} = -\\frac{19}{8}$.",
+    "desmos_tip": "Put (0,7) and (1,1) in a table, then run y1 ~ a(x1 - 2.5)^2 + k to read the minimum y-value k directly.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "3e100497-805c-4b0d-b303-775cd7eacf96",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{5x^2 + mx + 14}{x + 3} = ax + b + \\frac{2}{x + 3}$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above holds for all $x \\neq -3$, where $a$, $b$, and $m$ are constants. What is the value of $m + b$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$15$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes 3a = 15 without adding b or solving for b."
+      },
+      {
+        "key": "B",
+        "text": "$19$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds m = 19 but omits adding b = 4."
+      },
+      {
+        "key": "C",
+        "text": "$23$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$25$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adds the remainder 2 to m + b instead of subtracting 2 from 14 to find 3b."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply by (x + 3) and match polynomial coefficients: a = 5, 3b + 2 = 14 gives b = 4, and m = 3a + b = 19.",
+    "explanation_steps": "1. Multiply both sides by $x + 3$: $5x^2 + mx + 14 = ax^2 + (3a + b)x + (3b + 2)$.\n2. Equate coefficients: $a = 5$ and $3b + 2 = 14$, giving $b = 4$.\n3. Then $m = 3(5) + 4 = 19$, so $m + b = 19 + 4 = 23$.",
+    "desmos_tip": "Set x1 = [1,2,3] and run 5x1^2 + m*x1 + 14 ~ (a*x1 + b)(x1 + 3) + 2; Desmos solves a, b, and m directly.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "dbd32725-c35b-4949-a1a0-075ee7bb53c0",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The concentration $C(t)$ of a tracer, in milligrams per liter, $t$ hours after injection is modeled by $C(t) = P(r)^{\\frac{t}{4}}$, where $P$ and $r$ are positive constants.",
+    "svg_markup": null,
+    "prompt_md": "If $C(2) = 48$ and $C(6) = 30.72$, what is the value of $P + 100r$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$60$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for P = 60 and stops before adding 100r."
+      },
+      {
+        "key": "B",
+        "text": "$112$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats C(2) = 48 as P instead of dividing by r^(1/2) = 0.8."
+      },
+      {
+        "key": "C",
+        "text": "$124$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$140$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Uses r^(1/2) = 0.8 in place of r = 0.64 when computing 100r."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Divide C(6) by C(2) to get r = 0.64, use C(2) = P(0.64)^(1/2) to find P = 60, then compute 60 + 64 = 124.",
+    "explanation_steps": "1. Divide $C(6)$ by $C(2)$: $\\frac{C(6)}{C(2)} = r^{(6-2)/4} = r = \\frac{30.72}{48} = 0.64$.\n2. Substitute into $C(2)$: $48 = P(0.64)^{1/2} = 0.8P$, so $P = 60$.\n3. Compute $P + 100r = 60 + 100(0.64) = 124$.",
+    "desmos_tip": "Put (2,48) and (6,30.72) in a table, run y1 ~ P*r^(x1/4) to find P and r, then evaluate P + 100r.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "dfdd00a8-154b-45ed-a01b-14c52e866175",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$(a - 2)x + 6y = 15$$\n$$4x + (b + 1)y = 10$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $\\frac{a}{b}$?",
+    "choices": null,
+    "correct_answer": "8/3",
+    "accepted_spr_answers": [
+      "8/3",
+      "2.667",
+      "2.666"
+    ],
+    "explanation_core": "Match coefficient ratios to 15/10 = 3/2: (a - 2)/4 = 3/2 gives a = 8, and 6/(b + 1) = 3/2 gives b = 3, so a/b = 8/3.",
+    "explanation_steps": "1. Infinitely many solutions require proportional equations with ratio $\\frac{15}{10} = \\frac{3}{2}$.\n2. Set $\\frac{a - 2}{4} = \\frac{3}{2}$, giving $a - 2 = 6$ and $a = 8$.\n3. Set $\\frac{6}{b + 1} = \\frac{3}{2}$, giving $3(b + 1) = 12$ and $b = 3$.\n4. Therefore, $\\frac{a}{b} = \\frac{8}{3}$.",
+    "desmos_tip": "Graph (a-2)x+6y=15 and 4x+(b+1)y=10 with sliders a, b; tune sliders until the lines overlap, then compute a/b.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "fe29983e-4c1e-4020-b56e-711c1730f083",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $\\ell$ passes through the points $(3, k)$ and $(7, 3k - 4)$, where $k$ is a constant. Line $m$ has equation $2x + 5y = 15$ and is perpendicular to line $\\ell$.",
+    "svg_markup": null,
+    "prompt_md": "What is the $y$-intercept of line $\\ell$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-\\frac{1}{2}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{12}{5}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses parallel slope -2/5 instead of perpendicular slope 5/2."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{9}{2}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Omits the negative sign on the perpendicular slope (-5/2 instead of 5/2)."
+      },
+      {
+        "key": "D",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the constant k = 7 instead of the y-intercept of line l."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find perpendicular slope 5/2, equate (k - 2)/2 = 5/2 to get k = 7, then plug (3, 7) into y = (5/2)x + b.",
+    "explanation_steps": "1. Line $m$ has slope $-\\frac{2}{5}$, so perpendicular line $\\ell$ has slope $\\frac{5}{2}$.\n2. Slope of $\\ell$ from points: $\\frac{(3k - 4) - k}{7 - 3} = \\frac{k - 2}{2} = \\frac{5}{2}$, giving $k = 7$.\n3. Using $(3, 7)$: $7 = \\frac{5}{2}(3) + b \\implies b = 7 - \\frac{15}{2} = -\\frac{1}{2}$.",
+    "desmos_tip": "Graph y = (3x-4-x)/(7-3) and y = 5/2 to find k=7, then plot y - 7 = (5/2)(x - 3) and click its y-intercept.",
+    "target_seconds": 100,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "0fbcbbdf-2609-4cb5-9c25-a878eac1a9c6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y \\ge 2x - 5$$\n$$y \\le -\\frac{1}{2}x + k$$",
+    "svg_markup": null,
+    "prompt_md": "In the $xy$-plane, the point $(4, b)$ is a solution to the system of inequalities above, and the boundary lines $y = 2x - 5$ and $y = -\\frac{1}{2}x + k$ intersect at $x = 6$. What is the greatest possible integer value of $b$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$7$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Uses the y-coordinate of the boundary intersection (7) instead of evaluating at x = 4."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$10$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Stops after finding k = 10 rather than evaluating the upper bound at x = 4."
+      },
+      {
+        "key": "D",
+        "text": "$12$",
+        "trap_type": "sign_error",
+        "why_wrong": "Evaluates +1/2(4) + 10 instead of -1/2(4) + 10."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the intersection at x = 6 (y = 7) to solve k = 10, then substitute x = 4 into the upper inequality to get b <= 8.",
+    "explanation_steps": "1. At $x = 6$, the first boundary gives $y = 2(6) - 5 = 7$.\n2. Since the second boundary passes through $(6, 7)$, $7 = -\\frac{1}{2}(6) + k$, so $k = 10$.\n3. At $x = 4$, $2(4) - 5 \\le b \\le -\\frac{1}{2}(4) + 10$, which gives $3 \\le b \\le 8$.\n4. The greatest integer value of $b$ is $8$.",
+    "desmos_tip": "Graph y = 2x - 5 and y = -0.5x + k with slider k until intersection x = 6, then check x = 4.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "83c1319a-82e7-487f-9273-8f3889ac476b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A circle in the $xy$-plane is defined by $x^2 - 10x + y^2 + 6y + 9 = 0$. A line $\\ell$ is tangent to the circle at point $P$ and passes through point $Q(17, 2)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of segment $PQ$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\sqrt{69}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the diameter (10) instead of the radius (5) in the Pythagorean theorem."
+      },
+      {
+        "key": "B",
+        "text": "$12$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$13$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes the center-to-Q distance CQ = 13 instead of tangent length PQ."
+      },
+      {
+        "key": "D",
+        "text": "$\\sqrt{194}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Adds CQ^2 + r^2 instead of subtracting r^2 from the hypotenuse CQ^2."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Complete the square to find center (5, -3) and radius 5, compute CQ = 13, then apply right-triangle tangency: PQ = sqrt(13^2 - 5^2) = 12.",
+    "explanation_steps": "1. Complete the square: $(x - 5)^2 + (y + 3)^2 = 25 + 9 - 9 = 25$, so center $C = (5, -3)$ and radius $r = 5$.\n2. Distance $CQ = \\sqrt{(17 - 5)^2 + (2 - (-3))^2} = \\sqrt{12^2 + 5^2} = 13$.\n3. Since radius $CP \\perp PQ$, $PQ = \\sqrt{CQ^2 - r^2} = \\sqrt{169 - 25} = 12$.",
+    "desmos_tip": "Graph x^2-10x+y^2+6y+9=0 to read center (5,-3) and radius 5, then compute sqrt((17-5)^2+(2+3)^2-5^2).",
+    "target_seconds": 105,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "fab21f2a-4121-47da-a06c-25c1c35d8690",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "Right circular cone $A$ has a radius of $4\\text{ cm}$ and a volume of $48\\pi\\text{ cm}^3$. Right circular cone $B$ is similar to cone $A$ and has a volume of $162\\pi\\text{ cm}^3$.",
+    "svg_markup": null,
+    "prompt_md": "What is the height of cone $B$, in centimeters?",
+    "choices": null,
+    "correct_answer": "27/2",
+    "accepted_spr_answers": [
+      "27/2",
+      "13.5"
+    ],
+    "explanation_core": "Find cone A's height (9 cm) from V = (1/3)pi*r^2*h, take the cube root of volume ratio 162/48 = 27/8 to get scale factor 3/2, then multiply 9 * 3/2 = 13.5.",
+    "explanation_steps": "1. From $48\\pi = \\frac{1}{3}\\pi(4^2)h_A$, solve $h_A = \\frac{144}{16} = 9\\text{ cm}$.\n2. Volume ratio is $k^3 = \\frac{162\\pi}{48\\pi} = \\frac{27}{8}$, so linear scale factor $k = \\frac{3}{2}$.\n3. Height of cone $B$ is $h_B = 9 \\cdot \\frac{3}{2} = \\frac{27}{2}$ (or $13.5$).",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "d76d222f-429e-4c14-969e-588b8c6ea7dd",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A clinical trial with $120$ participants recorded whether each participant received an active treatment or a placebo and whether their symptoms improved or showed no change:\n\n| Group | Improved | No Change |\n| --- | --- | --- |\n| Active | $2k + 6$ | $k$ |\n| Placebo | $k + 14$ | $3k - 5$ |",
+    "svg_markup": null,
+    "prompt_md": "If one participant who showed improvement is selected at random, what is the probability that the participant received the active treatment?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{3}{10}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides Active Improved (36) by total participants (120) instead of Improved participants (65)."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{29}{65}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Computes the conditional probability of Placebo given Improved."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{36}{65}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{12}{17}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the condition, computing P(Improved | Active) = 36/51."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sum all four cells to 120 to get k = 15, giving 36 Active-Improved out of 65 total Improved participants (36/65).",
+    "explanation_steps": "1. Sum all cells: $(2k + 6) + k + (k + 14) + (3k - 5) = 7k + 15 = 120$, so $7k = 105$ and $k = 15$.\n2. Active Improved $= 2(15) + 6 = 36$; Placebo Improved $= 15 + 14 = 29$.\n3. Total Improved $= 36 + 29 = 65$, so $P(\\text{Active} \\mid \\text{Improved}) = \\frac{36}{65}$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b7",
+    "status": "active"
+  },
+  {
+    "id": "24746fc3-d6ac-4eb9-9483-0ff0241c24ba",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Paleoclimate simulations of the North Atlantic often assume that large inflows of glacial meltwater uniformly shut down deep-ocean convection. Analyzing high-resolution sediment cores from the Labrador Sea, however, oceanographer Ingrid Lindqvist found that moderate freshwater pulses produced no lasting collapse; instead, surface freshening temporarily stabilized intermediate water layers in a way that could ______ the circulation's full recovery for decades without permanently halting it. Because vertical mixing still resumed once wind patterns shifted, Lindqvist cautions against treating every salinity anomaly as an irreversible tipping point.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "impede",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "precipitate",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means to bring about suddenly, contradicting a delayed recovery without permanent collapse."
+      },
+      {
+        "key": "C",
+        "text": "corroborate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means to confirm with evidence, which cannot logically act on a physical recovery process."
+      },
+      {
+        "key": "D",
+        "text": "emulate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means to imitate, which makes no sense with stabilizing water layers slowing recovery."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Impede\" means hinder or slow down, matching how temporary stabilization delays full recovery for decades without halting it permanently.",
+    "explanation_steps": "1. Note the contrast: no lasting collapse, yet recovery is slowed for decades.\n2. \"Impede\" fits both grammar (\"impede the circulation's full recovery\") and the contrast with \"without permanently halting it.\"",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "64415566-4db4-4975-a2da-0775f1f070f5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Nineteenth-century administrators in Istanbul financed an expansive telegraph network partly to tighten imperial oversight over distant provinces, expecting instant dispatches to curb local governors' discretion. Yet archival ledgers from Anatolia reveal an unintended consequence: <u>provincial merchants and town councils quickly pooled funds to wire coordinated, identically worded petitions directly to ministers in the capital whenever new excise taxes were announced.</u> By turning the state's own rapid-communication infrastructure into a conduit for collective bargaining, provincial actors frequently forced tax commissioners to revise schedules before local enforcement could even begin.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It illustrates how provincial groups repurposed an instrument of central control to exert collective leverage.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It proves that imperial telegraph lines were financed primarily by provincial merchant guilds rather than Istanbul.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "States Istanbul financed the network; merchants only pooled funds to send telegrams."
+      },
+      {
+        "key": "C",
+        "text": "It argues that provincial governors secretly drafted merchant petitions to protect their own tax revenues.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Does not claim governors secretly authored the merchants' and councils' petitions."
+      },
+      {
+        "key": "D",
+        "text": "It explains why Ottoman ministers eventually abandoned the telegraph network in favor of local couriers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No mention of abandoning the telegraph network appears in the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence gives the concrete example of merchants and councils using the central telegraph to organize collective petitions.",
+    "explanation_steps": "1. Sentence 1 states Istanbul built the telegraph to tighten central oversight.\n2. The underlined sentence shows merchants and councils using that same network to coordinate tax petitions, setting up the final sentence's point on collective bargaining.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "43624bd7-a4e1-48d0-8909-b08b0ca5ffb5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nEconomist Arthur Pendelton contends that city-level minimum-wage increases inevitably force retail chains to slash entry-level headcounts. Because storefront labor cannot easily be automated overnight, he argues that managers absorb higher hourly payrolls exclusively by eliminating cashier and stocking positions.\n\n**Text 2**\nComparing contiguous retail corridors straddling county borders after three municipal wage hikes, economists Maya Chen and David Ortiz found that high-foot-traffic urban stores experienced sharp drops in staff turnover, saving enough in recruitment and training costs to keep headcounts steady. Only low-margin suburban outlets, lacking comparable sales volume, trimmed total employee hours.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Chen and Ortiz (Text 2) most likely respond to Pendelton's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By arguing that Pendelton's prediction overlooks turnover savings that can offset higher wages in high-volume urban stores",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By demonstrating that retail chains automated most cashier roles immediately after municipal wage hikes took effect",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 attributes steady headcounts to lower turnover, not automation."
+      },
+      {
+        "key": "C",
+        "text": "By conceding that minimum-wage increases reduce total employee hours uniformly across both urban and suburban corridors",
+        "trap_type": "too_extreme",
+        "why_wrong": "Text 2 explicitly limits hour reductions to low-margin suburban outlets."
+      },
+      {
+        "key": "D",
+        "text": "By asserting that recruitment and training expenses rise whenever retail stores experience lower staff turnover",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Flips the causal relationship: lower turnover saved recruitment and training costs."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 limits Text 1's universal claim by showing reduced turnover in high-foot-traffic urban stores offset wage costs and kept headcounts steady.",
+    "explanation_steps": "1. Text 1 claims managers absorb wage hikes exclusively by cutting positions.\n2. Text 2 shows high-foot-traffic urban stores offset costs via lower turnover, keeping headcounts steady.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "b6050ff0-2b95-4e3b-a2d4-53fc5723f4b9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Ecologists have long hypothesized that mature canopy trees subsidize shaded understory seedlings by routing carbon through shared underground mycorrhizal fungal networks. To test this, botanist Nora Kowalski introduced carbon-13 tracers into mature pines while trenching around half of the neighboring seedlings to sever fungal hyphae. Although traced carbon did appear in untrenched seedlings, mass-balance measurements revealed that the fungal symbionts retained over eighty percent of the transferred carbon and drew an equal share of sugars from the seedlings themselves whenever overhead canopy gaps admitted moderate sunlight. Consequently, Kowalski concluded that under partial-shade conditions, ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "intact mycorrhizal connections do not necessarily provide understory seedlings with a net carbon subsidy.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "trenching around understory seedlings eliminates all fungal colonization within a single growing season.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Overstates trenching's effect and ignores the partial-shade mass-balance finding."
+      },
+      {
+        "key": "C",
+        "text": "mature pines rely on understory seedlings for most of the carbon needed to sustain canopy growth.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses direction and exaggerates flow to the mature canopy trees."
+      },
+      {
+        "key": "D",
+        "text": "carbon-13 tracers move faster through severed fungal hyphae than through intact underground networks.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Contradicts the setup: trenching severed hyphae, and traced carbon appeared in untrenched seedlings."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because fungi retained >80% of transferred carbon and drew equal sugars back from seedlings in partial shade, intact networks need not yield a net subsidy.",
+    "explanation_steps": "1. Tracer presence alone looked like a subsidy.\n2. Mass-balance data showed fungi kept >80% and took equal sugars from seedlings in moderate light.\n3. Thus intact connections do not necessarily give seedlings a net carbon gain.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "ce2c7117-22aa-4247-9b77-0bcd7da0193c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her study of Clara Vance's 1904 novel *The Glass Conservatory*, literary scholar Tessa Morales challenges the conventional view that the protagonist Eleanor's silence during family disputes reflects timidity or social deference. Examining several dinner-table scenes set in the family's winter estate, Morales argues instead that Eleanor withholds speech strategically to compel her relatives to expose their own contradictions without her interference. By refusing to supply the rebuttal her listeners expect, Eleanor turns apparent passivity into an instrument of quiet control over how the household's conflicts unfold.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Glass Conservatory* most effectively illustrates Morales's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Eleanor folded her hands and let the silence stretch until her uncle, flustered by the absence of opposition, began retracting his own accusations.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Eleanor wished she possessed her sister's quick tongue, fearing that any hesitation at the dinner table would be mistaken for guilt.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Depicts genuine anxiety and wish for vocal rebuttal, supporting the timidity view Morales rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Whenever the argument grew loud, Eleanor slipped out into the conservatory to tend the orchids until the parlor emptied.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows physical avoidance rather than strategic silence forcing others to contradict themselves."
+      },
+      {
+        "key": "D",
+        "text": "\"Eleanor spoke only once, delivering a sharp three-word reply that ended the dispute before her cousins could answer.\"",
+        "trap_type": "half_true",
+        "why_wrong": "Shows control through a sharp verbal reply, not through strategic withholding of speech."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Eleanor withholding speech so that her uncle, lacking expected opposition, retracts his own accusations.",
+    "explanation_steps": "1. Morales's claim requires deliberate silence that makes relatives expose or undo their own arguments.\n2. Only A shows silence actively causing the uncle to retract his accusations.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "0fa94456-1318-4fb7-9452-3c4593d64379",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Between 1910 and 1930, Midwestern grain cooperatives stabilized farm incomes by pooling harvests into standardized grades, allowing members to bargain collectively with rail elevators and wait out post-harvest price dips. When fruit growers in neighboring counties adopted the same pooling contracts, however, several orchards withdrew within two seasons. Unlike dry wheat, ripe cherries and peaches varied sharply in bruising and sugar content, and delayed cold-storage sorting meant growers of top-tier fruit received the same blended payout as neighbors delivering damaged crates. Without rapid quality grading at delivery, collective pooling eroded incentives for careful harvesting.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Collective pooling worked for uniform grain crops but faltered for perishable fruit because delayed grading masked quality differences.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Midwestern rail elevators intentionally sabotaged fruit cooperatives by refusing to store perishable harvests.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Rail elevators are mentioned only in relation to grain bargaining, with no mention of sabotage."
+      },
+      {
+        "key": "C",
+        "text": "Grain cooperatives failed whenever wheat prices dipped after the autumn harvest.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "States the opposite: grain cooperatives helped members wait out post-harvest price dips."
+      },
+      {
+        "key": "D",
+        "text": "Orchard owners withdrew from cooperatives because they preferred selling directly to consumers rather than pooling any crop.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text cites blended payouts and lack of rapid grading, not a preference for direct consumer sales."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage contrasts grain pooling's success with fruit cooperatives' breakdown caused by perishable quality variation and delayed grading.",
+    "explanation_steps": "1. Grain pooling succeeded because wheat grades were standardized.\n2. Fruit pooling faltered because perishable quality varied and delayed grading produced unfair blended payouts.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "78e51d40-aa58-4733-85f5-f5867eee1b1c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During deep-sea foraging dives, Cuvier's beaked whales suppress peripheral blood flow to conserve oxygen for the heart and brain, a physiological response that routinely lasts over two hours under crushing hydrostatic pressure. When the whales finally surface to breathe, oxygenated blood rushes rapidly back into previously constricted skeletal muscle beds within seconds. Marine physiologists long wondered how the animals avoid widespread tissue damage once circulation resumes; ______ rapid reoxygenation in terrestrial mammals typically triggers destructive bursts of reactive oxygen molecules.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "after all,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "after all;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Places a semicolon after an introductory transition, leaving the following clause unattached."
+      },
+      {
+        "key": "C",
+        "text": "after all",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the required comma after the introductory conjunctive phrase 'after all'."
+      },
+      {
+        "key": "D",
+        "text": "after all:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon cannot separate an introductory adverbial phrase from its independent clause."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because a semicolon already ends \"resumes;\", the second independent clause begins with the introductory phrase \"after all,\" set off by a comma.",
+    "explanation_steps": "1. Check the punctuation before the blank: a semicolon already separates the two independent clauses.\n2. The blank opens the second independent clause with the transitional phrase \"after all,\" which takes a comma.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "b8ee4f29-2d2e-4d67-84e9-60430db9dcf2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Excavations at the Bronze Age settlement of Akrotiri on Thera have uncovered vivid wall frescoes depicting young saffron harvesters working across steep, terraced volcanic hillsides. For decades, art historians treated the murals as purely decorative celebrations of spring renewal rather than accurate records of economic exchange. Recently, however, organic chemical residues preserved inside nearby ceramic storage vessels—together with Linear A inventory tablets listing measured spice rations—______ that saffron functioned simultaneously as a regulated currency and a ritual offering across the Aegean.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "suggests",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb fails to agree with the plural subject 'chemical residues'."
+      },
+      {
+        "key": "B",
+        "text": "suggest",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has suggested",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'chemical residues'."
+      },
+      {
+        "key": "D",
+        "text": "suggesting",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Participle 'suggesting' leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject of the main clause is plural (\"chemical residues\"), so it requires the plural finite verb \"suggest\"; the parenthetical em-dash phrase does not alter subject number.",
+    "explanation_steps": "1. Strip the opening adverbs (\"Recently, however,\") and the em-dash aside (\"—together with...—\").\n2. The bare subject is plural \"chemical residues,\" requiring plural finite verb \"suggest.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "ebf422ff-5529-44e3-b29a-5a5d4129391c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "To curb chronic urban traffic congestion, municipal planners in Stockholm introduced a cordon toll in 2006 that charged drivers each time they entered the city center during peak weekday hours. Skeptics predicted that commuters would simply absorb the fee or overwhelm surrounding arterial roads. Within months, however, weekday bridge crossings fell by roughly twenty percent, and central bus schedules became markedly more reliable. ______ survey data showed that a majority of residents who initially opposed the fee voted to retain it in a referendum once they experienced faster commutes and cleaner street-level air.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas residents voting to keep the toll follows directly from the visible benefits."
+      },
+      {
+        "key": "C",
+        "text": "By contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies opposition between the traffic drop and voter support rather than cause and effect."
+      },
+      {
+        "key": "D",
+        "text": "Regardless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Suggests residents voted to keep the toll despite bad outcomes, contradicting the faster commutes."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Consequently,\" signals the causal link between improved traffic/bus reliability and residents subsequently voting to retain the toll.",
+    "explanation_steps": "1. Earlier sentences describe successful congestion drops and faster buses.\n2. The final sentence gives the result of those improvements: former opponents voted to keep the fee.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "bb6c5adb-8006-40bb-bf06-32480cad8f24",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching deep-sea hydrothermal vents, a student has taken the following notes:\n- The giant tubeworm *Riftia pachyptila* lives around Pacific hydrothermal vents and has no mouth or digestive tract.\n- Its red plume absorbs dissolved hydrogen sulfide, oxygen, and carbon dioxide directly from surrounding seawater.\n- Specialized hemoglobin in the tubeworm's blood binds both oxygen and sulfide without letting sulfide poison its cells.\n- Billions of *Candidatus* Endoriftia persephone bacteria inside the worm's trophosome oxidize the sulfide to fix carbon into sugars.\n- Those bacterial sugars supply the tubeworm's entire nutritional demand, while the bacteria depend on the worm's blood for raw compounds.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both how *Riftia pachyptila* obtains inorganic compounds and why its relationship with *Endoriftia* bacteria is mutually indispensable. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Lacking a digestive tract, Riftia pachyptila absorbs hydrogen sulfide, oxygen, and carbon dioxide through its plume and delivers them via specialized blood to Endoriftia bacteria, which in turn provide all the sugars the worm needs to survive.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Found near Pacific hydrothermal vents, Riftia pachyptila relies on red plumes and specialized hemoglobin to prevent dissolved hydrogen sulfide from poisoning its own cells.",
+        "trap_type": "half_true",
+        "why_wrong": "Explains compound uptake and protection but omits the bacteria's nutritional role and mutual dependence."
+      },
+      {
+        "key": "C",
+        "text": "Inside the trophosome of Riftia pachyptila, Endoriftia bacteria oxidize hydrogen sulfide to synthesize sugars, allowing the giant tubeworm to thrive around Pacific vents without a mouth.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions bacterial sugar production but omits how the worm obtains compounds from seawater and supplies the bacteria."
+      },
+      {
+        "key": "D",
+        "text": "Because Pacific hydrothermal vents emit toxic hydrogen sulfide, both Riftia pachyptila and Endoriftia bacteria must inhabit deep-sea ecosystems where sunlight never penetrates.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Introduces an unsupported claim about sunlight and omits both parts of the student's goal."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both halves of the goal: plume absorption of inorganic compounds and two-way dependence (worm blood supplies bacteria; bacteria supply all sugars).",
+    "explanation_steps": "1. Goal part 1: how the worm obtains inorganic compounds (plume absorbs sulfide, oxygen, CO2).\n2. Goal part 2: mutual indispensability (worm blood feeds bacteria; bacteria supply 100% of worm's sugars).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

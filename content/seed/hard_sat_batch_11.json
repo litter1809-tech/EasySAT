@@ -1,0 +1,858 @@
+[
+  {
+    "id": "0c3f8437-8613-4e95-a0d7-cc2384b3a7b9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{3(kx - 4)}{5} - \\frac{2x + 7}{3} = \\frac{11x - 19}{15}$$",
+    "svg_markup": null,
+    "prompt_md": "In the equation above, $k$ is a constant. If the equation has no solution for $x$, what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-\\frac{7}{3}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Reverses the sign of 9k - 21 = 0."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{11}{9}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Equates 9k = 11 without subtracting the 10x term."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{19}{9}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscombines constants instead of the x-coefficients."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{7}{3}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply by 15 to get (9k - 10)x - 71 = 11x - 19, or (9k - 21)x = 52; for no solution, 9k - 21 = 0 so k = 7/3.",
+    "explanation_steps": "1. Multiply by $15$: $9(kx - 4) - 5(2x + 7) = 11x - 19$.\n2. Collect $x$-terms: $(9k - 10 - 11)x = -19 + 36 + 35 \\implies (9k - 21)x = 52$.\n3. No solution requires $9k - 21 = 0$, so $k = \\frac{21}{9} = \\frac{7}{3}$.",
+    "desmos_tip": "Graph y = 3(kx-4)/5 - (2x+7)/3 and y = (11x-19)/15 with slider k; tune k until the lines are parallel.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "1b38ebb1-25ee-405c-88fe-d70f506d78b3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$\\frac{3x - a}{4} + \\frac{5}{2} = \\frac{bx + 17}{6}$$",
+    "svg_markup": null,
+    "prompt_md": "In the equation above, $a$ and $b$ are constants. If the equation has infinitely many solutions for $x$, what is the value of $a + b$?",
+    "choices": null,
+    "correct_answer": "19/6",
+    "accepted_spr_answers": [
+      "19/6",
+      "3.167",
+      "3.166"
+    ],
+    "explanation_core": "Multiply by 12 to get 9x - 3a + 30 = 2bx + 34, match 2b = 9 (b = 9/2) and -3a + 30 = 34 (a = -4/3), so a + b = 19/6.",
+    "explanation_steps": "1. Multiply through by $12$: $9x - 3a + 30 = 2bx + 34$.\n2. Infinitely many solutions require $2b = 9 \\implies b = \\frac{9}{2}$ and $-3a + 30 = 34 \\implies a = -\\frac{4}{3}$.\n3. Add: $a + b = -\\frac{4}{3} + \\frac{9}{2} = \\frac{19}{6}$.",
+    "desmos_tip": "Graph y = (3x-a)/4 + 5/2 and y = (bx+17)/6 with sliders a, b; tune until both lines overlap, then compute a + b.",
+    "target_seconds": 100,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "829266fd-c41f-4333-9927-41c71670f339",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$a(2x - 3) + b(x + 4) = 11x + 11$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above is true for all real values of $x$, where $a$ and $b$ are constants. What is the value of $2a - 3b$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$-2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes a - b = 3 - 5 = -2 instead of 2a - 3b."
+      },
+      {
+        "key": "C",
+        "text": "$9$",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates 2a - 3b."
+      },
+      {
+        "key": "D",
+        "text": "$21$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adds 2a + 3b = 6 + 15 instead of subtracting."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Match x-coefficients (2a + b = 11) and constants (-3a + 4b = 11) to find a = 3 and b = 5, so 2a - 3b = 6 - 15 = -9.",
+    "explanation_steps": "1. Expand LHS: $(2a + b)x + (-3a + 4b) = 11x + 11$.\n2. Solve $2a + b = 11$ and $-3a + 4b = 11$: substituting $b = 11 - 2a$ gives $-11a = -33 \\implies a = 3$, $b = 5$.\n3. Compute $2(3) - 3(5) = -9$.",
+    "desmos_tip": "Set x1 = [1,2,3] and run a(2x1 - 3) + b(x1 + 4) ~ 11x1 + 11 to find a and b, then compute 2a - 3b.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "0921d6c1-4201-4af6-bae1-ffbef47c1c31",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$3(2x - 5) - 4(x + 1) = 7(x - 2) + k$$",
+    "svg_markup": null,
+    "prompt_md": "In the equation above, $k$ is a constant. If $x = -\\frac{3}{4}$ is the solution to the equation, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "-5/4",
+    "accepted_spr_answers": [
+      "-5/4",
+      "-1.25"
+    ],
+    "explanation_core": "Simplify to 2x - 19 = 7x - 14 + k, so k = -5x - 5; substituting x = -3/4 gives k = 15/4 - 5 = -5/4 = -1.25.",
+    "explanation_steps": "1. Simplify LHS: $6x - 15 - 4x - 4 = 2x - 19$.\n2. Isolate $k$: $k = (2x - 19) - (7x - 14) = -5x - 5$.\n3. Plug in $x = -\\frac{3}{4}$: $k = -5\\left(-\\frac{3}{4}\\right) - 5 = \\frac{15}{4} - \\frac{20}{4} = -\\frac{5}{4} = -1.25$.",
+    "desmos_tip": "Enter x = -3/4, then evaluate 3(2x - 5) - 4(x + 1) - 7(x - 2) to get k directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "a258a679-1ebe-463d-9972-34a862b538ef",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$|4x - 9| + c = 2c - 5$$",
+    "svg_markup": null,
+    "prompt_md": "In the equation above, $c$ is a constant. If the equation has exactly one real solution $x_0$, what is the value of $c + x_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{9}{4}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds x_0 = 9/4 and forgets to add c = 5."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{11}{4}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts 9/4 from 5 instead of adding."
+      },
+      {
+        "key": "C",
+        "text": "$5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for c = 5 and stops before adding x_0 = 9/4."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{29}{4}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Rewrite as |4x - 9| = c - 5; a single solution requires c - 5 = 0 (c = 5) and 4x_0 - 9 = 0 (x_0 = 9/4), so c + x_0 = 29/4.",
+    "explanation_steps": "1. Isolate the absolute value: $|4x - 9| = c - 5$.\n2. Exactly one solution occurs only when the right side is $0$, so $c = 5$ and $x_0 = \\frac{9}{4}$.\n3. Sum: $c + x_0 = 5 + \\frac{9}{4} = \\frac{29}{4}$.",
+    "desmos_tip": "Graph y = |4x - 9| + c and y = 2c - 5 with slider c; tune c until the line touches the V-vertex once, then add c + x.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "360c9ef6-65cd-4296-a41e-6715640ca64d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $\\ell$ has equation $ax + 4y = 24$, where $a$ is a constant, and passes through $(6, 3)$. Line $m$ is perpendicular to line $\\ell$ and passes through $(3, -2)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the $x$-coordinate of the $x$-intercept of line $m$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-8$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the y-intercept (-8) of line m instead of its x-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$-1$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses parallel slope -1/2 instead of perpendicular slope 2."
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds a = 2 and stops."
+      },
+      {
+        "key": "D",
+        "text": "$4$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Plug (6, 3) into ax + 4y = 24 to get a = 2 (slope -1/2), so perpendicular line m has slope 2 through (3, -2): y = 2x - 8, x-intercept 4.",
+    "explanation_steps": "1. Plug $(6, 3)$ into $ax + 4y = 24$: $6a + 12 = 24 \\implies a = 2$.\n2. Line $\\ell$ has slope $-\\frac{2}{4} = -\\frac{1}{2}$, so perpendicular line $m$ has slope $2$.\n3. Line $m$: $y + 2 = 2(x - 3) \\implies y = 2x - 8$; setting $y = 0$ gives $x = 4$.",
+    "desmos_tip": "Graph ax+4y=24 with slider a and point (6,3) to find a=2, then graph y+2=2(x-3) and click its x-intercept.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "5ae4cf86-f1ac-4b95-bd88-ebcbb0438eea",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the line $kx + 8y = 40$, where $k$ is a positive constant, intersects the $x$-axis at point $A$ and the $y$-axis at point $B$. The length of segment $AB$ is $13$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": null,
+    "correct_answer": "10/3",
+    "accepted_spr_answers": [
+      "10/3",
+      "3.333",
+      "3.334"
+    ],
+    "explanation_core": "Find y-intercept B(0, 5), apply distance AB = 13 to get x-intercept A(12, 0) since 5^2 + 12^2 = 13^2 and k > 0, then 12k = 40 gives k = 10/3.",
+    "explanation_steps": "1. Set $x = 0$: $B = (0, 5)$. Set $y = 0$: $A = \\left(\\frac{40}{k}, 0\\right)$ with $\\frac{40}{k} > 0$.\n2. Distance $AB = 13$ gives $\\left(\\frac{40}{k}\\right)^2 + 5^2 = 13^2 \\implies \\frac{40}{k} = 12$.\n3. Solve $k = \\frac{40}{12} = \\frac{10}{3}$.",
+    "desmos_tip": "Graph y = (40/x)^2 + 5^2 and y = 13^2; click the positive intersection to read k.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "44d90b4a-d6cf-4716-8cf8-4cd441ae2d8a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $p$ passes through $(2, 5)$ and $(8, 2)$. Line $q$ is formed by translating line $p$ $3$ units to the right and $4$ units down.",
+    "svg_markup": null,
+    "prompt_md": "What is the $y$-coordinate of the $y$-intercept of line $q$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{2}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Shifts 3 units left (x + 3) instead of 3 units right (x - 3)."
+      },
+      {
+        "key": "B",
+        "text": "$2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Subtracts 4 from the original y-intercept 6 without accounting for the horizontal shift."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{7}{2}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$6$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the y-intercept of line p instead of line q."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find line p: y = -(1/2)x + 6; translating 3 right and 4 down gives y = -(1/2)(x - 3) + 6 - 4 = -(1/2)x + 7/2, so y-intercept is 7/2.",
+    "explanation_steps": "1. Slope of $p$ is $\\frac{2 - 5}{8 - 2} = -\\frac{1}{2}$, so $p$ is $y = -\\frac{1}{2}x + 6$.\n2. Translate $3$ right and $4$ down: $y = -\\frac{1}{2}(x - 3) + 6 - 4 = -\\frac{1}{2}x + \\frac{7}{2}$.\n3. The $y$-intercept of $q$ is $\\frac{7}{2}$.",
+    "desmos_tip": "Put (2,5) and (8,2) in a table, run y1 ~ m*x1 + b, then graph y = m(x - 3) + b - 4 and click its y-intercept.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "4e306134-2e90-4cf8-82b9-688d3bd4e357",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $r$ has equation $5x - 3y = 15$, and line $s$ has equation $Ax + By = 20$, where $A$ and $B$ are constants. Line $s$ is perpendicular to line $r$ and passes through $(5, 2)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $A + B$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-1.6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses parallel slope 5/3 instead of perpendicular slope -3/5."
+      },
+      {
+        "key": "B",
+        "text": "$1.6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Reverses the sign of B when scaling."
+      },
+      {
+        "key": "C",
+        "text": "$6.4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Adds 3 + 5 = 8 from 3x + 5y = 25 without scaling the right-hand side to 20."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Perpendicular line s has form 3x + 5y = C; plugging (5, 2) gives C = 25, and scaling by 20/25 = 4/5 gives (12/5)x + 4y = 20, so A + B = 2.4 + 4 = 6.4.",
+    "explanation_steps": "1. Slope of $r$ is $\\frac{5}{3}$, so perpendicular line $s$ has slope $-\\frac{3}{5}$, i.e. $3x + 5y = C$.\n2. Plug $(5, 2)$: $3(5) + 5(2) = 25$.\n3. Multiply by $\\frac{20}{25} = \\frac{4}{5}$ to match RHS $20$: $2.4x + 4y = 20$, so $A + B = 6.4$.",
+    "desmos_tip": "Graph 5x + 2y = 20 and 5x = 3y (from perpendicular slope -3/5); click the intersection (A, B) and add A + B.",
+    "target_seconds": 100,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "53c8221c-2732-4ee3-a6c1-4ef7353331ba",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A café sells small coffees for $\\$3.50$ each and large coffees for $\\$5.00$ each. On Tuesday, the café sold $x$ small coffees and $y$ large coffees for a combined revenue of $\\$277$, and sold $16$ more small coffees than large coffees.",
+    "svg_markup": null,
+    "prompt_md": "What is the total number of coffees ($x + y$) the café sold on Tuesday?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$26$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the number of large coffees y = 26 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$42$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the number of small coffees x = 42 without adding y."
+      },
+      {
+        "key": "C",
+        "text": "$52$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Doubles y = 26 instead of adding 16."
+      },
+      {
+        "key": "D",
+        "text": "$68$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute x = y + 16 into 3.5x + 5y = 277 to get 8.5y + 56 = 277 (y = 26, x = 42), so x + y = 68.",
+    "explanation_steps": "1. Equations: $x = y + 16$ and $3.50x + 5.00y = 277$.\n2. Substitute: $3.5(y + 16) + 5y = 277 \\implies 8.5y + 56 = 277 \\implies 8.5y = 221 \\implies y = 26$.\n3. Then $x = 26 + 16 = 42$, and $x + y = 68$.",
+    "desmos_tip": "Graph x = y + 16 and 3.5x + 5y = 277, click the intersection (x, y), and add x + y.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "538a9a62-a663-4a31-ac74-3eb25918f27f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Streetlight Type | Mean Moth Visits / Night | Mean Nocturnal Fruit Set (%) | Pollinator Species Richness |\n| --- | --- | --- | --- |\n| Dark Control | 42.6 | 68.4 | 11.2 |\n| Broad-Spectrum White LED | 19.1 | 31.8 | 5.4 |\n| Shielded Amber LED | 38.4 | 64.9 | 10.6 |\n\nEcologists studying nocturnal pollination in wild campion meadows hypothesized that switching rural highway lamps from broad-spectrum white LEDs to shielded amber LEDs preserves nearly full night-pollinator service compared with unlit dark meadows.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most effectively uses data from the table to support the ecologists' hypothesis?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Under shielded amber LEDs, mean nocturnal fruit set reached 64.9% and moth visits averaged 38.4 per night, closely approaching the dark control's 68.4% and 42.6 while roughly doubling the white LED figures.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Broad-spectrum white LEDs recorded 19.1 mean moth visits per night and a pollinator species richness of 5.4, outperforming shielded amber LEDs on every metric.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "White LEDs scored roughly half as high as shielded amber LEDs on every metric."
+      },
+      {
+        "key": "C",
+        "text": "Pollinator species richness in dark control plots averaged 11.2, demonstrating that artificial lighting never alters nocturnal insect diversity.",
+        "trap_type": "too_extreme",
+        "why_wrong": "White LEDs dropped richness to 5.4, showing artificial lighting can sharply reduce diversity."
+      },
+      {
+        "key": "D",
+        "text": "Shielded amber LEDs reduced mean nocturnal fruit set to 31.8%, matching the decline observed beneath broad-spectrum white LEDs.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Attributes the white LED fruit set (31.8%) to shielded amber LEDs (64.9%)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately compares shielded amber LEDs (64.9% fruit set, 38.4 visits) to both dark controls (68.4%, 42.6) and white LEDs (31.8%, 19.1).",
+    "explanation_steps": "1. Hypothesis: shielded amber preserves nearly dark-control service vs. white LEDs.\n2. Only A cites the exact amber, dark-control, and white LED figures accurately.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "80bc070b-6295-4869-9d39-11d990715669",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Reservoir Depth (m) | Dissolved Oxygen (mg/L) | Methane Flux (mg/m²/day) | Surface Temp (°C) |\n| --- | --- | --- | --- |\n| 5 (Shallow Littoral) | 7.8 | 142.0 | 24.5 |\n| 15 (Mid-Basin) | 4.2 | 38.5 | 21.0 |\n| 35 (Deep Pelagic) | 0.9 | 11.2 | 19.8 |\n\nLimnologists measuring greenhouse-gas emissions from tropical hydroelectric reservoirs noted that although deep water layers held far less dissolved oxygen than shallow zones, surface methane release was nevertheless concentrated in shallow littoral waters where warm sediments lay close to the air-water interface.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the limnologists' observation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "At 5 meters depth, dissolved oxygen was 7.8 mg/L and methane flux peaked at 142.0 mg/m²/day, whereas at 35 meters dissolved oxygen fell to 0.9 mg/L and methane flux was only 11.2 mg/m²/day.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Mid-basin waters at 15 meters recorded a surface temperature of 21.0 °C and a methane flux of 142.0 mg/m²/day.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Pairs 15 m temperature with the 5 m methane flux (142.0 instead of 38.5)."
+      },
+      {
+        "key": "C",
+        "text": "Dissolved oxygen increased steadily with depth from 0.9 mg/L at 5 meters to 7.8 mg/L at 35 meters.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the table trend: dissolved oxygen decreased from 7.8 at 5 m to 0.9 at 35 m."
+      },
+      {
+        "key": "D",
+        "text": "Because deep pelagic waters at 35 meters were warmer than shallow zones, they emitted more methane than mid-basin sites.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "35 m was coolest (19.8 °C) and had the lowest methane flux (11.2)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately cites the inverse pattern across depth: 35 m had lower O2 (0.9 vs. 7.8) yet far lower methane flux (11.2 vs. 142.0 at 5 m).",
+    "explanation_steps": "1. Observation: deep layers had less O2, yet methane flux peaked in shallow warm waters.\n2. Only A matches every table value accurately.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "c51187bc-31e2-4099-91a3-90ebc3c4c0db",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Transit Intervention | Avg. Commute Time (min) | Solo Car Mode Share (%) | Retail Footfall Change (%) |\n| --- | --- | --- | --- |\n| Baseline (Year 0) | 34.2 | 64.0 | 0.0 |\n| Bus Lane Only (Year 1) | 29.8 | 58.5 | +4.1 |\n| Bus Lane + Bike Grid (Year 3) | 26.4 | 49.2 | +11.8 |\n\nUrban transport planners argued that pairing dedicated bus lanes with a protected bicycle network reduces solo automobile commuting more sharply than bus lanes alone while simultaneously boosting neighborhood retail foot traffic.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most effectively uses data from the table to support the planners' argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Adding the bike grid alongside bus lanes dropped solo car mode share from 58.5% in Year 1 to 49.2% in Year 3 while lifting retail footfall growth from +4.1% to +11.8%.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Average commute time rose from 26.4 minutes in Year 3 to 34.2 minutes in Year 0 as solo car share increased.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads chronological order: commute time fell from 34.2 in Year 0 to 26.4 in Year 3."
+      },
+      {
+        "key": "C",
+        "text": "Installing bus lanes alone in Year 1 lowered solo car mode share by 14.8 percentage points relative to Year 0.",
+        "trap_type": "arithmetic",
+        "why_wrong": "Year 1 dropped solo car share by 5.5 points (64.0 to 58.5), not 14.8."
+      },
+      {
+        "key": "D",
+        "text": "Retail footfall declined by 4.1% during Year 1 before recovering in Year 3.",
+        "trap_type": "sign_error",
+        "why_wrong": "Table shows +4.1% growth in Year 1, not a decline."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately compares Year 1 (Bus Lane Only: 58.5% car share, +4.1% footfall) with Year 3 (Bus Lane + Bike Grid: 49.2% car share, +11.8% footfall).",
+    "explanation_steps": "1. Argument: Bus + Bike outperforms Bus Only on car share and retail footfall.\n2. Only A compares Year 1 and Year 3 accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "5e8a2ac5-d115-47ca-b43a-2187671cd390",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Ceramic Kiln Site | Mean Firing Temp (°C) | Vessel Wall Porosity (%) | Quartz Temper (%) |\n| --- | --- | --- | --- |\n| River Valley A | 780 | 18.4 | 22.0 |\n| Upland Ridge B | 910 | 9.6 | 14.5 |\n| Coastal Dune C | 845 | 13.8 | 18.2 |\n\nArchaeologists studying Bronze Age cooking pots observed that higher kiln firing temperatures consistently vitrified clay particles more completely, producing denser, less porous ceramic walls even when potters mixed in smaller proportions of quartz temper.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to illustrate the archaeologists' observation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Upland Ridge B vessels fired at 910 °C had only 9.6% porosity and 14.5% quartz temper, whereas River Valley A pots fired at 780 °C retained 18.4% porosity despite containing 22.0% quartz temper.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Coastal Dune C pots were fired at 780 °C and exhibited higher wall porosity than River Valley A pots.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Coastal Dune C was fired at 845 °C with 13.8% porosity, lower than River Valley A's 18.4%."
+      },
+      {
+        "key": "C",
+        "text": "Higher quartz temper at Upland Ridge B raised firing temperatures to 910 °C.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Upland Ridge B had the lowest quartz temper (14.5%), not the highest."
+      },
+      {
+        "key": "D",
+        "text": "Every kiln site maintained vessel wall porosity below 10% regardless of mean firing temperature.",
+        "trap_type": "too_extreme",
+        "why_wrong": "River Valley A (18.4%) and Coastal Dune C (13.8%) both exceeded 10% porosity."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately contrasts Upland Ridge B (910 C, 9.6% porosity, 14.5% quartz) with River Valley A (780 C, 18.4% porosity, 22.0% quartz).",
+    "explanation_steps": "1. Observation: higher firing temp -> lower porosity even with less quartz temper.\n2. Only A cites the exact values for B and A.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "c4c92b29-85d0-4d58-936f-dc4cfd3fb677",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Wheat Cultivar | Drought Yield (kg/ha) | Irrigated Yield (kg/ha) | Root Depth (cm) |\n| --- | --- | --- | --- |\n| Cultivar X | 3,420 | 5,100 | 145 |\n| Cultivar Y | 2,180 | 5,890 | 88 |\n| Cultivar Z | 2,950 | 5,340 | 122 |\n\nAgronomists evaluating dryland wheat varieties noted a clear trade-off: the cultivar that maximized yield under full irrigation performed worst under severe drought, whereas the deepest-rooted variety sacrificed top irrigated output in exchange for superior drought resilience.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the agronomists' conclusion?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Cultivar Y led under irrigation at 5,890 kg/ha yet fell to 2,180 kg/ha in drought, whereas Cultivar X (145 cm roots) produced the lowest irrigated yield (5,100 kg/ha) but the highest drought yield (3,420 kg/ha).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Cultivar Z achieved both the deepest roots (145 cm) and the highest irrigated yield (5,890 kg/ha) among all three varieties.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Assigns Cultivar X's root depth and Cultivar Y's irrigated yield to Cultivar Z."
+      },
+      {
+        "key": "C",
+        "text": "Under drought conditions, Cultivar Y outyielded Cultivar X by 1,240 kg/ha because of its 88 cm root system.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Cultivar X outyielded Cultivar Y by 1,240 kg/ha in drought (3,420 vs. 2,180)."
+      },
+      {
+        "key": "D",
+        "text": "All three wheat cultivars produced higher yields under drought than under full irrigation.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Every cultivar yielded substantially more under full irrigation than under drought."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately pairs Cultivar Y (highest irrigated 5,890, lowest drought 2,180) with Cultivar X (deepest 145 cm roots, lowest irrigated 5,100, highest drought 3,420).",
+    "explanation_steps": "1. Trade-off: best irrigated performer = worst drought performer; deepest-rooted = lowest irrigated, best drought.\n2. Only A matches Y and X accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "be3a3604-1aa7-4e7d-af3c-8378a02c5d73",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Battery Chemistry | Energy Density (Wh/kg) | Cycle Life (80% Retention) | Cobalt Mass Share (%) |\n| --- | --- | --- | --- |\n| NMC-811 | 265 | 1,200 | 10.0 |\n| LFP | 175 | 3,400 | 0.0 |\n| NCA | 255 | 1,050 | 15.0 |\n\nGrid-storage engineers comparing cathode chemistries argued that although LFP cells store less energy per kilogram than nickel-rich chemistries, LFP offers a decisive longevity and supply-chain advantage for stationary utility banks.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most effectively uses data from the table to support the engineers' argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Despite a lower energy density of 175 Wh/kg compared with 265 Wh/kg for NMC-811 and 255 Wh/kg for NCA, LFP contains 0.0% cobalt and delivers 3,400 cycles—nearly triple the lifespan of both alternatives.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "NCA cells deliver 3,400 cycles at 80% retention while using 15.0% cobalt by mass.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Assigns LFP's cycle life (3,400) to NCA (1,050 cycles)."
+      },
+      {
+        "key": "C",
+        "text": "NMC-811 achieves higher energy density than LFP while eliminating cobalt from its cathode entirely.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "NMC-811 contains 10.0% cobalt; only LFP has 0.0% cobalt."
+      },
+      {
+        "key": "D",
+        "text": "LFP cells store more energy per kilogram than both NMC-811 and NCA while lasting fewer total cycles.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses both comparisons: LFP stores less energy per kg and lasts far more cycles."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately contrasts LFP's lower energy density (175 vs. 265/255) with its 0.0% cobalt and 3,400-cycle lifespan vs. 1,200/1,050.",
+    "explanation_steps": "1. Argument: LFP trades energy density for longevity and zero cobalt.\n2. Only A cites all three metrics accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "70e1b2ab-166a-442a-ac23-e52dec9965e7",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Acoustic Treatment | Speech Clarity Index (0–1) | Low-Freq Decay (s) | High-Freq Decay (s) |\n| --- | --- | --- | --- |\n| Bare Plaster | 0.41 | 2.4 | 1.9 |\n| Plush Carpet + Curtains | 0.52 | 2.1 | 0.6 |\n| Perforated Wood Panels | 0.83 | 0.8 | 0.9 |\n\nArchitectural acousticians testing historic lecture halls noted that soft fabrics primarily absorbed high frequencies while leaving boomy low-frequency reverberation intact, whereas tuned perforated wood panels balanced decay times across frequencies and produced the sharpest speech clarity.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the acousticians' observation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Plush carpet and curtains cut high-frequency decay to 0.6 s while leaving low-frequency decay at 2.1 s (clarity 0.52), whereas perforated wood panels held both decays near 0.8–0.9 s and raised clarity to 0.83.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Bare plaster achieved a speech clarity index of 0.83 by keeping low-frequency decay below 1.0 second.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Confuses bare plaster (0.41 clarity, 2.4 s low-freq decay) with perforated wood panels."
+      },
+      {
+        "key": "C",
+        "text": "Perforated wood panels eliminated low-frequency reverberation less effectively than plush carpet and curtains did.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Wood panels cut low-freq decay to 0.8 s, far better than carpet/curtains at 2.1 s."
+      },
+      {
+        "key": "D",
+        "text": "Plush carpet and curtains lowered speech clarity below that of bare plaster by over-absorbing low frequencies.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Carpet/curtains raised clarity (0.52 vs. 0.41) and absorbed high frequencies, not low."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately cites carpet/curtains' skewed decay (2.1 s low vs. 0.6 s high, clarity 0.52) and wood panels' balanced decay (0.8 s, 0.9 s, clarity 0.83).",
+    "explanation_steps": "1. Observation: fabrics skew high-freq absorption; wood panels balance decays and maximize clarity.\n2. Only A matches every table figure.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "5e09a988-911c-491f-ace6-7cf9777652dc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Maritime Route | Mean Voyage Days | Cargo Spoilage Rate (%) | Insurance Premium (% Value) |\n| --- | --- | --- | --- |\n| Cape Horn (Sailing) | 132 | 14.5 | 6.8 |\n| Suez Canal (Steam) | 44 | 3.2 | 2.1 |\n| Overland Caravan | 96 | 9.8 | 5.4 |\n\nEconomic historians analyzing nineteenth-century Eurasian tea trade records argued that steamships routing through the Suez Canal captured high-value freight not merely by cutting transit duration to a third of the sailing route, but also by sharply reducing cargo spoilage and maritime insurance fees.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most effectively uses data from the table to support the historians' argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Compared with Cape Horn sailing (132 days, 14.5% spoilage, 6.8% insurance), the Suez steam route averaged 44 days with just 3.2% spoilage and a 2.1% insurance premium.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Overland caravans completed voyages in 44 days while incurring higher spoilage rates than Cape Horn sailing ships.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Caravans took 96 days (not 44) and had lower spoilage (9.8% vs. 14.5%) than Cape Horn."
+      },
+      {
+        "key": "C",
+        "text": "Suez Canal steamships charged a 6.8% insurance premium despite cutting mean voyage time to 44 days.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Assigns Cape Horn's 6.8% insurance rate to Suez steamships (2.1%)."
+      },
+      {
+        "key": "D",
+        "text": "Cape Horn sailing ships suffered lower cargo spoilage than both Suez steamships and overland caravans.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Cape Horn had the highest spoilage rate (14.5%) in the table."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately compares Suez steam (44 days, 3.2% spoilage, 2.1% insurance) against Cape Horn sailing (132 days, 14.5% spoilage, 6.8% insurance).",
+    "explanation_steps": "1. Argument: Suez cut time to 1/3 (44 vs. 132) while slashing spoilage and insurance.\n2. Only A cites all six numbers accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "f3690ddc-465b-49cd-8338-ca2670161f65",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Glacier Sector | 2000–2010 Loss (Gt/yr) | 2010–2020 Loss (Gt/yr) | Basal Melt Share (%) |\n| --- | --- | --- | --- |\n| Sector North | 18.4 | 31.2 | 24 |\n| Sector West | 42.0 | 89.5 | 68 |\n| Sector East | 12.6 | 14.1 | 19 |\n\nGlaciologists modeling regional ice-sheet mass balance concluded that ice loss accelerated most dramatically between the first and second decades in the sector where warm ocean currents drove the largest share of basal melting beneath floating ice shelves.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the glaciologists' conclusion?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Sector West, where basal melt accounted for 68% of loss, more than doubled its annual loss from 42.0 Gt/yr in 2000–2010 to 89.5 Gt/yr in 2010–2020, far outpacing Sector East's modest rise from 12.6 to 14.1 Gt/yr.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Sector East experienced the highest basal melt share at 68% and tripled its mass loss after 2010.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Assigns Sector West's 68% basal share to Sector East (19%) and exaggerates East's rise."
+      },
+      {
+        "key": "C",
+        "text": "Sector North lost 89.5 Gt/yr in 2010–2020 despite having a basal melt share of only 19%.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Mixes Sector West's loss (89.5) and Sector East's basal share (19%) into Sector North."
+      },
+      {
+        "key": "D",
+        "text": "All three glacier sectors saw annual mass loss decline between 2000–2010 and 2010–2020.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "All three sectors increased in annual mass loss from 2000–2010 to 2010–2020."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately identifies Sector West (68% basal share) more than doubling from 42.0 to 89.5 Gt/yr, contrasted with Sector East's slight increase (12.6 to 14.1).",
+    "explanation_steps": "1. Conclusion: fastest acceleration occurred where basal melt share was largest.\n2. Only A cites Sector West's 68% share and 42.0 -> 89.5 jump accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  },
+  {
+    "id": "48e03b50-947b-4eaf-a6b9-f301e7762398",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "| Forest Restoration Plot | Native Tree Survival (%) | Soil Nitrogen (mg/kg) | Herbivore Browsing (%) |\n| --- | --- | --- | --- |\n| Unfenced Control | 31 | 14.2 | 67 |\n| Fenced Only | 78 | 14.8 | 4 |\n| Fenced + Nitrogen | 81 | 28.6 | 5 |\n\nEcologists restoring grazed oak savannas concluded that excluding deer with wire fencing—rather than applying nitrogen fertilizer—was the decisive factor boosting sapling survival across the first three years.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the ecologists' conclusion?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Fencing alone raised native tree survival from 31% to 78% while cutting browsing from 67% to 4%, whereas doubling soil nitrogen added only 3 percentage points of survival (to 81%).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Applying nitrogen without fencing raised soil nitrogen to 28.6 mg/kg and increased tree survival to 78%.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The 28.6 mg/kg plot was Fenced + Nitrogen (81%), not unfenced nitrogen."
+      },
+      {
+        "key": "C",
+        "text": "Herbivore browsing remained at 67% in fenced plots even after native tree survival reached 78%.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Fencing cut browsing from 67% down to 4%."
+      },
+      {
+        "key": "D",
+        "text": "Unfenced control plots achieved higher sapling survival than fenced plots whenever soil nitrogen exceeded 14 mg/kg.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Unfenced survival (31%) was far below both fenced treatments (78% and 81%)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A accurately isolates fencing's huge effect (31% -> 78%, browsing 67% -> 4%) vs. fertilizer's tiny marginal gain (78% -> 81% despite doubling soil N).",
+    "explanation_steps": "1. Conclusion: fencing, not nitrogen, drove survival.\n2. Only A compares Unfenced, Fenced Only, and Fenced + Nitrogen accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active"
+  }
+]

@@ -17,6 +17,38 @@ from easysat.taxonomy import (
 _SAFE_VERIFY_FIELDS = ("id", "section", "format", "stimulus_md", "svg_markup", "prompt_md")
 
 
+def _band7_rules(section: str, fmt: str) -> str:
+    shared = (
+        "BAND 7 (10/10 — TRUE 750-800 SAT DIFFICULTY) RULES:\n"
+        "- Every item MUST require multi-step reasoning and punish quick guesses; never write single-step rule lookups or one-formula plugs.\n"
+        "- Work out the full step-by-step math proof or text verification FIRST, match `correct_answer` "
+        "(and `accepted_spr_answers` for SPR) to that exact work, and reject or rewrite any item that feels like a basic one-step question.\n"
+    )
+    if section == "math":
+        spr_note = (
+            "- For this SPR item, use tricky fractions, decimals, or negative numbers that strictly fit the 5-character DSAT grid limit "
+            "(or 6 characters with a leading '-').\n"
+            if fmt == "spr"
+            else "- Target ~25% SPR items across math batches using tricky fractions, decimals, or negative numbers within the 5-char (6 with '-') grid limit.\n"
+        )
+        return (
+            shared
+            + "- Chain 2-3 concepts in one problem (e.g., unknown constants with system conditions, circle tangents with line distance, "
+            "quadratic shapes with vertex/root/discriminant rules, or 3D scaling with missing side lengths).\n"
+            + "- Ask for a parameter value, expression, or constraint requiring real algebra rather than plugging one line into Desmos.\n"
+            + spr_note
+            + "- Build MCQ distractors around realistic slips: stopping one step early, mixing up radius and diameter, "
+            "forgetting to square/cube a scale factor, or parameter sign errors.\n\n"
+        )
+    return (
+        shared
+        + "- Write tight 80-135 word passages on science, history, literature, or economics.\n"
+        + "- For two-text items, have one passage test, limit, or challenge a specific claim in the other; "
+        "for logic or grammar items, turn on one exact word, modifier, or clause boundary.\n"
+        + "- Build tempting distractors by shifting scope, flipping cause and effect, or adding an unsupported claim.\n\n"
+    )
+
+
 def build_author_prompt(
     pool: str,
     section: str,
@@ -48,6 +80,7 @@ def build_author_prompt(
 
     elo = BAND_ELO[band]
     trap_list = ", ".join(TRAP_TYPES)
+    band7_block = _band7_rules(section, fmt) if band == 7 else ""
     choice_schema = (
         '[\n'
         '      {"key": "A", "text": "...", "trap_type": null, "why_wrong": null},\n'
@@ -73,6 +106,7 @@ def build_author_prompt(
         "COPYRIGHT & ORIGINALITY RULE:\n"
         "- Write 100% ORIGINAL questions, scenarios, data tables, and passages.\n"
         "- NEVER copy College Board Bluebook passages, official practice test items, or third-party prep text verbatim.\n\n"
+        f"{band7_block}"
         "QUALITY & FORMATTING RULES:\n"
         "- Output ONLY valid JSON (an array of objects matching the schema below), with no markdown commentary.\n"
         "- Assign a unique lowercase UUIDv4 string to `id` for each item.\n"
@@ -81,6 +115,7 @@ def build_author_prompt(
         "- `desmos_tip`: brief Desmos graphing/table shortcut when helpful for math, otherwise null.\n"
         f"- For MCQ: include all 4 keys (A, B, C, D). Correct choice sets `trap_type: null` and `why_wrong: null`. "
         f"Every distractor MUST set a 1-line `why_wrong` and a `trap_type` from: {trap_list}.\n"
+        "- For Words in Context: substitute the correct choice directly into the blank to verify exact grammar, preposition collocation (e.g., never 'corroborate ... against'), and literal sense (never confuse near-homonyms or register traps like 'exacting' for 'accurate', 'occlude' for 'eliminate', or 'circumscribe' for 'deplete'). Every distractor must be unmistakably ruled out by passage logic.\n"
         "- For SPR (Math only): `choices` must be null; every entry in `accepted_spr_answers` and `correct_answer` "
         "must fit the DSAT grid (max 5 characters, or 6 with leading '-'; no spaces, no '+', no zero-division; "
         "decimals like '.6667' or fractions like '2/3').\n"

@@ -1,0 +1,854 @@
+[
+  {
+    "id": "21c40e09-6334-4256-bf9e-606787bc4649",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$(x - 3)^2 + (y + 2)^2 = 20$$\n$$y = 2x + k$$",
+    "svg_markup": null,
+    "prompt_md": "In the $xy$-plane, the circle and the line given above are tangent at the point $(x_0, y_0)$, where $k$ is a positive constant. What is the value of $k + x_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-18$",
+        "trap_type": "sign_error",
+        "why_wrong": "Selects k = -18 instead of the required positive k = 2."
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for k = 2 and stops before adding x_0 = -1."
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses x_0 = +1 instead of -1 when computing k + x_0."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set distance from center (3, -2) to 2x - y + k = 0 equal to sqrt(20) with k > 0 to get k = 2, then substitute into the circle to find x_0 = -1 and k + x_0 = 1.",
+    "explanation_steps": "1. Distance from $(3, -2)$ to $2x - y + k = 0$ is $\\frac{|6 + 2 + k|}{\\sqrt{5}} = \\sqrt{20}$, so $|8 + k| = 10$.\n2. Since $k > 0$, $k = 2$.\n3. Substituting $y = 2x + 2$ gives $5(x + 1)^2 = 0$, so $x_0 = -1$ and $k + x_0 = 1$.",
+    "desmos_tip": "Graph the circle and y = 2x + k with slider k > 0 to find tangency at (-1, 0).",
+    "target_seconds": 110,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "bf365878-f2bf-4397-8216-949d28e5cff4",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The polynomial $p(x) = 3x^3 - 4x^2 + ax + b$, where $a$ and $b$ are constants, has $(x - 2)$ as a factor, and $p(-1) = 10$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a$?",
+    "choices": null,
+    "correct_answer": "-25/3",
+    "accepted_spr_answers": [
+      "-25/3"
+    ],
+    "explanation_core": "Use p(2) = 0 (2a + b = -8) and p(-1) = 10 (-a + b = 17), then subtract to get 3a = -25 and a = -25/3.",
+    "explanation_steps": "1. By the Factor Theorem, $p(2) = 24 - 16 + 2a + b = 0 \\implies 2a + b = -8$.\n2. Given $p(-1) = -3 - 4 - a + b = 10 \\implies -a + b = 17$.\n3. Subtracting the second equation from the first gives $3a = -25$, so $a = -\\frac{25}{3}$.",
+    "desmos_tip": "Substitute x=2 (y=0) and x=-1 (y=10) to get 2a+b=-8 and -a+b=17; graph 2x+y=-8 and -x+y=17 and click the intersection's x-value.",
+    "target_seconds": 100,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "436a0551-d279-41cf-9a80-7b8c7005e4d1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$3x^2 - 18x + k = a(x - h)^2 + 11$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above holds for all real values of $x$, where $a$, $h$, and $k$ are constants. What is the value of $k - a - h$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$14$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to multiply 9 by a = 3 when completing the square, obtaining k = 20."
+      },
+      {
+        "key": "B",
+        "text": "$26$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracts a + h twice from k = 38."
+      },
+      {
+        "key": "C",
+        "text": "$32$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$38$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for k = 38 and stops before subtracting a and h."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Complete the square: 3(x - 3)^2 - 27 + k = a(x - h)^2 + 11, giving a = 3, h = 3, k = 38, and k - a - h = 32.",
+    "explanation_steps": "1. Rewrite $3x^2 - 18x + k = 3(x - 3)^2 - 27 + k$.\n2. Match terms: $a = 3$, $h = 3$, and $-27 + k = 11 \\implies k = 38$.\n3. Compute $k - a - h = 38 - 3 - 3 = 32$.",
+    "desmos_tip": "Graph y=3x^2-18x+k with slider k; adjust k until the vertex y-value is 11 to read h=3 and k=38 (with a=3), then compute k-a-h.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "82925134-313e-4077-83ca-5ed26b22c80f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$f(x) = \\frac{2x + c}{x - 4}$$",
+    "svg_markup": null,
+    "prompt_md": "In the function above, $c$ is a constant and $f(7) = 5$. For what value of $x$ is $f(x) = 3$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for c = 1 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Uses the input 7 from f(7) = 5."
+      },
+      {
+        "key": "C",
+        "text": "$11$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes 12 - 1 instead of 12 + 1 when isolating x."
+      },
+      {
+        "key": "D",
+        "text": "$13$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Plug in f(7) = 5 to find (14 + c)/3 = 5 so c = 1, then solve (2x + 1)/(x - 4) = 3 for x = 13.",
+    "explanation_steps": "1. Evaluate $f(7) = \\frac{14 + c}{7 - 4} = 5 \\implies 14 + c = 15 \\implies c = 1$.\n2. Set $\\frac{2x + 1}{x - 4} = 3 \\implies 2x + 1 = 3x - 12 \\implies x = 13$.",
+    "desmos_tip": "Graph f(x)=(2x+c)/(x-4) with slider c and plot (7,5); adjust c until the curve hits (7,5), then graph y=3 and click the intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "c3992bbf-7dfc-46c9-aaf1-c2f039b4e284",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$5x + 2y = 19$$\n$$3x - 4y = 7$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is the solution to the system of equations above, what is the value of $x + y$?",
+    "choices": null,
+    "correct_answer": "56/13",
+    "accepted_spr_answers": [
+      "56/13"
+    ],
+    "explanation_core": "Eliminate y (10x + 4y = 38 plus 3x - 4y = 7) to get x = 45/13, substitute to get y = 11/13, then add x + y = 56/13.",
+    "explanation_steps": "1. Double the first equation: $10x + 4y = 38$.\n2. Add to $3x - 4y = 7$: $13x = 45 \\implies x = \\frac{45}{13}$.\n3. Substitute: $2y = 19 - \\frac{225}{13} = \\frac{22}{13} \\implies y = \\frac{11}{13}$, so $x + y = \\frac{56}{13}$.",
+    "desmos_tip": "Graph 5x+2y=19 and 3x-4y=7, click their intersection to get (x,y), then add the coordinates to find x+y.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "660a8ed7-109f-4b74-a342-6dbe0c6e191d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $j$ passes through $(1, -4)$ and $(5, 8)$. Line $k$ is parallel to line $j$ and has $x$-intercept $(6, 0)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the $y$-coordinate of the $y$-intercept of line $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-18$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$-2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses reciprocal slope 1/3 instead of 3."
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses negative reciprocal slope -1/3 instead of 3."
+      },
+      {
+        "key": "D",
+        "text": "$18$",
+        "trap_type": "sign_error",
+        "why_wrong": "Reverses the sign when solving 0 = 3(6) + b."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find slope of j: (8 - (-4))/(5 - 1) = 3. Parallel line k passes through (6, 0) with slope 3, so 0 = 3(6) + b gives b = -18.",
+    "explanation_steps": "1. Slope of line $j$ is $\\frac{8 - (-4)}{5 - 1} = 3$.\n2. Parallel line $k$ has equation $y = 3x + b$.\n3. Plug in $(6, 0)$: $0 = 3(6) + b \\implies b = -18$.",
+    "desmos_tip": "Enter (1,-4) and (5,8) in a table and run y1~mx1+b to get slope m=3; then graph y=3(x-6) and click its y-intercept.",
+    "target_seconds": 80,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "7d7e645d-8ecf-4e7c-af34-1cc0c47a7a11",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A furniture workshop incurs a fixed daily operating cost of $\\$360$ plus $\\$45$ in materials for each table produced, and sells every table for $\\$75$.",
+    "svg_markup": null,
+    "prompt_md": "What is the minimum whole number of tables the workshop must produce and sell in a day to earn a daily profit of at least $\\$250$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$12$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the break-even count (360 / 30 = 12) instead of earning at least $250."
+      },
+      {
+        "key": "B",
+        "text": "$20$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Rounds 20.33 down to 20, which yields only $240 profit."
+      },
+      {
+        "key": "C",
+        "text": "$21$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$25$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides (360 + 250) by 25 instead of the $30 per-table margin."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set net profit (75 - 45)t - 360 >= 250, giving 30t >= 610 and t >= 20.33, so minimum integer t = 21.",
+    "explanation_steps": "1. Profit per table above materials is $75 - 45 = 30$ dollars.\n2. Require $30t - 360 \\ge 250 \\implies 30t \\ge 610 \\implies t \\ge 20.33\\dots$\n3. Minimum whole number of tables is $21$.",
+    "desmos_tip": "Graph y=75x-360-45x and y=250, click their intersection (x~20.33), and round up to the next whole number.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "22d0978d-d5a2-4016-be68-189da546f8a7",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, segment $AB$ is a diameter of a circle with endpoints $A(-3, 4)$ and $B(9, -2)$. The equation of the circle is written as $x^2 + bx + y^2 + cy + d = 0$, where $b$, $c$, and $d$ are constants.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $b + c + d$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-53$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Sets d = -45 directly without adding the center squares 3^2 + 1^2 = 10."
+      },
+      {
+        "key": "B",
+        "text": "$-43$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-25$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes r^2 = 27 instead of 45."
+      },
+      {
+        "key": "D",
+        "text": "$43$",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum b + c + d."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find center (3, 1) and r^2 = 45, expand (x - 3)^2 + (y - 1)^2 - 45 = 0 to get b = -6, c = -2, d = -35, and sum = -43.",
+    "explanation_steps": "1. Center $M = \\left(\\frac{-3 + 9}{2}, \\frac{4 - 2}{2}\\right) = (3, 1)$, and $r^2 = (9 - 3)^2 + (-2 - 1)^2 = 45$.\n2. Expand $(x - 3)^2 + (y - 1)^2 = 45$: $x^2 - 6x + y^2 - 2y - 35 = 0$.\n3. Thus $b + c + d = -6 + (-2) + (-35) = -43$.",
+    "desmos_tip": "Graph (x+3)(x-9)+(y-4)(y+2)=0 (diameter form) to read center (3,1) and r^2=45; check x^2+bx+y^2+cy+d=0 overlaps with sliders.",
+    "target_seconds": 100,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "b116a324-f86c-4597-94cb-81191a29d189",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $ABC$, $\\angle C = 90^\\circ$ and $\\cos A = \\frac{12}{13}$. The perimeter of $\\triangle ABC$ is $75$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of side $\\overline{BC}$?",
+    "choices": null,
+    "correct_answer": "25/2",
+    "accepted_spr_answers": [
+      "25/2",
+      "12.5"
+    ],
+    "explanation_core": "Use a 5-12-13 right triangle (perimeter 30) scaled by 75/30 = 5/2, so BC = 5 * (5/2) = 25/2 = 12.5.",
+    "explanation_steps": "1. Since $\\cos A = \\frac{12}{13}$, $\\triangle ABC$ is similar to a $5$-$12$-$13$ triangle (perimeter $30$).\n2. Scale factor is $\\frac{75}{30} = \\frac{5}{2}$.\n3. Opposite side $BC = 5 \\cdot \\frac{5}{2} = \\frac{25}{2} = 12.5$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "b55c5c2f-fd87-4832-b9d0-32e4b8daa0a6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A laboratory pump fills an initially empty $2,700$-liter reservoir at a constant rate of $150$ milliliters per second.",
+    "svg_markup": null,
+    "prompt_md": "After $2$ hours of pumping, what percent of the reservoir's capacity remains empty?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6\\%$",
+        "trap_type": "unit_error",
+        "why_wrong": "Misconverts milliliters to liters by a factor of 10."
+      },
+      {
+        "key": "B",
+        "text": "$40\\%$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the percent filled (40%) rather than the percent remaining empty."
+      },
+      {
+        "key": "C",
+        "text": "$60\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$80\\%$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Computes the empty fraction after 1 hour instead of 2 hours."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Convert 150 mL/s = 0.15 L/s over 7,200 s to get 1,080 L filled, leaving 1,620 L empty out of 2,700 L = 60%.",
+    "explanation_steps": "1. Rate is $0.15\\text{ L/s}$, and $2\\text{ hours} = 7,200\\text{ s}$.\n2. Volume pumped $= 0.15 \\times 7,200 = 1,080\\text{ L}$.\n3. Remaining empty $= \\frac{2,700 - 1,080}{2,700} = \\frac{1,620}{2,700} = 60\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b7",
+    "status": "active"
+  },
+  {
+    "id": "00708e68-4700-40ce-919f-7efb280bfdd3",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Classical economic biographers of Renaissance Florence often portrayed craft guild statutes as rigid monopolies that stifled artisanal experimentation across every urban workshop. Examining notarized apprenticeship contracts from the Florentine Silk Guild between 1430 and 1490, however, historian Lucia Conti discovered clauses explicitly rewarding weavers who introduced novel botanical dye-fixing mordants with generous temporary tax exemptions. Far from uniformly suppressing innovation, these guild regulations actively ______ technical risk-taking among ambitious mid-career masters seeking to differentiate their woven brocades in competitive Mediterranean markets.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "incentivized",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "prohibited",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means forbade, contradicting the explicit tax-exemption rewards for novel dye methods."
+      },
+      {
+        "key": "C",
+        "text": "obstructed",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means blocked, repeating the 'stifled' stereotype that Conti disproves."
+      },
+      {
+        "key": "D",
+        "text": "rescinded",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means repealed or canceled, which cannot logically apply to encouraging technical risk-taking."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Incentivized\" means motivated through rewards (here, temporary tax exemptions), contrasting with the claim that statutes suppressed innovation.",
+    "explanation_steps": "1. Clauses rewarded novel dye-fixing mordants with tax exemptions.\n2. \"Incentivized\" directly matches motivating technical risk-taking via concrete rewards.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "9a1f1e70-66c9-4321-9cc9-455647239e3e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Marine ecologists long assumed that kelp forests along temperate rocky coasts recover rapidly after severe marine heatwaves once surface water temperatures return to seasonal norms. Yet ten years of annual dive transects along northern California reefs complicate that optimistic forecast. <u>Even after cool upwelling resumed, dense mats of turf algae colonized bare rock ledges first, physically blocking drifting kelp spores from anchoring and starving returning sea otters of sheltered nursery habitat.</u> Without active urchin culling or manual reef clearing, several former kelp beds remained locked in barren turf states indefinitely.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It identifies the ecological mechanism that prevents kelp recovery even after normal ocean temperatures return.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It argues that sea otters caused the initial marine heatwaves along northern California reefs.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sea otters were harmed by habitat loss, not the cause of heatwaves."
+      },
+      {
+        "key": "C",
+        "text": "It proves that kelp spores cannot survive in cold upwelling water along rocky coasts.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "States turf algae physically blocked spores from anchoring, not that cold water killed spores."
+      },
+      {
+        "key": "D",
+        "text": "It recommends banning commercial kelp harvesting until turf algae disappear naturally.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Commercial harvesting is never mentioned."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence explains why kelp failed to rebound after temperatures normalized: turf algae occupied the rock and blocked kelp spores.",
+    "explanation_steps": "1. Sentences 1-2 note dive transects complicate the rapid-recovery assumption.\n2. The underlined sentence supplies the biological mechanism (turf algae preemption).",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "a7f35b02-da26-442c-b038-78acd1cb7f46",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nEducation economist Thomas Bell contends that universal pre-kindergarten programs always narrow early literacy gaps before first grade. By giving low-income four-year-olds structured phonics instruction earlier, he argues, public classrooms permanently elevate reading readiness across entire school districts.\n\n**Text 2**\nTracking longitudinal cohorts across two state-wide pre-kindergarten expansions, developmental psychologist Rachel Kim found that initial decoding gains faded by third grade whenever elementary kindergarten teachers repeated the exact same letter-sound drills for all students rather than advancing curriculum pace for pre-K graduates.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Kim (Text 2) most likely respond to Bell's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that early pre-kindergarten literacy gains persist only if elementary grades adjust instruction rather than repeating basic drills",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By arguing that structured phonics instruction harms four-year-olds' long-term reading comprehension",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 notes initial gains occurred; the issue was redundant kindergarten repetition."
+      },
+      {
+        "key": "C",
+        "text": "By agreeing that public pre-kindergarten permanently eliminates literacy gaps regardless of elementary curricula",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 explicitly shows gains faded by third grade when kindergarten repeated basic drills."
+      },
+      {
+        "key": "D",
+        "text": "By concluding that school districts should replace kindergarten entirely with second-grade phonics classes",
+        "trap_type": "too_extreme",
+        "why_wrong": "Recommends advancing curriculum pace, not abolishing kindergarten."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 qualifies Text 1 by showing early pre-K gains faded by third grade when elementary teachers repeated the same basic drills instead of advancing pace.",
+    "explanation_steps": "1. Text 1 claims pre-K permanently elevates reading readiness.\n2. Text 2 shows durability depends on elementary instruction advancing rather than repeating drills.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "f0cdc82a-2772-464b-8ff3-00270bf96d27",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Desert kangaroo rats survive without ever drinking liquid water by metabolizing moisture from dry seeds and conserving water through ultra-concentrated urine. Physiologists long wondered how the rodents avoid lethal overheating inside sunlit burrows without sweating or panting. Thermal imaging of wild specimens in the Mojave Desert revealed that kangaroo rats route warm venous blood through thin-walled nasal passages lined with intricate scroll-shaped bones, cooling outgoing air and reclaiming exhaled water vapor on every breath. Because this countercurrent nasal exchange operates continuously even while the animal rests, researchers concluded that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "the rodents regulate body temperature and minimize respiratory water loss simultaneously through passive nasal anatomy.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "desert kangaroo rats must leave their burrows at midday to drink dew from cactus spines.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states they survive without ever drinking liquid water."
+      },
+      {
+        "key": "C",
+        "text": "sweating and panting account for most of the moisture conserved inside sunlit Mojave burrows.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage explicitly notes they survive without sweating or panting."
+      },
+      {
+        "key": "D",
+        "text": "scroll-shaped nasal bones block venous blood flow whenever the kangaroo rat stops running.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states the countercurrent exchange operates continuously even while resting."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because thin-walled scroll-shaped nasal passages cool outgoing air while reclaiming exhaled moisture continuously at rest, they solve heat and water loss together.",
+    "explanation_steps": "1. Nasal passages cool air (thermoregulation) and reclaim exhaled water vapor (water conservation).\n2. This happens continuously at rest via nasal anatomy.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "c2e7b819-c627-4b11-a641-3850fa19f3fe",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her critical study of Arthur Lin's 1962 stage play *The Signalman's Daughter*, literary scholar Naomi Patel challenges the common reading that stationmaster Walter's rigid adherence to printed railway timetables reflects blind loyalty to distant corporate management. Examining Walter's tense exchanges with his junior clerk in Act III, Patel argues instead that Walter treats exact punctuality as a solemn moral safeguard—the only reliable barrier protecting rural freight and passenger trains on a winding single-track mountain line from fatal head-on collisions.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Signalman's Daughter* most effectively illustrates Patel's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Walter tapped the brass pocket watch and told his assistant that a three-minute slip on paper meant two locomotives meeting blind around Red Gorge curve.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Walter ironed his company tunic every Sunday night so the regional superintendent would praise his neatness during quarterly inspections.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects desire for corporate approval, supporting the blind-loyalty view Patel rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Walter complained that freight clerks in the valley never labeled timber crates clearly enough for night-shift porters.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Concerns crate labeling rather than timetable punctuality or collision safety."
+      },
+      {
+        "key": "D",
+        "text": "\"Walter refused to let his daughter ride the evening mail train because the passenger coach lacked coal-stove heating.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Deals with coach heating rather than adherence to timetables."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly links Walter's insistence on exact timing to preventing two locomotives from colliding on a blind mountain curve.",
+    "explanation_steps": "1. Patel claims Walter enforces timetables to prevent fatal train collisions.\n2. Only A explicitly connects a 3-minute slip to a head-on collision hazard.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "97bf6276-ad30-4c94-8dd4-c08360652e07",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Before synthetic refrigerants were commercialized in the 1930s, coastal New England towns harvested winter pond ice and shipped insulated blocks packed in pine sawdust as far south as Calcutta and Rio de Janeiro. Although contemporaries predicted that warm tropical seas would melt every cargo before landfall, ice merchant Frederic Tudor discovered that tightly stacked blocks of dense, clear freshwater ice melted far more slowly than loose crushed ice, especially when sealed inside double-walled pine holds. By minimizing exposed surface area and conductive airflow, nineteenth-century ice clippers turned a perishable seasonal commodity into a profitable transoceanic export.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Tightly packed ice blocks and insulated ship holds slowed melting enough to make nineteenth-century global ice shipping commercially viable.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Synthetic refrigerants replaced New England pond ice because pine sawdust contaminated drinking water in Calcutta.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Makes no claim about sawdust contaminating drinking water."
+      },
+      {
+        "key": "C",
+        "text": "Loose crushed ice survived long tropical voyages better than solid blocks of freshwater pond ice.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text states tightly stacked solid blocks melted far more slowly than loose crushed ice."
+      },
+      {
+        "key": "D",
+        "text": "New England ice clippers were unable to reach ports south of the equator without losing entire cargoes.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Explicitly mentions profitable exports to Calcutta and Rio de Janeiro."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains how minimizing surface area and conductive airflow via tight stacking and insulated holds made transoceanic ice shipping profitable.",
+    "explanation_steps": "1. Critics expected tropical voyages to melt the ice.\n2. Tightly stacked blocks + double-walled sawdust insulation slowed melting and enabled global exports.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "758e1d9a-34e4-4578-88cd-11d1db500d8d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Across the hyperarid Atacama desert plateau in northern Chile, centuries-old dry-stone terraces still capture rare seasonal runoff from high Andean snowmelt, directing scarce irrigation moisture into sunken desert orchard plots for decades. Hydrological agronomists studying these ancient pre-Columbian canals noted that buried volcanic clay liner joints retain irrigation water far longer than modern poured concrete ______ unreinforced concrete slabs frequently crack under sharp diurnal temperature swings between freezing alpine winter nights and scorching midday desert sun across high-elevation Andean valleys.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "channels;",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "channels,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a comma splice between two independent clauses."
+      },
+      {
+        "key": "C",
+        "text": "channels",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused run-on sentence between two independent clauses."
+      },
+      {
+        "key": "D",
+        "text": "channels, which",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Leaves 'concrete slabs frequently crack' ungrammatically attached after 'which'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Two independent clauses meet at the blank (\"Agronomists... noted...\" and \"concrete slabs frequently crack...\"), so a semicolon is required after \"channels\".",
+    "explanation_steps": "1. Identify both sides of the blank as complete independent clauses.\n2. A comma or zero punctuation creates a splice/run-on; a semicolon cleanly joins them.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "55c0e283-7757-4c9e-a1a2-c2cbe79f54f9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "At the Neolithic archaeological site of Göbekli Tepe in southeastern Turkey, monumental T-shaped limestone pillars intricately carved with wild foxes, cranes, and scorpions predate settled pottery farming by more than a full millennium. Recent petrographic analyses of surrounding limestone quarry trenches—combined with systematic radiocarbon excavations of large communal hearth pits encircling the monumental stone enclosures—______ that mobile hunter-gatherer bands coordinated massive seasonal social gatherings and large communal ceremonial feasts long before permanent agrarian villages ever emerged across ancient southeastern Anatolia.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "indicates",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb disagrees with the plural head noun 'analyses'."
+      },
+      {
+        "key": "B",
+        "text": "indicate",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has indicated",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'analyses'."
+      },
+      {
+        "key": "D",
+        "text": "indicating",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"Recent petrographic analyses\"), unaffected by the em-dash aside, so the plural finite verb \"indicate\" is required.",
+    "explanation_steps": "1. Strip \"of stone quarry trenches\" and the em-dash aside.\n2. Plural subject \"analyses\" requires plural finite verb \"indicate.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "86f24766-39e3-4576-9564-c0ef6f974cea",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Pharmaceutical chemists seeking longer-lasting vaccines often freeze-dry delicate protein antigens into glassy sugar matrices so fragile vials can survive unrefrigerated truck transport across rural highways. Standard sucrose coatings, however, gradually absorb trace atmospheric humidity through rubber vial stoppers and crystallize during months of warm tropical storage, physically crushing embedded protein folds. ______ formulation researchers have begun substituting trehalose, a rigid disaccharide that stays amorphous at higher ambient temperatures and reliably preserves delicate vaccine potency for months without expensive cold-chain power.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "To address this limitation,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "In other words,",
+        "trap_type": "half_true",
+        "why_wrong": "Signals restatement rather than introducing a new solution to sucrose crystallization."
+      },
+      {
+        "key": "C",
+        "text": "By comparison,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies mere comparison rather than a targeted engineering response to sucrose's failure."
+      },
+      {
+        "key": "D",
+        "text": "Even so,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals concession despite a problem, whereas switching to trehalose directly solves the problem."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"To address this limitation,\" logically connects sucrose crystallization (the problem) to substituting trehalose (the solution).",
+    "explanation_steps": "1. Sentence 2 identifies a flaw in sucrose coatings (crystallizing and crushing proteins).\n2. Sentence 3 introduces trehalose as the fix ('To address this limitation,').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "68b81e95-ace0-481e-8b6b-e574910a3d8b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching tidal salt-marsh restoration, a student has taken the following notes:\n- Cordgrass (*Spartina alterniflora*) stabilizes coastal mudflats against storm surges and sequesters carbon in anaerobic marsh peat.\n- Along the Atlantic coast, historic agricultural dikes drained thousands of hectares of cordgrass marsh, exposing peat to oxygen.\n- Once aerated, soil microbes oxidized that peat, turning former carbon sinks into net emitters of carbon dioxide.\n- Breaching obsolete dikes restores daily saltwater tides, which suppress methane-producing microbes with marine sulfate.\n- Tidal restoration rapidly halts peat oxidation while rebuilding storm-buffering cordgrass habitat.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both why drained marshes emit carbon dioxide and how breaching obsolete dikes reverses that process without triggering heavy methane emissions. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Draining cordgrass marshes exposes peat to oxygen so microbes release carbon dioxide, whereas breaching dikes restores saltwater tides that halt peat oxidation while using marine sulfate to suppress methane-producing microbes.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Cordgrass stabilizes coastal mudflats against storm surges and stores carbon in anaerobic peat along the Atlantic coast.",
+        "trap_type": "half_true",
+        "why_wrong": "Omits both why drained marshes emit CO2 and how dike breaching reverses it without methane spikes."
+      },
+      {
+        "key": "C",
+        "text": "Historic agricultural dikes drained thousands of hectares of Atlantic cordgrass marsh, converting coastal ecosystems into farmland.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Notes farmland conversion not emphasized in the goal and omits both microbial mechanisms."
+      },
+      {
+        "key": "D",
+        "text": "Breaching obsolete dikes eliminates all soil microbes in tidal marshes so cordgrass can grow without freshwater rainfall.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Distorts marine sulfate suppression into eliminating all microbes and invents a claim about rainfall."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: why drained marshes emit CO2 (oxygenating peat lets microbes oxidize it) and how dike breaching reverses it cleanly (halting oxidation + marine sulfate suppressing methane).",
+    "explanation_steps": "1. Goal part 1: why drained marshes emit CO2 (oxygenated peat oxidized by microbes).\n2. Goal part 2: how breaching dikes reverses it without heavy methane (saltwater tides halt oxidation and marine sulfate suppresses methanogens).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

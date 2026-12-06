@@ -1,0 +1,1647 @@
+[
+  {
+    "id": "382c6422-7c69-41c8-990d-3e57b6070ea0",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Late Pleistocene pollen cores extracted from alpine lake beds in the southern Andes reveal abrupt shifts between cold-tolerant *Nothofagus* woodland and arid steppe scrub over intervals as brief as three decades. Because terrestrial sediment accumulation rates fluctuate sharply with seasonal glacial meltwater volume, however, radiocarbon dates derived from bulk organic detritus can ______ localized depositional hiatuses as synchronous hemispheric cooling events, leading paleoclimatologists to overestimate the spatial coherence of Southern Hemisphere stadials unless independent volcanic tephra markers corroborate the regional chronology across adjacent basins.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "obviate",
+        "trap_type": "misread_prompt",
+        "why_wrong": "'Obviate' means to render unnecessary, which does not fit misinterpreting local gaps as hemispheric events."
+      },
+      {
+        "key": "B",
+        "text": "conflate",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "exculpate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "'Exculpate' means to clear from blame and does not apply to radiocarbon dating errors."
+      },
+      {
+        "key": "D",
+        "text": "disseminate",
+        "trap_type": "half_true",
+        "why_wrong": "'Disseminate' means to scatter or spread widely, missing the idea of erroneously merging two distinct phenomena."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Conflate\" means to merge two distinct things into one, fitting how bulk dates can mistake local sediment gaps for hemispheric cooling.",
+    "explanation_steps": "1. Identify the logical relationship: fluctuating sediment rates cause researchers to mistake localized hiatuses for synchronous hemispheric cooling.\n2. Check the collocation '______ A as B': 'conflate' fits merging distinct phenomena into a single event.\n3. Verify substitution: 'can conflate localized depositional hiatuses as synchronous hemispheric cooling events' is grammatical and precise.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2f2be794-d0dc-49eb-8521-d9da78ff2917",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In seventeenth-century Ottoman provincial courts, *kadi* registers were neither purely verbatim transcripts of courtroom speech nor arbitrary inventions of the presiding magistrate. Rather, trained court scribes distilled sprawling oral testimony into standardized Arabic and Turkish legal formulas that ______ the messy contingencies of neighborhood disputes into actionable categories of property, debt, and surety. Historians who read these surviving ledgers without accounting for their procedural compression risk mistaking clerical uniformity for genuine social consensus across diverse urban quarters and commercial guilds.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "sublimated",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "repudiated",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Repudiated' means rejected, whereas scribes actively converted testimony into legal categories."
+      },
+      {
+        "key": "C",
+        "text": "protracted",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Protracted' means lengthened, which contradicts the passage's description of 'formulaic compression'."
+      },
+      {
+        "key": "D",
+        "text": "enervated",
+        "trap_type": "out_of_scope",
+        "why_wrong": "'Enervated' means weakened or drained of vitality, which does not fit transforming testimony into actionable categories."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Sublimated\" means refined or transformed into a higher, structured form, matching how scribes distilled messy oral disputes into standardized legal categories.",
+    "explanation_steps": "1. Note the parallel with 'distilled oral testimony into standardized... formulas' and 'formulaic compression'.\n2. 'Sublimated... into actionable categories' captures transforming raw, messy disputes into formal legal structures.\n3. Eliminate 'repudiated' and 'protracted', which reverse the transformation and compression described.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2e583dbd-89d5-4c92-8c7d-4535015a0f0d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Critics of nineteenth-century British realist novels often faulted serial publication in periodicals for encouraging melodramatic cliffhangers that fractured long-form narrative unity and diluted character psychology. Yet Margaret Oliphant's *Chronicles of Carlingford* demonstrates that monthly installments could instead cultivate a ______ attentiveness to provincial life: by deliberately withholding sudden reversals of fortune, Oliphant trained Victorian readers to register subtle shifts in clerical ambition, household solvency, and parish gossip across dozens of unhurried episodes rather than impatiently awaiting a single climactic denouement.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "perfunctory",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Perfunctory' means superficial or mechanical, contradicting the careful registration of 'subtle shifts'."
+      },
+      {
+        "key": "B",
+        "text": "granular",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "trenchant",
+        "trap_type": "half_true",
+        "why_wrong": "'Trenchant' means incisive or sharp, which misses the fine-grained, episode-by-episode detail emphasized after the colon."
+      },
+      {
+        "key": "D",
+        "text": "mercurial",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Mercurial' means unpredictable or volatile, opposing the 'unhurried' and steady observation described."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Granular\" means finely detailed, matching how Oliphant trained readers to notice subtle shifts across unhurried episodes.",
+    "explanation_steps": "1. Look at the elaboration after the colon: readers register 'subtle shifts' across 'dozens of unhurried episodes'.\n2. 'Granular attentiveness' precisely describes close attention to small, incremental details.\n3. Eliminate 'perfunctory' and 'mercurial' (contradictory) and 'trenchant' (implies biting sharpness rather than fine detail).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "df21cd69-8361-4274-bbef-ff51f099d7d9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Standard macroeconomic equilibrium models assume that when a central bank credibly commits to a low-inflation target, wage-setters immediately revise their future expectations downward, keeping disinflation relatively costless in terms of employment and output. Empirical studies of post-1980 monetary tightenings across industrial economies, however, show that nominal contracts and adaptive expectations often ______ this adjustment: even after policy interest rates rise sharply, multiyear labor agreements lock in prior inflation assumptions, delaying price deceleration and amplifying short-run output losses across manufacturing sectors.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "expedite",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Expedite' means to speed up, whereas the passage states that contracts delay price deceleration."
+      },
+      {
+        "key": "B",
+        "text": "vitiate",
+        "trap_type": "too_extreme",
+        "why_wrong": "'Vitiate' means to destroy or corrupt completely, which overstates a process that merely delays adjustment."
+      },
+      {
+        "key": "C",
+        "text": "corroborate",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Corroborate' means to confirm, which does not fit how contracts resist and slow down expected wage revision."
+      },
+      {
+        "key": "D",
+        "text": "impede",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Impede\" means to hinder or slow down, matching how multiyear contracts delay price deceleration and hinder rapid adjustment.",
+    "explanation_steps": "1. Contrast the model ('immediately revise... downward') with empirical reality ('delaying price deceleration').\n2. The blank requires a verb meaning slow down or obstruct.\n3. 'Impede this adjustment' fits both grammar and meaning without overstating complete destruction ('vitiate').",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "4757f046-fece-43cb-b1ff-8895c1de8ce5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Deep-sea hydrothermal vent mussels (*Bathymodiolus thermophilus*) lack functional digestive tracts yet thrive in superheated, mineral-rich plumes near oceanic spreading ridges. Early marine biologists assumed these bivalves relied exclusively on sulfide-oxidizing bacteria housed within specialized gill cells. Recent isotopic tracing, however, reveals that vent mussels also harbor methanotrophic symbionts whose relative abundance shifts dynamically with local vent chemistry. When hydrogen sulfide concentrations wane at aging vents, methane-consuming bacteria proliferate, allowing the host mussel population to persist long after neighboring sulfide-dependent tubeworms perish.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the overall structure of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It introduces an anatomical paradox, summarizes an earlier explanation for it, and presents recent findings that complicate and extend that explanation.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It outlines two competing hypotheses about deep-sea ecosystems and concludes that neither accounts for mussel longevity.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text does not present two hypotheses that both fail; rather, recent findings supplement the earlier symbiotic model."
+      },
+      {
+        "key": "C",
+        "text": "It describes a physiological limitation shared by all hydrothermal vent organisms and explains how environmental decline worsens that limitation.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The text specifies that only mussels lack digestive tracts and explains persistence, not worsening decline."
+      },
+      {
+        "key": "D",
+        "text": "It contrasts the metabolic rates of two marine species to argue that tubeworms are more sensitive to temperature changes than mussels are.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Temperature changes and metabolic rate comparisons are never mentioned in the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage opens with an anatomical paradox (no digestive tract yet thriving), notes the early sulfide-only explanation, and adds recent isotopic findings on methanotrophic symbionts.",
+    "explanation_steps": "1. Sentence 1 poses a paradox: lacking digestive tracts yet thriving.\n2. Sentence 2 gives the early explanation (sulfide-oxidizing bacteria).\n3. Sentences 3-4 introduce recent isotopic data showing dual symbiosis that extends survival.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c1f4b164-5e67-4111-8d1c-f5fc13933d0b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Historians of the Dutch Golden Age have long attributed Amsterdam's seventeenth-century financial preeminence to the founding of the Bank of Amsterdam in 1609, which standardized clipped coinage into reliable bank guilders. Yet archival probate inventories from Antwerp and Middelburg suggest that merchant networks had already perfected transferable bills of exchange decades earlier. Rather than inventing credit instruments from scratch, the Bank of Amsterdam institutionalized clearing practices that provincial merchants had informally operated for generations—providing municipal enforcement that lowered settlement risk without altering the underlying commercial logic.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main purpose of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "To argue that the Bank of Amsterdam failed to stabilize seventeenth-century Dutch coinage.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The passage acknowledges that the bank standardized clipped coinage into reliable guilders."
+      },
+      {
+        "key": "B",
+        "text": "To qualify a traditional historical claim by showing that a major financial institution formalized preexisting merchant practices.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "To demonstrate that Antwerp's merchant networks remained more profitable than Amsterdam's throughout the seventeenth century.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text makes no comparison of overall profitability between Antwerp and Amsterdam."
+      },
+      {
+        "key": "D",
+        "text": "To trace how transferable bills of exchange evolved into modern paper currency during the Dutch Golden Age.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Modern paper currency is outside the scope of the passage."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The text qualifies the standard view of the Bank of Amsterdam by showing it institutionalized earlier practices from Antwerp and Middelburg rather than inventing them.",
+    "explanation_steps": "1. Identify the traditional claim in sentence 1 (Amsterdam's preeminence came from the 1609 bank).\n2. Note the pivot ('Yet') introducing earlier bills of exchange.\n3. Recognize the synthesis: the bank formalized existing practices.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "542a503a-cbe4-48e0-8788-a77b6846e9eb",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her 1925 essay on modernist syntax, critic Clara Whitfield observes that Gertrude Stein's repetitive clauses initially strike readers as static, even tautological. Whitfield contends, however, that each apparent restatement introduces a minute shift in rhythmic emphasis or prepositional framing. *Consider Stein's portrait of a Parisian atelier, where the phrase 'always the same room' recurs four times across a single paragraph while the surrounding modifiers gradually pivot from architectural geometry to remembered grief.* By tracking these incremental recalibrations, Whitfield argues, readers perceive duration not as a linear plot but as an accumulating emotional field.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the italicized sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It offers a concrete textual illustration of how Stein's repetition produces subtle shifts in meaning.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It concedes a flaw in Whitfield's argument by showing that Stein's prose relies on conventional plot devices.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The sentence supports Whitfield's claim rather than conceding a flaw, and it explicitly avoids linear plot."
+      },
+      {
+        "key": "C",
+        "text": "It contrasts Stein's descriptive technique with that of nineteenth-century architectural writers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Nineteenth-century architectural writers are never mentioned."
+      },
+      {
+        "key": "D",
+        "text": "It summarizes the biographical inspiration behind Stein's decision to live in Paris.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Stein's biographical reasons for living in Paris are not discussed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The italicized sentence provides a specific example from Stein's atelier portrait showing how a repeated phrase shifts meaning through changing surrounding modifiers.",
+    "explanation_steps": "1. Read the claim immediately preceding the italicized sentence: repetition introduces minute shifts in emphasis.\n2. Observe that the italicized sentence begins with 'Consider...' and details a specific paragraph.\n3. Conclude it functions as a concrete illustration of Whitfield's thesis.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "da3f6001-ad46-4654-b889-5eede5d2d6a2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nAstronomers studying rocky exoplanets orbiting M-dwarf stars warn that intense ultraviolet flares during a star's youth likely strip away primordial atmospheres within a few hundred million years. Consequently, even planets residing within the liquid-water habitable zone of M-dwarfs should be airless, desiccated worlds incapable of sustaining surface oceans.\n\n**Text 2**\nGeophysicist Elena Morales models volatile cycling in M-dwarf planets and notes that magma oceans formed during early accretion can dissolve vast quantities of water and carbon dioxide into the mantle. Once stellar flaring subsides, prolonged volcanic outgassing can replenish a secondary atmosphere from these shielded interior reservoirs.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Morales (Text 2) most likely respond to the conclusion presented in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "She would argue that M-dwarf stars emit too little ultraviolet radiation to strip away primordial atmospheres.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Morales does not dispute early atmospheric stripping; instead, she proposes a mechanism that operates after flaring subsides."
+      },
+      {
+        "key": "B",
+        "text": "She would contend that planets can regenerate surface atmospheres after early flaring ends through mantle outgassing.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "She would agree that M-dwarf habitable-zone planets remain airless unless they migrate outward from their host stars.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Planetary migration is never mentioned in either text."
+      },
+      {
+        "key": "D",
+        "text": "She would suggest that surface oceans prevent magma oceans from dissolving volatile gases during planetary accretion.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 states magma oceans dissolve volatiles early on, not that surface oceans block this process."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Morales would counter that even if early flares strip primordial air, interior mantle reservoirs can outgas a secondary atmosphere once flaring subsides.",
+    "explanation_steps": "1. Text 1 concludes M-dwarf habitable-zone planets should be airless because early flares strip primordial atmospheres.\n2. Text 2 introduces mantle volatile storage and volcanic outgassing after flaring subsides.\n3. Morales would therefore argue that secondary atmospheres can still be replenished.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "45a24702-c813-41e3-b590-b38ccc12dc18",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nEconomist David Park argues that expanding municipal light-rail networks consistently raises adjacent residential property values, thereby pricing out lower-income renters. Because transit accessibility is capitalized into land rents almost immediately upon route announcement, Park concludes that rail investments inevitably accelerate neighborhood displacement.\n\n**Text 2**\nUrban planner Priya Nair examined twelve metropolitan transit expansions between 2005 and 2020. While she observed rapid rent appreciation near stations in supply-constrained cities, districts that simultaneously relaxed zoning caps to permit dense multifamily housing near new stops experienced flat real rents and stable low-income tenant retention over the following decade.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, both Park (Text 1) and Nair (Text 2) would most likely agree with which statement?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Relaxing zoning restrictions near transit stops has no measurable effect on residential rent growth.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Nair explicitly finds that relaxing zoning caps kept real rents flat."
+      },
+      {
+        "key": "B",
+        "text": "Light-rail expansions can generate upward pressure on nearby housing prices.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Renters benefit most when transit routes are announced years before construction begins.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Neither author claims renters benefit from early route announcements."
+      },
+      {
+        "key": "D",
+        "text": "Neighborhood displacement after transit investment occurs regardless of local housing supply.",
+        "trap_type": "half_true",
+        "why_wrong": "Park claims displacement is inevitable, but Nair shows it depends on housing supply and zoning."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Park argues rail raises adjacent property values, and Nair confirms rapid rent appreciation near stations in supply-constrained cities.",
+    "explanation_steps": "1. Identify Park's premise: light-rail raises adjacent property values and rents.\n2. Identify Nair's finding: rapid rent appreciation occurs near stations when supply is constrained.\n3. Both recognize upward price pressure from transit, though Nair shows policy can offset it.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "07f85283-93ed-4818-985e-43b41c4e0cbc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nTraditional surveys of Bronze Age Anatolia interpreted monumental stone citadels as seats of centralized territorial states that extracted grain surpluses from surrounding villages through coercive bureaucracy. The sheer scale of fortification walls, scholars reasoned, presupposed a standing administrative hierarchy capable of mobilizing thousands of corvée laborers.\n\n**Text 2**\nExcavations at regional Anatolian hillforts by archaeologist Kemal Demirci reveal minimal evidence of standardized sealing practices or centralized granaries. Instead, pottery assemblages and seasonal feasting middens point to intermittent assemblies of autonomous pastoral lineages that built communal walls cooperatively without permanent bureaucratic coercion.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best characterizes the relationship between Text 1 and Text 2?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Text 2 challenges the institutional inference drawn in Text 1 by presenting material evidence of decentralized cooperation.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Text 2 confirms Text 1's claim about corvée labor while revising the date of Anatolian citadel construction.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 rejects permanent bureaucratic coercion rather than confirming corvée labor."
+      },
+      {
+        "key": "C",
+        "text": "Text 2 argues that Bronze Age Anatolian citadels were abandoned because pastoral lineages refused to pay grain taxes.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Abandonment due to tax refusal is not discussed in Text 2."
+      },
+      {
+        "key": "D",
+        "text": "Text 2 reconciles Text 1's view of centralized bureaucracy with new evidence of standardized sealing practices.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Demirci found minimal evidence of standardized sealing practices, not new evidence confirming them."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 1 infers centralized coercive states from monumental walls, whereas Text 2 uses material evidence (lack of seals/granaries, feasting middens) to argue for decentralized cooperation.",
+    "explanation_steps": "1. Text 1 infers centralized bureaucracy from fortification scale.\n2. Text 2 cites absent seals/granaries and seasonal feasting middens to support cooperative autonomous lineages.\n3. Thus Text 2 directly challenges Text 1's institutional inference.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "16832a40-53d3-48fc-bf5f-b279a6e34a65",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For decades, memory researchers modeled sleep-dependent consolidation as a passive replay process in which hippocampal ensembles faithfully reactivated daytime firing sequences while cortical networks slept. High-density recordings in rodents now complicate this picture. During slow-wave sleep, sharp-wave ripples do replay recent trajectories, yet they frequently splice segments from distinct episodes or run in reverse temporal order. Far from acting as a mere tape recorder, the sleeping brain appears to recombine fragmented experiences into generalized relational maps, sacrificing verbatim fidelity to extract flexible rules for future navigation.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "High-density rodent recordings prove that sharp-wave ripples occur only during reverse navigation tasks.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Ripples occur during slow-wave sleep and sometimes run in reverse, not exclusively during reverse navigation."
+      },
+      {
+        "key": "B",
+        "text": "Sleep-dependent memory consolidation actively reorganizes fragmented experiences rather than passively replaying them verbatim.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Hippocampal ensembles lose all connection to cortical networks during slow-wave sleep.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The passage describes hippocampal-cortical consolidation, not a total disconnection."
+      },
+      {
+        "key": "D",
+        "text": "Verbatim memory fidelity is superior to generalized relational maps for spatial navigation.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text suggests the brain sacrifices verbatim fidelity precisely to gain flexible rules for future navigation."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage contrasts the older passive-replay model with new findings showing that the sleeping brain recombines fragments into generalized maps.",
+    "explanation_steps": "1. Note the contrast between 'passive replay' and 'recombine fragmented experiences'.\n2. Identify the core takeaway: sleep actively restructures memories for flexible rules rather than verbatim playback.\n3. Match this synthesis to choice B.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "1a0555b5-7921-49b0-9a4c-5f4b5cc5d084",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When economists evaluate the gains from international trade, they frequently focus on price reductions for final consumer goods. However, firm-level customs data from East Asia and Central Europe indicate that a larger share of productivity growth stems from access to specialized imported intermediate inputs—such as precision sensors, industrial catalysts, and custom alloys. Domestic manufacturers that integrate these foreign components can upgrade product quality and enter higher-margin export tiers without immediately overhauling their own capital equipment, suggesting that tariff barriers on intermediate goods impose hidden innovation penalties across downstream industries.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Tariff barriers on final consumer goods are more damaging to domestic manufacturers than tariffs on raw materials.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text highlights hidden penalties from tariffs on intermediate goods, not final consumer goods."
+      },
+      {
+        "key": "B",
+        "text": "Access to specialized imported intermediate inputs is a primary driver of manufacturing productivity and quality upgrading.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "East Asian manufacturers rely more heavily on imported capital equipment than Central European firms do.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage does not compare East Asia and Central Europe against each other."
+      },
+      {
+        "key": "D",
+        "text": "Consumer price reductions are the only reliable measure of the economic benefits of international trade.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly argues that intermediate inputs drive a larger share of productivity growth than consumer price effects alone."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The text argues that imported intermediate components drive manufacturing productivity and quality upgrading, making intermediate-good tariffs costly to innovation.",
+    "explanation_steps": "1. Identify the pivot ('However') shifting focus from consumer prices to imported intermediate inputs.\n2. Note how these inputs let domestic firms upgrade quality and enter higher-margin exports.\n3. Select choice B, which captures this central mechanism.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "96f32629-c3a3-4df6-b1f4-2918df263982",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Eighteenth-century London coffeehouses are often celebrated as egalitarian salons where pamphleteers and merchants debated civic policy on equal footing. Yet surviving subscription ledgers from Jonathan's and Lloyd's reveal a more stratified reality. Proprietors routinely reserved inner booths for vetted syndicates who paid annual fees for private access to shipping intelligence and parliamentary minutes. While penny admissions granted outsiders entry to the outer room, the most consequential commercial and political exchanges remained insulated behind paywalls of informal guild membership and reputational credit.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Eighteenth-century London coffeehouses were less egalitarian in practice than their popular reputation suggests.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Penny admissions prevented most London merchants from ever entering Jonathan's or Lloyd's coffeehouses.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Penny admissions granted outsiders entry to the outer room; they did not bar entry altogether."
+      },
+      {
+        "key": "C",
+        "text": "Parliamentary minutes were legally banned from being read aloud in public coffeehouse rooms.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Legal bans on reading parliamentary minutes are never mentioned."
+      },
+      {
+        "key": "D",
+        "text": "Subscription ledgers prove that eighteenth-century pamphleteers controlled London's shipping intelligence.",
+        "trap_type": "half_true",
+        "why_wrong": "Ledgers show vetted syndicates paid for access, not that pamphleteers controlled shipping intelligence."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage contrasts the egalitarian image of London coffeehouses with ledger evidence of paid inner booths and exclusionary syndicates.",
+    "explanation_steps": "1. Sentence 1 states the popular egalitarian view.\n2. Sentence 2 pivots ('Yet') to 'a more stratified reality' in subscription ledgers.\n3. Sentences 3-4 detail how inner-room paywalls restricted key exchanges.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "99a0b484-db80-4492-88c4-284af223eefd",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Boreal peatlands store nearly twice as much carbon as all global forest biomass combined, largely because waterlogged, acidic soils inhibit microbial decomposition. When regional warming lowers water tables, oxygen infiltrates upper peat layers, accelerating carbon release. Field experiments in northern Sweden, however, found that warming also stimulates the expansion of deep-rooted woody shrubs whose phenolic leaf litter chemically suppresses decomposer enzymes. Yet this shrub-driven inhibition persists only as long as the deeper peat remains saturated; if multiyear drought drains the lower profile, ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "woody shrubs will cease absorbing carbon dioxide through photosynthesis during summer months.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage discusses shrub litter inhibiting decomposers, not summer photosynthesis halting."
+      },
+      {
+        "key": "B",
+        "text": "microbial decomposition will accelerate despite the presence of phenolic leaf litter.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "boreal peatlands will permanently accumulate more carbon than global forest biomass.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Draining the lower profile removes the saturation condition that maintained inhibition, increasing carbon loss."
+      },
+      {
+        "key": "D",
+        "text": "water tables will rise rapidly as deeper peat layers become impermeable to oxygen.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Multiyear drought drains the profile rather than raising water tables."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because shrub inhibition depends on deeper peat remaining saturated, draining the lower profile during multiyear drought allows microbial decomposition to accelerate.",
+    "explanation_steps": "1. Track the condition: shrub phenolic litter suppresses decomposers only while deeper peat stays saturated.\n2. Apply the antecedent: multiyear drought drains the lower profile.\n3. Infer the consequence: the protective condition fails, so decomposition accelerates.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f00ca05a-3a10-41d9-a48a-16129fb3dfa5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "To reduce persistent gender disparities in senior corporate leadership, several European jurisdictions enacted statutory minimum quotas for women serving on publicly traded corporate boards. Subsequent longitudinal audits confirmed that boardroom representation rose swiftly to meet statutory thresholds across listed firms. However, researchers tracking executive pipelines beneath the board level observed little change in the share of women promoted to chief operating officer or division head, and median pay gaps among non-board managers remained virtually unaltered. Consequently, analysts warn that board-level quotas alone may ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "cause publicly traded firms to delist from European stock exchanges to avoid compliance.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Delisting from stock exchanges is not supported by any evidence in the text."
+      },
+      {
+        "key": "B",
+        "text": "improve compliance metrics at the governance apex without transforming broader organizational promotion patterns.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "eliminate the median pay gap among non-board managers within a single fiscal year.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly states that median pay gaps among non-board managers remained unaltered."
+      },
+      {
+        "key": "D",
+        "text": "reduce the total number of women serving on corporate boards below pre-quota levels.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Boardroom representation rose swiftly to meet statutory thresholds."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage shows board representation rose while lower executive promotions and non-board pay gaps stayed flat, implying quotas alone fix apex metrics without altering broader pipelines.",
+    "explanation_steps": "1. Contrast boardroom gains ('rose swiftly') with flat executive pipeline and pay-gap metrics.\n2. Infer the limitation of board-only quotas: effects stop at the board level.\n3. Match to choice B.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "4027130b-c634-47d5-9806-e73e00042561",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the late nineteenth century, British astronomical observatories relied on human 'computers'—frequently uncredited women hired at modest clerical wages—to measure stellar positions on glass photographic plates. When Royal Observatory directors later automated plate measurement with new photoelectric micrometers, they touted the instruments as eliminating 'subjective human bias' from precision astrometric catalogs. Yet archival calibration logs show that the early micrometers drifted whenever observatory dome temperatures fluctuated by more than two degrees Celsius, requiring technicians to apply manual correction tables originally derived from the human computers' visual measurements. Thus, the observatory's claim of complete mechanical objectivity ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "obscures the extent to which early automated measurements still depended on human benchmarks.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "proves that glass photographic plates were less durable than photoelectric micrometers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Plate durability is never compared or mentioned."
+      },
+      {
+        "key": "C",
+        "text": "demonstrates that Royal Observatory directors never used temperature-controlled rooms.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Fluctuations occurred, but claiming directors never used temperature-controlled rooms goes beyond the text."
+      },
+      {
+        "key": "D",
+        "text": "confirms that human computers deliberately introduced bias into nineteenth-century star catalogs.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The human computers' measurements served as the calibration benchmark, not a source of deliberate bias."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because drifting micrometers had to be corrected using tables derived from human computers' measurements, the claim of pure mechanical objectivity hides ongoing reliance on human benchmarks.",
+    "explanation_steps": "1. Note the directors' claim: micrometers eliminated subjective human bias.\n2. Note the archival counter-evidence: micrometers needed correction tables from human visual measurements.\n3. Conclude the claim obscures continued dependence on human work.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e7d4c1fe-3919-4714-abbf-233e2b2dff96",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her 1937 novel *Their Eyes Were Watching God*, Zora Neale Hurston frequently shifts between the vernacular dialogue of Eatonville residents and a lyrical, third-person narrative voice inflected with biblical cadence and metaphor. Rejecting earlier critics who viewed this stylistic duality as a tension between folk authenticity and literary polish, scholar Henry Louis Gates Jr. has argued that Hurston uses free indirect discourse—blending narrator and protagonist perspectives—not to elevate Janie's speech above her community, but to validate Southern Black oral tradition as a vehicle for philosophical reflection.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *Their Eyes Were Watching God* would best illustrate Gates's argument about Hurston's narrative technique?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Janie saw her life like a great tree in leaf with the things suffered, things enjoyed, things done and undone.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"The porch couldn't talk for looking, and Pheoby sat in silence waiting for the story to begin.\"",
+        "trap_type": "half_true",
+        "why_wrong": "This depicts community observation in third person, without blending Janie's philosophical reflection into the narrator's lyrical voice."
+      },
+      {
+        "key": "C",
+        "text": "\"'Ah done been tuh de horizon and back,' Janie told her friend, resting her hands on her knees.\"",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is direct quoted dialogue rather than free indirect discourse blending narrator and protagonist."
+      },
+      {
+        "key": "D",
+        "text": "\"Eatonville had one main street lined with chinaberry trees and a general store with a wide veranda.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This is straightforward setting description without Janie's perspective or philosophical reflection."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice A blends third-person narration ('Janie saw') with Janie's own poetic, philosophical reflection ('great tree in leaf'), exemplifying free indirect discourse.",
+    "explanation_steps": "1. Identify Gates's claim: free indirect discourse blends narrator and protagonist voices for philosophical reflection.\n2. Look for third-person perspective merged with Janie's reflective imagery.\n3. Choice A ('Janie saw her life like a great tree...') directly illustrates this blend.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "a054a4a4-fe96-4791-b1b5-1715dd238c92",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Botanists investigating *Mimosa pudica*, the sensitive plant whose compound leaflets fold rapidly when touched or jostled, observed that specimens repeatedly exposed to harmless vertical drops gradually cease closing their leaves. The researchers hypothesized that the plant habituates to benign stimuli because of adaptive metabolic energy conservation rather than simple mechanical fatigue in the pulvinus motor cells at each leaflet base. To test this hypothesis, researchers repeatedly dropped potted *Mimosa* plants in a controlled low-light chamber until folding stopped and then immediately introduced a novel horizontal mechanical vibration.",
+    "svg_markup": null,
+    "prompt_md": "Which finding from the experiment, if true, would most directly support the botanists' hypothesis?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Plants grown in low-light chambers unfolded their leaves more slowly than plants grown outdoors in full sunlight.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Comparing indoor and outdoor unfolding speed does not distinguish energy-saving habituation from mechanical fatigue."
+      },
+      {
+        "key": "B",
+        "text": "Plants that had stopped folding in response to repeated drops immediately folded their leaflets when exposed to the novel vibration.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "The pulvinus motor cells of plants exposed to repeated drops showed depleted potassium ion reserves even after resting overnight.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Depleted ion reserves would support mechanical or physiological fatigue rather than selective habituation."
+      },
+      {
+        "key": "D",
+        "text": "Unstimulated control plants folded their leaflets at random intervals throughout the low-light observation period.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Random folding in controls does not test whether non-responsive plants still retain the physical capacity to fold."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "If habituated plants immediately fold upon a novel vibration, their motor cells were not fatigued; they had selectively conserved energy against a familiar harmless drop.",
+    "explanation_steps": "1. Distinguish the two competing mechanisms: selective habituation (energy conservation) vs. mechanical fatigue.\n2. Mechanical fatigue would prevent folding to any stimulus; habituation allows folding to a new stimulus.\n3. Choice B shows intact motor capacity upon a novel vibration, supporting habituation.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "8acd6c2a-2e0a-4d5c-a1cf-5dc960934a45",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Environmental historians have long debated whether nineteenth-century New England textile mills caused regional riverine fish collapses primarily through physical dam construction—which blocked anadromous spawning runs—or through toxic chemical dye effluent discharged downstream. Challenging studies that blame industrial dye vats, historian Thomas Larkin contends that physical obstructions were the decisive initial driver of ecological decline along major rivers, arguing that migratory alewife and Atlantic salmon populations vanished from upper watersheds several decades before synthetic aniline dyes entered widespread commercial use in the 1860s.",
+    "svg_markup": null,
+    "prompt_md": "Which finding, if true, would most directly weaken Larkin's argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Township fishing ordinances enacted in the 1820s required mill owners to maintain wooden fishways around low-head dams.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Ordinances requiring fishways do not show whether fish populations actually collapsed before or after 1860."
+      },
+      {
+        "key": "B",
+        "text": "Sediment cores from upper watershed ponds show alewife scales remained abundant until 1868, coinciding with the first recorded dye discharges.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Woolen mills in western Massachusetts adopted synthetic aniline dyes five years earlier than cotton mills in New Hampshire.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Regional timing differences between woolen and cotton mills do not contradict Larkin's pre-1860 timeline."
+      },
+      {
+        "key": "D",
+        "text": "Nineteenth-century railroad embankments also altered drainage patterns along several coastal tributaries.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Railroad drainage effects do not address whether dams or dye effluent caused the initial fish collapse."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Larkin's argument rests on fish vanishing decades before 1860s dyes; sediment cores showing abundance until 1868 (when dye discharges began) directly undermine his timeline.",
+    "explanation_steps": "1. Pinpoint Larkin's key evidence: fish vanished decades before 1860s aniline dyes.\n2. Look for a finding showing fish persisted until dye discharges started in the late 1860s.\n3. Choice B directly contradicts Larkin's pre-1860 collapse timeline.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "4c05a9dd-3277-4cc7-b1db-9daa822fb70c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Agronomists tested whether biochar—charcoal produced from crop residue—improves soil moisture retention and nitrogen uptake in sandy loam plots over a single growing season:\n\n| Treatment (tons/ha) | Soil Moisture (%) | Grain Yield (kg/ha) | Nitrogen Loss (kg/ha) |\n| :--- | :---: | :---: | :---: |\n| Control (0) | 14.2 | 4,120 | 38.4 |\n| Low Biochar (5) | 16.8 | 4,510 | 29.1 |\n| Moderate Biochar (15) | 19.5 | 4,890 | 21.6 |\n| High Biochar (30) | 20.1 | 4,760 | 18.2 |\n\nA researcher claims that although biochar consistently reduces nitrogen leaching as application rates increase, excessive application can induce diminishing returns—and even a slight decline—in harvested grain yield.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the researcher's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Soil moisture increased from 14.2% in the control plot to 20.1% in the high-biochar plot.",
+        "trap_type": "half_true",
+        "why_wrong": "This cites soil moisture gains but omits both nitrogen loss and the grain yield decline at 30 tons/ha."
+      },
+      {
+        "key": "B",
+        "text": "Nitrogen loss fell steadily from 38.4 kg/ha at 0 tons/ha to 18.2 kg/ha at 30 tons/ha, while grain yield peaked at 4,890 kg/ha at 15 tons/ha before dropping to 4,760 kg/ha at 30 tons/ha.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Low biochar increased grain yield by 390 kg/ha compared with the control plot while reducing nitrogen loss to 29.1 kg/ha.",
+        "trap_type": "half_true",
+        "why_wrong": "This describes only the low-biochar gain and misses the peak and subsequent decline at higher rates."
+      },
+      {
+        "key": "D",
+        "text": "Moderate biochar produced higher soil moisture than low biochar, whereas high biochar produced the lowest soil moisture of any amended plot.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "High biochar had the highest soil moisture (20.1%), not the lowest."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice B pairs the monotonic drop in nitrogen loss (38.4 to 18.2 kg/ha) with the grain yield peak at 15 tons/ha (4,890) and decline at 30 tons/ha (4,760).",
+    "explanation_steps": "1. Break the claim into two parts: (a) steady nitrogen-loss reduction, (b) grain yield decline at excessive rate.\n2. Verify values in the table: Nitrogen Loss drops 38.4 -> 29.1 -> 21.6 -> 18.2; Yield peaks at 4,890 (15 t/ha) then falls to 4,760 (30 t/ha).\n3. Choice B accurately cites both trends.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "1818273b-fdb6-40cb-9549-d2e43ddc161b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Energy economists compared wholesale electricity price volatility and battery storage deployment across four regional grids between 2019 and 2023:\n\n| Grid Region | Storage Added (MW) | Renewable Share (%) | Price Spikes (> $200/MWh, hrs/yr) | Mean Wholesale Price ($/MWh) |\n| :--- | :---: | :---: | :---: | :---: |\n| North | 1,850 | 44 | 19 | 48.5 |\n| West | 2,400 | 52 | 12 | 46.2 |\n| Central | 620 | 41 | 68 | 54.0 |\n| South | 410 | 26 | 24 | 49.8 |\n\nAn analyst argues that high renewable penetration leads to frequent price spikes only when regions fail to pair wind and solar capacity with substantial grid-scale battery storage.",
+    "svg_markup": null,
+    "prompt_md": "Which comparison from the table most effectively supports the analyst's argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The South grid had a lower renewable share than the North grid yet experienced fewer annual price spikes than the Central grid.",
+        "trap_type": "half_true",
+        "why_wrong": "Comparing South (26% renewable) to North and Central does not isolate high-renewable grids with differing storage."
+      },
+      {
+        "key": "B",
+        "text": "The Central grid had a renewable share comparable to the North grid (41% vs. 44%) but added only one-third as much storage (620 MW vs. 1,850 MW) and suffered over three times as many price spikes (68 vs. 19).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "The West grid achieved the lowest mean wholesale price ($46.2/MWh) despite having the highest renewable share (52%).",
+        "trap_type": "half_true",
+        "why_wrong": "This mentions West's low mean price and high renewables but omits battery storage and price spikes."
+      },
+      {
+        "key": "D",
+        "text": "The North grid added more storage than the South grid and maintained a slightly lower mean wholesale price.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This compares North and South on mean price without addressing the role of high renewable penetration."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Comparing Central and North holds renewable share roughly constant (41% vs. 44%) while showing that far lower storage in Central (620 vs. 1,850 MW) corresponds to 68 vs. 19 price spikes.",
+    "explanation_steps": "1. To test whether lack of storage causes spikes under high renewables, compare two high-renewable grids with different storage.\n2. North (44% renewable, 1,850 MW storage, 19 spikes) vs. Central (41% renewable, 620 MW storage, 68 spikes) isolates storage.\n3. Choice B accurately reports these exact figures.",
+    "desmos_tip": null,
+    "target_seconds": 100,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "5b1268a5-43e0-4fcd-bf78-5f4d94c3dc53",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Historical demographers tracked literacy rates and guild apprenticeship enrollments across four commercial towns in northern Italy in 1580:\n\n| Town | Male Literacy (%) | Female Literacy (%) | Guild Apprenticeships (per 1,000 youth) | Print Shops |\n| :--- | :---: | :---: | :---: | :---: |\n| Bergamo | 46 | 19 | 64 | 3 |\n| Brescia | 51 | 22 | 71 | 5 |\n| Verona | 54 | 28 | 58 | 7 |\n| Cremona | 42 | 15 | 79 | 2 |\n\nA historian argues that print-shop density correlated more closely with female literacy than with male apprenticeship rates, suggesting that vernacular print culture expanded reading outside formal craft guilds.",
+    "svg_markup": null,
+    "prompt_md": "Which observation from the table best supports the historian's argument?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Cremona had the highest guild apprenticeship rate (79 per 1,000 youth) despite having the fewest print shops (2) and lowest female literacy (15%).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Bergamo had more print shops than Cremona but fewer guild apprenticeships than Brescia.",
+        "trap_type": "half_true",
+        "why_wrong": "This compares Bergamo, Cremona, and Brescia piecemeal without highlighting the inverse link between print shops/female literacy and apprenticeships."
+      },
+      {
+        "key": "C",
+        "text": "Male literacy exceeded female literacy in all four towns by at least 26 percentage points.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The gender literacy gap does not test the relationship between print-shop density, female literacy, and apprenticeships."
+      },
+      {
+        "key": "D",
+        "text": "Brescia recorded higher male literacy than Bergamo while maintaining exactly two more print shops.",
+        "trap_type": "half_true",
+        "why_wrong": "This notes male literacy and print shops in two towns but ignores female literacy and apprenticeships."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Cremona shows the highest apprenticeship rate (79) alongside the fewest print shops (2) and lowest female literacy (15%), decoupling print/female literacy from guild apprenticeships.",
+    "explanation_steps": "1. Check the trend: Print Shops increase Cremona (2) < Bergamo (3) < Brescia (5) < Verona (7), matching Female Literacy (15% < 19% < 22% < 28%).\n2. Meanwhile, Apprenticeships are highest in Cremona (79) and lowest in Verona (58).\n3. Choice A captures this sharp divergence in Cremona.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "08f4225a-d41d-434a-a026-49af89b0ad9f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Excavated from a submerged Roman harbor near Caesarea Maritima, ancient concrete pier blocks retained remarkable structural integrity despite two millennia of relentless wave abrasion and saltwater corrosion. Unlike modern Portland cement, which deteriorates rapidly in marine settings, Roman hydraulic mortar grew stronger over time. Materials scientists studying core samples discovered that volcanic ash mixed with lime reacted with percolating seawater to form interlocking tobermorite crystals, a rare mineral ______ the mortar's tensile strength as microcracks healed spontaneously over centuries of continuous marine exposure.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "structure that reinforced",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "structure; that reinforced",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot separate a noun phrase ('a mineral structure') from its restrictive relative clause ('that reinforced...')."
+      },
+      {
+        "key": "C",
+        "text": "structure, that reinforced",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma should not precede a restrictive 'that' clause modifying 'a mineral structure'."
+      },
+      {
+        "key": "D",
+        "text": "structure reinforcing;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Placing a semicolon after 'reinforcing' fragments the clause mid-predicate before its direct object."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"A mineral structure that reinforced...\" forms a unified appositive noun phrase with an essential relative clause, requiring no punctuation before 'that'.",
+    "explanation_steps": "1. Identify the appositive after the comma: 'a mineral structure...'.\n2. Recognize 'that reinforced the mortar's tensile strength' as a restrictive relative clause.\n3. Restrictive 'that' clauses take no separating punctuation.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "92c02287-ba1f-4505-a357-225628de9a3b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Nobel laureate economist Elinor Ostrom challenged the prevailing mid-century assumption that shared pastures, irrigation canals, and coastal fisheries inevitably suffer ecological collapse without private property rights or centralized state regulation. Through extensive comparative field studies in Swiss alpine meadows, Spanish irrigation syndicates, and Japanese mountain forests, she documented long-lived, self-governing user associations that monitored seasonal harvest limits ______ local sanctions, Ostrom demonstrated, often outperformed distant bureaucratic mandates by adapting enforcement rules to fine-grained local environmental conditions and longstanding community norms.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "effectively,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma creates a comma splice between two complete independent clauses."
+      },
+      {
+        "key": "B",
+        "text": "effectively;",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "effectively",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omitting punctuation creates a fused (run-on) sentence between two independent clauses."
+      },
+      {
+        "key": "D",
+        "text": "effectively:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon is less appropriate here because the second clause shifts to a broader comparative claim rather than defining 'harvest limits'."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Two independent clauses ('she documented...' and 'local sanctions, Ostrom demonstrated, often outperformed...') must be joined by a semicolon, not a comma or zero punctuation.",
+    "explanation_steps": "1. Check the first clause: 'she documented self-governing user associations that monitored harvest limits effectively' (complete independent clause).\n2. Check the second clause: 'local sanctions, Ostrom demonstrated, often outperformed distant bureaucratic mandates' (complete independent clause).\n3. Use a semicolon to join two independent clauses without a coordinating conjunction.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "fcd8e4eb-09c2-47d8-ac4f-750687156997",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When Arkansas-born composer Florence Price completed her Symphony No. 1 in E minor in 1932, few major American orchestras programmed symphonic works by Black women. Seeking to bridge African American musical vernaculars with European symphonic architecture, Price crafted an ambitious four-movement work that drew national critical attention. Her score—which wove Juba dance rhythms and pentatonic spiritual motifs into classical sonata ______ won the prestigious Wanamaker Foundation Prize and premiered with the Chicago Symphony Orchestra the following summer to enthusiastic applause from audiences and critics alike.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "form—",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "form,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A single comma cannot close a parenthetical element opened by an em dash."
+      },
+      {
+        "key": "C",
+        "text": "form;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot close an em-dash parenthetical or separate subject ('Her score') from verb ('won')."
+      },
+      {
+        "key": "D",
+        "text": "form",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omitting the closing em dash leaves the parenthetical '—which wove...' unclosed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The nonessential relative clause opened with an em dash ('Her score—which wove...') must be closed with a matching em dash before the main verb 'won'.",
+    "explanation_steps": "1. Locate the opening em dash after 'Her score'.\n2. Find where the nonessential modifier ends ('classical sonata form') and the main verb begins ('won').\n3. Pair the opening em dash with a closing em dash.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "699d481a-8b5f-4450-a296-7aabe5dbf655",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For centuries, European mariners and cartographers relied heavily on Gerardus Mercator's 1569 cylindrical projection because it preserved local compass bearings as straight lines, greatly simplifying open-ocean navigation across shifting Atlantic currents. Yet this mathematical convenience introduced severe areal distortion at extreme northern and southern latitudes. Distorting high-latitude landmasses such as Greenland and Antarctica to appear far larger than equatorial ______ projection nevertheless misled generations of students regarding the true geographic scale of the Global South relative to northern temperate regions.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "continents, the",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "continents; the",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot follow an introductory participial phrase ('Distorting high-latitude landmasses...')."
+      },
+      {
+        "key": "C",
+        "text": "continents. The",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns the introductory participial phrase into a sentence fragment."
+      },
+      {
+        "key": "D",
+        "text": "continents the",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma is required after a long introductory participial phrase before the main clause subject."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Distorting high-latitude landmasses...\" is an introductory participial phrase modifying 'the projection', so it must be followed by a comma before the main subject.",
+    "explanation_steps": "1. Identify 'Distorting high-latitude landmasses...' as a dependent participial phrase.\n2. Note that a period or semicolon would leave the participial phrase as a fragment.\n3. Use a comma to separate the introductory phrase from 'the projection nevertheless misled...'.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "dbfa1b67-a9e0-446d-8705-ca6603b995bd",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Discovered off the southern coast of Turkey, the fourteenth-century BCE shipwreck at Uluburun has transformed scholarly understanding of Bronze Age Mediterranean diplomacy and commerce. Recovered amphorae, ivory, and royal scarabs attest to an intricate network linking Mycenaean, Canaanite, and Egyptian courts. Among archival artifacts raised from the sunken merchant vessel *Uluburun*, a cargo of cobalt-blue glass ingots—alongside ten tons of Cypriot copper and a ton of tin—______ researchers rare quantitative evidence of state-sponsored Mediterranean trade during the Late Bronze Age.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "provide",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "'Provide' is plural, but the grammatical subject 'a cargo' is singular."
+      },
+      {
+        "key": "B",
+        "text": "provides",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "have provided",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "'Have provided' is plural and disagrees with the singular subject 'a cargo'."
+      },
+      {
+        "key": "D",
+        "text": "are providing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "'Are providing' is plural and disagrees with the singular subject 'a cargo'."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The singular subject 'a cargo' (ignoring the parenthetical '—alongside ten tons...—' and 'of cobalt-blue glass ingots') requires the singular verb 'provides'.",
+    "explanation_steps": "1. Strip the opening prepositional phrase ('Among archival artifacts...') and the parenthetical ('—alongside...—').\n2. Identify the core subject: 'a cargo' (singular).\n3. Select the singular verb 'provides'.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "ee28c51b-9afe-4bf4-aef7-25142a30f4c8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Art historians studying Dutch Golden Age portraiture frequently encounter paintings whose visible surfaces conceal earlier compositional drafts, known as *pentimenti*, that artists painted over when revising a wealthy patron's commission. Conventional infrared reflectography often struggles to resolve pigments containing heavy lead white, prompting museum laboratories to adopt non-invasive particle accelerators for high-resolution elemental imaging. Using synchrotron X-ray fluorescence to map trace metals beneath layers of seventeenth-century overpaint, ______ without risking chemical damage to the fragile canvas or its original varnish.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "a previously obscured sketch of a lute player was revealed by conservators",
+        "trap_type": "misread_prompt",
+        "why_wrong": "A sketch cannot 'use synchrotron X-ray fluorescence'; this creates a dangling modifier."
+      },
+      {
+        "key": "B",
+        "text": "conservators revealed a previously obscured sketch of a lute player",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "the fragile canvas yielded a previously obscured sketch of a lute player to conservators",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The fragile canvas is not the agent using synchrotron X-ray fluorescence."
+      },
+      {
+        "key": "D",
+        "text": "seventeenth-century brushwork concealed a sketch of a lute player that conservators revealed",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Seventeenth-century brushwork did not use synchrotron X-ray fluorescence."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The introductory participial phrase ('Using synchrotron X-ray fluorescence...') must be immediately followed by its logical agent, 'conservators'.",
+    "explanation_steps": "1. Identify the actor implied by 'Using synchrotron X-ray fluorescence...': the conservators.\n2. Place 'conservators' immediately after the comma to avoid a dangling modifier.\n3. Verify choice B forms a clear, grammatical active sentence.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f8700cfb-b230-4103-81fe-338ce45948f5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Published amid fierce opposition from agrochemical manufacturers, Rachel Carson's landmark work helped catalyze modern environmental regulation in the United States by translating technical ecology for general readers. Drawing on reports from wildlife biologists, veterinarians, and state conservation agencies, she traced how synthetic organochlorines persisted in soil and waterways long after initial application. In her 1962 treatise *Silent Spring*, Rachel Carson synthesized scattered toxicological studies, documented bioaccumulation in avian food chains, and ______ that indiscriminate pesticide spraying threatened both ecological resilience and human health.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "arguing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "The participle 'arguing' breaks parallelism with the simple past verbs 'synthesized' and 'documented'."
+      },
+      {
+        "key": "B",
+        "text": "to argue",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "The infinitive 'to argue' breaks parallelism with the finite past-tense predicates."
+      },
+      {
+        "key": "C",
+        "text": "argued",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "had argued",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Past perfect 'had argued' shifts tense unnecessarily out of the parallel series of Carson's actions in the 1962 book."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The three-item predicate series ('synthesized..., documented..., and ______') requires a parallel simple past verb: 'argued'.",
+    "explanation_steps": "1. Spot the parallel series sharing the subject 'Rachel Carson': 'synthesized', 'documented', and ____.\n2. Match the simple past tense form: 'argued'.\n3. Eliminate participles, infinitives, and mismatched past perfect.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c7863779-aabb-4cc5-88d0-4bdb8f5ac65e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Antarctic icefish (family Channichthyidae) are the only known vertebrates whose blood entirely lacks hemoglobin, rendering their circulatory fluid nearly transparent. Because cold seawater holds far more dissolved gas than warmer oceans, oxygen diffuses readily in frigid Southern Ocean waters, allowing icefish to absorb sufficient oxygen directly through their blood plasma and scaleless skin. ______, this remarkable physiological adaptation carries a steep metabolic cost: icefish must continuously pump vastly larger blood volumes using enlarged hearts that consume a disproportionate share of their resting energy.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Consequently",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Consequently' signals cause-and-effect continuation, missing the shift from advantage to metabolic drawback."
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Similarly",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Similarly' signals comparison between like things, not a tradeoff or drawback."
+      },
+      {
+        "key": "D",
+        "text": "Specifically",
+        "trap_type": "half_true",
+        "why_wrong": "'Specifically' introduces a narrower example of the preceding point rather than a contrasting cost."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Nevertheless\" signals the contrast between icefish successfully absorbing oxygen without hemoglobin and the steep metabolic cost of pumping larger blood volumes.",
+    "explanation_steps": "1. Sentence 2 explains how icefish succeed without hemoglobin.\n2. Sentence 3 introduces a 'steep metabolic cost' of that adaptation.\n3. 'Nevertheless' marks this concession/contrast accurately.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c1e04227-58c1-4343-a1d2-450fc782f1de",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the early twentieth century, municipal water utilities across North America began adding chlorine and installing sand filtration in public drinking supplies, dramatically curbing outbreaks of waterborne typhoid fever and cholera. Public health economists later observed that these clean-water interventions also reduced urban mortality from seemingly unrelated conditions such as tuberculosis and heart disease—a striking pattern dubbed the Mills-Reincke multiplier. ______, sparing residents from recurrent intestinal infections preserved vital immune and nutritional reserves that helped them survive secondary respiratory and systemic illnesses.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "In other words",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By contrast",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'By contrast' implies opposition, whereas the final sentence explains the mechanism behind the Mills-Reincke multiplier."
+      },
+      {
+        "key": "C",
+        "text": "Even so",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Even so' signals concession, which contradicts the explanatory elaboration."
+      },
+      {
+        "key": "D",
+        "text": "Meanwhile",
+        "trap_type": "half_true",
+        "why_wrong": "'Meanwhile' indicates simultaneous unrelated events rather than explaining the causal mechanism."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"In other words\" introduces a clearer restatement explaining the mechanism behind the Mills-Reincke multiplier mentioned in the previous sentence.",
+    "explanation_steps": "1. Sentence 2 names the Mills-Reincke multiplier (clean water cut deaths from unrelated diseases).\n2. Sentence 3 clarifies why: fewer intestinal infections preserved immunity against respiratory illness.\n3. 'In other words' bridges the named phenomenon and its plain-language explanation.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "74b2d46e-634a-42bc-9ad8-b6b0c95bd2a7",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Scholars of medieval Islamic optics emphasize that Ibn al-Haytham's eleventh-century *Book of Optics* broke decisively with earlier Greek intromission and extramission theories by grounding visual perception in controlled experimentation. Rather than relying solely on abstract geometric axioms, he constructed darkened chambers with calibrated apertures to test how individual light rays propagate independently without mingling in air. ______, his *camera obscura* trials demonstrated that an inverted image forms point by point from illuminated objects rather than from invisible rays emitted by the observer's eye.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "For instance",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Conversely",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Conversely' signals an opposite case, whereas the final sentence details his camera obscura trials."
+      },
+      {
+        "key": "C",
+        "text": "Regardless",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Regardless' signals dismissal of a prior obstacle, not an illustrative experimental result."
+      },
+      {
+        "key": "D",
+        "text": "Instead",
+        "trap_type": "misread_prompt",
+        "why_wrong": "'Instead' implies an alternative to the darkened-chamber experiments just described, when the sentence actually details them."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"For instance\" introduces the specific *camera obscura* trials as a concrete example of Ibn al-Haytham's controlled darkened-chamber experimentation.",
+    "explanation_steps": "1. Sentence 2 describes his method generally: darkened chambers with calibrated apertures.\n2. Sentence 3 gives the specific *camera obscura* trials and their result.\n3. 'For instance' properly introduces this specific illustration.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "6119246d-245b-48e1-837e-7acbda842c45",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching ancient marine reptiles, a student has taken the following notes:\n- Ichthyosaurs were Mesozoic marine reptiles that evolved streamlined, dolphin-like bodies.\n- Early ichthyosaurs from the Triassic period possessed elongated, eel-like tails and swam via whole-body undulation.\n- Later Jurassic ichthyosaurs developed crescent-shaped caudal fins and rigid torsos suited for rapid open-ocean pursuit.\n- A 2023 fossil discovery in Nevada revealed a giant Triassic species, *Cymbospondylus youngorum*, exceeding 17 meters in length.\n- Unlike modern baleen whales, which took tens of millions of years to reach gigantic size, Triassic ichthyosaurs achieved gigantism within just 3 million years of appearing.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to emphasize how rapidly Triassic ichthyosaurs evolved extreme body size compared with modern whales. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Triassic ichthyosaurs evolved gigantic body sizes—exceeding 17 meters in species like *Cymbospondylus youngorum*—within only 3 million years of emerging, far faster than modern baleen whales.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "While early Triassic ichthyosaurs swam using whole-body undulation with eel-like tails, later Jurassic species evolved crescent-shaped caudal fins and rigid torsos.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This focuses on tail and torso evolution rather than the speed of gigantism compared with whales."
+      },
+      {
+        "key": "C",
+        "text": "A 2023 fossil discovery in Nevada identified *Cymbospondylus youngorum*, a Mesozoic marine reptile that lived during the Triassic period.",
+        "trap_type": "half_true",
+        "why_wrong": "This mentions the Nevada fossil but omits both the comparison with whales and the 3-million-year timeframe."
+      },
+      {
+        "key": "D",
+        "text": "Both Mesozoic ichthyosaurs and modern dolphins evolved streamlined bodies suited for marine environments.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This compares body streamlining with dolphins rather than size evolution speed with whales."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice A directly contrasts Triassic ichthyosaurs' 3-million-year path to gigantism (citing the 17-meter Nevada fossil) with modern baleen whales' much slower timeline.",
+    "explanation_steps": "1. Identify the rhetorical goal: emphasize the rapid speed of Triassic ichthyosaur gigantism relative to modern whales.\n2. Select the notes with the 3-million-year timeline, 17-meter example, and whale comparison.\n3. Choice A synthesizes these exact facts.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "cbac3aa2-64ba-43b3-9082-8ec21a55d560",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching sixteenth-century silver flows, a student has taken the following notes:\n- Between 1545 and 1600, Spanish mines at Potosí in present-day Bolivia produced vast quantities of silver.\n- Much of this silver flowed across the Atlantic to Seville and onward to Antwerp and Genoa to finance Habsburg wars.\n- Simultaneously, Manila galleons carried Potosí and Mexican silver across the Pacific to Ming Dynasty China.\n- In 1581, Ming administrators enacted the Single Whip Reform, consolidating diverse land and labor taxes into silver payments.\n- Historian Dennis Flynn argues that Chinese monetary demand—rather than European supply alone—drove global silver trade.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain the role of Ming Dynasty policy in shaping sixteenth-century global silver flows. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Spanish mines at Potosí produced vast quantities of silver between 1545 and 1600, much of which financed Habsburg wars in Europe.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This focuses exclusively on Potosí supply and European wars, omitting Ming Dynasty policy."
+      },
+      {
+        "key": "B",
+        "text": "By consolidating taxes into silver payments through the 1581 Single Whip Reform, Ming Dynasty China created intense monetary demand that, according to historian Dennis Flynn, helped drive global silver flows.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Manila galleons transported silver from both Potosí and Mexico across the Pacific Ocean during the sixteenth century.",
+        "trap_type": "half_true",
+        "why_wrong": "This mentions Pacific transport routes without explaining Ming tax policy or its global impact."
+      },
+      {
+        "key": "D",
+        "text": "Antwerp and Genoa received transatlantic silver shipments routed through Seville to support European military campaigns.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This discusses European distribution rather than Ming Dynasty policy."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice B connects the 1581 Single Whip Reform's silver-tax consolidation to Ming monetary demand and Flynn's thesis on global silver flows.",
+    "explanation_steps": "1. Identify the goal: explain how Ming Dynasty policy shaped global silver flows.\n2. Combine the 1581 Single Whip Reform note with Dennis Flynn's demand-side argument.\n3. Choice B synthesizes both concisely.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "63e86d41-3142-4399-b005-6d22e49e1190",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching modernist civic architecture, a student has taken the following notes:\n- In 1957, Brazilian architect Oscar Niemeyer and urban planner Lúcio Costa designed the new capital city of Brasília.\n- Costa's *Plano Piloto* laid out the city in the shape of an airplane, separating residential superblocks from monumental government ministries.\n- Niemeyer designed the National Congress and Cathedral using sweeping reinforced-concrete curves.\n- Architectural critics praised the sculptural boldness of the civic buildings but noted that wide expressways discouraged pedestrian street life.\n- Subsequent sociologists documented informal satellite towns growing rapidly outside the planned core to house construction workers.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to contrast the aesthetic acclaim for Brasília's monumental design with its unintended social and urban consequences. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Oscar Niemeyer and Lúcio Costa collaborated in 1957 to design Brasília, pairing sweeping concrete curves with an airplane-shaped urban plan.",
+        "trap_type": "half_true",
+        "why_wrong": "This describes the collaboration and design without mentioning any unintended social or urban consequences."
+      },
+      {
+        "key": "B",
+        "text": "Although critics praised the sculptural boldness of Niemeyer's concrete civic buildings, Brasília's wide expressways discouraged pedestrian life and informal satellite towns soon grew outside the planned core.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Lúcio Costa's *Plano Piloto* separated residential superblocks from monumental government ministries in the new Brazilian capital.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This summarizes Costa's zoning layout without contrasting aesthetic praise against social consequences."
+      },
+      {
+        "key": "D",
+        "text": "Oscar Niemeyer used reinforced concrete to create the National Congress and Cathedral in Brasília in 1957.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This mentions only Niemeyer's buildings and omits the urban and social drawbacks."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice B directly contrasts critics' praise for Niemeyer's sculptural concrete buildings with two unintended consequences: discouraged pedestrian life and rapid informal satellite towns.",
+    "explanation_steps": "1. Identify the rhetorical goal: contrast aesthetic acclaim with unintended social/urban consequences.\n2. Pair the praise for Niemeyer's sculptural boldness with the expressway pedestrian drawback and satellite towns.\n3. Choice B uses 'Although' to establish this exact contrast.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active",
+    "created_at": null
+  }
+]

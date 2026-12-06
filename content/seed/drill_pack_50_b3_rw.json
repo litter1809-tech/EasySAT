@@ -1,0 +1,2352 @@
+[
+  {
+    "id": "14a06716-2260-415d-a17f-43a547bccdc4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In the early twentieth century, marine biologist Rachel Carson sought to make oceanographic research accessible to general readers. Rather than filling her essays with technical jargon, she used vivid, poetic descriptions of tidal pools and deep-sea currents, ensuring that her scientific observations remained ______ to audiences without formal training in biology.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "intelligible",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "obscure",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Obscure means hard to understand, which contradicts Carson's goal of accessibility."
+      },
+      {
+        "key": "C",
+        "text": "mandatory",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Mandatory means required, whereas the passage focuses on whether readers can understand the writing."
+      },
+      {
+        "key": "D",
+        "text": "indifferent",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Indifferent describes a lack of interest and does not collocate with observations being clear to readers."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Intelligible\" means able to be understood, matching Carson's effort to avoid jargon and reach general readers.",
+    "explanation_steps": "1. Note the contrast: Carson avoided technical jargon and used vivid descriptions for general readers.\n2. The blank requires a word meaning clear or understandable to non-specialists.\n3. \"Intelligible\" fits both the meaning and the preposition \"to audiences.\"",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-words_in_context-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d9d37ec5-781d-4c68-9c36-cc42356e9a98",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Archaeologists excavating a medieval trading post along the Baltic coast expected to find mostly utilitarian pottery and iron tools. Instead, they uncovered carved amber beads, imported silk fragments, and silver coins from distant mints—artifacts that ______ the assumption that the settlement was economically isolated.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "reinforced",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reinforced means strengthened, which is the opposite of what luxury imports do to an isolation claim."
+      },
+      {
+        "key": "B",
+        "text": "undermined",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "anticipated",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Anticipated means expected in advance, which does not describe how evidence challenges a prior assumption."
+      },
+      {
+        "key": "D",
+        "text": "replicated",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Replicated means copied, which does not fit the relationship between artifacts and an assumption."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Undermined\" means weakened or called into question, fitting how luxury imports contradict the idea of economic isolation.",
+    "explanation_steps": "1. Identify the contrast signaled by \"Instead\": archaeologists expected simple tools but found luxury trade goods.\n2. Luxury imports from distant mints weaken the assumption of isolation.\n3. \"Undermined\" accurately expresses weakening or contradicting that assumption.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-words_in_context-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "12b774b8-41cb-4f92-b417-19f54cfda131",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "While some urban planners initially dismissed rooftop gardens as purely decorative, recent measurements from dense metropolitan districts tell a different story. Buildings with vegetated roofs consistently record lower summer cooling costs and reduced stormwater runoff, demonstrating that such installations offer ______ environmental benefits.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "negligible",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Negligible means too small to matter, which contradicts the measurable cooling and runoff reductions."
+      },
+      {
+        "key": "B",
+        "text": "tangible",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "unverified",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Unverified means lacking evidence, whereas the text cites recent measurements."
+      },
+      {
+        "key": "D",
+        "text": "temporary",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Temporary refers to duration, which is not contrasted with \"purely decorative.\""
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Tangible\" means real and measurable, contrasting with the initial view that rooftop gardens were \"purely decorative.\"",
+    "explanation_steps": "1. Contrast \"purely decorative\" with actual reductions in cooling costs and stormwater runoff.\n2. The blank needs a word meaning real, practical, or measurable.\n3. \"Tangible\" directly contrasts with merely decorative and fits \"environmental benefits.\"",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-words_in_context-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "995f5c79-2b8f-4515-aaf3-522af2036dcb",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In her novel about a family-run bakery, Clara Navarro resists dramatic plot twists in favor of quiet domestic routines. Critics have praised how her ______ attention to ordinary gestures—kneading dough before dawn, sweeping flour from worn floorboards—gives the story emotional weight without relying on melodrama.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "hasty",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Hasty means rushed, which conflicts with careful focus on quiet domestic routines."
+      },
+      {
+        "key": "B",
+        "text": "reluctant",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Reluctant means unwilling, whereas Navarro deliberately chooses to focus on ordinary gestures."
+      },
+      {
+        "key": "C",
+        "text": "meticulous",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "hostile",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Hostile means unfriendly, which makes no sense in describing appreciative detail."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Meticulous\" means showing great attention to detail, matching Navarro's careful focus on small everyday actions.",
+    "explanation_steps": "1. Notice the examples after the dash: kneading dough before dawn and sweeping flour from worn floorboards.\n2. Critics praise this careful, detailed focus on ordinary gestures.\n3. \"Meticulous\" means thorough and attentive to detail.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-words_in_context-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "adea5aa2-beb5-455e-8c64-442a7a4c9faa",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "When solar panels are installed on agricultural land, the partial shade they cast can actually help certain leafy crops retain soil moisture during heat waves. Researchers studying these dual-use farms note that energy production and food cultivation need not be mutually exclusive; instead, the two land uses can ______ one another under the right conditions.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "displace",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Displace means push out, which matches \"mutually exclusive\" rather than the \"instead\" contrast."
+      },
+      {
+        "key": "B",
+        "text": "overlook",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Overlook means ignore or fail to notice, which does not describe two land uses helping each other."
+      },
+      {
+        "key": "C",
+        "text": "restrict",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Restrict means limit, contradicting the finding that shade helps crops retain moisture."
+      },
+      {
+        "key": "D",
+        "text": "complement",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Complement\" means enhance or work well together, fitting the contrast with \"mutually exclusive.\"",
+    "explanation_steps": "1. Look at the contrast: \"need not be mutually exclusive; instead, the two land uses can ______ one another.\"\n2. Partial shade helps crops while panels generate energy, so the uses support each other.\n3. \"Complement\" means add to or enhance each other.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-words_in_context-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "56585620-ad42-4972-b6f7-c65f2cd748bb",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "For decades, linguists assumed that whistling languages developed solely as novelty codes for shepherds to amuse themselves across valleys. <u>However, acoustic field studies in the Canary Islands and Oaxaca show that whistled speech preserves the tonal contours and consonant cues of spoken words, allowing villagers to transmit complex messages up to five kilometers away.</u> Today, several communities teach whistled speech in local schools to preserve this practical communication system.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It introduces an unexpected scientific finding that corrects an earlier misconception.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It explains why spoken languages eventually replaced whistled speech in schools.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The final sentence says schools teach whistled speech to preserve it, not that spoken language replaced it."
+      },
+      {
+        "key": "C",
+        "text": "It compares the grammar of Canary Islands speech with that of Oaxaca.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Both regions are cited as study sites, not compared grammatically."
+      },
+      {
+        "key": "D",
+        "text": "It argues that whistled speech is more expressive than written language.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The sentence notes practical long-distance transmission, not superiority over written language."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence uses \"However\" and acoustic studies to overturn the old assumption that whistled speech was merely a novelty.",
+    "explanation_steps": "1. Sentence 1 states an old assumption: whistled languages were just novelty codes.\n2. The underlined sentence begins with \"However\" and presents field-study evidence showing they carry complex messages.\n3. Thus, it corrects the misconception introduced in the first sentence.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "cfc72ec6-4d2b-40da-8afe-e0f696f03fcc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In 1928, astronomer Cecilia Payne-Gaposchkin published research suggesting that stars are composed primarily of hydrogen and helium rather than heavy metals like Earth. Leading astronomers initially rejected her conclusion because it clashed with prevailing models of planetary formation. <u>Within a few years, independent spectroscopic measurements confirmed her calculations, prompting senior researchers to revise their textbooks.</u>",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It describes the methods Payne-Gaposchkin used to build her first telescope.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence mentions independent spectroscopic measurements, not Payne-Gaposchkin building a telescope."
+      },
+      {
+        "key": "B",
+        "text": "It shows that Payne-Gaposchkin's initially doubted claim gained scientific acceptance.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "It criticizes senior researchers for refusing to read new astronomical studies.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The sentence shows they revised their textbooks once confirmation arrived, not that they refused to read."
+      },
+      {
+        "key": "D",
+        "text": "It explains why Earth contains more heavy metals than most distant stars.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence focuses on confirmation of stellar composition, not Earth's metal origins."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "After describing initial rejection, the underlined sentence shows that independent evidence validated Payne-Gaposchkin's conclusion.",
+    "explanation_steps": "1. Sentences 1-2 describe Payne-Gaposchkin's claim and its initial rejection.\n2. The underlined sentence reports independent confirmation and textbook revisions.\n3. Its purpose is to show her theory was later accepted.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "fce6182a-be14-4f24-9844-48f0728cafd8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Adapted from an 1892 essay on public parks. <u>A city without open green spaces is like a house without windows: its inhabitants may shelter inside, yet they remain cut off from fresh air and natural light.</u> When municipal leaders preserve meadows and tree-lined paths, they do not merely beautify a map; they safeguard the daily health and civic spirit of working families who cannot afford private estates.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It provides historical data on urban housing construction in the nineteenth century.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence uses a figurative comparison, not historical housing data."
+      },
+      {
+        "key": "B",
+        "text": "It uses an analogy to illustrate the drawback of lacking urban parks.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "It concedes that private estates are better maintained than public meadows.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The author advocates for public parks for working families rather than praising private estates."
+      },
+      {
+        "key": "D",
+        "text": "It argues that indoor architecture is more important than outdoor landscaping.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The analogy criticizes a lack of green spaces rather than prioritizing indoor architecture."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence compares a parkless city to a windowless house to emphasize why urban green spaces are essential.",
+    "explanation_steps": "1. Note the simile \"like a house without windows.\"\n2. The comparison highlights how residents suffer without access to air and light.\n3. This sets up the next sentence's argument for preserving public parks.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "7a35dcaf-8266-4b28-b4e5-489a5959f62f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Many desert beetles survive in arid climates by harvesting water directly from morning fog. <u>Microscopic bumps on the beetle's wing covers attract tiny droplets, while waxy troughs between the bumps channel the accumulated water straight toward the insect's mouth.</u> Inspired by this natural design, materials engineers are testing textured mesh screens that collect potable water in coastal villages with limited rainfall.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It details the physical mechanism that enables the adaptation mentioned earlier.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It explains why materials engineers prefer synthetic mesh over beetle wings.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence describes the beetle's wing structure, not engineers' material preferences."
+      },
+      {
+        "key": "C",
+        "text": "It questions whether fog harvesting can work outside desert environments.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The passage ends with coastal villages successfully testing a similar design."
+      },
+      {
+        "key": "D",
+        "text": "It summarizes the drawbacks of living in regions with heavy morning fog.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence explains how fog is collected, not drawbacks of foggy climates."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sentence 1 states that desert beetles harvest water from fog; the underlined sentence explains how bumps and troughs accomplish this.",
+    "explanation_steps": "1. Sentence 1 introduces the beetle's fog-harvesting ability.\n2. The underlined sentence describes the microscopic bumps and waxy troughs.\n3. It explains the physical mechanism behind the ability just introduced.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "73891acc-d791-469b-8ccf-0f7d176aa58f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Economists studying nineteenth-century canal networks often focus on freight tonnage and toll revenue. <u>Yet surviving account books from small lock-keeper stations reveal that canals also functioned as informal postal corridors, carrying letters, newspapers, and seed catalogs between isolated farmsteads.</u> Recognizing this secondary role helps historians understand how rural readers stayed connected to national debates long before paved highways.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It argues that toll revenue from canals was lower than historians previously estimated.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The sentence introduces a non-freight function, not a recalculation of toll revenue."
+      },
+      {
+        "key": "B",
+        "text": "It highlights an overlooked function of canals that broadens the usual economic focus.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "It criticizes lock-keepers for neglecting their primary freight duties.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Carrying letters and newspapers is presented as an added role, not neglect."
+      },
+      {
+        "key": "D",
+        "text": "It explains why paved highways eventually replaced canal freight routes.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Highways are mentioned only as a later development in the final sentence."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence shifts from standard freight/toll metrics to show canals also served as communication corridors.",
+    "explanation_steps": "1. Sentence 1 notes what economists usually focus on (tonnage and tolls).\n2. The underlined sentence uses \"Yet\" to introduce a less-studied role: carrying mail and newspapers.\n3. This broadens the historical view of canals' impact.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3df81748-dce9-463f-a093-23835b029a75",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nUrban tree-planting campaigns often prioritize fast-growing ornamental species because they quickly shade sidewalks and satisfy municipal targets. However, ecologist Priya Nair argues that these uniform plantings create brittle canopies vulnerable to single-pest outbreaks.\n\n**Text 2**\nIn a ten-year survey of neighborhood boulevards, urban forester David Cho found that streets planted with at least six native tree species lost fewer than 5 percent of their canopy during a regional beetle infestation, whereas monoculture blocks lost nearly half.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would David Cho (Text 2) most likely respond to Priya Nair's argument (Text 1)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "He would endorse it, because his survey shows diverse native plantings suffer far less pest damage than uniform ones.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "He would reject it, because ornamental species grew faster than native trees in his boulevard survey.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 compares species diversity during a beetle infestation, not growth speed."
+      },
+      {
+        "key": "C",
+        "text": "He would qualify it, because beetle infestations only affect trees planted along wide boulevards.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Text 2 makes no claim that infestations are limited to wide boulevards."
+      },
+      {
+        "key": "D",
+        "text": "He would challenge it, because monoculture blocks recovered quickly after the infestation ended.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 says monoculture blocks lost nearly half their canopy, supporting Nair's warning."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Nair warns that uniform plantings are vulnerable to pests, and Cho's data confirm that diverse plantings lost far fewer trees to beetles.",
+    "explanation_steps": "1. Nair (Text 1) claims uniform plantings are vulnerable to single-pest outbreaks.\n2. Cho (Text 2) finds diverse streets lost <5% to beetles while monocultures lost nearly 50%.\n3. Cho's empirical findings directly support Nair's argument.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "532b0404-3a1c-4ddb-9279-81426ebf0cf2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nTheater historian Elena Vance contends that nineteenth-century touring companies succeeded mainly because railroads cut travel time between cities, allowing star actors to repeat the same polished production in dozens of venues.\n\n**Text 2**\nWhile acknowledging the convenience of rail travel, scholar Marcus Bell notes that touring troupes still failed in towns lacking local theater managers who could book halls, print handbills, and cultivate regular audiences.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, both Vance (Text 1) and Bell (Text 2) would most likely agree with which statement?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Railroads were the sole reason nineteenth-century touring companies became profitable.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Bell explicitly argues that local theater managers were also necessary."
+      },
+      {
+        "key": "B",
+        "text": "Local theater managers were more important than star actors in attracting audiences.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Neither text ranks managers above star actors."
+      },
+      {
+        "key": "C",
+        "text": "Rail travel made touring easier, though Bell emphasizes that local organization was also essential.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Touring companies rarely performed the same production in more than one city.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Vance states star actors repeated the same production in dozens of venues."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Vance credits railroads for efficient touring, and Bell explicitly acknowledges rail travel's convenience while adding the need for local managers.",
+    "explanation_steps": "1. Vance emphasizes rail travel's role in touring success.\n2. Bell opens by \"acknowledging the convenience of rail travel\" before adding local managers.\n3. Both recognize rail travel helped, with Bell stressing local organization as well.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "03d3ad4c-8a22-453e-ad6c-d94853471e10",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nGeologists have long debated why Mars lacks active plate tectonics. One team proposes that the planet's relatively small size caused its interior to cool too rapidly, thickening the outer crust before tectonic plates could separate and recycle.\n\n**Text 2**\nAnalyzing seismic waves recorded by a stationary lander, planetary scientist Hannah Sato argues that Mars's crust is less rigid than previously assumed; she attributes the absence of plate tectonics primarily to a scarcity of liquid water to lubricate fault boundaries.",
+    "svg_markup": null,
+    "prompt_md": "How does Hannah Sato's view (Text 2) differ from the proposal described in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Sato argues that Mars once had active plate tectonics, whereas Text 1 claims it never did.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Neither text claims Mars currently or formerly had active plate tectonics."
+      },
+      {
+        "key": "B",
+        "text": "Sato attributes the lack of plate tectonics to insufficient water rather than an overly thick, cooled crust.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Sato believes Mars's interior is hotter than Earth's, whereas Text 1 says Mars cooled rapidly.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 does not compare Mars's interior temperature to Earth's."
+      },
+      {
+        "key": "D",
+        "text": "Sato rejects seismic data as unreliable for studying planetary crusts.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sato uses seismic waves recorded by a lander to support her argument."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 1 blames rapid cooling and a thickened crust, while Sato (Text 2) points to a less rigid crust and a lack of liquid water.",
+    "explanation_steps": "1. Text 1: rapid cooling thickened Mars's outer crust, preventing plate tectonics.\n2. Text 2: Sato says the crust is less rigid and blames scarcity of liquid water.\n3. Option B accurately contrasts these two explanations.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "965e5743-5e79-4ee3-b1b2-da612d4ccbce",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nMuseum curator Liam O'Connor argues that digital 3D scans of fragile sculptures should be freely downloadable so students worldwide can inspect surface tool marks without risking damage to the originals.\n\n**Text 2**\nConservator Mei-Ling Zhou agrees that 3D scanning protects delicate artifacts from handling, but she cautions that open downloads can strip objects of cultural context unless accompanied by curatorial notes on their origins.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, what would Mei-Ling Zhou (Text 2) most likely recommend regarding Liam O'Connor's proposal (Text 1)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Banning all 3D scanning of fragile sculptures to protect their cultural value.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Zhou agrees that 3D scanning protects delicate artifacts from handling."
+      },
+      {
+        "key": "B",
+        "text": "Allowing only museum curators to view digital scans on site.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Zhou does not call for restricting scans to curators only; she wants context included."
+      },
+      {
+        "key": "C",
+        "text": "Pairing downloadable 3D scans with background information about each sculpture's origins.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Replacing physical museum exhibits entirely with online 3D collections.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Neither speaker proposes eliminating physical museum exhibits."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Zhou supports 3D scanning for preservation but warns that downloads need curatorial notes on origins to retain cultural context.",
+    "explanation_steps": "1. O'Connor proposes freely downloadable 3D scans.\n2. Zhou supports scanning but warns against stripping cultural context.\n3. Her explicit condition is pairing downloads with curatorial notes on origins.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "85c6b00b-0295-4d92-b6e1-cd99611f4462",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Honeybees are famous for their waggle dance, which communicates the direction and distance of nectar sources. Less well known is that juvenile bees raised without observing experienced dancers still perform basic waggle movements, yet their distance estimates are erratic. Once paired with older foragers, these novices quickly refine their signaling accuracy, showing that the dance combines an innate blueprint with social learning.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Juvenile honeybees cannot perform any waggle movements until older bees instruct them.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The text states novices still perform basic waggle movements, just with erratic distance estimates."
+      },
+      {
+        "key": "B",
+        "text": "Honeybees rely on both instinct and observation of experienced bees to master the waggle dance.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Older foragers spend most of their time correcting mistakes made by younger bees.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text does not discuss how older foragers spend most of their time."
+      },
+      {
+        "key": "D",
+        "text": "Distance estimates in the waggle dance are less important than directional cues.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No comparison of importance between distance and direction is made."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage concludes that honeybee dancing combines an \"innate blueprint\" (instinct) with \"social learning\" from older bees.",
+    "explanation_steps": "1. Novices perform basic dances on their own (innate blueprint) but with erratic distance.\n2. Watching older foragers refines their accuracy (social learning).\n3. Option B summarizes both halves of this main idea.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "information_and_ideas-central_ideas-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c41497ed-6678-41d9-af0d-dc2887c5d307",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "When the Erie Canal opened in 1825, it did more than lower shipping rates between the Great Lakes and New York Harbor. Small towns along the waterway rapidly built warehouses, grain mills, and inns, transforming quiet farming settlements into commercial hubs. At the same time, eastern farmers faced stiff competition from cheaper western grain, prompting many in New England to shift from wheat cultivation to dairy and specialty produce.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The Erie Canal reshaped both local town economies and regional agricultural practices.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "New England farmers abandoned agriculture altogether after the Erie Canal opened.",
+        "trap_type": "too_extreme",
+        "why_wrong": "They shifted to dairy and specialty produce rather than abandoning agriculture."
+      },
+      {
+        "key": "C",
+        "text": "Shipping rates on the Great Lakes remained high despite the construction of the Erie Canal.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The first sentence states the canal lowered shipping rates."
+      },
+      {
+        "key": "D",
+        "text": "Inns and warehouses were more profitable than grain mills along the Erie Canal.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text lists these businesses together without comparing their profitability."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The text details how the Erie Canal turned canal towns into commercial hubs and pushed eastern farmers toward dairy and specialty crops.",
+    "explanation_steps": "1. Sentence 1-2: canal lowered shipping rates and turned towns into commercial hubs.\n2. Sentence 3: cheaper western grain pushed eastern farmers to change crops.\n3. Option A captures both economic and agricultural transformations.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "information_and_ideas-central_ideas-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "037065ec-18cf-4ffc-ab91-7b62a16ecd51",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Bioluminescent fungi—mushrooms that emit a faint greenish glow in dark forests—were once thought to glow merely as a chemical byproduct of metabolism. Field experiments in Brazilian rainforests, however, revealed that illuminated artificial mushrooms attracted significantly more beetles, flies, and ants at night than unlit replicas did. Because these insects brush against gills and carry spores to new logs, the glow appears to serve an ecological purpose in fungal reproduction.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Bioluminescent fungi grow exclusively in Brazilian rainforests.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Brazilian rainforests were the study site, not the sole habitat of glowing fungi."
+      },
+      {
+        "key": "B",
+        "text": "Nighttime insects prefer unlit mushrooms because glowing ones signal toxicity.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Illuminated models attracted significantly more insects than unlit replicas."
+      },
+      {
+        "key": "C",
+        "text": "Evidence suggests that glowing mushrooms attract insects that help spread their spores.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Fungal metabolism produces light only when beetles are present nearby.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text does not claim beetle presence triggers the chemical glow."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Experiments showed lit models attracted more insects, supporting the conclusion that fungal bioluminescence aids spore dispersal.",
+    "explanation_steps": "1. Old view: glow was just a metabolic byproduct.\n2. New evidence: glowing models attract insects that carry spores to new logs.\n3. Main idea: the glow likely evolved to attract insects for spore dispersal.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "information_and_ideas-central_ideas-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e946dbc6-7708-448e-8a9e-c6871a305394",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "During the 1930s, photographer Dorothea Lange documented migrant farmworkers for a federal agency, yet she never treated her camera as a detached recording device. Lange spent hours conversing with families before taking a single frame, noting their exact words in field notebooks. By pairing portraits with firsthand quotes, she ensured that viewers saw her subjects as articulate individuals rather than anonymous statistics.",
+    "svg_markup": null,
+    "prompt_md": "According to the text, why did Dorothea Lange record the words of the people she photographed?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "To satisfy a strict federal requirement that every photograph include a legal caption.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No federal caption requirement is mentioned in the passage."
+      },
+      {
+        "key": "B",
+        "text": "To present her subjects with individuality and dignity rather than as mere numbers.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "To prove that written interviews were more impactful than documentary photographs.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Lange paired words with portraits; she did not rank writing over photography."
+      },
+      {
+        "key": "D",
+        "text": "To help migrant workers find employment with government agencies.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Job placement is not mentioned in the text."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The final sentence directly states that pairing portraits with quotes ensured viewers saw subjects as \"articulate individuals rather than anonymous statistics.\"",
+    "explanation_steps": "1. Locate the detail about Lange's field notebooks and quotes.\n2. Read the final sentence: \"she ensured that viewers saw her subjects as articulate individuals rather than anonymous statistics.\"\n3. Option B paraphrases this reason accurately.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-central_ideas-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "8ada6408-bbde-453e-924f-51a5263e6929",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Library architects increasingly design reading rooms with adjustable acoustic zones instead of enforcing universal silence. Quiet study alcoves still serve researchers who need deep concentration, while open collaborative tables accommodate group projects and tutoring sessions. Rather than abandoning quiet study, these layouts reflect a broader effort to support diverse ways patrons use modern public libraries.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Modern libraries are eliminating quiet study areas in favor of noisy group spaces.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly says libraries are not abandoning quiet study."
+      },
+      {
+        "key": "B",
+        "text": "Acoustic zoning allows libraries to serve both solitary readers and collaborative groups.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Tutoring sessions are more effective in open tables than in enclosed study rooms.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text does not compare the effectiveness of tutoring in different rooms."
+      },
+      {
+        "key": "D",
+        "text": "Universal silence was historically unpopular among library researchers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Past popularity of universal silence is not discussed."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains that adjustable acoustic zones let libraries keep quiet alcoves while adding collaborative spaces for varied patron needs.",
+    "explanation_steps": "1. Identify the shift: adjustable acoustic zones instead of one-size-fits-all silence.\n2. Both quiet alcoves and collaborative tables are included.\n3. Option B captures how zoning supports both kinds of library use.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-central_ideas-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e7af6331-4a89-40eb-87b3-f00baad14448",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In a study of alpine wildflowers, botanist Sofia Lindqvist tracked blooming dates across twenty mountain meadows over fifteen years. She found that earlier snowmelt prompted glacier lilies to bloom two weeks ahead of their historical average. However, broad-tailed hummingbirds—which rely on glacier lily nectar after migrating north—continued arriving on their usual calendar schedule, dictated by day length rather than temperature. Consequently, in warm springs, ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "hummingbirds may arrive after many glacier lilies have already finished blooming.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "glacier lilies will stop producing nectar until hummingbirds reach the meadows.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Nothing suggests lilies can delay nectar production until birds arrive."
+      },
+      {
+        "key": "C",
+        "text": "hummingbirds will migrate earlier because they sense warmer mountain temperatures.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text states hummingbird arrival is dictated by day length, not temperature."
+      },
+      {
+        "key": "D",
+        "text": "snowmelt in alpine meadows will occur later than the historical average.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Warm springs cause earlier snowmelt, not later snowmelt."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "If lilies bloom two weeks earlier in warm springs while hummingbirds arrive on the same day-length schedule, the birds risk missing peak bloom.",
+    "explanation_steps": "1. Earlier snowmelt -> glacier lilies bloom two weeks earlier.\n2. Hummingbirds arrive on their usual schedule (driven by day length).\n3. Therefore, in warm springs, hummingbirds may arrive after peak bloom.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-inferences-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "becdb067-e04b-48f3-a8e1-694d4866a3c4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Acoustic engineers testing concert halls often measure how long a sound lingers after an instrument stops playing, a property called reverberation time. Orchestral symphonies generally sound richer with a reverberation time near two seconds, which blends string and brass tones together. Spoken-word lectures, by contrast, become muddy and hard to follow if syllables overlap. Therefore, a multipurpose auditorium designed for both symphonies and lectures would benefit most from ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "eliminating all reflective surfaces so sound stops immediately.",
+        "trap_type": "half_true",
+        "why_wrong": "That would help lectures, but it would ruin the two-second reverberation needed for symphonies."
+      },
+      {
+        "key": "B",
+        "text": "retractable acoustic panels that can alter the room's reverberation time.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "increasing the hall's reverberation time to well over three seconds.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Over three seconds would make spoken lectures even muddier."
+      },
+      {
+        "key": "D",
+        "text": "prohibiting brass instruments from performing alongside strings.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The issue is room acoustics, not instrumentation."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Symphonies need longer reverberation while lectures need shorter reverberation, so adjustable panels let the hall serve both uses.",
+    "explanation_steps": "1. Symphonies need ~2 seconds of reverberation; lectures need very little.\n2. A single fixed setting cannot optimize both.\n3. Retractable acoustic panels allow the room's reverberation time to be adjusted.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-inferences-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3c7f1111-c2d9-4802-9828-3680b347fa36",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Historians once assumed that early printed cookbooks were used mainly in wealthy households where servants could read recipes aloud. Yet a survey of sixteenth-century English cookbooks reveals remarkably clean pages in royal editions, whereas cheaper, pocket-sized manuals frequently bear grease spots, margin notes, and scorch marks. This physical evidence suggests that ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "royal cooks preferred memorizing recipes rather than consulting printed books.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Clean royal pages could mean display or careful handling, not necessarily memorization."
+      },
+      {
+        "key": "B",
+        "text": "cheaper cookbooks were more actively used in everyday kitchens than luxury editions were.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "sixteenth-century printing presses could not produce durable paper for large books.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The stains and notes reflect kitchen use, not paper durability."
+      },
+      {
+        "key": "D",
+        "text": "servants in wealthy households were forbidden from writing in margin spaces.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No rule forbidding margin notes is mentioned."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Grease spots, scorch marks, and margin notes on cheap manuals—versus clean royal editions—indicate active kitchen use of the cheaper books.",
+    "explanation_steps": "1. Royal editions have clean pages.\n2. Cheaper pocket manuals have grease spots, margin notes, and scorch marks.\n3. These wear marks point to hands-on kitchen use of the cheaper editions.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-inferences-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c8dc8b7b-b820-48c2-a22e-11150ab180a2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Coral reefs are built by tiny polyps that host microscopic algae inside their tissues. Under normal ocean temperatures, the algae photosynthesize and supply the coral with most of its energy. When prolonged marine heat waves occur, however, stressed corals expel these algae, turning ghostly white. Although bleached corals are not immediately dead, if elevated temperatures persist for several weeks without relief, ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "the corals will likely starve because they have lost their primary energy source.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "the expelled algae will build a new reef independently of the polyps.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Microscopic algae do not build coral reefs on their own."
+      },
+      {
+        "key": "C",
+        "text": "the corals will begin photosynthesizing on their own without algae.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The algae—not the coral polyps—perform photosynthesis."
+      },
+      {
+        "key": "D",
+        "text": "ocean temperatures will drop rapidly back to normal seasonal levels.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Coral bleaching does not cause ocean temperatures to drop."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because the algae provide most of the coral's energy, prolonged bleaching without recovery leaves the coral without food.",
+    "explanation_steps": "1. Algae supply most of the coral's energy.\n2. Heat waves cause corals to expel the algae.\n3. If heat persists for weeks, the corals lack their primary energy source and face starvation.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "information_and_ideas-inferences-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d104b4e1-992f-4115-933e-6537f5444f8b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In a behavioral economics experiment, shoppers were asked to choose a jar of jam from either a display table with 6 varieties or one with 24 varieties. More passersby stopped to sample jams at the 24-variety table, but only 3 percent of them purchased a jar, compared with 30 percent of shoppers at the 6-variety table. The researchers concluded that offering an overwhelming number of options can ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "guarantee higher sales even if fewer customers stop to browse.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "More people stopped at the 24-variety table, yet sales were much lower (3% vs. 30%)."
+      },
+      {
+        "key": "B",
+        "text": "attract initial curiosity while ultimately discouraging people from making a purchase.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "persuade shoppers to buy multiple jars at once.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Buying multiple jars is not mentioned in the experiment."
+      },
+      {
+        "key": "D",
+        "text": "eliminate the need for product sampling in grocery stores.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The experiment involved sampling at both tables."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The 24-variety table drew more samplers (curiosity) but yielded a far lower purchase rate (3% vs. 30%).",
+    "explanation_steps": "1. 24 varieties -> more passersby stopped to sample.\n2. 24 varieties -> only 3% bought, versus 30% for 6 varieties.\n3. Too many choices attract attention but hinder final purchase decisions.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "information_and_ideas-inferences-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "765e6d78-f704-4650-bf18-2cc45c6e2528",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A team of paleobotanists hypothesizes that ancient ferns colonized volcanic islands far faster than seed-bearing trees did because fern spores are light enough to ride high-altitude wind currents for thousands of kilometers. To test this, they examined sediment cores from a remote Pacific island formed by an underwater eruption.",
+    "svg_markup": null,
+    "prompt_md": "Which finding from the sediment cores would most directly support the paleobotanists' hypothesis?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Fern spores appear in the oldest volcanic ash layers, whereas tree pollen appears only in much younger layers.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Modern ferns on the island produce more spores during rainy years than during dry years.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Modern spore production rates do not test whether ferns colonized the island before trees."
+      },
+      {
+        "key": "C",
+        "text": "Seed-bearing trees today cover a larger percentage of the island's area than ferns do.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Current land coverage does not show which group arrived first."
+      },
+      {
+        "key": "D",
+        "text": "The volcanic ash layers contain chemical traces of minerals common in continental soil.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Mineral composition of ash does not address fern versus tree colonization timing."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Finding fern spores in the oldest ash layers and tree pollen only in younger layers directly shows ferns colonized the island first.",
+    "explanation_steps": "1. Hypothesis: ferns colonized volcanic islands much faster than seed-bearing trees.\n2. Sediment cores preserve chronological layers from oldest (bottom) to youngest (top).\n3. Fern spores in the oldest layers with tree pollen arriving later directly confirms faster colonization.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "a47f0bbe-6471-4355-810c-3b412b6c86c8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Literary critic Nadia Hassan argues that in her 1915 short story \"The Greenhouse,\" author Vera Sterling uses descriptions of overgrown glasshouses not merely as scenic backdrop, but as a mirror of the protagonist's trapped ambitions.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from \"The Greenhouse\" most effectively illustrates Hassan's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"The gardener swept the stone path each Tuesday before the morning train arrived from London.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This describes a routine chore rather than trapped ambitions."
+      },
+      {
+        "key": "B",
+        "text": "\"Behind fogged panes, the tall palms pressed their fronds flat against the iron roof, unable to grow an inch higher.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "\"Glasshouses had become fashionable across the county after the railway brought inexpensive coal.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This gives historical context about glasshouses, not a reflection of trapped ambition."
+      },
+      {
+        "key": "D",
+        "text": "\"She counted twelve varieties of ferns listed in the nursery catalog beside her teacup.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This shows casual interest in ferns, not confinement or stalled ambition."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Palms pressing against the glass roof \"unable to grow an inch higher\" vividly mirrors confinement and stunted ambition.",
+    "explanation_steps": "1. Claim: overgrown glasshouses mirror the protagonist's trapped ambitions.\n2. Look for imagery of growth restricted by glass.\n3. Option B depicts palms pressed flat against the roof, unable to grow higher.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c3261bb7-7ca1-43ee-bc6a-7088af0b8248",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Marine ecologists studying kelp forests off the California coast propose that sea otters indirectly protect kelp beds by preying on sea urchins, which otherwise overgraze the kelp's holdfasts and wipe out entire underwater groves.",
+    "svg_markup": null,
+    "prompt_md": "Which finding, if true, would most directly support the ecologists' proposal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Sea otters occasionally wrap themselves in kelp fronds to avoid drifting while asleep.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Resting behavior does not show otters protecting kelp from urchins."
+      },
+      {
+        "key": "B",
+        "text": "Coastal coves where sea otter populations rebounded saw sharp declines in urchin density followed by dense kelp regrowth.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Sea urchins reproduce most rapidly during winters with unusually strong ocean currents.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Urchin reproduction timing does not test the otter-urchin-kelp chain."
+      },
+      {
+        "key": "D",
+        "text": "Kelp forests grow slightly taller in deep water than in shallow rocky coves.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Water depth effects on kelp height do not involve otters or urchins."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "When otter rebounds coincide with fewer urchins and renewed kelp growth, the proposed three-part ecological chain is directly supported.",
+    "explanation_steps": "1. Proposal: otters eat urchins -> fewer urchins -> kelp recovers.\n2. Option B links otter rebound to lower urchin density and dense kelp regrowth.\n3. All three links in the causal chain are confirmed.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "7b02a274-0146-4fd2-b7c6-f3ff13b8b738",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Sociologist Thomas Reid claims that community tool libraries—neighborhood centers where residents borrow drills, ladders, and sewing machines—do more than save households money; they also strengthen social trust among neighbors who might otherwise never interact.",
+    "svg_markup": null,
+    "prompt_md": "Which finding from a survey of tool-library members would most directly support Reid's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Most members reported that borrowing a power saw saved them at least eighty dollars on home repairs.",
+        "trap_type": "half_true",
+        "why_wrong": "This supports saving money, but not the claim about strengthening social trust."
+      },
+      {
+        "key": "B",
+        "text": "Tool libraries typically charge a small annual membership fee to cover equipment maintenance.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Membership fees do not show increased trust among neighbors."
+      },
+      {
+        "key": "C",
+        "text": "Over 70 percent of members said they later exchanged favors or advice with neighbors they first met at the tool library.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Cordless drills and extension ladders were the two most frequently borrowed items during summer months.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Item popularity does not address social trust."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Exchanging favors and advice with neighbors first met at the library directly demonstrates strengthened social trust beyond cost savings.",
+    "explanation_steps": "1. Reid's key claim: tool libraries strengthen social trust among neighbors.\n2. Option A only addresses saving money.\n3. Option C shows ongoing neighborly interactions (favors and advice) sparked by the library.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "95815060-ce9a-4234-805f-e83c4b19b695",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A municipal transit agency tested four commuter-rail improvements to see which change most effectively increased weekday ridership over a six-month trial.\n\n| Improvement tested | Baseline riders/day | Trial riders/day | Percent change |\n| --- | --- | --- | --- |\n| Added late-evening trains | 4,000 | 4,240 | +6.0% |\n| Free station bike lockers | 3,500 | 3,640 | +4.0% |\n| Express peak-hour service | 5,000 | 5,900 | +18.0% |\n| Mobile ticket discounts | 4,200 | 4,536 | +8.0% |",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the claim that express peak-hour service produced the largest gain in ridership?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Express peak-hour service raised daily riders from 5,000 to 5,900, an 18.0% increase that exceeded every other tested improvement.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Mobile ticket discounts increased ridership by 8.0%, which was higher than the percentage gain from added late-evening trains.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This compares two smaller gains and ignores express peak-hour service."
+      },
+      {
+        "key": "C",
+        "text": "Free station bike lockers had the lowest baseline ridership at 3,500 riders per day.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Baseline count does not show which improvement produced the largest ridership gain."
+      },
+      {
+        "key": "D",
+        "text": "Added late-evening trains and free bike lockers together increased ridership by 10.0%.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Combining two separate rows does not support the claim about express service."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Express peak-hour service added 900 riders (+18.0%), which is both the largest absolute and largest percentage gain in the table.",
+    "explanation_steps": "1. Check the \"Express peak-hour service\" row: 5,000 to 5,900 (+18.0%).\n2. Compare with other rows: +6.0%, +4.0%, and +8.0%.\n3. Option A accurately cites both the counts and the 18.0% gain.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "9f0fab83-3ac4-42af-81f6-d1e7abf3dd02",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Agronomists measured average wheat yields (in bushels per acre) across three planting methods in both irrigated and dryland plots.\n\n| Planting method | Irrigated yield (bu/acre) | Dryland yield (bu/acre) |\n| --- | --- | --- |\n| Conventional tillage | 72 | 41 |\n| Strip-tillage | 74 | 49 |\n| No-till | 71 | 56 |\n\nA researcher claims that no-till planting offers a major advantage under water-limited dryland conditions without substantially sacrificing yield when irrigation is available.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best uses data from the table to support the researcher's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "No-till yielded 56 bushels per acre in dryland plots—15 bushels more than conventional tillage—while trailing conventional tillage by only 1 bushel per acre in irrigated plots.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Strip-tillage produced the highest irrigated yield at 74 bushels per acre, outperforming no-till by 3 bushels per acre.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This highlights strip-tillage's irrigated edge rather than no-till's dryland advantage."
+      },
+      {
+        "key": "C",
+        "text": "Conventional tillage produced 72 bushels per acre in irrigated plots compared with 41 bushels per acre in dryland plots.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This describes only conventional tillage and does not support the claim about no-till."
+      },
+      {
+        "key": "D",
+        "text": "Across all three methods, irrigated yields were consistently higher than dryland yields.",
+        "trap_type": "half_true",
+        "why_wrong": "While true, this general observation does not specifically support no-till's dryland advantage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A cites both parts of the claim: no-till leads dryland plots by a wide margin (56 vs. 41) and is nearly identical in irrigated plots (71 vs. 72).",
+    "explanation_steps": "1. Dryland comparison: no-till (56) vs. conventional (41) and strip-tillage (49).\n2. Irrigated comparison: no-till (71) vs. conventional (72), only 1 bu/acre lower.\n3. Option A accurately supports both halves of the researcher's claim.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "ded76feb-b083-490d-9f82-391742065fc6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A battery laboratory tested how four lithium-ion cathode formulations retained charge capacity after 500 fast-charging cycles at two operating temperatures.\n\n| Cathode formulation | Capacity retained at 20°C (%) | Capacity retained at 45°C (%) |\n| --- | --- | --- |\n| Formulation W | 94% | 78% |\n| Formulation X | 91% | 89% |\n| Formulation Y | 96% | 74% |\n| Formulation Z | 88% | 71% |",
+    "svg_markup": null,
+    "prompt_md": "An engineer wants a cathode formulation that retains at least 90% capacity at 20°C while losing the least capacity when operated at 45°C. Which formulation meets these criteria?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Formulation W, because it retains 94% at 20°C and 78% at 45°C.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Formulation W drops 16 percentage points at 45°C, whereas Formulation X drops only 2 points."
+      },
+      {
+        "key": "B",
+        "text": "Formulation X, because it exceeds 90% at 20°C (91%) and retains the highest capacity at 45°C (89%).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Formulation Y, because it achieves the highest capacity retention at 20°C (96%).",
+        "trap_type": "half_true",
+        "why_wrong": "Formulation Y is highest at 20°C but drops sharply to 74% at 45°C."
+      },
+      {
+        "key": "D",
+        "text": "Formulation Z, because it shows the smallest difference between 20°C and 45°C.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Formulation Z fails the 90% threshold at 20°C (88%) and drops 17 points."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Formulation X is >= 90% at 20°C (91%) and has both the highest retention at 45°C (89%) and the smallest drop (2 percentage points).",
+    "explanation_steps": "1. Filter for >= 90% at 20°C: W (94%), X (91%), Y (96%).\n2. Compare 45°C retention among W, X, Y: X is 89% (drop of 2%), W is 78% (drop of 16%), Y is 74% (drop of 22%).\n3. Formulation X meets both criteria.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "cf84a06a-aa5e-457f-a33b-1b7210cb2743",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A wildlife biologist recorded the number of active osprey nests and average chicks fledged per nest along a river estuary before and after PCB dredging was completed in 2015.\n\n| Year | Active nests | Average chicks fledged per nest |\n| --- | --- | --- |\n| 2010 | 14 | 0.9 |\n| 2014 | 16 | 1.1 |\n| 2018 | 27 | 1.8 |\n| 2022 | 35 | 2.2 |",
+    "svg_markup": null,
+    "prompt_md": "Which statement is best supported by the data in the table?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both the number of active nests and average chicks fledged per nest were higher in 2018 and 2022 than in 2010 and 2014.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Average chicks fledged per nest doubled between 2014 and 2018.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "From 1.1 to 1.8 is less than double (2.2 would be double)."
+      },
+      {
+        "key": "C",
+        "text": "The number of active nests remained unchanged between 2010 and 2014.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Active nests rose from 14 in 2010 to 16 in 2014."
+      },
+      {
+        "key": "D",
+        "text": "In 2022, ospreys produced fewer chicks per nest than in 2018 despite having more nests.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Average chicks fledged per nest rose from 1.8 in 2018 to 2.2 in 2022."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Post-2015 years (2018: 27 nests, 1.8 chicks; 2022: 35 nests, 2.2 chicks) are both higher on every metric than 2010 and 2014.",
+    "explanation_steps": "1. Check 2010 and 2014: 14-16 nests, 0.9-1.1 chicks/nest.\n2. Check 2018 and 2022: 27-35 nests, 1.8-2.2 chicks/nest.\n3. Option A accurately compares the pre- and post-2015 periods.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "25f3cddf-844e-488d-a5a0-9a4c37a66060",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Although botanist George Washington Carver is best remembered for promoting peanut cultivation, he also developed dozens of practical uses for sweet ______ including starch, flour, and industrial adhesives.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "potatoes,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "potatoes;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot precede a participial phrase like \"including starch...\""
+      },
+      {
+        "key": "C",
+        "text": "potatoes.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period creates a sentence fragment out of \"including starch, flour, and industrial adhesives.\""
+      },
+      {
+        "key": "D",
+        "text": "potatoes:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon must follow an independent clause, and \"including...\" is a phrase attached to the preceding noun."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "A comma properly sets off the nonessential participial phrase \"including starch, flour, and industrial adhesives.\"",
+    "explanation_steps": "1. Identify what follows the blank: \"including starch, flour, and industrial adhesives\" is a modifying phrase, not an independent clause.\n2. A period or semicolon would create a fragment.\n3. A comma cleanly attaches the \"including\" phrase.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3ad41cab-d918-45a0-a0b3-b9d1ceda2c97",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Restoring historic stained-glass windows requires patience and specialized ______ lead cames—the grooved metal strips that hold each pane in place—must be soldered by hand so that moisture cannot seep inside.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "tools,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma between two independent clauses creates a comma splice."
+      },
+      {
+        "key": "B",
+        "text": "tools",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omitting punctuation creates a run-on (fused) sentence."
+      },
+      {
+        "key": "C",
+        "text": "tools;",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "tools, which",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Adding \"which\" turns the second clause into a relative clause that lacks a proper verb structure with \"lead cames.\""
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "A semicolon correctly joins the two closely related independent clauses.",
+    "explanation_steps": "1. Check the clause before the blank: \"Restoring historic stained-glass windows requires patience and specialized tools\" (independent).\n2. Check the clause after the blank: \"lead cames ... must be soldered by hand...\" (independent).\n3. A semicolon joins two independent clauses without a coordinating conjunction.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-boundaries-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b80477fd-a4b5-466a-a373-f3f23be2f0a3",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In 1962, marine archaeologist George Bass led the first full underwater excavation of an ancient ______ his team mapped every timber and amphora using underwater grids and air-lift vacuums.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "shipwreck,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma alone cannot join two independent clauses (comma splice)."
+      },
+      {
+        "key": "B",
+        "text": "shipwreck:",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "shipwreck",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "No punctuation between two independent clauses creates a run-on sentence."
+      },
+      {
+        "key": "D",
+        "text": "shipwreck, while",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Using \"while\" with a comma creates an illogical contrast rather than introducing how the excavation was carried out."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "A colon after the first independent clause properly introduces the second independent clause, which explains how the excavation was conducted.",
+    "explanation_steps": "1. Both halves of the sentence are complete independent clauses.\n2. The second clause explains/elaborates on how Bass's team carried out the excavation.\n3. A colon correctly links an independent clause to an explanatory independent clause.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-boundaries-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "179b3a54-207a-4568-9134-94010dcc2844",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Constructed in the twelfth century without mortar, the stone walls of Great Zimbabwe ______ visitors today with their sweeping curves and precise granite masonry.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "still impress",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "still impress,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma should not separate a verb from its direct object \"visitors.\""
+      },
+      {
+        "key": "C",
+        "text": "still impress;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot separate a verb from its direct object."
+      },
+      {
+        "key": "D",
+        "text": "still impress:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon cannot appear between a verb and its direct object."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "No punctuation is needed between the verb \"impress\" and its direct object \"visitors.\"",
+    "explanation_steps": "1. Identify the subject: \"the stone walls of Great Zimbabwe.\"\n2. Identify the verb and object: \"still impress\" + \"visitors.\"\n3. Never place a comma, semicolon, or colon between a verb and its direct object.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d23263f2-fc3f-42e9-bdca-8bde0d94c1d6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Biochemist Katalin Karikó spent decades researching modified messenger ______ work that initially struggled to attract grant funding but later proved vital to modern vaccine technology.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "RNA;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot precede a noun phrase appositive (\"work that...\")."
+      },
+      {
+        "key": "B",
+        "text": "RNA.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns \"work that initially struggled...\" into a sentence fragment."
+      },
+      {
+        "key": "C",
+        "text": "RNA—",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "RNA",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma or dash is needed to set off the appositive phrase \"work that...\"."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "An em dash properly sets off the appositive phrase \"work that initially struggled...\" describing \"modified messenger RNA.\"",
+    "explanation_steps": "1. Check what follows the blank: \"work that initially struggled...\" is a noun phrase (appositive), not an independent clause.\n2. A period or semicolon would create a fragment.\n3. An em dash cleanly introduces the descriptive appositive.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-boundaries-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "1e2f094c-5ad4-4619-a78b-42238bdb334a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Neither the museum's newly restored tapestries nor the gilded altarpiece ______ been moved from the climate-controlled vault since the renovation began last autumn.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "have",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "With \"neither ... nor,\" the verb agrees with the nearer subject (\"the gilded altarpiece,\" singular)."
+      },
+      {
+        "key": "B",
+        "text": "has",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "were",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "\"Were been\" is ungrammatical, and the nearer subject is singular."
+      },
+      {
+        "key": "D",
+        "text": "are",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "\"Are been\" is ungrammatical, and the nearer subject is singular."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "With \"neither ... nor,\" the verb agrees with the closer subject, \"the gilded altarpiece\" (singular), requiring \"has.\"",
+    "explanation_steps": "1. Identify the correlative conjunction: \"Neither ... nor.\"\n2. Match the verb to the closer subject: \"the gilded altarpiece\" (singular).\n3. \"Has been moved\" is the correct singular present-perfect form.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "5917d732-b0b7-436b-a485-62fd8a74dd90",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Designed to withstand gale-force coastal winds, ______ that guided ships safely past rocky shoals along the Maine coast for over a century.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "engineers built the granite lighthouse",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This creates a dangling modifier: engineers were not \"designed to withstand gale-force coastal winds.\""
+      },
+      {
+        "key": "B",
+        "text": "the granite lighthouse was a beacon",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "local sailors relied on the granite lighthouse",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Sailors were not \"designed to withstand gale-force coastal winds.\""
+      },
+      {
+        "key": "D",
+        "text": "the Maine coast featured a granite lighthouse",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The Maine coast itself was not \"designed to withstand gale-force coastal winds.\""
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The opening modifier \"Designed to withstand gale-force coastal winds\" must immediately precede what was designed: \"the granite lighthouse.\"",
+    "explanation_steps": "1. Read the introductory participial phrase: \"Designed to withstand gale-force coastal winds.\"\n2. Ask what was designed: the granite lighthouse (not engineers, sailors, or the coast).\n3. Only \"the granite lighthouse was a beacon\" places the logical subject right after the comma.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c7a29962-da1f-4b52-8eb4-1b1d61e2215d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "When the community orchestra performed Dvořák's Ninth Symphony last Friday, the brass section played with remarkable warmth, the percussionists kept crisp timing, and the string players ______ every delicate dynamic shift.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "capturing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle without a helping verb breaks parallel structure with \"played\" and \"kept.\""
+      },
+      {
+        "key": "B",
+        "text": "to capture",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "An infinitive breaks parallel structure with the simple past verbs \"played\" and \"kept.\""
+      },
+      {
+        "key": "C",
+        "text": "captured",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "have captured",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Present perfect shifts tense away from the past-tense narrative (\"performed,\" \"played,\" \"kept\")."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Captured\" maintains simple past tense and parallel structure with \"played\" and \"kept.\"",
+    "explanation_steps": "1. Note the parallel clauses: \"the brass section played...,\" \"the percussionists kept...,\" and \"the string players ______...\"\n2. Both earlier verbs are simple past tense.\n3. \"Captured\" matches in tense and form.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "1de3c62a-d0f8-44d4-b72b-e32d6e8aa24f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "A collection of nineteenth-century nautical charts, recently discovered inside a cedar chest in a Boston attic, ______ detailed soundings of harbors whose coastlines have since been altered by dredging.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "contains",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "contain",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "The grammatical subject is the singular noun \"collection,\" not \"charts.\""
+      },
+      {
+        "key": "C",
+        "text": "are containing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Progressive \"are containing\" is unidiomatic here and uses a plural verb for a singular subject."
+      },
+      {
+        "key": "D",
+        "text": "were containing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Plural past progressive disagrees with singular \"collection\" and the present-tense context."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The head noun of the subject is singular \"A collection,\" so it requires the singular verb \"contains.\"",
+    "explanation_steps": "1. Strip out the prepositional phrase \"of nineteenth-century nautical charts\" and the modifier \"recently discovered...\"\n2. The core subject is singular: \"A collection.\"\n3. Use the singular verb \"contains.\"",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "65ccc1a7-85a6-45be-b0a8-3a615bb07461",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "During her 1974 expedition to the Mariana Trench, oceanographer Sylvia Earle noted that deep-sea crustaceans rely on sensitive antennae to locate scarce food particles; ______ survival depends on detecting faint chemical trails in pitch-black water.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "its",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "\"Its\" is singular, whereas the antecedent \"deep-sea crustaceans\" is plural."
+      },
+      {
+        "key": "B",
+        "text": "their",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "her",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"Her\" refers to Sylvia Earle rather than the deep-sea crustaceans."
+      },
+      {
+        "key": "D",
+        "text": "one's",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "\"One's\" is an indefinite singular pronoun that does not match \"crustaceans.\""
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The plural possessive pronoun \"their\" agrees with its plural antecedent, \"deep-sea crustaceans.\"",
+    "explanation_steps": "1. Identify whose survival is being discussed: \"deep-sea crustaceans.\"\n2. \"Crustaceans\" is plural.\n3. Use the plural possessive pronoun \"their.\"",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f145fdad-d654-46a2-b577-52b6d04d73a0",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "While researching urban wetlands, a student has taken the following notes:\n- Salt marshes along coastlines absorb wave energy during severe storms.\n- A 2021 coastal engineering study measured storm-surge height behind restored marshes in Louisiana.\n- Marshes at least 200 meters wide reduced peak wave height by up to 60 percent.\n- Salt marshes also filter agricultural runoff and provide nursery habitat for juvenile shrimp.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to emphasize how effective salt marshes are at protecting coastlines from storm damage. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "A 2021 study in Louisiana found that coastal salt marshes at least 200 meters wide can reduce peak storm-wave height by up to 60 percent.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "In addition to absorbing wave energy, coastal salt marshes filter agricultural runoff and shelter juvenile shrimp.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This focuses on water filtration and shrimp habitat rather than storm-damage protection."
+      },
+      {
+        "key": "C",
+        "text": "Coastal engineers in Louisiana conducted a study on urban wetlands in 2021.",
+        "trap_type": "half_true",
+        "why_wrong": "This mentions the study but omits the key finding about wave reduction."
+      },
+      {
+        "key": "D",
+        "text": "Juvenile shrimp rely on coastal salt marshes as nursery habitats while waves pass overhead.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This emphasizes shrimp habitat rather than storm protection."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A cites the specific 60 percent reduction in peak storm-wave height, directly highlighting storm-protection effectiveness.",
+    "explanation_steps": "1. Identify the goal: emphasize how effective salt marshes are at protecting coastlines from storm damage.\n2. Select the note with quantitative proof: 200-meter-wide marshes reduced peak wave height by up to 60%.\n3. Option A presents this exact evidence clearly.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "963a8600-2955-470e-b956-03b8574377f4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "While researching nineteenth-century women inventors, a student has taken the following notes:\n- Margaret Knight worked in a New England cotton mill as a teenager in the 1850s.\n- In 1868, while employed at a paper-bag factory, she designed a machine that folded and glued flat-bottomed paper bags automatically.\n- Previously, flat-bottomed paper bags had to be folded by hand at high cost.\n- Knight received a US patent for her paper-bag machine in 1871 after defending her blueprints in court.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain how Margaret Knight's 1868 invention improved upon earlier manufacturing methods. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Margaret Knight began working in a New England cotton mill in the 1850s before moving to a paper-bag factory.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This summarizes her early employment history, not how her invention improved manufacturing."
+      },
+      {
+        "key": "B",
+        "text": "Whereas flat-bottomed paper bags previously required costly manual folding, Margaret Knight's 1868 machine folded and glued them automatically.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "After defending her blueprints in court, Margaret Knight was awarded a US patent in 1871.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This focuses on her patent dispute rather than the manufacturing improvement."
+      },
+      {
+        "key": "D",
+        "text": "Margaret Knight invented a machine in 1868 while working at a paper-bag factory.",
+        "trap_type": "half_true",
+        "why_wrong": "This states what she invented but omits the comparison with earlier manual methods."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option B directly contrasts earlier costly hand-folding with Knight's automated folding and gluing machine.",
+    "explanation_steps": "1. Identify the goal: explain how the 1868 invention improved on earlier methods.\n2. Combine the notes on costly manual folding and automatic machine folding/gluing.\n3. Option B makes that exact contrast.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "54385ff3-2024-43fd-9565-fc67bb8ef0e7",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "While researching planetary exploration, a student has taken the following notes:\n- Voyager 1 launched in 1977 to study Jupiter and Saturn.\n- In 2012, Voyager 1 became the first human-made spacecraft to enter interstellar space.\n- Its twin spacecraft, Voyager 2, visited all four giant planets: Jupiter, Saturn, Uranus, and Neptune.\n- Both probes carry golden phonograph records containing greetings in 55 languages.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to contrast the planetary destinations of Voyager 1 and Voyager 2. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both Voyager 1 and Voyager 2 carry golden phonograph records with greetings in 55 languages.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This highlights a similarity between the probes, not a contrast in destinations."
+      },
+      {
+        "key": "B",
+        "text": "Voyager 1 launched in 1977 and entered interstellar space in 2012.",
+        "trap_type": "half_true",
+        "why_wrong": "This mentions only Voyager 1 and makes no contrast with Voyager 2."
+      },
+      {
+        "key": "C",
+        "text": "While Voyager 1 studied only Jupiter and Saturn, Voyager 2 went on to visit all four giant planets, including Uranus and Neptune.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Voyager 1 was the first spacecraft to enter interstellar space after studying the outer solar system.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This omits Voyager 2 entirely."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option C contrasts Voyager 1's two planetary targets (Jupiter and Saturn) with Voyager 2's four targets (adding Uranus and Neptune).",
+    "explanation_steps": "1. Identify the goal: contrast the planetary destinations of Voyager 1 and Voyager 2.\n2. Voyager 1: Jupiter and Saturn. Voyager 2: Jupiter, Saturn, Uranus, and Neptune.\n3. Option C explicitly contrasts the two itineraries.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "54fee98b-4ee1-46dc-a4de-d232a75f673b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "While researching ancient Roman architecture, a student has taken the following notes:\n- Roman builders mixed volcanic ash from Pozzuoli with lime and seawater to make marine concrete.\n- Modern Portland cement structures in seawater often crack within a few decades as saltwater corrodes steel rebar.\n- Many Roman harbors built with marine concrete have survived for nearly two thousand years.\n- Chemical reactions between seawater and volcanic ash form interlocking crystals that actually strengthen Roman concrete over time.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain why Roman marine concrete has outlasted modern seawater concrete. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Roman builders mixed lime and seawater with volcanic ash from Pozzuoli to construct ancient harbors.",
+        "trap_type": "half_true",
+        "why_wrong": "This gives the recipe but does not explain why it outlasts modern concrete."
+      },
+      {
+        "key": "B",
+        "text": "Unlike modern cement that cracks as saltwater corrodes steel rebar, Roman marine concrete forms interlocking crystals with seawater that strengthen it over centuries.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Modern Portland cement structures in seawater frequently crack within just a few decades.",
+        "trap_type": "half_true",
+        "why_wrong": "This describes modern concrete's weakness without explaining Roman concrete's strength."
+      },
+      {
+        "key": "D",
+        "text": "Many ancient Roman harbors have remained standing for nearly two thousand years.",
+        "trap_type": "half_true",
+        "why_wrong": "This states the longevity fact without explaining the chemical cause."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option B contrasts modern rebar corrosion with the self-strengthening crystal reaction in Roman volcanic-ash concrete.",
+    "explanation_steps": "1. Goal: explain why Roman marine concrete outlasted modern seawater concrete.\n2. Modern: cracks from saltwater corroding steel rebar.\n3. Roman: seawater + volcanic ash forms strengthening interlocking crystals.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e93348d8-802d-4c8b-bf23-e6dac3844f3a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Early electric streetcars freed nineteenth-century commuters from relying on horse-drawn omnibuses, which were slow and expensive to maintain. ______, streetcar lines allowed working-class neighborhoods to expand several miles beyond crowded factory districts.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "\"Nevertheless\" signals a contrast, whereas the second sentence shows a positive result."
+      },
+      {
+        "key": "B",
+        "text": "Consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Similarly,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"Similarly\" introduces a parallel example rather than a cause-and-effect outcome."
+      },
+      {
+        "key": "D",
+        "text": "Meanwhile,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"Meanwhile\" indicates simultaneous timing rather than a direct consequence."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Consequently\" signals cause and effect: faster, cheaper streetcars enabled neighborhoods to expand farther from factories.",
+    "explanation_steps": "1. Sentence 1: electric streetcars replaced slow, costly horse-drawn omnibuses.\n2. Sentence 2: as a result, neighborhoods could expand miles from factories.\n3. \"Consequently\" expresses this cause-and-effect relationship.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-transitions-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "fd91d784-bc06-4db5-8ac6-1d499969e66e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "In laboratory trials, a new biodegradable food wrapper kept strawberries fresh for ten days without plastic film. ______, commercial grocers hesitated to adopt the material because it tore easily on high-speed packaging machines.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Therefore,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "\"Therefore\" signals an expected result, whereas grocers' hesitation contrasts with the wrapper's success."
+      },
+      {
+        "key": "B",
+        "text": "For instance,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Grocers' hesitation is not an example of keeping strawberries fresh."
+      },
+      {
+        "key": "C",
+        "text": "However,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "In addition,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"In addition\" adds a similar point rather than contrasting lab success with commercial difficulty."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"However\" introduces the contrast between the wrapper's success in preserving fruit and its failure on commercial packaging machines.",
+    "explanation_steps": "1. Sentence 1: positive lab result (kept berries fresh for 10 days).\n2. Sentence 2: negative commercial outcome (tore on machines, grocers hesitated).\n3. \"However\" properly signals this contrast.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e7ab7306-4ca9-4b3c-8166-9bd5f7d7d651",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "Many classical musicians memorize entire concertos before stepping onto the stage, believing that playing without sheet music creates a stronger bond with the audience. ______, chamber musicians performing complex modern scores almost always keep printed music on stands to coordinate rapid tempo changes.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By contrast,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "As a result,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Using sheet music in chamber groups is not caused by soloists memorizing concertos."
+      },
+      {
+        "key": "C",
+        "text": "Indeed,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"Indeed\" reinforces the previous claim rather than introducing an opposite practice."
+      },
+      {
+        "key": "D",
+        "text": "Specifically,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "\"Specifically\" narrows down the first sentence rather than contrasting it with chamber musicians."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"By contrast\" highlights the difference between soloists who memorize concertos and chamber musicians who use printed scores.",
+    "explanation_steps": "1. Sentence 1: many soloists play without sheet music.\n2. Sentence 2: chamber musicians almost always use printed music.\n3. \"By contrast\" signals this clear difference in practice.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b3",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "454cebfc-90fc-4346-839c-55343c9b1c9b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 3,
+    "format": "mcq",
+    "stimulus_md": "To reduce light pollution along sea-turtle nesting beaches, coastal towns have adopted several practical lighting reforms. ______, several Florida municipalities require beachfront hotels to replace bright white floodlights with low-mounted amber bulbs that do not disorient newly hatched turtles.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Conversely,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "\"Conversely\" signals an opposite idea, whereas Florida's rule is an example of lighting reform."
+      },
+      {
+        "key": "B",
+        "text": "For example,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Regardless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "\"Regardless\" implies proceeding despite an obstacle, which does not fit."
+      },
+      {
+        "key": "D",
+        "text": "In conclusion,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The second sentence gives a concrete instance, not a final summary."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"For example\" introduces Florida's amber-bulb ordinance as a specific illustration of \"several practical lighting reforms.\"",
+    "explanation_steps": "1. Sentence 1: general statement about \"several practical lighting reforms.\"\n2. Sentence 2: specific instance in Florida municipalities.\n3. \"For example\" connects the general claim to the specific illustration.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b3",
+    "status": "active",
+    "created_at": null
+  }
+]

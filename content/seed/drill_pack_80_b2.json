@@ -1,0 +1,3532 @@
+[
+  {
+    "id": "ba3bdec2-1ed2-4f52-8151-721dc99b4beb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $4x + 9 = 33$, what is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This results from dividing $33$ by $4$ and rounding instead of subtracting $9$ first."
+      },
+      {
+        "key": "C",
+        "text": "$10.5$",
+        "trap_type": "sign_error",
+        "why_wrong": "This results from adding $9$ to $33$ before dividing by $4$."
+      },
+      {
+        "key": "D",
+        "text": "$24$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $4x$, not $x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Subtract $9$ from both sides to get $4x = 24$, then divide by $4$ to find $x = 6$.",
+    "explanation_steps": "1. Subtract $9$ from both sides: $4x = 33 - 9 = 24$.\n2. Divide both sides by $4$: $x = 24 / 4 = 6$.",
+    "desmos_tip": "Graph $y = 4x + 9$ and $y = 33$ and check the $x$-coordinate of their intersection.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_eq_one_var-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "07cca284-0157-4a0c-a046-e1e4af2bce71",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What value of $t$ satisfies the equation $5(t - 2) = 35$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5$",
+        "trap_type": "sign_error",
+        "why_wrong": "This subtracts $2$ from $7$ instead of adding $2$ after dividing by $5$."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $t - 2$, not $t$."
+      },
+      {
+        "key": "C",
+        "text": "$9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$11$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This adds $4$ instead of $2$ after dividing by $5$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Divide both sides by $5$ to get $t - 2 = 7$, then add $2$ to get $t = 9$.",
+    "explanation_steps": "1. Divide both sides by $5$: $t - 2 = 7$.\n2. Add $2$ to both sides: $t = 9$.",
+    "desmos_tip": "Enter $5(x - 2) = 35$ in Desmos and read the vertical line $x = 9$.",
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_eq_one_var-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2dd7be7b-c206-4f02-9ee4-db6639d61375",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $7m - 12 = 2m + 18$, what is the value of $m$?",
+    "choices": null,
+    "correct_answer": "6",
+    "accepted_spr_answers": [
+      "6"
+    ],
+    "explanation_core": "Combine like terms to get $5m = 30$, so $m = 6$.",
+    "explanation_steps": "1. Subtract $2m$ from both sides: $5m - 12 = 18$.\n2. Add $12$ to both sides: $5m = 30$.\n3. Divide by $5$: $m = 6$.",
+    "desmos_tip": "Graph $y = 7x - 12$ and $y = 2x + 18$ to find the $x$-value where they intersect.",
+    "target_seconds": 55,
+    "blueprint_tag": "algebra-linear_eq_one_var-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "dc245a8f-6f56-4c20-a386-06d4246f18a1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The function $f$ is defined by $f(x) = 3x - 7$. What is the value of $f(5)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the value of $x$ that gives $f(x) = 5$, not $f(5)$."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$15$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This multiplies $3$ by $5$ but forgets to subtract $7$."
+      },
+      {
+        "key": "D",
+        "text": "$22$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $7$ to $15$ instead of subtracting $7$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 5$ into $f(x) = 3x - 7$ to get $3(5) - 7 = 8$.",
+    "explanation_steps": "1. Replace $x$ with $5$: $f(5) = 3(5) - 7$.\n2. Simplify: $15 - 7 = 8$.",
+    "desmos_tip": "Define $f(x) = 3x - 7$ in Desmos and evaluate $f(5)$.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_functions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "6ced9746-71c0-42cd-a983-716b4ca87a76",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A plumber charges a flat service fee plus an hourly rate. The total cost $C(h)$, in dollars, for a job lasting $h$ hours is modeled by $C(h) = 45h + 60$.",
+    "svg_markup": null,
+    "prompt_md": "What does the number $45$ represent in this model?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The flat service fee, in dollars",
+        "trap_type": "copied_constant",
+        "why_wrong": "The flat service fee is the constant term $60$, not $45$."
+      },
+      {
+        "key": "B",
+        "text": "The hourly rate, in dollars per hour",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "The total cost for a $1$-hour job, in dollars",
+        "trap_type": "half_true",
+        "why_wrong": "A $1$-hour job costs $45(1) + 60 = 105$ dollars, not $45$."
+      },
+      {
+        "key": "D",
+        "text": "The maximum number of hours for a job",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The equation does not specify any maximum number of hours."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "In $C(h) = 45h + 60$, the coefficient $45$ of $h$ is the hourly rate in dollars per hour.",
+    "explanation_steps": "1. Identify the linear model form $y = mx + b$.\n2. The slope $m = 45$ represents the change in cost per additional hour.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_functions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d97c299f-c47a-42bb-bda4-9f9529af96bc",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A linear function $g$ satisfies $g(0) = 4$ and $g(3) = 16$. What is the slope of the graph of $y = g(x)$ in the $xy$-plane?",
+    "choices": null,
+    "correct_answer": "4",
+    "accepted_spr_answers": [
+      "4"
+    ],
+    "explanation_core": "Use the slope formula between $(0, 4)$ and $(3, 16)$: $(16 - 4) / (3 - 0) = 4$.",
+    "explanation_steps": "1. Write the two points: $(0, 4)$ and $(3, 16)$.\n2. Compute slope: $m = \\frac{16 - 4}{3 - 0} = \\frac{12}{3} = 4$.",
+    "desmos_tip": "Plot $(0, 4)$ and $(3, 16)$ in Desmos or use a table with linear regression $y_1 \\sim mx_1 + b$.",
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_functions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "523c8f65-d4bc-47d0-bf55-eca848296f82",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What is the $x$-intercept of the line $2x + 5y = 20$ in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(0, 4)$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the $y$-intercept, found by setting $x = 0$ instead of $y = 0$."
+      },
+      {
+        "key": "B",
+        "text": "$(4, 0)$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This divides $20$ by $5$ instead of $2$ when solving for $x$."
+      },
+      {
+        "key": "C",
+        "text": "$(10, 0)$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$(0, 10)$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This swaps the $x$- and $y$-coordinates of the $x$-intercept."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set $y = 0$ in $2x + 5y = 20$ to get $2x = 20$, so $x = 10$ and the $x$-intercept is $(10, 0)$.",
+    "explanation_steps": "1. Substitute $y = 0$: $2x + 5(0) = 20$.\n2. Solve for $x$: $2x = 20 \\implies x = 10$.\n3. Write as an ordered pair: $(10, 0)$.",
+    "desmos_tip": "Graph $2x + 5y = 20$ and click the point where the line crosses the $x$-axis.",
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_eq_two_var-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d1672826-4996-498f-9811-2ecc868b6a6c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "For the equation $3x + 4y = 29$, what is the value of $x$ when $y = 5$?",
+    "choices": null,
+    "correct_answer": "3",
+    "accepted_spr_answers": [
+      "3"
+    ],
+    "explanation_core": "Substitute $y = 5$ into $3x + 4y = 29$ to get $3x + 20 = 29$, so $x = 3$.",
+    "explanation_steps": "1. Substitute $y = 5$: $3x + 4(5) = 29$, so $3x + 20 = 29$.\n2. Subtract $20$: $3x = 9$.\n3. Divide by $3$: $x = 3$.",
+    "desmos_tip": "Graph $3x + 4y = 29$ and $y = 5$, then read the $x$-coordinate of the intersection.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_eq_two_var-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e2b8e740-b73e-43cd-94cc-4cd6a02516b9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "$$x + y = 14$$\n$$x - y = 4$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is the solution to the given system of equations, what is the value of $x$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $y$, not $x$."
+      },
+      {
+        "key": "B",
+        "text": "$9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$10$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This subtracts $4$ from $14$ without dividing by $2$."
+      },
+      {
+        "key": "D",
+        "text": "$18$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $2x$, not $x$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Add the two equations to eliminate $y$: $2x = 18$, so $x = 9$.",
+    "explanation_steps": "1. Add the equations: $(x + y) + (x - y) = 14 + 4 \\implies 2x = 18$.\n2. Divide by $2$: $x = 9$.",
+    "desmos_tip": "Graph both equations in Desmos and click their intersection point $(9, 5)$.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-systems_linear_eq-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "43ebebcd-1b93-4db8-a50d-d63ffad3a447",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "$$y = 2x + 1$$\n$$3x + y = 21$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is the solution to the given system of equations, what is the value of $y$?",
+    "choices": null,
+    "correct_answer": "9",
+    "accepted_spr_answers": [
+      "9"
+    ],
+    "explanation_core": "Substitute $y = 2x + 1$ into $3x + y = 21$ to get $5x + 1 = 21$, so $x = 4$ and $y = 9$.",
+    "explanation_steps": "1. Substitute $y = 2x + 1$ into the second equation: $3x + (2x + 1) = 21$.\n2. Simplify: $5x + 1 = 21 \\implies 5x = 20 \\implies x = 4$.\n3. Find $y$: $y = 2(4) + 1 = 9$.",
+    "desmos_tip": "Graph both equations in Desmos and read the $y$-coordinate of the intersection.",
+    "target_seconds": 60,
+    "blueprint_tag": "algebra-systems_linear_eq-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f1401113-c771-4a35-b512-c63f9edc8e55",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which inequality represents all values of $x$ that satisfy $3x - 4 < 11$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$x < 5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$x > 5$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Adding $4$ and dividing by positive $3$ does not flip the inequality sign."
+      },
+      {
+        "key": "C",
+        "text": "$x < \\frac{7}{3}$",
+        "trap_type": "sign_error",
+        "why_wrong": "This subtracts $4$ from $11$ instead of adding $4$."
+      },
+      {
+        "key": "D",
+        "text": "$x < 15$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This solves for $3x$ rather than $x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Add $4$ to both sides to get $3x < 15$, then divide by $3$ to get $x < 5$.",
+    "explanation_steps": "1. Add $4$ to both sides: $3x < 15$.\n2. Divide both sides by $3$: $x < 5$.",
+    "desmos_tip": "Graph $3x - 4 < 11$ in Desmos to see the shaded region $x < 5$.",
+    "target_seconds": 45,
+    "blueprint_tag": "algebra-linear_inequalities-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c3a52687-be48-4a98-96b1-98ca989830c7",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A delivery driver has a budget of at most $\\$68$ for fuel and snacks. Fuel costs $\\$20$, and each snack pack costs $\\$6$.",
+    "svg_markup": null,
+    "prompt_md": "If $p$ represents the number of snack packs the driver can buy, which inequality represents this situation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20 + 6p \\le 68$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$20 + 6p \\ge 68$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "At most $\\$68$ means less than or equal to $68$, not greater than or equal to."
+      },
+      {
+        "key": "C",
+        "text": "$20p + 6 \\le 68$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This multiplies $p$ by the fixed fuel cost instead of the $\\$6$ per-pack cost."
+      },
+      {
+        "key": "D",
+        "text": "$6p - 20 \\le 68$",
+        "trap_type": "sign_error",
+        "why_wrong": "Fuel cost adds to the total spent, so it should be $+20$, not $-20$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Total spending is $20 + 6p$, and 'at most $68$' translates to $\\le 68$.",
+    "explanation_steps": "1. Express total cost: $20 + 6p$.\n2. Apply the budget limit of at most $\\$68$: $20 + 6p \\le 68$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "algebra-linear_inequalities-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "314d3b4c-d14e-4bae-b931-fc5c14f78fe4",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "The function $h$ is defined by $h(x) = x^2 + 3x - 2$. What is the value of $h(4)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$18$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This evaluates $4^2 + 4 - 2$ instead of $4^2 + 3(4) - 2$."
+      },
+      {
+        "key": "B",
+        "text": "$26$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$28$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This computes $4^2 + 3(4)$ and forgets to subtract $2$."
+      },
+      {
+        "key": "D",
+        "text": "$30$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $2$ instead of subtracting $2$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 4$ into $h(x)$: $4^2 + 3(4) - 2 = 16 + 12 - 2 = 26$.",
+    "explanation_steps": "1. Substitute $x = 4$: $h(4) = 4^2 + 3(4) - 2$.\n2. Compute: $16 + 12 - 2 = 26$.",
+    "desmos_tip": "Define $h(x) = x^2 + 3x - 2$ in Desmos and evaluate $h(4)$.",
+    "target_seconds": 50,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c53fa019-7831-4b79-bf60-5a9a2c355c00",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "A bacteria culture starts with $100$ cells and doubles every hour. The number of cells after $t$ hours is given by $N(t) = 100(2)^t$.",
+    "svg_markup": null,
+    "prompt_md": "How many cells are in the culture after $3$ hours?",
+    "choices": null,
+    "correct_answer": "800",
+    "accepted_spr_answers": [
+      "800"
+    ],
+    "explanation_core": "Substitute $t = 3$ into $N(t) = 100(2)^t$ to get $100(8) = 800$.",
+    "explanation_steps": "1. Substitute $t = 3$: $N(3) = 100(2)^3$.\n2. Evaluate: $100 \\times 8 = 800$.",
+    "desmos_tip": "Enter $100 \\cdot 2^3$ directly in Desmos.",
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "76aa8812-8de3-4080-991a-f5d05c914012",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "What is the positive solution to the equation $(x - 3)(x + 5) = 0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Setting $x + 5 = 0$ gives $x = -5$, not $+5$."
+      },
+      {
+        "key": "C",
+        "text": "$8$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This adds $3$ and $5$ instead of setting each factor equal to $0$."
+      },
+      {
+        "key": "D",
+        "text": "$15$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This multiplies $3$ and $5$ rather than solving for $x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set each factor to $0$: $x - 3 = 0$ gives $x = 3$, and $x + 5 = 0$ gives $x = -5$. The positive solution is $3$.",
+    "explanation_steps": "1. Solve $x - 3 = 0 \\implies x = 3$.\n2. Solve $x + 5 = 0 \\implies x = -5$.\n3. Choose the positive solution: $3$.",
+    "desmos_tip": "Graph $y = (x - 3)(x + 5)$ and read the positive $x$-intercept.",
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "de7f591f-1778-4f55-ad10-121e7ec92929",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "If $x^2 - 49 = 0$ and $x > 0$, what is the value of $x$?",
+    "choices": null,
+    "correct_answer": "7",
+    "accepted_spr_answers": [
+      "7"
+    ],
+    "explanation_core": "Add $49$ to both sides to get $x^2 = 49$; since $x > 0$, $x = 7$.",
+    "explanation_steps": "1. Rewrite as $x^2 = 49$.\n2. Take the square root: $x = \\pm 7$.\n3. Since $x > 0$, $x = 7$.",
+    "desmos_tip": "Graph $y = x^2 - 49$ and find the positive $x$-intercept.",
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "bb9cdb86-d20e-4d14-ad4c-86d0e0d16aad",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $(3x + 4) + (5x - 7)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$8x - 3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$8x + 11$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $4 + 7$ instead of combining $4 - 7$."
+      },
+      {
+        "key": "C",
+        "text": "$15x - 28$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This multiplies terms instead of adding like terms."
+      },
+      {
+        "key": "D",
+        "text": "$2x - 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "This subtracts $3x$ from $5x$ instead of adding $3x + 5x$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Combine like terms: $3x + 5x = 8x$ and $4 - 7 = -3$, giving $8x - 3$.",
+    "explanation_steps": "1. Group $x$-terms: $3x + 5x = 8x$.\n2. Group constants: $4 + (-7) = -3$.\n3. Combine: $8x - 3$.",
+    "desmos_tip": "Graph $y = (3x + 4) + (5x - 7)$ and check which choice produces the identical line.",
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "640c36fb-8047-436e-bc18-2376d3aee2d8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Which expression is equivalent to $2x(x + 6)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2x^2 + 6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This distributes $2x$ to $x$ but forgets to multiply $2x$ by $6$."
+      },
+      {
+        "key": "B",
+        "text": "$2x^2 + 12x$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2x + 12$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This omits the $x$ factor when multiplying $2x$ by $x$ and $6$."
+      },
+      {
+        "key": "D",
+        "text": "$14x$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This treats $x + 6$ as $7x$ instead of distributing."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Distribute $2x$ across $(x + 6)$: $2x \\cdot x + 2x \\cdot 6 = 2x^2 + 12x$.",
+    "explanation_steps": "1. Multiply $2x$ by $x$: $2x^2$.\n2. Multiply $2x$ by $6$: $12x$.\n3. Add the terms: $2x^2 + 12x$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "da0d2a66-942e-4b18-9da8-e5cef0c3024a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A train travels $180$ miles in $3$ hours at a constant speed. At this rate, how many miles will the train travel in $5$ hours?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$240$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This uses $4$ hours instead of $5$ hours at $60$ miles per hour."
+      },
+      {
+        "key": "B",
+        "text": "$300$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$360$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This doubles $180$, which corresponds to $6$ hours rather than $5$."
+      },
+      {
+        "key": "D",
+        "text": "$540$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This multiplies $180$ by $3$ instead of dividing by $3$ first."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The train's speed is $180 / 3 = 60$ miles per hour, so in $5$ hours it travels $60 \\times 5 = 300$ miles.",
+    "explanation_steps": "1. Find unit rate: $180 \\div 3 = 60$ miles per hour.\n2. Multiply by $5$ hours: $60 \\times 5 = 300$ miles.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "24a5d203-95b9-4059-b156-a748db568727",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In a bag of marbles, the ratio of red marbles to blue marbles is $3$ to $5$. If there are $24$ red marbles in the bag, how many blue marbles are in the bag?",
+    "choices": null,
+    "correct_answer": "40",
+    "accepted_spr_answers": [
+      "40"
+    ],
+    "explanation_core": "Set up $\\frac{3}{5} = \\frac{24}{b}$, which gives $3b = 120$ and $b = 40$.",
+    "explanation_steps": "1. Write the proportion: $\\frac{3}{5} = \\frac{24}{b}$.\n2. Scale by $8$ (since $3 \\times 8 = 24$): $b = 5 \\times 8 = 40$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "11185550-d9db-4bc4-9b78-6eef838570c9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A jacket regularly priced at $\\$80$ is on sale for $25\\%$ off. What is the sale price of the jacket, in dollars?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the dollar amount of the discount, not the sale price."
+      },
+      {
+        "key": "B",
+        "text": "$55$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This subtracts $25$ dollars directly instead of $25\\%$ of $\\$80$."
+      },
+      {
+        "key": "C",
+        "text": "$60$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$100$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds the $25\\%$ amount to $\\$80$ instead of subtracting it."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "$25\\%$ of $\\$80$ is $\\$20$, so subtracting the discount gives $\\$80 - \\$20 = \\$60$.",
+    "explanation_steps": "1. Find the discount: $0.25 \\times 80 = 20$.\n2. Subtract from original price: $80 - 20 = 60$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "844da067-91b6-4aa8-aa6b-6ef5ada7dca1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Of the $60$ members in a school club, $18$ attended the morning meeting. What percent of the club members attended the morning meeting?",
+    "choices": null,
+    "correct_answer": "30",
+    "accepted_spr_answers": [
+      "30"
+    ],
+    "explanation_core": "Divide $18$ by $60$ to get $0.30$, which is $30\\%$.",
+    "explanation_steps": "1. Form the fraction: $\\frac{18}{60} = \\frac{3}{10} = 0.30$.\n2. Convert to percent: $0.30 \\times 100 = 30$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b21deed0-5d4f-41d7-bfee-a9165dbcf5b8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "The number of books read by five students over the summer is listed below: $12, 15, 18, 20, 25$.",
+    "svg_markup": null,
+    "prompt_md": "What is the mean number of books read by these five students?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$13$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the range ($25 - 12$), not the mean."
+      },
+      {
+        "key": "B",
+        "text": "$17$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This results from miscalculating the sum as $85$ instead of $90$."
+      },
+      {
+        "key": "C",
+        "text": "$18$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$20$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This is the fourth value in the list, not the average of all five."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Add the five values to get $90$, then divide by $5$ to get a mean of $18$.",
+    "explanation_steps": "1. Sum the values: $12 + 15 + 18 + 20 + 25 = 90$.\n2. Divide by $5$: $90 / 5 = 18$.",
+    "desmos_tip": "Use `mean([12, 15, 18, 20, 25])` in Desmos.",
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "34be792b-e824-481e-b15e-e6a99f6cf2d3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A data set consists of the following $7$ numbers: $14, 4, 20, 9, 11, 7, 16$.",
+    "svg_markup": null,
+    "prompt_md": "What is the median of this data set?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$9$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This is the middle number of the unsorted list, not the sorted list."
+      },
+      {
+        "key": "B",
+        "text": "$11$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$11.6$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is approximately the mean, not the median."
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the range ($20 - 4$), not the median."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Order the numbers from least to greatest: $4, 7, 9, 11, 14, 16, 20$. The middle (4th) value is $11$.",
+    "explanation_steps": "1. Sort the $7$ numbers: $4, 7, 9, 11, 14, 16, 20$.\n2. Pick the 4th value: $11$.",
+    "desmos_tip": "Use `median([14, 4, 20, 9, 11, 7, 16])` in Desmos.",
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "40d94f6a-84e9-470f-be9e-9fe67d362a6e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A scatterplot shows the relationship between the number of weeks $x$ a plant has been growing and its height $y$, in centimeters. The line of best fit is $y = 2.5x + 12$.",
+    "svg_markup": null,
+    "prompt_md": "Based on the line of best fit, what is the predicted height, in centimeters, of the plant after $8$ weeks?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This computes $2.5(8)$ and forgets to add the $y$-intercept $12$."
+      },
+      {
+        "key": "B",
+        "text": "$22.5$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This adds $2.5 + 8 + 12$ instead of multiplying $2.5$ by $8$."
+      },
+      {
+        "key": "C",
+        "text": "$32$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$98.5$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This substitutes $8$ for $y$ or misapplies the coefficients."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 8$ into $y = 2.5x + 12$ to get $2.5(8) + 12 = 20 + 12 = 32$.",
+    "explanation_steps": "1. Substitute $x = 8$: $y = 2.5(8) + 12$.\n2. Compute: $20 + 12 = 32$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "15b8ffa6-4d90-4fa1-9937-7cfce0084b6d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A local café tracks daily high temperature $x$, in degrees Fahrenheit, and the number of iced coffees sold $y$ over $20$ days. The line of best fit for the data is $y = 1.8x - 40$.",
+    "svg_markup": null,
+    "prompt_md": "Which statement best describes the relationship between daily high temperature and iced coffees sold?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "As daily high temperature increases, the number of iced coffees sold tends to increase.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "As daily high temperature increases, the number of iced coffees sold tends to decrease.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The slope $1.8$ is positive, indicating an increasing trend, not a decreasing one."
+      },
+      {
+        "key": "C",
+        "text": "The café always sells $40$ iced coffees each day regardless of temperature.",
+        "trap_type": "copied_constant",
+        "why_wrong": "$-40$ is the $y$-intercept of the model, not a constant daily sales count."
+      },
+      {
+        "key": "D",
+        "text": "There is no linear relationship between temperature and iced coffees sold.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "A positive slope of $1.8$ indicates a positive linear association."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because the slope $1.8$ is positive, higher daily temperatures are associated with more iced coffees sold.",
+    "explanation_steps": "1. Identify the slope of the line of best fit: $1.8 > 0$.\n2. A positive slope means $y$ tends to increase as $x$ increases.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "bb9bec71-dded-45bb-b893-834b1dcb36e5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A jar contains $5$ red tokens, $7$ blue tokens, and $8$ green tokens. One token is selected at random from the jar.",
+    "svg_markup": null,
+    "prompt_md": "What is the probability of selecting a blue token?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{7}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This places $1$ over the number of blue tokens instead of blue tokens over the total."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{7}{13}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This compares blue tokens to non-blue tokens ($5 + 8 = 13$) instead of the total ($20$)."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{7}{20}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{13}{20}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the probability of selecting a token that is not blue."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "There are $7$ blue tokens out of $5 + 7 + 8 = 20$ total tokens, so the probability is $\\frac{7}{20}$.",
+    "explanation_steps": "1. Find total tokens: $5 + 7 + 8 = 20$.\n2. Divide blue tokens by total: $\\frac{7}{20}$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "ebbde652-448e-406e-87a2-54a1e57cb497",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "| Grade | Plays Sport | Does Not Play Sport | Total |\n|---|---|---|---|\n| 9th | $12$ | $8$ | $20$ |\n| 10th | $15$ | $5$ | $20$ |\n| Total | $27$ | $13$ | $40$ |",
+    "svg_markup": null,
+    "prompt_md": "If one of the $40$ surveyed students is selected at random, what is the probability of selecting a 10th-grade student who plays a sport?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{3}{8}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{15}{27}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This conditions on playing a sport instead of selecting from all $40$ students."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{3}{4}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This divides $15$ by $20$, which is the probability among 10th-grade students only."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{27}{40}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the probability of selecting any student who plays a sport, regardless of grade."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "There are $15$ 10th-grade students who play a sport out of $40$ total students, giving $\\frac{15}{40} = \\frac{3}{8}$.",
+    "explanation_steps": "1. Locate the cell for 10th grade and Plays Sport: $15$.\n2. Divide by total students ($40$): $\\frac{15}{40} = \\frac{3}{8}$.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3aafd7ea-9216-4c6c-b7c6-8510473de53b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A random sample of $500$ city residents was surveyed about a new park. Based on the survey, it is estimated that $62\\%$ of all city residents support the park, with an associated margin of error of $4\\%$.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following is a plausible value for the true percentage of all city residents who support the park?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$54\\%$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This is below the lower bound of $62\\% - 4\\% = 58\\%$."
+      },
+      {
+        "key": "B",
+        "text": "$57\\%$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This falls outside the plausible interval of $58\\%$ to $66\\%$."
+      },
+      {
+        "key": "C",
+        "text": "$64\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$68\\%$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This exceeds the upper bound of $62\\% + 4\\% = 66\\%$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Subtracting and adding the $4\\%$ margin of error to $62\\%$ gives the plausible interval $58\\%$ to $66\\%$, which contains $64\\%$.",
+    "explanation_steps": "1. Compute lower bound: $62\\% - 4\\% = 58\\%$.\n2. Compute upper bound: $62\\% + 4\\% = 66\\%$.\n3. Select the choice inside $[58\\%, 66\\%]$: $64\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "88cce0ba-8673-4801-9195-d37450dc6bb6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In a random sample of $200$ registered voters in a town of $12{,}000$ registered voters, $45\\%$ said they plan to vote in the upcoming local election.",
+    "svg_markup": null,
+    "prompt_md": "Based on the sample, which is the best estimate for the total number of registered voters in the town who plan to vote?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$90$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the number of voters in the sample ($45\\%$ of $200$), not in the whole town."
+      },
+      {
+        "key": "B",
+        "text": "$4{,}500$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This uses $45\\%$ of $10{,}000$ instead of $12{,}000$."
+      },
+      {
+        "key": "C",
+        "text": "$5{,}400$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$6{,}600$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is $55\\%$ of $12{,}000$, the estimated number who do not plan to vote."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply the population of $12{,}000$ by the sample proportion $0.45$ to get $5{,}400$.",
+    "explanation_steps": "1. Convert $45\\%$ to $0.45$.\n2. Multiply by total voters: $0.45 \\times 12{,}000 = 5{,}400$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f3803e22-9f4e-44fd-b3be-9ce216f9afb5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A researcher wants to know the average daily screen time of ninth-grade students at Oakridge High School. The researcher surveys a random sample of $80$ ninth-grade students from Oakridge High School.",
+    "svg_markup": null,
+    "prompt_md": "To which group can the results of this survey best be generalized?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "All ninth-grade students at Oakridge High School",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "All students in grades 9 through 12 at Oakridge High School",
+        "trap_type": "too_extreme",
+        "why_wrong": "Students in grades 10 through 12 were not included in the sampling frame."
+      },
+      {
+        "key": "C",
+        "text": "All ninth-grade students in the entire state",
+        "trap_type": "too_extreme",
+        "why_wrong": "Sampling from one school cannot be generalized to the entire state."
+      },
+      {
+        "key": "D",
+        "text": "Only the $80$ students who completed the survey",
+        "trap_type": "half_true",
+        "why_wrong": "Because the sample was randomly selected, it generalizes to all ninth-graders at that school."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "A random sample generalizes to the population from which it was drawn: all ninth-grade students at Oakridge High School.",
+    "explanation_steps": "1. Identify the sampling frame: ninth-grade students at Oakridge High School.\n2. Random selection supports generalizing to that exact group.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c69a72fb-f10b-4367-bd7c-f24c007d187b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A health survey of $400$ randomly selected adults found that adults who drink green tea daily tend to report lower stress levels than adults who do not drink green tea.",
+    "svg_markup": null,
+    "prompt_md": "Which conclusion is best supported by this study?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Drinking green tea causes lower stress levels in all adults.",
+        "trap_type": "too_extreme",
+        "why_wrong": "An observational survey cannot establish cause and effect."
+      },
+      {
+        "key": "B",
+        "text": "There is an association between drinking green tea daily and lower reported stress levels among adults.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Adults who have low stress levels are forced to drink green tea.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The study shows an association, not any causal or forced relationship."
+      },
+      {
+        "key": "D",
+        "text": "Green tea is more effective than exercise at reducing stress.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Exercise was never studied or compared in the survey."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because this is an observational survey without random assignment, it supports an association rather than causation.",
+    "explanation_steps": "1. Note the study is an observational survey.\n2. Observational studies support association, not cause-and-effect claims.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "7da4bc7b-25ba-4421-8c38-729d1ae11f1b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A rectangle has a length of $12$ inches and a width of $7$ inches. What is the area, in square inches, of the rectangle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$19$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This adds length and width instead of multiplying them."
+      },
+      {
+        "key": "B",
+        "text": "$38$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the perimeter of the rectangle, not its area."
+      },
+      {
+        "key": "C",
+        "text": "$42$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This divides $12 \\times 7$ by $2$, which is the formula for a triangle."
+      },
+      {
+        "key": "D",
+        "text": "$84$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply length by width: $12 \\times 7 = 84$ square inches.",
+    "explanation_steps": "1. Use $A = l \\times w$.\n2. Compute $12 \\times 7 = 84$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "dae12e10-6a02-4ff3-9b0c-592fc64c6e18",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A right rectangular prism has a length of $4$ centimeters, a width of $5$ centimeters, and a height of $6$ centimeters. What is the volume, in cubic centimeters, of the prism?",
+    "choices": null,
+    "correct_answer": "120",
+    "accepted_spr_answers": [
+      "120"
+    ],
+    "explanation_core": "Multiply length, width, and height: $4 \\times 5 \\times 6 = 120$ cubic centimeters.",
+    "explanation_steps": "1. Use $V = l \\times w \\times h$.\n2. Compute $4 \\times 5 \\times 6 = 120$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b1df2ea3-b326-4dd7-b6b8-0c0d112b1b28",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "In triangle $ABC$, the measure of $\\angle A$ is $35^\\circ$ and the measure of $\\angle B$ is $75^\\circ$. What is the measure, in degrees, of $\\angle C$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$40$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This is the difference $75 - 35$, not $180 - (35 + 75)$."
+      },
+      {
+        "key": "B",
+        "text": "$70$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$110$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the sum $35 + 75$, not the third angle."
+      },
+      {
+        "key": "D",
+        "text": "$250$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This uses $360^\\circ$ instead of $180^\\circ$ for the sum of angles in a triangle."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The interior angles of a triangle sum to $180^\\circ$, so $\\angle C = 180^\\circ - 35^\\circ - 75^\\circ = 70^\\circ$.",
+    "explanation_steps": "1. Add the two known angles: $35 + 75 = 110$.\n2. Subtract from $180$: $180 - 110 = 70$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "79e1fa01-6214-44e5-a0dc-f5d13e476398",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 2,
+    "format": "spr",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "Two angles are supplementary. One angle has a measure of $110^\\circ$, and the other angle has a measure of $(2x + 10)^\\circ$. What is the value of $x$?",
+    "choices": null,
+    "correct_answer": "30",
+    "accepted_spr_answers": [
+      "30"
+    ],
+    "explanation_core": "Supplementary angles sum to $180^\\circ$: $110 + 2x + 10 = 180$ gives $2x = 60$, so $x = 30$.",
+    "explanation_steps": "1. Set up the equation: $110 + (2x + 10) = 180$.\n2. Simplify: $2x + 120 = 180 \\implies 2x = 60$.\n3. Divide by $2$: $x = 30$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "d82d8b04-ddb5-40b0-8f76-3667925704da",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A right triangle has legs of length $6$ and $8$. What is the length of the hypotenuse of the triangle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$10$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$14$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This adds the two legs instead of using the Pythagorean theorem."
+      },
+      {
+        "key": "C",
+        "text": "$48$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This multiplies the two legs instead of finding $\\sqrt{6^2 + 8^2}$."
+      },
+      {
+        "key": "D",
+        "text": "$100$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is $6^2 + 8^2$, the square of the hypotenuse rather than the hypotenuse itself."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "By the Pythagorean theorem, $c = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$.",
+    "explanation_steps": "1. Apply $a^2 + b^2 = c^2$: $6^2 + 8^2 = c^2$.\n2. Simplify: $36 + 64 = 100 \\implies c = 10$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "5fc52826-19d3-4d50-a3a6-5094a0ae2f7a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In right triangle $ABC$, $\\angle B$ is a right angle, $AB = 5$, $BC = 12$, and $AC = 13$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\sin A$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{5}{13}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is $\\cos A$ (adjacent over hypotenuse), not $\\sin A$."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{5}{12}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is adjacent over opposite, not opposite over hypotenuse."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{12}{13}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{12}{5}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This is $\\tan A$ (opposite over adjacent), not $\\sin A$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Relative to $\\angle A$, the opposite side is $BC = 12$ and the hypotenuse is $AC = 13$, so $\\sin A = \\frac{12}{13}$.",
+    "explanation_steps": "1. Identify the side opposite $\\angle A$: $BC = 12$.\n2. Identify the hypotenuse: $AC = 13$.\n3. Compute $\\sin A = \\frac{12}{13}$.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "bffe8061-2605-4054-9866-ce42f1df1035",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A circle in the $xy$-plane has the equation $(x - 2)^2 + (y + 5)^2 = 36$. What is the radius of the circle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$12$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the diameter of the circle, not the radius."
+      },
+      {
+        "key": "C",
+        "text": "$18$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This divides $36$ by $2$ instead of taking the square root of $36$."
+      },
+      {
+        "key": "D",
+        "text": "$36$",
+        "trap_type": "copied_constant",
+        "why_wrong": "In standard form $(x - h)^2 + (y - k)^2 = r^2$, $36$ is $r^2$, not $r$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "In $(x - h)^2 + (y - k)^2 = r^2$, we have $r^2 = 36$, so the radius is $r = 6$.",
+    "explanation_steps": "1. Compare with standard circle form: $r^2 = 36$.\n2. Take the positive square root: $r = 6$.",
+    "desmos_tip": "Graph $(x - 2)^2 + (y + 5)^2 = 36$ in Desmos to see its center and radius.",
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-circles-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2d40bce9-2e60-489a-abb6-e77164460ed5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "prompt_md": "A circle has a circumference of $16\\pi$ centimeters. What is the radius, in centimeters, of the circle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This takes the square root of $16$ or divides $16$ by $4$ instead of $2$."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$16$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the diameter of the circle, not the radius."
+      },
+      {
+        "key": "D",
+        "text": "$32$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This multiplies $16$ by $2$ instead of dividing by $2$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using $C = 2\\pi r$, set $2\\pi r = 16\\pi$ and divide by $2\\pi$ to get $r = 8$.",
+    "explanation_steps": "1. Write the circumference formula: $C = 2\\pi r$.\n2. Substitute $C = 16\\pi$: $2\\pi r = 16\\pi$.\n3. Divide both sides by $2\\pi$: $r = 8$.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "geometry_trigonometry-circles-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "846ec508-b949-45db-bb49-d656373da002",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In the 1920s, urban planners began designing neighborhood parks with wide, paved walkways so that families pushing strollers could move through them easily. Because older gravel paths had often been muddy and uneven, the new walkways made the parks far more ______ for everyday visitors.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "accessible",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "temporary",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage describes permanent paved improvements, not short-lived features."
+      },
+      {
+        "key": "C",
+        "text": "crowded",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage focuses on ease of movement, not overcrowding."
+      },
+      {
+        "key": "D",
+        "text": "expensive",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Cost to visitors is never mentioned in the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Paved walkways replaced muddy gravel paths so families could move easily, making the parks more 'accessible'.",
+    "explanation_steps": "1. Note the contrast between muddy gravel paths and easy-to-use paved walkways.\n2. 'Accessible' directly matches making a space easier to enter and use.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "craft_and_structure-words_in_context-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "e003f681-278a-49af-a7a8-bfbe92260456",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Marine biologist Elena Vance spent three years photographing tide pools along the Oregon coast. Although her early images were blurry from ocean spray, she persisted, and her ______ eventually produced a detailed field guide used by students across the region.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "hesitation",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Hesitation means pausing or holding back, which contradicts her persistence."
+      },
+      {
+        "key": "B",
+        "text": "dedication",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "confusion",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage mentions blurry photos, not confusion on Vance's part."
+      },
+      {
+        "key": "D",
+        "text": "indifference",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Indifference means lack of interest, opposite to working for three years."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Working for three years despite blurry early images demonstrates 'dedication'.",
+    "explanation_steps": "1. Look for clues: 'spent three years' and 'she persisted'.\n2. 'Dedication' fits sustained effort toward a goal.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "craft_and_structure-words_in_context-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "ddd29075-4318-41eb-bdd6-a9156f675857",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Before the invention of refrigerated railcars, fresh dairy products could rarely be shipped long distances without spoiling. Once ice-cooled cars entered regular service, however, farmers could ______ milk and butter to cities hundreds of miles away.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "transport",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "conceal",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Concealing means hiding, which does not fit shipping food to cities."
+      },
+      {
+        "key": "C",
+        "text": "criticize",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Farmers cannot criticize milk and butter to cities."
+      },
+      {
+        "key": "D",
+        "text": "ignore",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Ignoring products contradicts sending them to distant markets."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "'Transport' means to carry goods from one place to another, matching 'shipped long distances'.",
+    "explanation_steps": "1. Match the parallel phrase 'shipped long distances' in the first sentence.\n2. 'Transport' fits 'transport milk and butter to cities'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "craft_and_structure-words_in_context-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "1c6eb30f-6d76-44aa-8cb8-203e22ce6842",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "During the museum's renovation, curators discovered an unsigned watercolor sketch tucked behind a nineteenth-century landscape painting. Because the paper's watermark matched a mill that closed in 1842, experts could ______ that the sketch was created before that year.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "conclude",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "refuse",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The watermark evidence supports the date rather than rejecting it."
+      },
+      {
+        "key": "C",
+        "text": "postpone",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Postponing means delaying an event, which does not fit drawing a finding from evidence."
+      },
+      {
+        "key": "D",
+        "text": "invent",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Experts are deducing a fact from physical evidence, not making something up."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Based on the watermark evidence, experts could 'conclude' (logically determine) when the sketch was made.",
+    "explanation_steps": "1. Identify the logical relationship: evidence ('watermark matched') leads to a finding.\n2. 'Conclude' fits 'conclude that the sketch was created before that year'.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "craft_and_structure-words_in_context-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "9da93c5a-9afb-4978-acc8-61ea95b7e4a1",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Every autumn, monarch butterflies travel thousands of miles from southern Canada to central Mexico. <u>To stay on course without a map, the butterflies rely on a biological sun compass in their antennae.</u> Researchers have found that covering a monarch's antennae disrupts its sense of direction, confirming how essential this internal tool is to the migration.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It explains the mechanism that allows monarch butterflies to navigate during their migration.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It challenges the claim that monarch butterflies migrate from Canada to Mexico.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The sentence builds on the migration fact rather than questioning it."
+      },
+      {
+        "key": "C",
+        "text": "It describes how researchers repaired damaged butterfly antennae.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Repairing antennae is not mentioned anywhere in the text."
+      },
+      {
+        "key": "D",
+        "text": "It lists the weather conditions that delay autumn butterfly migration.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Weather conditions are not discussed in the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence explains how monarchs stay on course (via a sun compass in their antennae).",
+    "explanation_steps": "1. Read the first sentence introducing the long migration.\n2. Note that the underlined sentence explains how the butterflies navigate that journey.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "8b8325af-c3e3-4cb1-8fbc-3a9bbe2e0f6f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In 1903, Mary Anderson patented a hand-operated windshield wiper after noticing streetcar drivers struggling to see through sleet in New York City. <u>At the time, car manufacturers dismissed the device, arguing that drivers would find the moving blade distracting.</u> Within two decades, however, windshield wipers became standard equipment on nearly every automobile.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the overall structure of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It illustrates the initial resistance Anderson's invention faced before it was widely adopted.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It provides technical instructions for installing a windshield wiper on a streetcar.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No installation instructions are given in the text."
+      },
+      {
+        "key": "C",
+        "text": "It proves that Mary Anderson later abandoned her patent.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage does not say Anderson abandoned her patent."
+      },
+      {
+        "key": "D",
+        "text": "It summarizes why modern drivers prefer automated wipers over manual ones.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Modern driver preferences are not discussed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence shows how carmakers initially rejected the wiper before it later became standard.",
+    "explanation_steps": "1. Sentence 1 introduces the invention.\n2. The underlined sentence shows early skepticism, setting up the contrast with later adoption in Sentence 3.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "6983366e-5199-4cd1-a507-567b608232e9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Coral reefs cover less than one percent of the ocean floor, yet they support roughly a quarter of all marine species. <u>Parrotfish, for example, graze on algae that would otherwise smother young corals, keeping the reef healthy enough for countless other creatures to thrive.</u> Protecting reef habitats therefore preserves far more than the coral itself.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the purpose of the underlined sentence?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It gives a specific example of how one species helps maintain the coral reef ecosystem.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It argues that parrotfish are more valuable than coral reefs.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The sentence shows cooperation within the ecosystem, not a value ranking."
+      },
+      {
+        "key": "C",
+        "text": "It explains why ocean temperatures have been rising in recent decades.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Ocean temperatures are not mentioned in the passage."
+      },
+      {
+        "key": "D",
+        "text": "It contrasts freshwater fish with saltwater reef fish.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Freshwater fish are not discussed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The phrase 'for example' signals a concrete illustration of how parrotfish help keep coral reefs healthy.",
+    "explanation_steps": "1. Notice the transition 'for example'.\n2. The sentence illustrates a species-reef interaction that supports the first sentence's claim.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "7bcb073f-ed2d-472a-b5c3-01aa7dc17a3d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nCommunity gardens transform vacant city lots into productive green spaces. By growing vegetables locally, residents gain affordable access to fresh produce and spend more time outdoors with neighbors.\n\n**Text 2**\nWhile community gardens can brighten a neighborhood, they rarely produce enough food to meet a household's weekly needs. High soil-testing costs and limited volunteer hours also make many urban gardens difficult to sustain over time.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would the author of Text 2 most likely respond to the author of Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By acknowledging the neighborhood appeal of community gardens while noting practical limits on their food output and upkeep",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By arguing that vacant city lots should be turned into parking garages instead",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 never mentions parking garages."
+      },
+      {
+        "key": "C",
+        "text": "By claiming that community gardens completely solve urban food shortages",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 says gardens rarely produce enough food for a household's weekly needs."
+      },
+      {
+        "key": "D",
+        "text": "By agreeing that soil testing is inexpensive and easy for volunteers",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 describes soil-testing costs as high, not inexpensive."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 grants that gardens 'brighten a neighborhood' but emphasizes low food output, high soil-testing costs, and limited volunteer hours.",
+    "explanation_steps": "1. Identify Text 1's positive view of gardens.\n2. Identify Text 2's qualified response: acknowledges neighborhood benefits but cites practical limitations.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "0a63706f-9087-4a11-a357-5e24f30ebb8b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nPublic libraries should extend their evening hours to accommodate working adults and students. A quiet, well-lit space with free internet access is essential for people who cannot study or complete job applications during standard workday hours.\n\n**Text 2**\nBefore extending evening hours, libraries should examine how many patrons actually visit after 7:00 p.m. If few people use the building late at night, staffing costs could strain tight municipal budgets without delivering meaningful benefits.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, both authors would most likely agree with which statement?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Extending library evening hours involves considerations about who uses the library and when.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "All public libraries should stay open until midnight every day.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Neither author proposes midnight hours, and Text 2 urges caution about late hours."
+      },
+      {
+        "key": "C",
+        "text": "Public libraries no longer need to provide internet access to patrons.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 1 calls free internet access essential, and Text 2 does not dispute this."
+      },
+      {
+        "key": "D",
+        "text": "Municipal budgets are large enough to cover any staffing increase.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 specifically warns about tight municipal budgets."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 1 focuses on working adults and students needing evening access, while Text 2 focuses on measuring how many patrons visit after 7:00 p.m.",
+    "explanation_steps": "1. Find common ground between Text 1 (serving evening users) and Text 2 (checking evening attendance).\n2. Both treat patron usage patterns as central to the decision.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f1407f0b-2253-4051-a19b-a3d0dc34ea41",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nHistorian Marcus Lee argues that the telegraph revolutionized nineteenth-century journalism by allowing newspapers to print breaking news from distant cities within hours rather than weeks.\n\n**Text 2**\nMedia scholar Priya Nair notes that while the telegraph sped up news delivery, early telegraph lines were costly to use. As a result, reporters often wrote brief, stripped-down dispatches that omitted important background context.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the relationship between Text 1 and Text 2?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Text 2 adds a drawback regarding telegraph costs and brevity to the benefit described in Text 1.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Text 2 denies that the telegraph made news delivery any faster.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 explicitly agrees that the telegraph 'sped up news delivery'."
+      },
+      {
+        "key": "C",
+        "text": "Text 2 argues that nineteenth-century newspapers did not use the telegraph.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 discusses how reporters used telegraph lines."
+      },
+      {
+        "key": "D",
+        "text": "Text 2 concludes that radio replaced the telegraph in the 1850s.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Radio is not mentioned in either text."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 1 highlights the telegraph's speed advantage, and Text 2 adds that high costs led to overly brief dispatches lacking context.",
+    "explanation_steps": "1. Text 1 emphasizes faster news delivery.\n2. Text 2 accepts that speed gain ('while the telegraph sped up news delivery') and adds a tradeoff.",
+    "desmos_tip": null,
+    "target_seconds": 60,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "090c624f-11c7-4e6a-a48c-fbe903e22a4f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In 1962, marine biologist Rachel Carson published *Silent Spring*, a book documenting how synthetic pesticides harmed birds, fish, and soil ecosystems. Although chemical companies strongly criticized her findings, Carson's clear writing reached millions of readers and helped spark the modern environmental movement and new federal conservation laws.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Rachel Carson's *Silent Spring* raised widespread public awareness about pesticide harms and helped inspire environmental reform.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Chemical companies praised *Silent Spring* for improving agricultural pesticide formulas.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text states that chemical companies strongly criticized her findings."
+      },
+      {
+        "key": "C",
+        "text": "Rachel Carson spent most of her career writing fiction about ocean life.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The passage describes a nonfiction book on pesticides, not fiction."
+      },
+      {
+        "key": "D",
+        "text": "Federal conservation laws were repealed shortly after 1962.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text states that her book helped spark new conservation laws."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage centers on how Carson's *Silent Spring* exposed pesticide damage and catalyzed the environmental movement and new laws.",
+    "explanation_steps": "1. Identify the subject: Rachel Carson's *Silent Spring*.\n2. Summarize the outcome: widespread readership and new conservation laws.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "information_and_ideas-central_ideas-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b113cefa-04c4-48fa-afbb-ac918bb320e3",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Before GPS satellites existed, Polynesian navigators crossed thousands of miles of open Pacific Ocean in double-hulled canoes without compasses or charts. They memorized the rising and setting points of stars, tracked ocean swell patterns against the hull, and watched seabirds to locate distant islands.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Polynesian navigators used detailed observations of stars, ocean swells, and wildlife to cross vast distances without modern instruments.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Polynesian navigators relied primarily on magnetic compasses to map the Pacific Ocean.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text explicitly states they sailed 'without compasses or charts'."
+      },
+      {
+        "key": "C",
+        "text": "Double-hulled canoes were too fragile to travel far from shore.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text notes they crossed thousands of miles of open ocean."
+      },
+      {
+        "key": "D",
+        "text": "GPS satellites were originally invented by Polynesian sailors.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "GPS satellites are mentioned only as a modern contrast."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains how Polynesian navigators successfully crossed the Pacific using natural cues rather than compasses or charts.",
+    "explanation_steps": "1. Note the contrast: no compasses or charts.\n2. Combine the three methods listed: stars, ocean swells, and seabirds.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "information_and_ideas-central_ideas-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b26df4c2-f309-4b9a-9129-3a7e129ce563",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Unlike most mammals, the naked mole-rat lives in large underground colonies organized much like a beehive. A single breeding queen produces offspring, while dozens of worker mole-rats dig tunnels, gather roots, and defend the burrow from predators such as snakes.",
+    "svg_markup": null,
+    "prompt_md": "According to the text, what is notable about the social structure of naked mole-rats?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "They live in cooperative colonies with specialized roles similar to those of bees.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "They live alone and avoid interacting with other mole-rats.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text describes large colonies with shared tasks."
+      },
+      {
+        "key": "C",
+        "text": "Every female mole-rat in a colony breeds at the same time.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The text states that a single breeding queen produces offspring."
+      },
+      {
+        "key": "D",
+        "text": "They build nests high in trees to escape snakes.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "They live in underground burrows, not in trees."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage highlights that naked mole-rats live in beehive-like underground colonies with a breeding queen and worker mole-rats.",
+    "explanation_steps": "1. Focus on the comparison 'organized much like a beehive'.\n2. Note the division of labor between the queen and workers.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "information_and_ideas-central_ideas-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "ce2a0fda-c6d3-4476-bd27-396ccd246175",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "City planners in Melbourne, Australia, assigned individual email addresses to thousands of public street trees so residents could report broken branches or dry soil. Surprisingly, residents also began sending thousands of friendly letters thanking the trees for providing shade and beauty, revealing how deeply people value urban nature.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the main idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "An email system meant for reporting tree maintenance unexpectedly revealed residents' strong affection for city trees.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Melbourne residents refused to use email to report broken branches.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The text does not say residents refused to report maintenance issues."
+      },
+      {
+        "key": "C",
+        "text": "City planners removed street trees because email maintenance was too costly.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Removing trees or email costs is never mentioned."
+      },
+      {
+        "key": "D",
+        "text": "Trees in Melbourne grew faster after residents sent them letters.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Tree growth rates are not discussed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The program was created for maintenance reports, but residents' thank-you letters unexpectedly showed how much they value the trees.",
+    "explanation_steps": "1. Identify the original purpose: reporting broken branches or dry soil.\n2. Identify the surprise: thank-you letters showing appreciation for urban nature.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "information_and_ideas-central_ideas-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "bf079382-609f-43c8-a660-4231bb4fd4a1",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A bakery tested two window displays for its new sourdough loaf. During Week 1, when the display featured only a price sign, the bakery sold $40$ loaves. During Week 2, when the display added a small placard describing the local organic flour and 24-hour fermentation process, sales rose to $75$ loaves. Therefore, shoppers at this bakery appear to be ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "more likely to buy the sourdough loaf when given details about its ingredients and preparation",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "unwilling to purchase bread unless the price sign is completely removed",
+        "trap_type": "too_extreme",
+        "why_wrong": "The bakery still sold 40 loaves in Week 1, and nothing says the price sign was removed."
+      },
+      {
+        "key": "C",
+        "text": "interested only in sweet pastries rather than sourdough bread",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sales of sourdough loaves nearly doubled in Week 2."
+      },
+      {
+        "key": "D",
+        "text": "confused by the meaning of a 24-hour fermentation process",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Higher sales suggest the description appealed to shoppers rather than confusing them."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sales jumped from 40 to 75 loaves when ingredient and preparation details were added to the display.",
+    "explanation_steps": "1. Compare Week 1 (price only: 40 loaves) with Week 2 (price + ingredient/process details: 75 loaves).\n2. Infer that the added details encouraged more purchases.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-inferences-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "eaf1dce9-cbc1-4d55-9726-9fd18d92debe",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In a study of office lighting, workers in rooms with large windows slept an average of $46$ minutes longer per night than workers in windowless rooms. Because natural daylight helps regulate the body's internal sleep-wake clock, architects designing new office buildings may improve employee sleep by ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "incorporating more windows and natural daylight into workspace designs",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "replacing all office desks with beds for daytime napping",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The study is about nighttime sleep and window light, not napping at work."
+      },
+      {
+        "key": "C",
+        "text": "eliminating windows so employees focus only on computer screens",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Windowless rooms were associated with shorter sleep, not better sleep."
+      },
+      {
+        "key": "D",
+        "text": "requiring employees to work outdoors during the winter",
+        "trap_type": "too_extreme",
+        "why_wrong": "Adding windows indoors is supported, whereas working outdoors is extreme and unsupported."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Since workers in windowed rooms slept longer due to daylight exposure, architects can support sleep by adding windows for natural light.",
+    "explanation_steps": "1. Link the finding (windows -> more sleep) to its cause (natural daylight).\n2. Apply to architectural design: include more windows.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-inferences-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "effbc3dd-f0cb-4aac-b274-18cbdcf45b52",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Arctic foxes grow thick white fur in winter that blends seamlessly with snow, making them hard for prey to spot. As spring arrives and the snow melts, the foxes shed their white coats and grow shorter brown fur that matches the rocky tundra. Consequently, an Arctic fox's coat color changes primarily to ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "maintain camouflage as its surrounding landscape shifts with the seasons",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "attract mates by standing out brightly against dark rocks",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Brown fur matches the rocky tundra rather than standing out."
+      },
+      {
+        "key": "C",
+        "text": "keep the fox warmer in summer than in winter",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The winter coat is thick for warmth, while the summer coat is shorter."
+      },
+      {
+        "key": "D",
+        "text": "signal to predators where the fox's den is located",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Blending in hides the fox rather than signaling its location."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "White fur matches winter snow and brown fur matches spring rocks, showing that seasonal coat changes preserve camouflage.",
+    "explanation_steps": "1. Observe both examples: white in snow, brown on rocky tundra.\n2. Infer the shared purpose: staying camouflaged year-round.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "information_and_ideas-inferences-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "369a6f49-80a3-4fab-b964-e320433d2a00",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "When a city replaced its traditional paper parking permits with digital license-plate scans, drivers no longer had to wait in line at city hall or display stickers on their windshields. Within six months, permit renewals rose by $18\\%$, suggesting that ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "making the permit process more convenient encouraged more drivers to renew",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "drivers preferred waiting in line at city hall to receive paper stickers",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Renewals increased after lines and stickers were eliminated."
+      },
+      {
+        "key": "C",
+        "text": "the city doubled the price of parking permits when it went digital",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Permit prices are not mentioned in the passage."
+      },
+      {
+        "key": "D",
+        "text": "fewer people owned cars in the city after the digital system launched",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Car ownership totals are not mentioned."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Removing the hassle of waiting in line and applying stickers coincided with an $18\\%$ increase in renewals, pointing to convenience.",
+    "explanation_steps": "1. Identify the change: eliminated lines and stickers.\n2. Connect to the result: 18% higher renewals.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "information_and_ideas-inferences-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3d8eeda6-c2e9-4cb1-972c-71fec75eeae3",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A botanist hypothesizes that wildflower meadows planted along highway medians help support declining native bee populations.",
+    "svg_markup": null,
+    "prompt_md": "Which finding, if true, would most directly support the botanist's hypothesis?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Highway medians planted with native wildflowers attract three times as many native bees as medians planted with plain grass.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Drivers report that colorful wildflowers make highway commutes more pleasant.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Driver enjoyment does not show whether native bee populations are supported."
+      },
+      {
+        "key": "C",
+        "text": "Wildflower seeds cost slightly more per pound than standard lawn grass seeds.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Seed cost is unrelated to bee populations."
+      },
+      {
+        "key": "D",
+        "text": "Mowing grass medians twice a month requires fewer workers than planting shrubs.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Mowing labor does not address native bees."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Finding that wildflower medians attract three times as many native bees as grass medians directly supports the claim that they help native bees.",
+    "explanation_steps": "1. Restate the hypothesis: wildflower medians support native bees.\n2. Select the option showing higher native bee presence on wildflower medians.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "b49cfcae-5d47-4a60-aaa1-6fc15fe93823",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Music educators often claim that learning to read sheet music improves students' ability to recognize patterns in other school subjects.",
+    "svg_markup": null,
+    "prompt_md": "Which finding, if true, would most directly support the educators' claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Students who complete a year of sheet-music training score higher on visual pattern-recognition puzzles than peers with similar grades who take no music classes.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "School bands typically perform at three concerts during the spring semester.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Concert schedules do not measure pattern recognition."
+      },
+      {
+        "key": "C",
+        "text": "Pianos require regular tuning to stay in pitch throughout the year.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Instrument maintenance is unrelated to student pattern skills."
+      },
+      {
+        "key": "D",
+        "text": "Many professional musicians began playing an instrument before age ten.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Starting age does not show improved pattern recognition in other subjects."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Higher scores on pattern-recognition puzzles among sheet-music students compared with similar peers directly supports the claim.",
+    "explanation_steps": "1. Identify the claim: sheet-music training improves pattern recognition.\n2. Pick the choice that compares pattern-recognition performance.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "49b00e35-db6b-47f0-ae22-901c49f932f1",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In *The Secret Garden* by Frances Hodgson Burnett, young Mary Lennox begins the novel feeling lonely and irritable, but spending time outdoors tending a neglected garden gradually improves her mood and curiosity.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Secret Garden* most effectively illustrates this change in Mary?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"She had never seen a room so large, and she wondered how many servants lived in the house.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This describes her reaction to a house, not the garden improving her mood."
+      },
+      {
+        "key": "B",
+        "text": "\"As she dug and weeded among the green shoots, she felt happier and more eager to explore than she had ever been.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "\"The rain fell steadily against the windowpane all afternoon, keeping everyone inside.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This describes rainy weather indoors rather than gardening outdoors."
+      },
+      {
+        "key": "D",
+        "text": "\"Her uncle traveled abroad frequently and rarely spoke with the household staff.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This describes her uncle, not Mary's mood change."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "This quotation directly shows Mary digging and weeding in the garden while feeling happier and more eager to explore.",
+    "explanation_steps": "1. Look for both elements: gardening outdoors and improved mood/curiosity.\n2. Choice B explicitly states both.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "eb7b4f5e-37c1-45b8-9ee1-a17ba981c4ce",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "A city transit agency claims that adding dedicated bus-only lanes on Main Street has made bus commutes faster without slowing down regular car traffic.",
+    "svg_markup": null,
+    "prompt_md": "Which finding, if true, would most directly weaken the transit agency's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "After the bus-only lanes opened, average bus travel times dropped by 4 minutes, but average car travel times on Main Street increased by 9 minutes.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "More commuters purchased monthly bus passes in June than in May.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Pass sales do not refute travel-time claims."
+      },
+      {
+        "key": "C",
+        "text": "The paint used to mark the bus-only lanes is bright red and visible at night.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Paint visibility has no bearing on traffic speed."
+      },
+      {
+        "key": "D",
+        "text": "Bus drivers completed a new safety workshop before the lanes opened.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Driver training does not contradict the speed claim."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Showing that average car travel times increased by 9 minutes directly contradicts the claim that car traffic was not slowed down.",
+    "explanation_steps": "1. Identify both parts of the claim: faster buses AND no slowdown for cars.\n2. Choice A directly disproves the second part.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "26f23799-0548-4bf1-b337-3cb685ee2f07",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "| Material | Melting Point ($^\\circ\\text{C}$) | Density ($\\text{g/cm}^3$) |\n|---|---|---|\n| Aluminum | $660$ | $2.7$ |\n| Copper | $1{,}085$ | $8.9$ |\n| Iron | $1{,}538$ | $7.9$ |\n| Lead | $327$ | $11.3$ |\n\nA student writes that among the four metals listed in the table, the metal with the highest density also has the lowest melting point.",
+    "svg_markup": null,
+    "prompt_md": "Which data from the table best support the student's statement?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Lead has the highest density at $11.3\\text{ g/cm}^3$ and the lowest melting point at $327^\\circ\\text{C}$.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Iron has a melting point of $1{,}538^\\circ\\text{C}$ and a density of $7.9\\text{ g/cm}^3$.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Iron has the highest melting point, not the lowest, and is not the densest metal."
+      },
+      {
+        "key": "C",
+        "text": "Aluminum has a density of $2.7\\text{ g/cm}^3$ and a melting point of $660^\\circ\\text{C}$.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Aluminum has the lowest density, not the highest."
+      },
+      {
+        "key": "D",
+        "text": "Copper has a higher density than Aluminum and a higher melting point than Lead.",
+        "trap_type": "half_true",
+        "why_wrong": "This is true, but it does not identify the highest-density or lowest-melting-point metal."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "In the table, Lead has both the maximum density ($11.3\\text{ g/cm}^3$) and the minimum melting point ($327^\\circ\\text{C}$).",
+    "explanation_steps": "1. Find the highest density: Lead ($11.3$).\n2. Find the lowest melting point: Lead ($327$).\n3. Confirm Choice A states both values accurately.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "4ffc388d-c605-47d9-8c2d-83c81f605810",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "| Planet | Average Distance from Sun (AU) | Orbital Period (Earth years) |\n|---|---|---|\n| Mercury | $0.39$ | $0.24$ |\n| Venus | $0.72$ | $0.62$ |\n| Earth | $1.00$ | $1.00$ |\n| Mars | $1.52$ | $1.88$ |\n\nAn astronomy student claims that as a planet's average distance from the Sun increases, the time it takes to complete one orbit also increases.",
+    "svg_markup": null,
+    "prompt_md": "Which comparison from the table best illustrates the student's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Mercury is $0.39\\text{ AU}$ from the Sun with an orbital period of $0.24$ years, whereas Mars is $1.52\\text{ AU}$ from the Sun with an orbital period of $1.88$ years.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Earth is $1.00\\text{ AU}$ from the Sun and has an orbital period of $1.00$ Earth year.",
+        "trap_type": "half_true",
+        "why_wrong": "A single data point cannot show how orbital period changes as distance increases."
+      },
+      {
+        "key": "C",
+        "text": "Venus has an orbital period of $0.62$ years, which is shorter than Earth's $1.00$ year, even though Venus is farther from the Sun than Earth.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Venus ($0.72\\text{ AU}$) is closer to the Sun than Earth ($1.00\\text{ AU}$), not farther."
+      },
+      {
+        "key": "D",
+        "text": "Mars has a smaller orbital period than Mercury because Mars is farther from the Sun.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Mars's orbital period ($1.88$ years) is larger, not smaller, than Mercury's ($0.24$ years)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Comparing Mercury ($0.39\\text{ AU}$, $0.24$ years) with Mars ($1.52\\text{ AU}$, $1.88$ years) accurately shows both distance and orbital period increasing.",
+    "explanation_steps": "1. Check each choice's numbers against the table.\n2. Confirm Choice A shows a clear increase in both distance and orbital period.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "44c624e4-bb0b-4471-9051-cab942e3a6fc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "| Month | Solar Power Generated (kWh) | Electricity Used by Home (kWh) |\n|---|---|---|\n| January | $310$ | $520$ |\n| April | $580$ | $450$ |\n| July | $740$ | $610$ |\n| October | $420$ | $440$ |\n\nA homeowner reviews the table to see in which months the solar panels generated more electricity than the home used.",
+    "svg_markup": null,
+    "prompt_md": "Which statement accurately describes the data in the table?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The solar panels generated more electricity than the home used in April and July, but less in January and October.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The solar panels generated more electricity than the home used in all four months.",
+        "trap_type": "too_extreme",
+        "why_wrong": "In January ($310 < 520$) and October ($420 < 440$), generation was lower than usage."
+      },
+      {
+        "key": "C",
+        "text": "The home used more electricity in April than in July.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "April usage ($450\\text{ kWh}$) was lower than July usage ($610\\text{ kWh}$)."
+      },
+      {
+        "key": "D",
+        "text": "January had the highest solar power generation of the four months.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "January had the lowest solar generation ($310\\text{ kWh}$), not the highest."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solar generation exceeded usage in April ($580 > 450$) and July ($740 > 610$), and was lower in January ($310 < 520$) and October ($420 < 440$).",
+    "explanation_steps": "1. Compare Solar vs. Used for each row.\n2. Solar > Used holds only in April and July.",
+    "desmos_tip": null,
+    "target_seconds": 55,
+    "blueprint_tag": "information_and_ideas-command_evidence_quantitative-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "3095404a-d1f0-4a49-a6e1-1d308d0ee7de",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "During the annual bird count, volunteers recorded forty-two species along the ______ the highest total observed at the marsh in a decade.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "river;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon requires an independent clause on both sides, but 'the highest total...' is a noun phrase."
+      },
+      {
+        "key": "B",
+        "text": "river,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "river.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns 'the highest total observed at the marsh in a decade' into a sentence fragment."
+      },
+      {
+        "key": "D",
+        "text": "river",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A comma is needed to separate the main clause from the appositive phrase that follows."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use a comma after 'river' to set off the trailing appositive phrase 'the highest total observed at the marsh in a decade'.",
+    "explanation_steps": "1. Identify the second part as a noun phrase (not an independent clause).\n2. Use a comma to attach the descriptive appositive.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "66ca7331-5119-439c-a215-79baf9d29266",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "The museum's new astronomy exhibit features a scale model of the solar ______ visitors can walk between the planets to appreciate the distances in space.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "system,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Joining two independent clauses with only a comma creates a comma splice."
+      },
+      {
+        "key": "B",
+        "text": "system;",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "system",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omitting punctuation between two independent clauses creates a run-on sentence."
+      },
+      {
+        "key": "D",
+        "text": "system, because",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Adding 'because' makes the second clause a cause rather than a result of the model."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Both parts are complete independent clauses, so a semicolon correctly joins them.",
+    "explanation_steps": "1. Check Clause 1 ('The museum's... solar system') and Clause 2 ('visitors can walk...').\n2. Join two independent clauses with a semicolon.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "f64ff3f7-2826-472c-9790-2183ccffd0cc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Although the mountain trail is steep in the first ______ the upper ridge rewards hikers with wide views of the valley below.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "mile,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "mile;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot separate an introductory dependent clause from the main clause."
+      },
+      {
+        "key": "C",
+        "text": "mile.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period leaves 'Although the mountain trail is steep in the first mile' as a fragment."
+      },
+      {
+        "key": "D",
+        "text": "mile:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon cannot follow a dependent clause starting with 'Although'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "An introductory dependent clause ('Although...') is separated from the main clause by a comma.",
+    "explanation_steps": "1. Recognize 'Although the mountain trail is steep in the first mile' as a dependent clause.\n2. Place a comma after 'mile' before the independent clause.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "03702c4d-2201-4fa0-b7ed-3613353a4ab5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Chef Mateo Alvarez prepares three staples every morning before the cafe ______ sourdough loaves, cinnamon rolls, and rosemary focaccia.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "opens:",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "opens;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon is not used to introduce a list of noun phrases."
+      },
+      {
+        "key": "C",
+        "text": "opens.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns the list of three staples into a fragment."
+      },
+      {
+        "key": "D",
+        "text": "opens",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A colon is needed after the independent clause to introduce the list."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "An independent clause introducing a specific list of items takes a colon.",
+    "explanation_steps": "1. Verify the words before the blank form a complete sentence.\n2. Use a colon to introduce the three-item list.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-boundaries-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "4c0d5b63-bad6-402f-8510-b0c466a4a195",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Each of the paintings in the gallery's temporary collection ______ carefully restored by conservators before the exhibition opened.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "was",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "were",
+        "trap_type": "formula_misuse",
+        "why_wrong": "'Each' is a singular subject and requires a singular verb, not plural 'were'."
+      },
+      {
+        "key": "C",
+        "text": "have been",
+        "trap_type": "formula_misuse",
+        "why_wrong": "'Have been' is plural and does not agree with the singular subject 'Each'."
+      },
+      {
+        "key": "D",
+        "text": "are",
+        "trap_type": "formula_misuse",
+        "why_wrong": "'Are' is both plural and present tense, whereas the exhibition already opened."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The subject is the singular pronoun 'Each' (not 'paintings'), so it takes the singular past verb 'was'.",
+    "explanation_steps": "1. Cross out prepositional phrases ('of the paintings', 'in the gallery's temporary collection').\n2. Match singular 'Each' with singular past 'was'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "774217ef-3be5-47b0-9821-8f15713f130a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "In 1977, NASA launched the two Voyager spacecraft, which ______ valuable data about the outer planets for decades afterward.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "transmitted",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "transmitting",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle alone leaves the 'which' relative clause without a main verb."
+      },
+      {
+        "key": "C",
+        "text": "to transmit",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "An infinitive cannot serve as the main verb of the relative clause."
+      },
+      {
+        "key": "D",
+        "text": "transmits",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular 'transmits' does not agree with the plural 'two Voyager spacecraft'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The relative clause 'which ______ valuable data' needs a finite past-tense verb agreeing with 'launched': 'transmitted'.",
+    "explanation_steps": "1. Identify the need for a finite verb in the 'which' clause.\n2. Match the past-tense context ('In 1977, NASA launched'): 'transmitted'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "03aeb13b-1e2a-4c7d-b432-b8dd599d362a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "When hikers reach the summit of Mount Monadnock, they can see not only the surrounding forests but also ______.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "the distant skyline of Boston",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "seeing the distant skyline of Boston",
+        "trap_type": "formula_misuse",
+        "why_wrong": "'Not only [noun phrase] but also [gerund phrase]' breaks parallel structure."
+      },
+      {
+        "key": "C",
+        "text": "they see the distant skyline of Boston",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Repeating 'they see' breaks parallelism with 'the surrounding forests'."
+      },
+      {
+        "key": "D",
+        "text": "can see the distant skyline of Boston",
+        "trap_type": "formula_misuse",
+        "why_wrong": "'Can see' is already placed before 'not only', so repeating it breaks parallelism."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "'Not only... but also...' requires parallel grammatical forms; 'the surrounding forests' (noun phrase) pairs with 'the distant skyline of Boston' (noun phrase).",
+    "explanation_steps": "1. Check what follows 'not only': the noun phrase 'the surrounding forests'.\n2. Choose the matching noun phrase after 'but also'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "46409a2e-07e3-45b0-906d-07a28f053c4c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "The robotics team tested ______ new sensor repeatedly in the gymnasium before bringing the robot to the regional competition.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "its",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "it's",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "'It's' is a contraction for 'it is' or 'it has', not a possessive pronoun."
+      },
+      {
+        "key": "C",
+        "text": "their",
+        "trap_type": "formula_misuse",
+        "why_wrong": "A singular collective noun acting as one unit ('the robotics team') takes singular 'its'."
+      },
+      {
+        "key": "D",
+        "text": "there",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "'There' indicates a place, not possession."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The singular collective noun 'team' takes the singular possessive pronoun 'its' (without an apostrophe).",
+    "explanation_steps": "1. Identify the antecedent: singular 'the robotics team'.\n2. Choose the possessive form 'its' (not 'it's', which means 'it is').",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "db3df7cd-03d0-45a7-8cce-71dc5691cd0f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "While researching a topic, a student has taken the following notes:\n- The *Titanic* sank in the North Atlantic Ocean in April 1912.\n- For decades, researchers did not know the exact location of the wreck.\n- In 1985, oceanographer Robert Ballard and his team discovered the wreck using an unmanned underwater vehicle.\n- The wreck lies roughly $12{,}500$ feet below the ocean surface.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to emphasize how Robert Ballard's team located the wreck of the *Titanic*. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "In 1985, Robert Ballard and his team located the *Titanic* wreck by using an unmanned underwater vehicle.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The *Titanic* sank in the North Atlantic Ocean in April 1912.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This states when and where the ship sank, not how the wreck was located."
+      },
+      {
+        "key": "C",
+        "text": "For decades, researchers did not know the exact location of the *Titanic* wreck.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This mentions the mystery before discovery rather than how Ballard's team found it."
+      },
+      {
+        "key": "D",
+        "text": "The *Titanic* wreck rests roughly $12{,}500$ feet beneath the surface of the ocean.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This gives the depth of the wreck, not the method used to locate it."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice A directly highlights the method Ballard's team used ('an unmanned underwater vehicle') to locate the wreck.",
+    "explanation_steps": "1. Identify the goal: emphasize HOW the team located the wreck.\n2. Select the option naming the unmanned underwater vehicle.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "c4dc0999-9f5b-45bb-9c8a-373125adde14",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "While researching a topic, a student has taken the following notes:\n- The saguaro cactus is native to the Sonoran Desert.\n- Saguaros grow slowly and may take $75$ years to develop their first side arm.\n- Mature saguaros can reach heights of over $40$ feet.\n- During rainstorms, a saguaro's pleated skin expands to store water.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain how the saguaro cactus survives dry desert conditions. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The saguaro cactus survives in the desert because its pleated skin expands during rainstorms to store water.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Native to the Sonoran Desert, the saguaro cactus can grow to over $40$ feet tall.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This states location and height rather than how the cactus survives dry conditions."
+      },
+      {
+        "key": "C",
+        "text": "A saguaro cactus grows slowly and can take $75$ years to sprout its first side arm.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Growth speed does not explain water storage or drought survival."
+      },
+      {
+        "key": "D",
+        "text": "The Sonoran Desert is home to the tall, slow-growing saguaro cactus.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This summarizes habitat and size without mentioning water storage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice A uses the note about the cactus's pleated skin expanding to store water, directly explaining desert survival.",
+    "explanation_steps": "1. Identify the goal: explain survival in dry conditions.\n2. Pick the choice that includes the water-storage mechanism.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "150083e4-17ce-4047-a9f8-93a8e7d2b73c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "While researching a topic, a student has taken the following notes:\n- Katherine Johnson was an American mathematician who worked at NASA.\n- In 1962, she verified the orbital calculations for John Glenn's historic spaceflight.\n- Glenn specifically asked for Johnson to double-check the computer's numbers before he launched.\n- In 2015, Johnson received the Presidential Medal of Freedom.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to highlight John Glenn's trust in Katherine Johnson's mathematical work. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Before his 1962 launch, astronaut John Glenn specifically asked Katherine Johnson to double-check the computer's orbital calculations.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Katherine Johnson worked as a mathematician at NASA and received the Presidential Medal of Freedom in 2015.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This covers her career and award but omits John Glenn's request."
+      },
+      {
+        "key": "C",
+        "text": "John Glenn completed a historic spaceflight in 1962.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This mentions Glenn's flight without referencing Johnson."
+      },
+      {
+        "key": "D",
+        "text": "In 2015, Katherine Johnson was honored with the Presidential Medal of Freedom.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This focuses on her 2015 award rather than Glenn's trust in 1962."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Choice A directly shows Glenn's trust by noting that he specifically asked Johnson to verify the computer's numbers.",
+    "explanation_steps": "1. Identify the goal: highlight Glenn's trust in Johnson.\n2. Select the option citing Glenn's specific request for her verification.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "8c07add9-550f-42b7-8551-ce74523d9ccd",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Solar panels generate the most electricity at midday when sunlight is strongest. ______ household electricity demand often peaks in the evening after people return home from work and school.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "However,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Similarly,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Similarly' signals agreement, whereas midday supply and evening demand contrast."
+      },
+      {
+        "key": "C",
+        "text": "Therefore,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Midday solar output does not cause electricity demand to peak in the evening."
+      },
+      {
+        "key": "D",
+        "text": "For example,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Evening peak demand is not an example of midday solar generation."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Sentence 1 describes peak solar generation at midday, while Sentence 2 notes peak demand in the evening, so 'However,' marks the contrast.",
+    "explanation_steps": "1. Compare the two ideas: midday generation vs. evening demand.\n2. Choose the contrast transition 'However,'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2e83e60e-e8bd-4ab6-801f-a48e42482faa",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Heavy rainfall last week saturated the soil throughout the park. ______ city officials temporarily closed the dirt biking trails to prevent deep ruts and erosion.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "In contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Closing muddy trails follows logically from saturated soil rather than contrasting with it."
+      },
+      {
+        "key": "C",
+        "text": "Meanwhile,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "'Meanwhile' shows two unrelated events happening at the same time rather than cause and effect."
+      },
+      {
+        "key": "D",
+        "text": "Regardless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Regardless' implies officials acted despite the rain, whereas they acted because of it."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Closing the trails is a direct result of the saturated soil, so 'Consequently,' is the logical cause-and-effect transition.",
+    "explanation_steps": "1. Identify the relationship: saturated soil (cause) -> trail closure (effect).\n2. Select 'Consequently,'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "64778d47-a3c4-4e3c-bec7-26e30c483632",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Many urban birds adjust their behavior to cope with city noise. ______ European robins living near busy roads often sing late at night when traffic is quieter.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "For instance,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Nighttime singing illustrates the claim rather than contradicting it."
+      },
+      {
+        "key": "C",
+        "text": "Instead,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Instead' signals a replacement or contrast, not an example."
+      },
+      {
+        "key": "D",
+        "text": "In conclusion,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "The second sentence gives a specific example, not a summary of an argument."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "European robins singing at night is a specific example of urban birds adjusting to city noise, so 'For instance,' fits.",
+    "explanation_steps": "1. Note Sentence 1 makes a general claim and Sentence 2 gives a specific bird species.\n2. Choose the exemplification transition 'For instance,'.",
+    "desmos_tip": null,
+    "target_seconds": 45,
+    "blueprint_tag": "expression_of_ideas-transitions-b2",
+    "status": "active",
+    "created_at": null
+  },
+  {
+    "id": "2f9b0165-30cf-4e19-86ac-bbf824022e63",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 2,
+    "format": "mcq",
+    "stimulus_md": "Writing a first draft quickly helps authors get their core ideas onto the page without overthinking every word. ______ revising that draft carefully allows them to tighten arguments and fix unclear phrasing.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Likewise,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Otherwise,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "'Otherwise' introduces a negative alternative, which does not fit two complementary writing steps."
+      },
+      {
+        "key": "C",
+        "text": "For example,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Revising a draft is a separate step, not an example of writing a first draft."
+      },
+      {
+        "key": "D",
+        "text": "As a result,",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Writing quickly does not automatically cause careful revision."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Both sentences describe parallel, complementary benefits of two stages of the writing process, so 'Likewise,' fits best.",
+    "explanation_steps": "1. Recognize both sentences present positive contributions of writing stages.\n2. Select 'Likewise,' to connect parallel ideas.",
+    "desmos_tip": null,
+    "target_seconds": 50,
+    "blueprint_tag": "expression_of_ideas-transitions-b2",
+    "status": "active",
+    "created_at": null
+  }
+]

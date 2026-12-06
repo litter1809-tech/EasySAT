@@ -1,0 +1,855 @@
+[
+  {
+    "id": "9fda9f49-e392-43a5-9118-0e6828bfc1b0",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$x^2 + y^2 = 50$$\n$$xy = 7$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $x > y > 0$. What is the value of $x^2 - y^2$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes x - y = 6 and stops before multiplying by x + y."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes x + y = 8 and stops before multiplying by x - y."
+      },
+      {
+        "key": "C",
+        "text": "$36$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Reports (x - y)^2 = 36 instead of x^2 - y^2."
+      },
+      {
+        "key": "D",
+        "text": "$48$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use (x - y)^2 = 50 - 14 = 36 (x - y = 6) and (x + y)^2 = 50 + 14 = 64 (x + y = 8), then multiply: x^2 - y^2 = (x + y)(x - y) = 48.",
+    "explanation_steps": "1. Since $x > y > 0$, $(x - y)^2 = (x^2 + y^2) - 2xy = 50 - 14 = 36$, so $x - y = 6$.\n2. Similarly, $(x + y)^2 = 50 + 14 = 64$, so $x + y = 8$.\n3. Multiply: $x^2 - y^2 = (x + y)(x - y) = 8 \\cdot 6 = 48$.",
+    "desmos_tip": "Graph x^2+y^2=50 and xy=7, click the first-quadrant intersection where x>y, then compute x^2-y^2 using those coordinates.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "3f0a1614-14a6-43c2-8760-50692f33ac5f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The quadratic function $f(x) = ax^2 + 6x + 5$, where $a > 0$ is a constant, has a minimum value of $\\frac{7}{3}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a$?",
+    "choices": null,
+    "correct_answer": "27/8",
+    "accepted_spr_answers": [
+      "27/8",
+      "3.375"
+    ],
+    "explanation_core": "At vertex x = -3/a, f(-3/a) = -9/a + 5 = 7/3, giving 9/a = 8/3 and a = 27/8 = 3.375.",
+    "explanation_steps": "1. Vertex occurs at $x = -\\frac{6}{2a} = -\\frac{3}{a}$.\n2. Substitute into $f$: $a\\left(\\frac{9}{a^2}\\right) + 6\\left(-\\frac{3}{a}\\right) + 5 = -\\frac{9}{a} + 5 = \\frac{7}{3}$.\n3. Solve $\\frac{9}{a} = \\frac{8}{3} \\implies a = \\frac{27}{8} = 3.375$.",
+    "desmos_tip": "Graph y=ax^2+6x+5 and y=7/3 with slider a>0; adjust a until the vertex touches y=7/3 (or solve -9/x+5=7/3 by graphing both sides).",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "87f0f406-d389-4a5d-b5b6-ae9ab45f53cc",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{3x + 11}{x - 2} - \\frac{x - 7}{x + 4} = \\frac{2x^2 + px + q}{(x - 2)(x + 4)}$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above holds for all $x \\notin \\{-4, 2\\}$, where $p$ and $q$ are constants. What is the value of $p + q$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$44$",
+        "trap_type": "sign_error",
+        "why_wrong": "Fails to distribute the minus sign to -9x, obtaining p = 14 instead of 32."
+      },
+      {
+        "key": "B",
+        "text": "$62$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$76$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adds 44 + 14 for q instead of subtracting 14, while miscomputing p."
+      },
+      {
+        "key": "D",
+        "text": "$90$",
+        "trap_type": "sign_error",
+        "why_wrong": "Fails to distribute the minus sign to +14, obtaining q = 58 instead of 30."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Combine over (x - 2)(x + 4): (3x^2 + 23x + 44) - (x^2 - 9x + 14) = 2x^2 + 32x + 30, so p + q = 32 + 30 = 62.",
+    "explanation_steps": "1. Cross-multiply numerators: $(3x + 11)(x + 4) - (x - 7)(x - 2)$.\n2. Expand both: $(3x^2 + 23x + 44) - (x^2 - 9x + 14) = 2x^2 + 32x + 30$.\n3. Thus $p = 32$, $q = 30$, and $p + q = 62$.",
+    "desmos_tip": "Define f(x)=((3x+11)/(x-2)-(x-7)/(x+4))(x-2)(x+4), then evaluate f(1)-2 to get p+q directly (or match f(x) to 2x^2+px+q with sliders).",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "7d955361-f3af-4269-9ea2-e657080a1a16",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A bacterial population $P(t)$ is modeled by $P(t) = P_0(1.25)^{\\frac{t}{3}}$, where $t$ is the elapsed time in hours and $P_0$ is a positive constant. If $P(9) - P(3) = 900$,",
+    "svg_markup": null,
+    "prompt_md": "what is the value of $P_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$720$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses (1.25)^2 - 1 instead of (1.25)^3 - 1.25."
+      },
+      {
+        "key": "B",
+        "text": "$1,280$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$1,600$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes P(3) = 1.25 * 1,280 = 1,600 instead of P_0."
+      },
+      {
+        "key": "D",
+        "text": "$1,800$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats growth as linear 50% over 6 hours."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Express P(9) - P(3) = ((5/4)^3 - 5/4)P_0 = (45/64)P_0 = 900, then multiply by 64/45 to get P_0 = 1,280.",
+    "explanation_steps": "1. Write $P(3) = \\frac{5}{4}P_0$ and $P(9) = \\left(\\frac{5}{4}\\right)^3 P_0 = \\frac{125}{64}P_0$.\n2. Subtract: $\\left(\\frac{125}{64} - \\frac{80}{64}\\right)P_0 = \\frac{45}{64}P_0 = 900$.\n3. Solve $P_0 = 900 \\cdot \\frac{64}{45} = 1,280$.",
+    "desmos_tip": "Type 900/(1.25^(9/3)-1.25^(3/3)) directly, or graph y=x(1.25^3-1.25) and y=900 and click their intersection.",
+    "target_seconds": 100,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "b7d6c04f-4ca2-484b-a7be-0165bbbb947d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the lines $3x - 2y = 14$ and $5x + ay = 34$, where $a$ is a constant, intersect at a point $(m, m)$ on the line $y = x$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a$?",
+    "choices": null,
+    "correct_answer": "-18/7",
+    "accepted_spr_answers": [
+      "-18/7"
+    ],
+    "explanation_core": "Substitute (m, m) into 3x - 2y = 14 to get m = 14, then plug (14, 14) into 5x + ay = 34 to get 70 + 14a = 34 and a = -18/7.",
+    "explanation_steps": "1. Plug $(m, m)$ into $3x - 2y = 14$: $3m - 2m = 14 \\implies m = 14$.\n2. Plug $(14, 14)$ into $5x + ay = 34$: $5(14) + 14a = 34 \\implies 14a = -36$.\n3. Simplify: $a = -\\frac{36}{14} = -\\frac{18}{7}$.",
+    "desmos_tip": "Graph 3x-2y=14 and y=x to find the intersection (14,14), then graph 5x+ay=34 with slider a until it passes through (14,14).",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "3cb8c9c3-1d14-4bb3-9b81-f4eed53fe538",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, segment $AB$ has endpoints $A(-2, 5)$ and $B(6, 1)$. Line $\\ell$ is the perpendicular bisector of segment $AB$.",
+    "svg_markup": null,
+    "prompt_md": "What is the $x$-coordinate of the $x$-intercept of line $\\ell$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-1$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the y-intercept (-1) instead of the x-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{1}{2}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the x-coordinate of midpoint M(2, 3)."
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses slope -1/2 instead of perpendicular slope 2 through (2, 3)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find midpoint (2, 3) and slope of AB = -1/2, so perpendicular bisector has slope 2: y = 2x - 1, giving x-intercept 1/2.",
+    "explanation_steps": "1. Midpoint $M = \\left(\\frac{-2 + 6}{2}, \\frac{5 + 1}{2}\\right) = (2, 3)$.\n2. Slope of $AB$ is $\\frac{1 - 5}{6 - (-2)} = -\\frac{1}{2}$, so line $\\ell$ has slope $2$.\n3. Equation $y - 3 = 2(x - 2) \\implies y = 2x - 1$; setting $y = 0$ gives $x = \\frac{1}{2}$.",
+    "desmos_tip": "Graph (x+2)^2+(y-5)^2=(x-6)^2+(y-1)^2 (all points equidistant from A and B) and click its x-intercept.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "c5c47a20-68a8-4844-b85e-0c568e813b70",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A courier van carries small crates weighing $15\\text{ kg}$ each and large crates weighing $40\\text{ kg}$ each. The van can hold at most $30$ crates in total and at most $800\\text{ kg}$ of cargo, and it must carry at least $8$ large crates. Each small crate earns $\\$12$ profit and each large crate earns $\\$25$ profit.",
+    "svg_markup": null,
+    "prompt_md": "What is the maximum total profit, in dollars, the van can earn on a single trip?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$464$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Assumes minimizing large crates (l = 8, s = 22) maximizes profit."
+      },
+      {
+        "key": "B",
+        "text": "$500$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Loads only large crates (l = 20, s = 0) instead of checking the intersection corner."
+      },
+      {
+        "key": "C",
+        "text": "$542$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$750$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes 30 large crates, violating the 800 kg weight limit."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Intersect s + l = 30 and 15s + 40l = 800 to get (s, l) = (16, 14), then evaluate profit 12(16) + 25(14) = 542 (beating (22, 8) at 464 and (0, 20) at 500).",
+    "explanation_steps": "1. Constraints: $s + l \\le 30$, $15s + 40l \\le 800$, $l \\ge 8$.\n2. Intersecting $s + l = 30$ and $3s + 8l = 160$: $3(30 - l) + 8l = 160 \\implies l = 14, s = 16$.\n3. Check vertices: $(22, 8) \\to 464$, $(0, 20) \\to 500$, $(16, 14) \\to 12(16) + 25(14) = 542$.",
+    "desmos_tip": "Graph x+y<=30, 15x+40y<=800, y>=8, and x>=0; click the corner vertices of the shaded region and test 12x+25y at each.",
+    "target_seconds": 115,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "513b07ef-88a5-44eb-ba94-03e77f65e126",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Two concentric circles share center $O$. A chord $\\overline{AB}$ of the larger circle is tangent to the smaller circle at point $M$. The length of $\\overline{AB}$ is $24$, and the area of the ring-shaped region between the two circles is $k\\pi$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$12$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds half the chord AM = 12 without squaring to get R^2 - r^2."
+      },
+      {
+        "key": "B",
+        "text": "$24$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Uses the chord length AB = 24 directly."
+      },
+      {
+        "key": "C",
+        "text": "$144$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$576$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Squares the full chord 24^2 instead of half the chord 12^2."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Radius OM is perpendicular to chord AB and bisects it (AM = 12), so R^2 - r^2 = 12^2 = 144 and ring area pi(R^2 - r^2) = 144pi.",
+    "explanation_steps": "1. Since $\\overline{OM} \\perp \\overline{AB}$, $M$ bisects $\\overline{AB}$, giving $AM = 12$.\n2. In right $\\triangle OMA$, $OA^2 - OM^2 = R^2 - r^2 = 12^2 = 144$.\n3. Ring area $= \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2) = 144\\pi$, so $k = 144$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "11950212-1622-42e4-96b5-bc36fc3334ba",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A right square pyramid has a base side length of $6\\text{ cm}$ and a slant height of $5\\text{ cm}$. A similar right square pyramid has a total surface area that is $\\frac{25}{16}$ times the total surface area of the original pyramid.",
+    "svg_markup": null,
+    "prompt_md": "What is the volume, in cubic centimeters, of the larger pyramid?",
+    "choices": null,
+    "correct_answer": "375/4",
+    "accepted_spr_answers": [
+      "375/4",
+      "93.75"
+    ],
+    "explanation_core": "Find original height sqrt(5^2 - 3^2) = 4 and volume (1/3)(36)(4) = 48, take sqrt(25/16) = 5/4 for linear scale factor, then V_large = 48*(5/4)^3 = 375/4.",
+    "explanation_steps": "1. Original height $h = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$, so $V_1 = \\frac{1}{3}(6^2)(4) = 48\\text{ cm}^3$.\n2. Linear scale factor $k = \\sqrt{\\frac{25}{16}} = \\frac{5}{4}$.\n3. Larger volume $V_2 = 48 \\cdot \\left(\\frac{5}{4}\\right)^3 = 48 \\cdot \\frac{125}{64} = \\frac{375}{4} = 93.75$.",
+    "desmos_tip": null,
+    "target_seconds": 105,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "d40fb16f-d4c1-496a-a415-dcc03d4419dd",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In a certain city, $48\\%$ of bicycle owners also own a transit pass, while $72\\%$ of residents who do not own a bicycle own a transit pass. Overall, $60\\%$ of all residents in the city own a transit pass.",
+    "svg_markup": null,
+    "prompt_md": "If a transit-pass owner in this city is selected at random, what is the probability that the resident also owns a bicycle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$0.24$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Gives the joint probability P(Bike and Pass) = 0.24 instead of dividing by P(Pass) = 0.60."
+      },
+      {
+        "key": "B",
+        "text": "$0.40$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$0.48$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Confuses P(Pass | Bike) = 0.48 with P(Bike | Pass)."
+      },
+      {
+        "key": "D",
+        "text": "$0.50$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the overall bicycle ownership proportion (0.50) and stops."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solve 0.48p + 0.72(1 - p) = 0.60 to find p = 0.50 own a bicycle, then P(Bike | Pass) = (0.48 * 0.50) / 0.60 = 0.40.",
+    "explanation_steps": "1. Let $p$ be the proportion owning a bicycle: $0.48p + 0.72(1 - p) = 0.60 \\implies 0.24p = 0.12 \\implies p = 0.50$.\n2. Joint probability $P(\\text{Bike} \\cap \\text{Pass}) = 0.48(0.50) = 0.24$.\n3. Conditional probability $P(\\text{Bike} \\mid \\text{Pass}) = \\frac{0.24}{0.60} = 0.40$.",
+    "desmos_tip": null,
+    "target_seconds": 100,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b7",
+    "status": "active"
+  },
+  {
+    "id": "29b3948e-7aa2-4988-a752-60c435d68c25",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the late nineteenth century, municipal water boards across North America frequently erected ornate limestone pump houses resembling Gothic medieval castles to enclose massive steam-driven municipal filtration turbines. Rather than concealing industrial machinery behind utilitarian brick walls on the outskirts of town, civic architects deliberately designed these prominent civic structures along public parks and riverfronts to ______ public skepticism toward newly pressurized municipal tap water, reassuring skeptical urban taxpayers that large-scale public engineering could be both reliably sanitary and enduringly monumental.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "dispel",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "provoke",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means stir up or incite, contradicting the goal of reassuring skeptical taxpayers."
+      },
+      {
+        "key": "C",
+        "text": "concede",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means admit as true, which does not fit overcoming public skepticism."
+      },
+      {
+        "key": "D",
+        "text": "replicate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means copy, making no sense with public skepticism."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Dispel\" means drive away or eliminate (doubt or fear), matching how monumental architecture reassured skeptical taxpayers.",
+    "explanation_steps": "1. The architects wanted to reassure skeptical taxpayers.\n2. \"Dispel\" collocates naturally with \"skepticism\" and means remove doubt.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "5e6f9fc7-dc2b-4b1e-ac6a-adfc8494ac0b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Neurobiologists once modeled mammalian sleep exclusively as a passive recovery period during which cortical neurons simply went offline to replenish depleted cellular energy. High-resolution two-photon microscopy in sleeping mice, however, has revealed a far more active nocturnal housekeeping cycle. <u>During deep slow-wave sleep, interstitial channels between brain cells widen by roughly sixty percent, allowing cerebrospinal fluid to flush out metabolic proteins that accumulate during waking hours.</u> Without that rhythmic nocturnal fluid clearance, toxic protein aggregates build up rapidly along delicate hippocampal synapses.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It describes the physical mechanism that supports the claim that sleep performs active cellular housekeeping.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It argues that cerebrospinal fluid circulates only in mice rather than in human brains.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Does not restrict cerebrospinal clearance solely to mice."
+      },
+      {
+        "key": "C",
+        "text": "It explains why cortical neurons consume more energy during slow-wave sleep than while awake.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Discusses fluid clearance of proteins, not higher neuronal energy consumption."
+      },
+      {
+        "key": "D",
+        "text": "It challenges two-photon microscopy findings by showing that interstitial channels shrink during sleep.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "States interstitial channels widen by sixty percent, not shrink."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence details the physiological process (widening interstitial channels + cerebrospinal fluid flushing) behind the prior sentence's active-housekeeping claim.",
+    "explanation_steps": "1. Sentence 2 introduces an active housekeeping cycle.\n2. The underlined sentence explains how widening channels and fluid flow carry out that cycle.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "16ab04c2-8f07-49f8-a1e3-b7ff73ed6359",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nEconomist David Kagan argues that banning short-term vacation rentals in historic city centers always restores long-term apartment affordability for local residents. Once investors can no longer rent flats nightly to tourists, he contends, owners immediately convert those units into standard twelve-month leases.\n\n**Text 2**\nAnalyzing municipal housing registries in three coastal European cities after strict short-term rental caps took effect, urban sociologist Sofia Alvarez found that fewer than half of de-listed holiday flats entered the long-term rental market. Many owners instead kept units vacant for personal seasonal use or sold them to luxury second-home buyers, leaving median rents largely unchanged.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Alvarez (Text 2) most likely respond to Kagan's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that many owners withhold de-listed flats from long-term leasing, blunting the expected rent reduction",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that short-term rental bans immediately convert nearly all tourist flats into twelve-month leases",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 finds fewer than half of de-listed flats entered the long-term rental market."
+      },
+      {
+        "key": "C",
+        "text": "By arguing that municipal housing registries deliberately undercounted luxury second-home sales",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 does not question the accuracy of the registries."
+      },
+      {
+        "key": "D",
+        "text": "By concluding that tourist flats should be subsidized to encourage year-round hospitality employment",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Makes no recommendation to subsidize tourist flats."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 challenges Text 1's automatic-conversion assumption by showing over half of de-listed units stayed vacant or became second homes, leaving median rents unchanged.",
+    "explanation_steps": "1. Text 1 claims investors immediately convert banned vacation rentals into 12-month leases.\n2. Text 2 shows fewer than half did so, blunting any rent drop.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "c54db1f0-504c-4b87-b5a2-326f226b5189",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Arctic willow shrubs growing along tundra riverbanks have expanded northward over the past three decades as summer air temperatures have warmed. Climate modelers initially predicted that taller shrub canopies would darken the landscape and accelerate regional warming year-round. Field radiometers installed across northern Alaska, however, revealed that although dense willow thickets absorbed more solar radiation in May, their branched twigs trapped thick winter snowdrifts that reflected sunlight and insulated underlying permafrost from frigid February winds, keeping deeper soil layers unexpectedly cool until thaw. Consequently, researchers concluded that shrub expansion ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "exerts competing seasonal thermal effects rather than uniformly accelerating permafrost warming.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "prevents solar radiation from reaching tundra riverbanks during the month of May.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states dense thickets absorbed more solar radiation in May."
+      },
+      {
+        "key": "C",
+        "text": "eliminates winter snowdrifts along northern Alaskan riverbanks by blocking February winds.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Shrubs trapped thick winter snowdrifts rather than eliminating them."
+      },
+      {
+        "key": "D",
+        "text": "causes Arctic willow canopies to die back completely whenever soil layers stay cool.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No mention of willow dieback appears in the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because shrubs absorbed more May heat yet trapped reflective, insulating winter snowdrifts, their expansion has mixed seasonal effects rather than uniform warming.",
+    "explanation_steps": "1. Spring effect: darker canopies absorb more radiation in May.\n2. Winter effect: trapped snow reflects sunlight and keeps deep soil cooler until thaw.\n3. Thus shrub expansion produces competing seasonal effects.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "b6ec96b6-9128-4f9a-81c1-630546e413d4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her study of Clara Lindholm's 1947 novel *The Brass Pendulum*, literary critic Beatriz Vega disputes the traditional view that master watchmaker Henrik's stubborn refusal to hire an apprentice stems from professional secretiveness about his precision escapement designs. Analyzing Henrik's quiet evening conversations with his daughter in Chapter Six, Vega argues instead that Henrik works alone because he dreads passing a precarious, fading mechanical craft onto a young artisan whose future livelihood would vanish with inexpensive mass-produced factory quartz clocks.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Brass Pendulum* most effectively illustrates Vega's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Henrik laid down his loupe and told his daughter he could not in good conscience bind a boy's youth to gears that mass-produced electric movements would render obsolete before the boy turned thirty.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Henrik locked his blueprint drawer every evening at six, convinced that rival clockmakers in Zurich were eager to copy his balance wheel.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects professional secretiveness, supporting the traditional view Vega rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Henrik spent all Tuesday repairing the town hall chime without charging a fee, insisting that public clocks belonged to everyone.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows civic generosity rather than concern for an apprentice's future livelihood."
+      },
+      {
+        "key": "D",
+        "text": "\"Henrik preferred working by oil lamp after midnight because streetcar bells rattled his bench during daylight hours.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Explains his preference for quiet night hours, unrelated to apprentices or factory competition."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Henrik refusing to train a young apprentice because mass-produced movements would soon make the craft obsolete.",
+    "explanation_steps": "1. Vega claims Henrik avoids taking an apprentice out of concern that factory clocks will ruin the youth's livelihood.\n2. Only A explicitly states that concern.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "d2658d28-b8c0-4b60-a9a1-2bf2e0f45d9d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the 1920s, American radio networks initially avoided broadcasting live symphony concerts because early carbon microphones distorted high-frequency violin overtones and compressed dynamic range. Rather than waiting passively for hardware breakthroughs, studio conductors rearranged orchestral seating, placing woodwinds closer to acoustic horns and substituting muted brass ensembles to preserve muted brass ensembles to preserve tonal balance over narrow AM broadcast bandwidths. By adapting performance practice to fit imperfect transmission physics, early broadcasters built a nationwide classical audience years before high-fidelity condenser microphones reached regional radio stations.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Early radio conductors overcame microphone limitations by modifying orchestral seating and instrumentation, enabling classical broadcasts before high-fidelity hardware arrived.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "American radio networks refused to broadcast classical music until condenser microphones replaced carbon models in every regional station.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states broadcasters built a nationwide audience years before condenser microphones arrived."
+      },
+      {
+        "key": "C",
+        "text": "Carbon microphones reproduced high-frequency violin overtones more accurately than live concert halls did.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage notes carbon microphones distorted high-frequency violin overtones."
+      },
+      {
+        "key": "D",
+        "text": "Symphony conductors banned brass instruments from all American concert halls during the 1920s.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Conductors substituted muted brass in studio broadcasts, not a ban in concert halls."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains how studio conductors adapted seating and instrumentation to early microphone constraints, building a classical radio audience before better hardware existed.",
+    "explanation_steps": "1. Carbon microphones distorted symphonies.\n2. Conductors adapted seating and muted brass to fit AM limits and succeeded prior to condenser microphones.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "6830e50d-2d75-417f-8cb1-93f74849efdf",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Deep beneath Greenland's central ice sheet, airborne radar sounding planes have mapped a meandering bedrock canyon stretching more than seven hundred kilometers toward the northern coast without ever breaking the thick frozen surface above. Glaciologists suspect this buried gorge channels vast volumes of subglacial meltwater directly from the interior basin to coastal oceanic ______ a hidden subglacial plumbing system that may critically regulate how rapidly massive interior glacier ice slides seaward during unusually warm climatic decades across the high Arctic.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "fjords,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "fjords;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot separate an independent clause from a noun-phrase appositive ('a hidden plumbing system...')."
+      },
+      {
+        "key": "C",
+        "text": "fjords.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns the trailing appositive phrase into a sentence fragment."
+      },
+      {
+        "key": "D",
+        "text": "fjords",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma required before a nonrestrictive appositive phrase."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "What follows the blank (\"a hidden plumbing system that may regulate...\") is a nonrestrictive noun-phrase appositive, so a comma is required after \"fjords\".",
+    "explanation_steps": "1. Check the structure after the blank: \"a hidden plumbing system...\" is a noun phrase, not an independent clause.\n2. Only a comma cleanly attaches an appositive phrase.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "e2b1aa1f-ef60-4951-ae79-ba95451c5690",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Working inside a cramped Dutch university laboratory in Leiden in 1911, physicist Heike Kamerlingh Onnes cooled liquid helium to four kelvins and observed that measurable electrical resistance in purified solid mercury wires vanished abruptly. Since that landmark low-temperature physics measurement, subsequent experimentalists testing complex metallic alloys under extreme laboratory magnetic fields—along with condensed-matter theorists modeling paired electrons inside ordered metallic crystal lattices—______ that superconductivity emerges through distinct quantum mechanisms across different classes of solid-state crystalline materials today, reshaping modern condensed-matter physics.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "has shown",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'experimentalists'."
+      },
+      {
+        "key": "B",
+        "text": "have shown",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "shows",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb disagrees with the plural subject 'experimentalists'."
+      },
+      {
+        "key": "D",
+        "text": "showing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"experimentalists\"), and the parenthetical em-dash phrase (\"—along with theorists...—\") does not alter subject number, requiring plural \"have shown.\"",
+    "explanation_steps": "1. Strip the opening phrase and the em-dash aside.\n2. Plural subject \"experimentalists\" requires the plural finite verb \"have shown.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "d90c99a8-4f03-4bb2-a566-dc0ce598d98d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Urban foresters frequently plant fast-growing non-native London plane trees along busy city boulevards because the hardy saplings tolerate compacted soil and vehicle exhaust fumes better than many native oaks do. Surveys of urban songbird diets, however, show that native oak leaves support nearly ten times as many protein-rich caterpillar species during critical spring nesting weeks. ______ municipal planners seeking to sustain city bird populations have begun reserving hardy plane trees for narrow medians while restoring native oaks in neighborhood parks.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Therefore,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas the hybrid planting strategy follows logically from both facts."
+      },
+      {
+        "key": "C",
+        "text": "For example,",
+        "trap_type": "half_true",
+        "why_wrong": "The planners' hybrid policy is a consequence of the two ecological facts, not an example of caterpillar counts."
+      },
+      {
+        "key": "D",
+        "text": "In contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Does not express the cause-and-effect link between the findings and the planning policy."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Therefore,\" signals the logical policy conclusion drawn from both preceding facts: plane trees handle medians, while oaks sustain park bird populations.",
+    "explanation_steps": "1. Fact 1: plane trees tolerate harsh boulevard soil. Fact 2: oaks support far more caterpillars for nesting birds.\n2. Sentence 3 gives the resulting planning compromise ('Therefore,').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "8ae59dbe-9636-4b80-b213-48685400e0d6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching medieval European parchment conservation, a student has taken the following notes:\n- Many surviving medieval codices are *palimpsests*, parchments whose original ink was scraped off so scribes could write new texts on the same skins.\n- Faint traces of iron-gall ink often remain embedded in the collagen fibers beneath the later script.\n- Multispectral imaging photographs palimpsests under narrow bands of ultraviolet and infrared light.\n- Different wavelengths cause the erased iron-gall residue and the newer parchment surface to fluoresce at distinct intensities.\n- Computer algorithms combine those wavelength layers to reveal lost treatises without damaging the fragile manuscript.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both why erased palimpsest writing can still be detected and how multispectral imaging recovers it safely. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Because trace iron-gall ink remains embedded in parchment collagen after scraping, multispectral imaging uses ultraviolet and infrared wavelengths to make the erased and newer layers fluoresce differently, allowing algorithms to reconstruct lost texts nondestructively.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Medieval scribes scraped original ink off expensive parchment skins so they could reuse the same sheets for newer manuscripts.",
+        "trap_type": "half_true",
+        "why_wrong": "Explains what palimpsests are without explaining why traces remain or how imaging recovers them."
+      },
+      {
+        "key": "C",
+        "text": "Computer algorithms combine photographs of medieval codices to preserve fragile manuscripts inside climate-controlled archives.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Mentions climate-controlled archives not in the notes and omits the ink residue and fluorescence."
+      },
+      {
+        "key": "D",
+        "text": "Multispectral imaging removes newer ink from medieval palimpsests by exposing iron-gall fibers to intense ultraviolet radiation.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Incorrectly claims imaging removes newer ink, contradicting nondestructive recovery."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: why erased ink is detectable (traces remain in collagen) and how imaging recovers it safely (UV/IR fluorescence + algorithms without damaging the manuscript).",
+    "explanation_steps": "1. Goal part 1: why detectable (trace iron-gall ink remains in collagen).\n2. Goal part 2: safe recovery (UV/IR fluorescence + algorithms without damage).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

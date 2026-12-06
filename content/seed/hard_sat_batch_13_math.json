@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "8744d9dc-da7e-4bf5-a4d8-4a476b669d8e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The function $f$ is defined by $f(x) = a(x - 3)(x - 11)$, where $a$ is a positive constant. The function $g$ is defined by $g(x) = f(x + 2) - 5$.",
+    "svg_markup": null,
+    "prompt_md": "If the minimum value of $g(x)$ is $-17$, what is the value of $a$?",
+    "choices": null,
+    "correct_answer": "0.75",
+    "accepted_spr_answers": [
+      "0.75",
+      "3/4",
+      ".75"
+    ],
+    "explanation_core": "Horizontal shifts do not change a parabola's minimum; the minimum of $f$ at $x=7$ is $-16a$, so $-16a - 5 = -17$ yields $a = 0.75$.",
+    "explanation_steps": "1. Find the $x$-coordinate of the vertex of $f$: $x = \\frac{3 + 11}{2} = 7$.\n2. Compute the minimum of $f$: $f(7) = a(7 - 3)(7 - 11) = -16a$.\n3. Since $g(x) = f(x + 2) - 5$ shifts the graph down by $5$, its minimum is $-16a - 5 = -17$, giving $-16a = -12$ and $a = \\frac{3}{4} = 0.75$.",
+    "desmos_tip": "Define $f(x)=a(x-3)(x-11)$ and $g(x)=f(x+2)-5$ with a slider for $a$, then adjust $a$ until the vertex of $g$ has $y = -17$.",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "0f400b47-ec73-4db4-9df6-216805b86d4f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The mass $M(t)$, in grams, of a chemical sample $t$ hours after noon is modeled by $M(t) = 400(0.6561)^{\\frac{t + 4}{4}}$.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following equivalent expressions for $M(t)$ displays the mass at noon as a coefficient and the hourly decay factor as the base of an exponent?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$262.44(0.9)^t$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$262.44(0.81)^{\\frac{t}{2}}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This uses a 2-hour decay factor of $0.81$ rather than the hourly decay factor."
+      },
+      {
+        "key": "C",
+        "text": "$400(0.9)^t$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This keeps $400$ as the initial mass, ignoring the $+4$ in the exponent at $t = 0$."
+      },
+      {
+        "key": "D",
+        "text": "$609.66(0.9)^t$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This divides $400$ by $0.6561$ instead of multiplying by $0.6561$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Rewrite $(0.6561)^{(t+4)/4}$ as $(0.9^4)^{(t+4)/4} = 0.9^{t+4} = 0.6561 \\cdot 0.9^t$, then multiply $400$ by $0.6561$ to get $262.44(0.9)^t$.",
+    "explanation_steps": "1. Note that $0.9^4 = 0.6561$, so $(0.6561)^{\\frac{t+4}{4}} = 0.9^{t+4} = 0.9^4 \\cdot 0.9^t = 0.6561(0.9)^t$.\n2. Multiply by $400$: $400 \\times 0.6561 = 262.44$.\n3. Thus $M(t) = 262.44(0.9)^t$, showing the $t = 0$ mass $262.44$ and hourly decay factor $0.9$.",
+    "desmos_tip": "Graph $M(t)$ and evaluate $M(0)$ to verify the $y$-intercept is $262.44$.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "f19a932a-ea6a-45b4-b43c-b97197b5fae2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The rational function $h$ is defined by $h(x) = \\frac{x^2 + bx - 12}{x^2 - 9}$, where $b$ is a constant. In the $xy$-plane, the graph of $y = h(x)$ has a vertical asymptote at $x = -3$ and no vertical asymptote at $x = 3$. For $x \\neq 3$ and $x \\neq -3$, $h(x)$ is equivalent to $\\frac{x + c}{x + 3}$ for some constant $c$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $b + c$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-3$",
+        "trap_type": "sign_error",
+        "why_wrong": "This results from taking $b = -1$ or $c = -4$ when factoring the numerator."
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is only the value of $b$, forgetting to add $c = 4$."
+      },
+      {
+        "key": "C",
+        "text": "$4$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is only the value of $c$, forgetting to add $b = 1$."
+      },
+      {
+        "key": "D",
+        "text": "$5$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "For no asymptote at $x = 3$, $(x - 3)$ must divide $x^2 + bx - 12$, giving $b = 1$, $c = 4$, and $b + c = 5$.",
+    "explanation_steps": "1. Since $x = 3$ is not a vertical asymptote, $x - 3$ is a factor of $x^2 + bx - 12$.\n2. Substituting $x = 3$ into the numerator gives $9 + 3b - 12 = 0$, so $b = 1$.\n3. Factoring gives $\\frac{(x - 3)(x + 4)}{(x - 3)(x + 3)} = \\frac{x + 4}{x + 3}$ for $x \\neq 3$, so $c = 4$ and $b + c = 5$.",
+    "desmos_tip": "Graph y = (x^2+bx-12)/(x^2-9) with slider b until x=3 has no asymptote, then match y = (x+c)/(x+3) with slider c.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "df59ee5a-75d2-48c2-8d3d-d38680e2ee16",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A degree-$4$ polynomial function is defined by $p(x) = a(x + 2)^2(x - 1)(x - k)$, where $a$ and $k$ are constants with $k > 2$.",
+    "svg_markup": null,
+    "prompt_md": "If $p(0) = 24$ and $p(2) = -48$, what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{3}{2}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of the leading coefficient $a$, not $k$."
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This comes from miscalculating $p(2)$ as $8a(2 - k)$ instead of $16a(2 - k)$."
+      },
+      {
+        "key": "C",
+        "text": "$4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$6$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This equals the product $ak = 6$ rather than $k$ itself."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using $p(0) = 24$ gives $ak = 6$; substituting into $p(2) = -48$ gives $16a(2 - k) = -48$, yielding $a = \\frac{3}{2}$ and $k = 4$.",
+    "explanation_steps": "1. Evaluate $p(0) = a(2)^2(-1)(-k) = 4ak = 24$, so $ak = 6$.\n2. Evaluate $p(2) = a(4)^2(1)(2 - k) = 16a(2 - k) = -48$, so $2a - ak = -3$.\n3. Substitute $ak = 6$: $2a - 6 = -3 \\implies a = \\frac{3}{2}$, and therefore $k = \\frac{6}{3/2} = 4$.",
+    "desmos_tip": "Graph y = a(x+2)^2(x-1)(x-k) with sliders a, k (k>2) and points (0,24), (2,-48), or run y1 ~ a(x1+2)^2(x1-1)(x1-k).",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "3068180a-a1b8-4d17-b744-3995178b3ec5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the line $y = kx - 7$ is tangent to the parabola $y = 2x^2 - 5x + 11$ at exactly one point, where $k$ is a positive constant.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": null,
+    "correct_answer": "7",
+    "accepted_spr_answers": [
+      "7"
+    ],
+    "explanation_core": "Setting the equations equal gives $2x^2 - (5 + k)x + 18 = 0$; tangency requires discriminant $(5 + k)^2 - 144 = 0$, so $k = 7$ since $k > 0$.",
+    "explanation_steps": "1. Equate $y$-values: $2x^2 - 5x + 11 = kx - 7$, which rearranges to $2x^2 - (5 + k)x + 18 = 0$.\n2. For a single point of intersection, the discriminant $\\Delta = (5 + k)^2 - 4(2)(18) = 0$.\n3. Thus $(5 + k)^2 = 144$. Since $k > 0$, $5 + k = 12$, giving $k = 7$.",
+    "desmos_tip": "Graph $y = 2x^2 - 5x + 11$ and $y = kx - 7$ with a slider for $k > 0$ and adjust until they touch at one point.",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "02643088-812d-45c6-8b80-90bbe11a235b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The real numbers $x$ and $y$ satisfy $x^2 + y^2 = 41$ and $xy = 12.5$, with $x > y > 0$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $x - y$?",
+    "choices": null,
+    "correct_answer": "4",
+    "accepted_spr_answers": [
+      "4"
+    ],
+    "explanation_core": "Use $(x - y)^2 = x^2 - 2xy + y^2 = 41 - 2(12.5) = 16$; since $x > y$, $x - y = 4$.",
+    "explanation_steps": "1. Expand $(x - y)^2 = x^2 - 2xy + y^2$.\n2. Substitute $x^2 + y^2 = 41$ and $xy = 12.5$: $(x - y)^2 = 41 - 2(12.5) = 16$.\n3. Because $x > y > 0$, take the positive square root to get $x - y = 4$.",
+    "desmos_tip": "Graph x^2 + y^2 = 41 and xy = 12.5, click the first-quadrant intersection with x > y, and compute x - y.",
+    "target_seconds": 80,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "ab7c21bd-61d3-483b-827e-f0648d077681",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Consider the equation $\\sqrt{2x + 11} - x = -2$.",
+    "svg_markup": null,
+    "prompt_md": "What is the sum of all real solutions to the given equation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-1$",
+        "trap_type": "sign_error",
+        "why_wrong": "This is the extraneous root that fails the original radical equation."
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This sums both $7$ and $-1$ without checking for extraneous solutions."
+      },
+      {
+        "key": "C",
+        "text": "$7$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This results from an arithmetic error when factoring $x^2 - 6x - 7 = 0$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Isolating the radical and squaring gives $x^2 - 6x - 7 = 0$, with roots $x = 7$ and $x = -1$; only $x = 7$ satisfies $\\sqrt{2x + 11} = x - 2$.",
+    "explanation_steps": "1. Rewrite as $\\sqrt{2x + 11} = x - 2$, which requires $x \\ge 2$.\n2. Square both sides: $2x + 11 = x^2 - 4x + 4 \\implies x^2 - 6x - 7 = 0 \\implies (x - 7)(x + 1) = 0$.\n3. Check: $x = 7$ gives $\\sqrt{25} - 7 = -2$ (valid), while $x = -1$ gives $\\sqrt{9} - (-1) = 4 \\neq -2$ (extraneous). The sum is $7$.",
+    "desmos_tip": "Graph $y = \\sqrt{2x + 11} - x$ and $y = -2$ to see there is only one intersection at $x = 7$.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "d3cf2c0e-c181-4537-8063-df7152c44c16",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For $x > 3$, the expression $\\frac{4x + 5}{x^2 - 9} - \\frac{2}{x - 3}$ is equivalent to $\\frac{ax + b}{(x + 3)(x - 3)}$, where $a$ and $b$ are constants.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a - b$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-9$",
+        "trap_type": "sign_error",
+        "why_wrong": "This comes from forgetting to distribute the negative sign in $-2(x + 3)$, giving $b = 11$."
+      },
+      {
+        "key": "B",
+        "text": "$-6$",
+        "trap_type": "sign_error",
+        "why_wrong": "This comes from writing $-2(x + 3)$ as $-2x + 3$, giving $b = 8$."
+      },
+      {
+        "key": "C",
+        "text": "$1$",
+        "trap_type": "sign_error",
+        "why_wrong": "This computes $a + b = 2 + (-1)$ instead of $a - b$."
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using common denominator $(x+3)(x-3)$, the numerator is $(4x + 5) - 2(x + 3) = 2x - 1$, so $a = 2$, $b = -1$, and $a - b = 3$.",
+    "explanation_steps": "1. Factor $x^2 - 9 = (x + 3)(x - 3)$ and rewrite $\\frac{2}{x - 3} = \\frac{2(x + 3)}{(x + 3)(x - 3)}$.\n2. Subtract numerators: $(4x + 5) - 2(x + 3) = 4x + 5 - 2x - 6 = 2x - 1$.\n3. Thus $a = 2$ and $b = -1$, so $a - b = 2 - (-1) = 3$.",
+    "desmos_tip": "Graph both sides with sliders a, b and tune until the curves overlap, or run LHS ~ (ax1+b)/((x1+3)(x1-3)) for x1=[4,5,6].",
+    "target_seconds": 75,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "be44df7a-cd23-4daa-abcd-a76d7e49b904",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The equation $2x^2 - 5x + c = 2(x - p)^2 + \\frac{7}{8}$ holds for all real numbers $x$, where $c$ and $p$ are constants.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $c$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{5}{4}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $p$, not the constant $c$."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{39}{16}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This omits the factor of $2$ when computing $2p^2 + \\frac{7}{8}$."
+      },
+      {
+        "key": "C",
+        "text": "$4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{57}{8}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This uses $p = \\frac{5}{2}$ instead of $p = \\frac{5}{4}$ when expanding $2(x - p)^2$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Expanding $2(x - p)^2 + \\frac{7}{8}$ gives $2x^2 - 4px + 2p^2 + \\frac{7}{8}$; matching $-4p = -5$ gives $p = \\frac{5}{4}$ and $c = 2\\left(\\frac{25}{16}\\right) + \\frac{7}{8} = 4$.",
+    "explanation_steps": "1. Expand the right side: $2(x^2 - 2px + p^2) + \\frac{7}{8} = 2x^2 - 4px + 2p^2 + \\frac{7}{8}$.\n2. Equate the $x$-coefficients: $-4p = -5 \\implies p = \\frac{5}{4}$.\n3. Equate constants: $c = 2\\left(\\frac{5}{4}\\right)^2 + \\frac{7}{8} = \\frac{25}{8} + \\frac{7}{8} = \\frac{32}{8} = 4$.",
+    "desmos_tip": "Set x1 = [0,1,2] and run 2x1^2 - 5x1 + c ~ 2(x1 - p)^2 + 7/8 to solve c and p directly.",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "c04508a5-3bd5-4e1d-addb-1fafd8d1973a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Assume $x > 0$ and $y > 0$.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following is equivalent to $\\frac{\\left(x^{3/2}y^{-1/3}\\right)^6}{\\sqrt{x^5y^{-4}}}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$x^{7/2}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This results from subtracting $\\frac{5}{2}$ from $6$ instead of $9$."
+      },
+      {
+        "key": "B",
+        "text": "$x^{13/2}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$x^{13/2}y^{-4}$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $-2 + (-2)$ instead of subtracting $-2 - (-2)$ for the exponent of $y$."
+      },
+      {
+        "key": "D",
+        "text": "$x^{13/2}y^4$",
+        "trap_type": "sign_error",
+        "why_wrong": "This misapplies the square root to $y^{-4}$, getting $y^2$ instead of $y^{-2}$ in the denominator."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The numerator simplifies to $x^9y^{-2}$ and the denominator to $x^{5/2}y^{-2}$; dividing gives $x^{9 - 5/2}y^0 = x^{13/2}$.",
+    "explanation_steps": "1. Apply the outer exponent in the numerator: $(x^{3/2})^6(y^{-1/3})^6 = x^9 y^{-2}$.\n2. Rewrite the denominator using rational exponents: $(x^5 y^{-4})^{1/2} = x^{5/2} y^{-2}$.\n3. Subtract exponents: $x^{9 - 5/2} y^{-2 - (-2)} = x^{13/2} y^0 = x^{13/2}$.",
+    "desmos_tip": "Set x = 2 and y = 3, evaluate the expression, and compare its decimal value to each answer choice.",
+    "target_seconds": 80,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "11bf2294-e684-4700-bf89-6111e81f6882",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the equation $a(3x - 4) + 5x = 17x - 10 + b$, $a$ and $b$ are constants. The equation has infinitely many solutions.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a + b$?",
+    "choices": null,
+    "correct_answer": "-2",
+    "accepted_spr_answers": [
+      "-2"
+    ],
+    "explanation_core": "For infinitely many solutions, match $x$-coefficients ($3a + 5 = 17 \\implies a = 4$) and constants ($-4a = b - 10 \\implies b = -6$), so $a + b = -2$.",
+    "explanation_steps": "1. Expand and group like terms: $(3a + 5)x - 4a = 17x + (b - 10)$.\n2. Equate coefficients of $x$: $3a + 5 = 17 \\implies 3a = 12 \\implies a = 4$.\n3. Equate constant terms: $-4(4) = b - 10 \\implies b = -6$, so $a + b = 4 + (-6) = -2$.",
+    "desmos_tip": "Set x1 = [1,2,3] and run a(3x1 - 4) + 5x1 ~ 17x1 - 10 + b to find a and b, then compute a + b.",
+    "target_seconds": 80,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "2b3c1661-5470-4b51-a76b-995133678645",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Consider the linear equation $\\frac{2}{3}(6x - 5) - \\frac{1}{4}(12x - 8) = \\frac{5}{6}(6x - 5) + \\frac{11}{2}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $6x - 5$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-15$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This comes from forgetting the constant $-\\frac{1}{2}$ when rewriting $\\frac{1}{4}(12x - 8)$ in terms of $6x - 5$."
+      },
+      {
+        "key": "B",
+        "text": "$-9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-\\frac{2}{3}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the value of $x$ rather than $6x - 5$."
+      },
+      {
+        "key": "D",
+        "text": "$9$",
+        "trap_type": "sign_error",
+        "why_wrong": "This drops the negative sign when dividing $6$ by $-\\frac{2}{3}$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Letting $u = 6x - 5$, note $12x - 8 = 2u + 2$; substituting gives $\\frac{1}{6}u - \\frac{1}{2} = \\frac{5}{6}u + \\frac{11}{2}$, so $-\\frac{2}{3}u = 6$ and $u = -9$.",
+    "explanation_steps": "1. Set $u = 6x - 5$, so $12x - 8 = 2(6x - 5) + 2 = 2u + 2$.\n2. Substitute into the equation: $\\frac{2}{3}u - \\frac{1}{2}u - \\frac{1}{2} = \\frac{5}{6}u + \\frac{11}{2}$.\n3. Combine terms: $\\frac{1}{6}u - \\frac{5}{6}u = \\frac{11}{2} + \\frac{1}{2} \\implies -\\frac{2}{3}u = 6 \\implies u = -9$.",
+    "desmos_tip": "Solve for $x$ by graphing both sides, then evaluate $6x - 5$ at the intersection.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "6d6a7197-fb29-44a0-808c-ef6aff1ba726",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_one_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For the equation $|2x - 7| + 3 = 14$, let $s$ be the sum of all solutions and $p$ be the product of all solutions.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $s + p$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-25$",
+        "trap_type": "sign_error",
+        "why_wrong": "This treats $s$ as $-7$ instead of $+7$ before adding $p = -18$."
+      },
+      {
+        "key": "B",
+        "text": "$-11$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is only the sum $s$ of the solutions, omitting the product $p = -18$."
+      },
+      {
+        "key": "D",
+        "text": "$25$",
+        "trap_type": "sign_error",
+        "why_wrong": "This treats the product $p$ as $+18$ instead of $-18$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solving $|2x - 7| = 11$ yields $x = 9$ and $x = -2$; thus $s = 7$, $p = -18$, and $s + p = -11$.",
+    "explanation_steps": "1. Isolate the absolute value: $|2x - 7| = 11$.\n2. Solve $2x - 7 = 11 \\implies x = 9$ and $2x - 7 = -11 \\implies x = -2$.\n3. Compute $s = 9 + (-2) = 7$ and $p = 9(-2) = -18$, so $s + p = -11$.",
+    "desmos_tip": "Graph y = |2x - 7| + 3 and y = 14, click both intersections for the roots, then compute s + p.",
+    "target_seconds": 75,
+    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "e795e2e8-c9c5-4749-be55-f2426b4d08c2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, line $\\ell$ passes through the points $(4, -3)$ and $(k, 5)$ and is perpendicular to the line $3x - 4y = 24$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": null,
+    "correct_answer": "-2",
+    "accepted_spr_answers": [
+      "-2"
+    ],
+    "explanation_core": "The given line has slope $\\frac{3}{4}$, so line $\\ell$ has slope $-\\frac{4}{3}$; setting $\\frac{5 - (-3)}{k - 4} = -\\frac{4}{3}$ gives $k = -2$.",
+    "explanation_steps": "1. Rewrite $3x - 4y = 24$ as $y = \\frac{3}{4}x - 6$, which has slope $\\frac{3}{4}$.\n2. A perpendicular line has slope $-\\frac{4}{3}$.\n3. Set $\\frac{5 - (-3)}{k - 4} = -\\frac{4}{3} \\implies \\frac{8}{k - 4} = -\\frac{4}{3} \\implies k - 4 = -6 \\implies k = -2$.",
+    "desmos_tip": "Graph 3x-4y=24 (slope 3/4), then graph y+3 = (-4/3)(x-4) and y = 5; click the intersection to read k.",
+    "target_seconds": 80,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "e1d21006-b119-438c-ab45-fbbc29826502",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_eq_two_var",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Line $m$ in the $xy$-plane is defined by $5x - 2y = 14$. Line $n$ is obtained by translating line $m$ $3$ units to the right and $4$ units down.",
+    "svg_markup": null,
+    "prompt_md": "What is the $y$-intercept of line $n$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(0, -18.5)$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$(0, -11)$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This uses the $y$-coordinate of the shifted point $(3, -11)$ as the $y$-intercept."
+      },
+      {
+        "key": "C",
+        "text": "$(0, -3.5)$",
+        "trap_type": "sign_error",
+        "why_wrong": "This shifts $3$ units left and $4$ units up instead of right and down."
+      },
+      {
+        "key": "D",
+        "text": "$(0, 18.5)$",
+        "trap_type": "sign_error",
+        "why_wrong": "This drops the negative sign when solving $-2y = 37$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Replacing $x$ with $x - 3$ and $y$ with $y + 4$ gives $5(x - 3) - 2(y + 4) = 14$, or $5x - 2y = 37$, which has $y$-intercept $(0, -18.5)$.",
+    "explanation_steps": "1. A translation $3$ units right and $4$ units down replaces $x$ with $x - 3$ and $y$ with $y + 4$.\n2. Substitute into $5x - 2y = 14$: $5(x - 3) - 2(y + 4) = 14 \\implies 5x - 2y = 37$.\n3. Set $x = 0$: $-2y = 37 \\implies y = -18.5$, so the $y$-intercept is $(0, -18.5)$.",
+    "desmos_tip": "Graph 5(x - 3) - 2(y + 4) = 14 directly and click its y-intercept.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "status": "active"
+  },
+  {
+    "id": "0bb7d30d-e44d-44a0-b6d7-9cba5c5aa111",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For a linear function $f$, $f(2) = 5$ and $f(f(2)) = 14$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $f(-1)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-7$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This comes from using slope $4$ instead of $3$ when stepping backward from $x = 2$."
+      },
+      {
+        "key": "B",
+        "text": "$-4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-1$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the $y$-intercept $f(0) = -1$ rather than $f(-1)$."
+      },
+      {
+        "key": "D",
+        "text": "$2$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $3$ instead of subtracting $3$ when moving from $x = 0$ to $x = -1$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Since $f(2) = 5$, $f(f(2)) = f(5) = 14$, giving slope $\\frac{14 - 5}{5 - 2} = 3$ and $f(x) = 3x - 1$, so $f(-1) = -4$.",
+    "explanation_steps": "1. Substitute $f(2) = 5$ into $f(f(2)) = 14$ to get $f(5) = 14$.\n2. Compute the slope: $m = \\frac{14 - 5}{5 - 2} = 3$, and find $b$ from $3(2) + b = 5 \\implies b = -1$.\n3. Evaluate $f(-1) = 3(-1) - 1 = -4$.",
+    "desmos_tip": "Enter points (2, 5) and (5, 14) in a table, run y1 ~ m*x1 + b, then evaluate m(-1) + b.",
+    "target_seconds": 75,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "24f08e54-0897-4308-9752-eea16c76a480",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Consider the system of linear equations:\n$$\\frac{k}{4}x - \\frac{3}{5}y = 9$$\n$$10x + (k - 14)y = 30$$\nwhere $k$ is a constant.",
+    "svg_markup": null,
+    "prompt_md": "If the system has no solution, what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$12$",
+        "trap_type": "half_true",
+        "why_wrong": "At $k = 12$, the two equations are identical multiples, giving infinitely many solutions instead of no solution."
+      },
+      {
+        "key": "C",
+        "text": "$14$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This sums both roots $2$ and $12$ of $k^2 - 14k + 24 = 0$."
+      },
+      {
+        "key": "D",
+        "text": "$2$ or $12$",
+        "trap_type": "half_true",
+        "why_wrong": "This fails to check the constant terms to exclude $k = 12$, which yields infinitely many solutions."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Matching coefficient ratios gives $k^2 - 14k + 24 = 0$ ($k = 2$ or $12$); $k = 12$ yields identical equations, so only $k = 2$ gives no solution.",
+    "explanation_steps": "1. Set the ratio of $x$-coefficients equal to the ratio of $y$-coefficients: $\\frac{k/4}{10} = \\frac{-3/5}{k - 14}$.\n2. Cross-multiply: $k(k - 14) = -24 \\implies k^2 - 14k + 24 = 0 \\implies k = 2$ or $k = 12$.\n3. Check constants: at $k = 12$, $\\frac{3}{10} = \\frac{9}{30}$ (infinitely many solutions); at $k = 2$, $\\frac{1}{20} \\neq \\frac{9}{30}$ (no solution).",
+    "desmos_tip": "Graph (k/4)x - (3/5)y = 9 and 10x + (k - 14)y = 30 with a slider for k; find the k where the lines are parallel and distinct.",
+    "target_seconds": 105,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "fcd18763-8593-4337-b5e1-dc09c4a6cb02",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, the point $(2a, a + 3)$ is a solution to the system of inequalities:\n$$y > 2x - 1$$\n$$3x + 2y \\le 24$$",
+    "svg_markup": null,
+    "prompt_md": "What is the greatest possible integer value of $a$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "trap_type": "sign_error",
+        "why_wrong": "This results from reversing an inequality sign when solving for $a$."
+      },
+      {
+        "key": "B",
+        "text": "$1$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This satisfies $3x + 2y \\le 24$ ($a \\le 2.25$) but violates the strict inequality $y > 2x - 1$."
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This exceeds both bounds $a < \\frac{4}{3}$ and $a \\le \\frac{9}{4}$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substituting $(2a, a + 3)$ gives $a + 3 > 4a - 1$ ($a < \\frac{4}{3}$) and $8a + 6 \\le 24$ ($a \\le \\frac{9}{4}$), so the greatest integer is $1$.",
+    "explanation_steps": "1. Substitute into the first inequality: $a + 3 > 2(2a) - 1 \\implies 4 > 3a \\implies a < \\frac{4}{3}$.\n2. Substitute into the second inequality: $3(2a) + 2(a + 3) \\le 24 \\implies 8a \\le 18 \\implies a \\le \\frac{9}{4}$.\n3. Both inequalities hold when $a < \\frac{4}{3} \\approx 1.33$, so the greatest integer value is $1$.",
+    "desmos_tip": "Graph y > 2x - 1, 3x + 2y <= 24, and the point (2a, a + 3) with slider a; slide a to find the greatest integer inside the overlap.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "3f5af5a7-6343-461a-a026-367c6b2dac8d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In $\\triangle ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ such that $\\overline{DE}$ is parallel to $\\overline{BC}$. The area of $\\triangle ADE$ is $18$, and the area of trapezoid $DBCE$ is $32$.",
+    "svg_markup": null,
+    "prompt_md": "If $DE = 9$, what is the length of $\\overline{BC}$?",
+    "choices": null,
+    "correct_answer": "15",
+    "accepted_spr_answers": [
+      "15"
+    ],
+    "explanation_core": "Since $\\triangle ADE \\sim \\triangle ABC$ and $\\text{Area}(\\triangle ABC) = 18 + 32 = 50$, the area ratio $\\frac{18}{50} = \\frac{9}{25}$ gives scale factor $\\frac{3}{5}$, so $BC = 15$.",
+    "explanation_steps": "1. Find total area: $\\text{Area}(\\triangle ABC) = 18 + 32 = 50$.\n2. Since $\\overline{DE} \\parallel \\overline{BC}$, $\\triangle ADE \\sim \\triangle ABC$, so $\\left(\\frac{DE}{BC}\\right)^2 = \\frac{18}{50} = \\frac{9}{25}$.\n3. Taking the square root gives $\\frac{9}{BC} = \\frac{3}{5}$, so $BC = 15$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  },
+  {
+    "id": "b351e452-3b59-4c5c-baaf-64d820516bbe",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In $\\triangle PQR$, the side lengths are $PQ = x + 8$, $QR = 3x - 10$, and $PR = 2x + 3$, where $x$ is an integer. The interior angles satisfy $\\angle Q > \\angle R > \\angle P$.",
+    "svg_markup": null,
+    "prompt_md": "How many integer values of $x$ satisfy these conditions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This misses one of the valid integers in the open interval $5 < x < 9$."
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$4$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This includes an endpoint $x = 5$ or $x = 9$, where two sides would be equal."
+      },
+      {
+        "key": "D",
+        "text": "$5$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This includes both endpoints $x = 5$ and $x = 9$."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Angle order $\\angle Q > \\angle R > \\angle P$ implies $PR > PQ > QR$, yielding $5 < x < 9$; all three integers $6, 7, 8$ satisfy the triangle inequality.",
+    "explanation_steps": "1. Opposite sides follow the same order as angles: $PR > PQ > QR$.\n2. Solve $2x + 3 > x + 8 \\implies x > 5$, and $x + 8 > 3x - 10 \\implies x < 9$.\n3. Check the triangle inequality $PQ + QR > PR$: $4x - 2 > 2x + 3 \\implies x > 2.5$ (satisfied). Thus $x \\in \\{6, 7, 8\\}$, giving $3$ values.",
+    "desmos_tip": null,
+    "target_seconds": 100,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  },
+  {
+    "id": "86d90f80-9fb3-4cae-b52d-1f308b003dcc",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In $\\triangle ABC$, point $D$ lies on $\\overline{BC}$ such that $AD = BD$, and point $E$ lies on $\\overline{AC}$ such that $\\overline{DE}$ is parallel to $\\overline{AB}$. The measures of $\\angle BAC$ and $\\angle ACB$ are $74^\\circ$ and $42^\\circ$, respectively.",
+    "svg_markup": null,
+    "prompt_md": "What is the measure, in degrees, of $\\angle AED$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$64^\\circ$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the measure of $\\angle ABC$ and $\\angle ADE$, not $\\angle AED$."
+      },
+      {
+        "key": "B",
+        "text": "$74^\\circ$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the supplementary angle $\\angle DEC = \\angle BAC$, not $\\angle AED$."
+      },
+      {
+        "key": "C",
+        "text": "$106^\\circ$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$116^\\circ$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This computes $180^\\circ - 64^\\circ$ instead of $180^\\circ - 74^\\circ$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "In $\\triangle ABC$, $\\angle B = 64^\\circ$; since $AD = BD$, $\\angle DAB = 64^\\circ$ and $\\angle DAE = 10^\\circ$, while $\\overline{DE} \\parallel \\overline{AB}$ gives $\\angle ADE = 64^\\circ$ and $\\angle AED = 106^\\circ$.",
+    "explanation_steps": "1. Find $\\angle B = 180^\\circ - 74^\\circ - 42^\\circ = 64^\\circ$.\n2. Since $AD = BD$, $\\angle DAB = 64^\\circ$, so $\\angle DAE = 74^\\circ - 64^\\circ = 10^\\circ$.\n3. Since $\\overline{DE} \\parallel \\overline{AB}$, alternate interior angle $\\angle ADE = 64^\\circ$, so $\\angle AED = 180^\\circ - 64^\\circ - 10^\\circ = 106^\\circ$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  },
+  {
+    "id": "ecccc5dc-16a4-40aa-8181-53bb88fb40d8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $XYZ$, $\\angle Y = 90^\\circ$ and $\\sin(X) = \\cos(3X - 30^\\circ)$, where $X$ is the degree measure of $\\angle X$ and $0^\\circ < X < 90^\\circ$.",
+    "svg_markup": null,
+    "prompt_md": "If $YZ = 12$, what is the length of $\\overline{XZ}$?",
+    "choices": null,
+    "correct_answer": "24",
+    "accepted_spr_answers": [
+      "24"
+    ],
+    "explanation_core": "Using $\\sin(X) = \\cos(90^\\circ - X)$ gives $X + (3X - 30^\\circ) = 90^\\circ$, so $X = 30^\\circ$ and $XZ = \\frac{12}{\\sin(30^\\circ)} = 24$.",
+    "explanation_steps": "1. By the cofunction identity, $X + (3X - 30^\\circ) = 90^\\circ \\implies 4X = 120^\\circ \\implies X = 30^\\circ$.\n2. In right $\\triangle XYZ$, $\\overline{YZ}$ is opposite $\\angle X$ and $\\overline{XZ}$ is the hypotenuse.\n3. Thus $\\sin(30^\\circ) = \\frac{12}{XZ} = \\frac{1}{2}$, which gives $XZ = 24$.",
+    "desmos_tip": "Switch Desmos to Degrees, graph y = sin(x) and y = cos(3x - 30) for 0 < x < 90 to find x = 30, then compute 12/sin(30).",
+    "target_seconds": 80,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "6c54d3f5-001f-4614-be63-b12745b34172",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In right triangle $ABC$, $\\angle B = 90^\\circ$, and $\\overline{BD}$ is the altitude to hypotenuse $\\overline{AC}$. The lengths of the segments on the hypotenuse are $AD = 9$ and $DC = 16$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\tan(A) + \\cos(C)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{7}{5}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This averages or miscombines the ratios $\\frac{4}{3}$ and $\\frac{4}{5}$."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{31}{20}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This computes $\\tan(C) + \\cos(C) = \\frac{3}{4} + \\frac{4}{5}$ instead of $\\tan(A) + \\cos(C)$."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{29}{15}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This computes $\\tan(A) + \\sin(C) = \\frac{4}{3} + \\frac{3}{5}$ instead of $\\tan(A) + \\cos(C)$."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{32}{15}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "The altitude is $BD = \\sqrt{9 \\cdot 16} = 12$, giving legs $AB = 15$ and $BC = 20$ on hypotenuse $AC = 25$; thus $\\tan(A) + \\cos(C) = \\frac{4}{3} + \\frac{4}{5} = \\frac{32}{15}$.",
+    "explanation_steps": "1. By right-triangle similarity, $BD = \\sqrt{AD \\cdot DC} = \\sqrt{9 \\cdot 16} = 12$.\n2. Find the legs: $AB = \\sqrt{9^2 + 12^2} = 15$ and $BC = \\sqrt{12^2 + 16^2} = 20$, with $AC = 25$.\n3. Compute $\\tan(A) = \\frac{20}{15} = \\frac{4}{3}$ and $\\cos(C) = \\frac{20}{25} = \\frac{4}{5}$, so $\\frac{4}{3} + \\frac{4}{5} = \\frac{32}{15}$.",
+    "desmos_tip": null,
+    "target_seconds": 105,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "2f9e9d23-6af4-4042-8bf0-8692ee3ceade",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A circle in the $xy$-plane is represented by the equation $x^2 + y^2 - 10x + 6y + c = 0$, where $c$ is a constant. The horizontal line $y = 2$ is tangent to the circle.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $c$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$18$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This miscalculates $5^2 + 3^2 - 5^2$ or uses $(x - 5)^2 + (y + 3)^2 = 16$."
+      },
+      {
+        "key": "C",
+        "text": "$25$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This sets $c$ equal to $r^2 = 25$ instead of $34 - r^2$."
+      },
+      {
+        "key": "D",
+        "text": "$30$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This assumes the radius is $2$ from the line $y = 2$, giving $34 - 4 = 30$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Completing the square gives $(x - 5)^2 + (y + 3)^2 = 34 - c$; tangency to $y = 2$ means $r = |2 - (-3)| = 5$, so $34 - c = 25$ and $c = 9$.",
+    "explanation_steps": "1. Complete the square: $(x - 5)^2 + (y + 3)^2 = 25 + 9 - c = 34 - c$.\n2. The center is $(5, -3)$. Since $y = 2$ is tangent to the circle, the radius is $r = |2 - (-3)| = 5$.\n3. Set $r^2 = 34 - c$: $25 = 34 - c \\implies c = 9$.",
+    "desmos_tip": "Graph $x^2 + y^2 - 10x + 6y + c = 0$ with a slider for $c$ and $y = 2$ until they touch at one point.",
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "781aa53f-4e53-4fe2-a10c-f3eeacfad40d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Points $A$, $B$, and $C$ lie on a circle with center $O$ and radius $12$. The inscribed angle $\\angle ABC$ has a measure of $50^\\circ$.",
+    "svg_markup": null,
+    "prompt_md": "What is the area of minor sector $AOC$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{20}{3}\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This computes the arc length of minor arc $AC$ instead of the sector area."
+      },
+      {
+        "key": "B",
+        "text": "$20\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This uses the inscribed angle $50^\\circ$ instead of the central angle $100^\\circ$ in the sector area formula."
+      },
+      {
+        "key": "C",
+        "text": "$40\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$80\\pi$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This doubles the sector area $40\\pi$ a second time."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The central angle $\\angle AOC$ is twice the inscribed angle $\\angle ABC$, so $\\angle AOC = 100^\\circ$ and the sector area is $\\frac{100}{360}\\pi(12^2) = 40\\pi$.",
+    "explanation_steps": "1. By the inscribed angle theorem, central angle $\\angle AOC = 2 \\cdot 50^\\circ = 100^\\circ$.\n2. Compute the area of minor sector $AOC$: $\\frac{100}{360} \\cdot \\pi(12^2) = \\frac{5}{18} \\cdot 144\\pi = 40\\pi$.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "d9c2e58b-348a-46f7-bde6-54ca7c896f7b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Cone $P$ and Cone $Q$ are similar right circular cones. The total surface area of Cone $P$ is $36\\pi$ square centimeters, and the total surface area of Cone $Q$ is $81\\pi$ square centimeters.",
+    "svg_markup": null,
+    "prompt_md": "If the volume of Cone $P$ is $16\\pi$ cubic centimeters, what is the volume, in cubic centimeters, of Cone $Q$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$24\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This multiplies the volume of Cone $P$ by the linear scale factor $\\frac{3}{2}$ instead of $\\left(\\frac{3}{2}\\right)^3$."
+      },
+      {
+        "key": "B",
+        "text": "$36\\pi$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This multiplies the volume of Cone $P$ by the surface area ratio $\\frac{9}{4}$ instead of the volume ratio $\\frac{27}{8}$."
+      },
+      {
+        "key": "C",
+        "text": "$54\\pi$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$108\\pi$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This doubles the correct volume $54\\pi$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The surface area ratio $\\frac{81\\pi}{36\\pi} = \\frac{9}{4}$ gives linear scale factor $\\frac{3}{2}$; cubing gives volume ratio $\\frac{27}{8}$, so $V_Q = 16\\pi \\cdot \\frac{27}{8} = 54\\pi$.",
+    "explanation_steps": "1. Find the surface area ratio: $\\frac{81\\pi}{36\\pi} = \\frac{9}{4}$, so the linear scale factor is $k = \\sqrt{\\frac{9}{4}} = \\frac{3}{2}$.\n2. The volume ratio is $k^3 = \\left(\\frac{3}{2}\\right)^3 = \\frac{27}{8}$.\n3. Multiply by Cone $P$'s volume: $V_Q = 16\\pi \\cdot \\frac{27}{8} = 54\\pi$.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "d358e3a9-f629-4ec1-998d-de8b59bfaa3b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "Pump A fills an initially empty tank at a constant rate of $45$ liters per minute, while Pump B drains the same tank at a constant rate of $18$ liters per minute. Both pumps run simultaneously for $40$ minutes. ($1\\text{ cubic meter} = 1{,}000\\text{ liters}$)",
+    "svg_markup": null,
+    "prompt_md": "After $40$ minutes, what is the volume of water in the tank, in cubic meters?",
+    "choices": null,
+    "correct_answer": "1.08",
+    "accepted_spr_answers": [
+      "1.08",
+      "27/25"
+    ],
+    "explanation_core": "The net fill rate is $45 - 18 = 27$ liters/min; after $40$ minutes, the tank holds $27 \\times 40 = 1{,}080$ liters, or $1.08$ cubic meters.",
+    "explanation_steps": "1. Compute the net rate: $45 - 18 = 27$ liters per minute.\n2. Multiply by $40$ minutes: $27 \\times 40 = 1{,}080$ liters.\n3. Convert to cubic meters: $\\frac{1{,}080}{1{,}000} = 1.08$ cubic meters.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b7",
+    "status": "active"
+  },
+  {
+    "id": "175bdf8a-2b87-42e9-859e-a2ef923d2e53",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A chemical mixture contains Compounds X, Y, and Z. The ratio of the mass of Compound X to Compound Y is $3:5$, and the ratio of the mass of Compound Y to Compound Z is $4:7$. The total mass of the mixture is $268$ grams.",
+    "svg_markup": null,
+    "prompt_md": "How many more grams of Compound Z than Compound X are in the mixture?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$16$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This subtracts $7 - 3 = 4$ parts without first scaling the two ratios to a common value for Y."
+      },
+      {
+        "key": "B",
+        "text": "$48$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the mass of Compound X alone rather than the difference $Z - X$."
+      },
+      {
+        "key": "C",
+        "text": "$92$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$140$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the mass of Compound Z alone rather than the difference $Z - X$."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Scaling to common Y gives $X:Y:Z = 12:20:35$ ($67$ parts total); each part is $\\frac{268}{67} = 4$ grams, so $Z - X = (35 - 12)(4) = 92$ grams.",
+    "explanation_steps": "1. Align Compound Y at $\\text{lcm}(5, 4) = 20$: $X:Y = 12:20$ and $Y:Z = 20:35$, so $X:Y:Z = 12:20:35$.\n2. Total parts $= 12 + 20 + 35 = 67$, so each part equals $\\frac{268}{67} = 4$ grams.\n3. Compute $Z - X = (35 - 12) \\times 4 = 23 \\times 4 = 92$ grams.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b7",
+    "status": "active"
+  },
+  {
+    "id": "83607a8b-525b-4e9e-961b-5bb766db32a9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A retailer increases the original price of a jacket by $25\\%$, and then applies a discount of $p\\%$ to the increased price.",
+    "svg_markup": null,
+    "prompt_md": "If the final price is $5\\%$ less than the original price, what is the value of $p$?",
+    "choices": null,
+    "correct_answer": "24",
+    "accepted_spr_answers": [
+      "24"
+    ],
+    "explanation_core": "Setting $1.25\\left(1 - \\frac{p}{100}\\right) = 0.95$ gives $1 - \\frac{p}{100} = 0.76$, so $p = 24$.",
+    "explanation_steps": "1. Let the original price be $1$. After a $25\\%$ increase, the price is $1.25$.\n2. After a $p\\%$ discount, the final price is $1.25\\left(1 - \\frac{p}{100}\\right) = 0.95$.\n3. Divide by $1.25$: $1 - \\frac{p}{100} = \\frac{0.95}{1.25} = 0.76$, giving $p = 24$.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
+    "status": "active"
+  },
+  {
+    "id": "793ebad6-c130-4e52-b512-abb2628ee245",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Data set A consists of $11$ distinct integers with a mean of $30$ and a median of $28$. Data set B is formed by adding the two integers $15$ and $45$ to Data set A.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following statements must be true about Data set B compared to Data set A?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The mean and the median of Data set B are both equal to those of Data set A.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The mean of Data set B is greater than the mean of Data set A, while the median is unchanged.",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adding $15$ and $45$ averages $30$, which preserves the mean of $30$."
+      },
+      {
+        "key": "C",
+        "text": "The mean of Data set B is unchanged, while the median decreases.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Adding one value below $28$ and one above $28$ keeps $28$ as the middle value."
+      },
+      {
+        "key": "D",
+        "text": "The mean of Data set B is unchanged, while the standard deviation must increase.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Whether standard deviation increases or decreases depends on how spread out Data set A already is."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because $\\frac{15 + 45}{2} = 30$ equals the existing mean, the mean stays $30$; because $15 < 28 < 45$, $28$ remains the middle ($7$th of $13$) value.",
+    "explanation_steps": "1. Original sum is $11 \\times 30 = 330$. New sum is $330 + 15 + 45 = 390$, so the new mean is $\\frac{390}{13} = 30$.\n2. In Data set A, $28$ is the $6$th value (with $5$ values below and $5$ above). Adding $15 < 28$ and $45 > 28$ leaves $6$ values below $28$ and $6$ above, so $28$ is still the median.\n3. Standard deviation could rise or fall depending on the unknown spread of Data set A.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "ef989f6b-c27f-4629-ab0d-438077dc195c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A scatterplot of $(x, y)$ data for $1 \\le x \\le 12$ is modeled by the exponential curve $\\hat{y} = 80(0.75)^x$. For the data point $(2, k)$, the residual (defined as $y - \\hat{y}$) is $-4.5$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$40.5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$45$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the predicted value $\\hat{y}$ at $x = 2$, without applying the residual."
+      },
+      {
+        "key": "C",
+        "text": "$49.5$",
+        "trap_type": "sign_error",
+        "why_wrong": "This adds $4.5$ to $\\hat{y} = 45$ instead of subtracting $4.5$."
+      },
+      {
+        "key": "D",
+        "text": "$55.5$",
+        "trap_type": "arithmetic",
+        "why_wrong": "This evaluates $80(0.75) = 60$ instead of $80(0.75)^2 = 45$ before subtracting $4.5$."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "At $x = 2$, $\\hat{y} = 80(0.75)^2 = 45$; since residual $k - 45 = -4.5$, $k = 40.5$.",
+    "explanation_steps": "1. Compute the predicted value at $x = 2$: $\\hat{y} = 80(0.75)^2 = 80 \\cdot \\frac{9}{16} = 45$.\n2. Use $\\text{residual} = y - \\hat{y}$: $k - 45 = -4.5 \\implies k = 40.5$.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "3ddfae4d-0fb5-423c-b60c-8f7ef105950a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "At a workshop of $200$ participants, $45\\%$ are engineers and the rest are designers. Among the engineers, $\\frac{2}{3}$ prefer Python over R. Across all $200$ participants, $112$ prefer Python over R, and every participant prefers exactly one of the two languages.",
+    "svg_markup": null,
+    "prompt_md": "If a participant who prefers R is selected at random, what is the probability that the participant is a designer?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{29}{100}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "This divides $58$ by all $200$ participants instead of conditioning on the $88$ who prefer R."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{15}{44}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the probability that a participant who prefers R is an engineer, not a designer."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{29}{55}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "This computes the probability of preferring R given that the participant is a designer."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{29}{44}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "There are $90$ engineers ($30$ prefer R) and $88$ total participants who prefer R, leaving $58$ designers who prefer R; thus the probability is $\\frac{58}{88} = \\frac{29}{44}$.",
+    "explanation_steps": "1. Engineers $= 0.45(200) = 90$; those preferring Python $= \\frac{2}{3}(90) = 60$, so $90 - 60 = 30$ engineers prefer R.\n2. Total preferring R $= 200 - 112 = 88$, so designers preferring R $= 88 - 30 = 58$.\n3. Thus $P(\\text{designer} \\mid \\text{prefers R}) = \\frac{58}{88} = \\frac{29}{44}$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b7",
+    "status": "active"
+  },
+  {
+    "id": "9abcf31f-22be-4c2d-b15c-f425f7d958c3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A poll of $n$ randomly selected residents estimates a population proportion of $0.62$ with a margin of error of $0.06$ at the $95\\%$ confidence level. A second poll of $9n$ randomly selected residents from the same population yields the same sample proportion of $0.62$ at the $95\\%$ confidence level.",
+    "svg_markup": null,
+    "prompt_md": "What is the width of the $95\\%$ confidence interval for the second poll?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$0.013$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "This divides the margin of error by $9$ instead of $\\sqrt{9} = 3$ before doubling."
+      },
+      {
+        "key": "B",
+        "text": "$0.02$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "This is the margin of error of the second poll rather than the full width $2 \\times \\text{ME}$."
+      },
+      {
+        "key": "C",
+        "text": "$0.04$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$0.12$",
+        "trap_type": "copied_constant",
+        "why_wrong": "This is the width of the confidence interval for the first poll."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiplying sample size by $9$ divides the margin of error by $\\sqrt{9} = 3$ to $0.02$, so the confidence interval width is $2(0.02) = 0.04$.",
+    "explanation_steps": "1. Margin of error is proportional to $\\frac{1}{\\sqrt{n}}$. Increasing $n$ to $9n$ divides the margin of error by $\\sqrt{9} = 3$.\n2. The new margin of error is $\\frac{0.06}{3} = 0.02$.\n3. The confidence interval is $0.62 \\pm 0.02$, which has width $2(0.02) = 0.04$.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b7",
+    "status": "active"
+  },
+  {
+    "id": "9fc392c6-4494-4f2f-b178-d53e6c12e2a3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A random sample of $500$ households in a town of $18{,}000$ households found that $34\\%$ own at least one electric vehicle, with an associated margin of error of $4\\%$.",
+    "svg_markup": null,
+    "prompt_md": "Based on this survey, which of the following is NOT a plausible total number of households in the town that own at least one electric vehicle?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5{,}580$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This falls inside the plausible interval $[5{,}400, 6{,}840]$."
+      },
+      {
+        "key": "B",
+        "text": "$6{,}120$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This is the point estimate $0.34 \\times 18{,}000$ and lies inside the plausible interval."
+      },
+      {
+        "key": "C",
+        "text": "$6{,}750$",
+        "trap_type": "out_of_scope",
+        "why_wrong": "This falls inside the plausible interval $[5{,}400, 6{,}840]$."
+      },
+      {
+        "key": "D",
+        "text": "$7{,}020$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "The plausible proportion range is $34\\% \\pm 4\\% = [30\\%, 38\\%]$, giving $[5{,}400, 6{,}840]$ households; $7{,}020$ ($39\\%$) lies outside this interval.",
+    "explanation_steps": "1. Find the plausible proportion interval: $34\\% - 4\\% = 30\\%$ to $34\\% + 4\\% = 38\\%$.\n2. Multiply by $18{,}000$: $0.30 \\times 18{,}000 = 5{,}400$ and $0.38 \\times 18{,}000 = 6{,}840$.\n3. Only $7{,}020$ lies outside $[5{,}400, 6{,}840]$.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b7",
+    "status": "active"
+  },
+  {
+    "id": "e43f3529-c932-4455-a73c-626d3fd3ea2d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "To investigate whether a new sleep-tracking app improves exam performance, a researcher emailed a voluntary survey link to all $1{,}200$ undergraduate biology majors at a university. Among the $310$ students who responded, those who reported using the app averaged $8\\%$ higher exam scores than those who did not.",
+    "svg_markup": null,
+    "prompt_md": "Which of the following is the most appropriate conclusion based on this study?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "There is a positive association between using the app and exam scores among the respondents, but neither causation nor generalizability to all university students can be established.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Using the app causes an $8\\%$ increase in exam scores for undergraduate biology majors.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Without random assignment of app use, an observational survey cannot establish causation."
+      },
+      {
+        "key": "C",
+        "text": "The $8\\%$ higher average score generalizes to all students at the university because $310$ is a large sample size.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "A voluntary response sample restricted to biology majors cannot be generalized to the entire university."
+      },
+      {
+        "key": "D",
+        "text": "The study proves the app has no effect on exam scores because fewer than half of the biology majors responded.",
+        "trap_type": "too_extreme",
+        "why_wrong": "A low response rate limits generalizability but does not prove the absence of an effect."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Self-selected app use prevents causal claims, and surveying only voluntary biology-major respondents prevents generalizing to all university students.",
+    "explanation_steps": "1. App usage was self-reported rather than randomly assigned, so confounding variables prevent concluding causation.\n2. The sampling frame was limited to biology majors and relied on voluntary response, so results cannot generalize to all university students.\n3. Thus only an association among the respondents can be concluded.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b7",
+    "status": "active"
+  }
+]

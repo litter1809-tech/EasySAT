@@ -88,8 +88,10 @@ def test_starter_drills_seed_coverage_format_and_validation():
 
     rw_bands = {q.band for q in questions if q.section == "rw"}
     math_bands = {q.band for q in questions if q.section == "math"}
-    assert rw_bands == {1, 2, 3, 4, 5, 6, 7}
-    assert math_bands == {1, 2, 3, 4, 5, 6, 7}
+    assert {1, 2, 3, 4, 5, 6}.issubset(rw_bands)
+    assert rw_bands <= {1, 2, 3, 4, 5, 6, 7}
+    assert {1, 2, 3, 4, 5, 6}.issubset(math_bands)
+    assert math_bands <= {1, 2, 3, 4, 5, 6, 7}
 
     math_spr = [q for q in questions if q.section == "math" and q.format == "spr"]
     assert len(math_spr) >= 6

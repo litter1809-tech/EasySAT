@@ -205,6 +205,21 @@ def test_author_prompt_includes_schema_and_copyright_rule():
         build_author_prompt("drill", "rw", "craft_and_structure", "words_in_context", 4, "spr", 2)
 
 
+def test_author_prompt_band7_rules():
+    math_b7 = build_author_prompt("drill", "math", "algebra", "systems_linear_eq", 7, "spr", 4)
+    assert "750-800" in math_b7
+    assert "Chain 2-3 concepts" in math_b7
+    assert "5-character DSAT grid limit" in math_b7
+
+    rw_b7 = build_author_prompt("drill", "rw", "craft_and_structure", "cross_text_connections", 7, "mcq", 4)
+    assert "750-800" in rw_b7
+    assert "80-135 word passages" in rw_b7
+    assert "shifting scope" in rw_b7
+
+    b4 = build_author_prompt("drill", "math", "algebra", "linear_eq_one_var", 4, "mcq", 4)
+    assert "BAND 7" not in b4
+
+
 def test_validate_draft_batch_passes_and_rejects_blind_ambiguity_and_duplicates():
     rep_ok = validate_draft_batch(
         [SAMPLE_MCQ, SAMPLE_SPR],

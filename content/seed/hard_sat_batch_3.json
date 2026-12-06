@@ -1,0 +1,855 @@
+[
+  {
+    "id": "531e36fe-80fc-4dbe-94a2-9b696f9f561b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = ax^2 - 11x + 15$$\n$$y = 5x - 3$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $a$ is a constant. If the system has two distinct real solutions whose $x$-coordinates sum to $8$, what is the product of the $y$-coordinates of the two solutions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the constant a = 2 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$9$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes the product of the x-coordinates x1*x2 = 9 instead of y1*y2."
+      },
+      {
+        "key": "C",
+        "text": "$114$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$234$",
+        "trap_type": "sign_error",
+        "why_wrong": "Drops the middle term -15(x1 + x2) when expanding (5x1 - 3)(5x2 - 3)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use x1 + x2 = 16/a = 8 to find a = 2, giving x1*x2 = 9, then expand (5x1 - 3)(5x2 - 3) = 25(9) - 15(8) + 9 = 114.",
+    "explanation_steps": "1. Equate expressions: $ax^2 - 16x + 18 = 0$.\n2. Sum of roots $\\frac{16}{a} = 8 \\implies a = 2$, so $x^2 - 8x + 9 = 0$ and $x_1 x_2 = 9$.\n3. Product $y_1 y_2 = (5x_1 - 3)(5x_2 - 3) = 25x_1 x_2 - 15(x_1 + x_2) + 9 = 225 - 120 + 9 = 114$.",
+    "desmos_tip": "Graph y = a*x^2 - 11x + 15 and y = 5x - 3 with slider a; adjust a until the intersection x-values sum to 8, then multiply their y-values.",
+    "target_seconds": 110,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "18e6d459-b042-4d1b-b3a9-032a8f5ecbeb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The polynomial $p(x) = x^3 + ax^2 + bx - 12$, where $a$ and $b$ are constants, is divisible by $(x - 2)$. When $p(x)$ is divided by $(x + 1)$, the remainder is $15$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\frac{b}{a}$?",
+    "choices": null,
+    "correct_answer": "-9/5",
+    "accepted_spr_answers": [
+      "-9/5",
+      "-1.8"
+    ],
+    "explanation_core": "Set p(2) = 0 (2a + b = 2) and p(-1) = 15 (a - b = 28), add to get a = 10 and b = -18, so b/a = -9/5.",
+    "explanation_steps": "1. By the Remainder Theorem, $p(2) = 8 + 4a + 2b - 12 = 0 \\implies 2a + b = 2$.\n2. Also $p(-1) = -1 + a - b - 12 = 15 \\implies a - b = 28$.\n3. Adding gives $3a = 30 \\implies a = 10$ and $b = -18$, so $\\frac{b}{a} = -\\frac{18}{10} = -\\frac{9}{5}$.",
+    "desmos_tip": "Graph 2^3 + 4x + 2y - 12 = 0 and (-1)^3 + x - y - 12 = 15 (using x for a, y for b); click the intersection (a, b) and compute y/x.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "1dcd1635-2a9e-465d-870e-a6acf1942a0e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\sqrt[3]{x^2 y^{-4}} \\cdot \\left(\\frac{x^5}{y}\\right)^{\\frac{1}{2}} = x^p y^q$$",
+    "svg_markup": null,
+    "prompt_md": "If the equation above holds for all $x > 0$ and $y > 0$, where $p$ and $q$ are constants, what is the value of $6p + 6q$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-8$",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the combined numerator 19 - 11."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$14$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses +1/2 instead of -1/2 for the y exponent in (x^5 / y)^(1/2)."
+      },
+      {
+        "key": "D",
+        "text": "$30$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adds |q| instead of q, computing 19 + 11."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Convert to fractional exponents: p = 2/3 + 5/2 = 19/6 and q = -4/3 - 1/2 = -11/6, so 6p + 6q = 19 - 11 = 8.",
+    "explanation_steps": "1. Rewrite as $x^{2/3} y^{-4/3} \\cdot x^{5/2} y^{-1/2}$.\n2. Add exponents: $p = \\frac{2}{3} + \\frac{5}{2} = \\frac{19}{6}$ and $q = -\\frac{4}{3} - \\frac{1}{2} = -\\frac{11}{6}$.\n3. Compute $6p + 6q = 19 - 11 = 8$.",
+    "desmos_tip": "Create lists x1 = [2, 3, 5] and y1 = [3, 5, 7], run regression (x1^2*y1^-4)^(1/3)*(x1^5/y1)^(1/2) ~ x1^p * y1^q, then compute 6p + 6q.",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "c6a6e3d5-db8b-4016-a4be-f252ec05cdbb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A sample of an unstable isotope decays exponentially. Three hours after preparation, the mass of the sample is $150\\text{ mg}$. Nine hours after preparation, the mass is $54\\text{ mg}$.",
+    "svg_markup": null,
+    "prompt_md": "What was the mass of the sample, in milligrams, at the moment of preparation ($t = 0$)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$198$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes linear decay of 16 mg per hour instead of exponential decay."
+      },
+      {
+        "key": "B",
+        "text": "$246$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Adds the 6-hour drop (96 mg) instead of dividing by the 3-hour decay factor."
+      },
+      {
+        "key": "C",
+        "text": "$250$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$300$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Uses a 3-hour decay factor of 0.5 instead of 0.6."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "From t = 3 to t = 9 (6 hours), mass multiplies by 54/150 = 0.36, so the 3-hour factor is sqrt(0.36) = 0.6 and M(0) = 150 / 0.6 = 250.",
+    "explanation_steps": "1. Over $6$ hours ($t = 3$ to $t = 9$), the decay factor is $\\frac{54}{150} = 0.36$.\n2. The $3$-hour decay factor is $\\sqrt{0.36} = 0.6$.\n3. Stepping back $3$ hours to $t = 0$: $M(0) = \\frac{150}{0.6} = 250\\text{ mg}$.",
+    "desmos_tip": "Enter (3, 150) and (9, 54) in a table and run y1 ~ a * b^x1; the parameter a gives the initial mass at t = 0.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "34b96efc-99c0-4ae7-a096-fe612067f767",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$4x - 3y = 11$$\n$$kx + 6y = 5$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a constant. If the solution $(x, y)$ satisfies $x + y = 4$, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "5/23",
+    "accepted_spr_answers": [
+      "5/23"
+    ],
+    "explanation_core": "Solve 4x - 3y = 11 with x + y = 4 to get x = 23/7 and y = 5/7, then substitute into kx + 6y = 5 to find k = 5/23.",
+    "explanation_steps": "1. Substitute $y = 4 - x$ into $4x - 3y = 11$: $4x - 3(4 - x) = 11 \\implies 7x = 23 \\implies x = \\frac{23}{7}$.\n2. Then $y = 4 - \\frac{23}{7} = \\frac{5}{7}$.\n3. Substitute into $kx + 6y = 5$: $k\\left(\\frac{23}{7}\\right) + \\frac{30}{7} = 5 \\implies 23k = 5 \\implies k = \\frac{5}{23}$.",
+    "desmos_tip": "Graph 4x - 3y = 11 and x + y = 4 to find their intersection, then graph kx + 6y = 5 with slider k so it passes through that point.",
+    "target_seconds": 100,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "09307bde-63ea-4059-89b8-6e7d99853253",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For a linear function $f$, $f(-1) = 14$ and $f(3) = 2$. The function $h$ is defined by $h(x) = 3f(x - 2) + 5$.",
+    "svg_markup": null,
+    "prompt_md": "For what value of $x$ is $h(x) = -4$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the value of f(x - 2) = -3 instead of solving for x."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{8}{3}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts 2 instead of adding 2 when solving x - 2 = 14/3."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{14}{3}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves f(t) = -3 for t = 14/3 and forgets to add 2 for x - 2 = t."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{20}{3}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find f(t) = -3t + 11, solve 3f(x - 2) + 5 = -4 to get f(x - 2) = -3, then solve -3(x - 2) + 11 = -3 for x = 20/3.",
+    "explanation_steps": "1. Slope of $f$ is $\\frac{2 - 14}{3 - (-1)} = -3$, so $f(t) = -3(t - 3) + 2 = -3t + 11$.\n2. From $3f(x - 2) + 5 = -4$, obtain $f(x - 2) = -3$.\n3. Set $-3(x - 2) + 11 = -3 \\implies -3(x - 2) = -14 \\implies x = \\frac{14}{3} + 2 = \\frac{20}{3}$.",
+    "desmos_tip": "Enter (-1, 14) and (3, 2) in a table, run y1 ~ m*x1 + b, define f(x) = m*x + b and h(x) = 3f(x - 2) + 5, then intersect y = h(x) with y = -4.",
+    "target_seconds": 105,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "728f89a2-2508-4eca-b65a-bcb862cd7c80",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$5(2x - 3) + (3m - 12)x < 10x - 22$$",
+    "svg_markup": null,
+    "prompt_md": "In the inequality above, $m$ is a constant. If the inequality has no real solutions for $x$, what is the value of $m$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Solves 3m + 12 = 0 instead of 3m - 12 = 0."
+      },
+      {
+        "key": "B",
+        "text": "$0$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Sets the net x-coefficient to 0 and reports 0 instead of solving 3m - 12 = 0."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{7}{3}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Sets 3m - 7 = 0 using the constant difference -15 - (-22)."
+      },
+      {
+        "key": "D",
+        "text": "$4$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Simplify to (3m - 12)x < -7; for no real solutions, the x-coefficient must vanish (0 < -7 is false), giving 3m - 12 = 0 and m = 4.",
+    "explanation_steps": "1. Expand left side: $10x - 15 + (3m - 12)x < 10x - 22$.\n2. Subtract $10x - 15$ from both sides: $(3m - 12)x < -7$.\n3. If $3m - 12 \\neq 0$, a solution always exists; setting $3m - 12 = 0$ yields $0 < -7$ (false), so $m = 4$.",
+    "desmos_tip": "Graph 5(2x - 3) + (3m - 12)x < 10x - 22 with slider m; find the value of m where all shading disappears.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "6fa82ccd-0bd9-4852-85f5-af8e7a25383d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In $\\triangle ABC$, $AB = AC$, and point $D$ lies on $\\overline{BC}$ extended past $C$. The measure of $\\angle ACD$ is $(5x + 25)^\\circ$ and the measure of $\\angle B$ is $(2x + 15)^\\circ$.",
+    "svg_markup": null,
+    "prompt_md": "What is the measure, in degrees, of $\\angle A$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for x = 20 instead of angle A."
+      },
+      {
+        "key": "B",
+        "text": "$55$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the base angle measure B = C = 55 degrees instead of vertex angle A."
+      },
+      {
+        "key": "C",
+        "text": "$70$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$125$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Computes the exterior angle ACD = 125 degrees."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Since AB = AC, angle ACB = angle B = 2x + 15. Using linear pair (2x + 15) + (5x + 25) = 180 gives x = 20, base angles 55 deg, and angle A = 70 deg.",
+    "explanation_steps": "1. Because $AB = AC$, $\\angle ACB = \\angle B = (2x + 15)^\\circ$.\n2. Supplementary angles at $C$: $(2x + 15) + (5x + 25) = 180 \\implies 7x = 140 \\implies x = 20$.\n3. Base angles are $2(20) + 15 = 55^\\circ$, so $\\angle A = 180 - 2(55) = 70^\\circ$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  },
+  {
+    "id": "a7e4524e-a671-4e14-adbd-634096fa1b49",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A solid metal sphere with a radius of $6\\text{ cm}$ is melted and recast, with no loss of volume, into $15$ identical solid right circular cones, each with a radius of $3\\text{ cm}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the height, in centimeters, of each cone?",
+    "choices": null,
+    "correct_answer": "32/5",
+    "accepted_spr_answers": [
+      "32/5",
+      "6.4"
+    ],
+    "explanation_core": "Equate sphere volume (4/3)*pi*6^3 = 288*pi to 15 cones 15*(1/3)*pi*3^2*h = 45*pi*h, giving h = 288/45 = 32/5 = 6.4.",
+    "explanation_steps": "1. Sphere volume: $V = \\frac{4}{3}\\pi(6^3) = 288\\pi\\text{ cm}^3$.\n2. Total cone volume: $15 \\cdot \\frac{1}{3}\\pi(3^2)h = 45\\pi h$.\n3. Set $45\\pi h = 288\\pi \\implies h = \\frac{288}{45} = \\frac{32}{5} = 6.4$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "eabecf3c-0607-4f22-af79-013b6d9fde84",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A company's quarterly revenue increased by $p\\%$ during the second quarter and then decreased by $20\\%$ during the third quarter. At the end of the third quarter, revenue was $12\\%$ greater than it had been at the start of the second quarter.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $p$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$28$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies 1.12 by 0.20 instead of dividing 1.12 by 0.80."
+      },
+      {
+        "key": "B",
+        "text": "$32$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Adds +12% and +20% linearly without compounding."
+      },
+      {
+        "key": "C",
+        "text": "$40$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$44$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Applies a +25% markup to 1.12 instead of dividing by 0.80."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set (1 + p/100)(0.80) = 1.12, divide by 0.80 to get 1 + p/100 = 1.40, so p = 40.",
+    "explanation_steps": "1. Model the two consecutive changes: $(1 + \\frac{p}{100})(1 - 0.20) = 1.12$.\n2. Divide by $0.80$: $1 + \\frac{p}{100} = \\frac{1.12}{0.80} = 1.40$.\n3. Therefore, $\\frac{p}{100} = 0.40$ and $p = 40$.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
+    "status": "active"
+  },
+  {
+    "id": "b3288a69-ed33-47ce-93a1-80838aeb3a56",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Early treatises on architectural acoustics attributed the remarkable vocal clarity of ancient Greek amphitheaters to hidden bronze resonators beneath the stone tiers. Modern spectral measurements at Epidaurus, however, have found no trace of tuned cavities; instead, the stepped limestone rows act as an acoustic filter that scatters low-frequency wind and crowd murmur while preserving high-frequency consonant harmonics. Consequently, engineers now conclude that the seating geometry itself ______ background rumble, allowing unamplified actors to be heard cleanly from the uppermost rows.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "attenuates",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "amplifies",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means strengthens, contradicting how the stepped rows scatter low-frequency background noise."
+      },
+      {
+        "key": "C",
+        "text": "imitates",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means copies, which does not describe filtering out unwanted noise."
+      },
+      {
+        "key": "D",
+        "text": "instigates",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means provokes or initiates, the opposite of suppressing background rumble."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Attenuates\" means reduces the force or intensity of, matching how stepped stone rows scatter low-frequency wind and crowd noise.",
+    "explanation_steps": "1. The rows scatter low-frequency rumble while preserving vocal consonants.\n2. \"Attenuates\" accurately describes weakening background noise.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "f98d63a9-b168-41fb-8ca6-4cf8d02eb5fb",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Standard narratives of nineteenth-century British industrialization portray rural watermills as obsolete relics swept aside immediately by coal-fired steam engines. Yet parish tax assessments from Yorkshire tell a far more protracted story. <u>Between 1825 and 1860, dozens of riverine textile mills retained high-efficiency iron waterwheels alongside auxiliary steam boilers, switching to coal only during summer droughts when stream discharge fell below turbine thresholds.</u> Because water power remained virtually free for nine months of the year, hybrid mills routinely undercut all-steam urban factories on unit spinning costs.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It supplies empirical evidence showing how rural mills combined water and steam power rather than abandoning waterwheels.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It explains why urban factories were unable to install auxiliary steam boilers during summer droughts.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Discusses rural riverine mills, not urban factories lacking boilers."
+      },
+      {
+        "key": "C",
+        "text": "It argues that parish tax assessors deliberately overstated coal consumption in Yorkshire textile mills.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No claim of tax assessor falsification appears in the passage."
+      },
+      {
+        "key": "D",
+        "text": "It demonstrates that iron waterwheels generated more horsepower than coal-fired boilers throughout the entire year.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Notes waterwheels needed steam backup during summer droughts."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence gives concrete historical evidence (1825-1860 hybrid water-steam operation) supporting the claim that watermills were not immediately swept aside.",
+    "explanation_steps": "1. Sentence 2 challenges the idea of immediate obsolescence.\n2. The underlined sentence documents hybrid waterwheel-plus-boiler mills operating through 1860.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "b4e0d656-53d1-4279-9cbc-03168a1e534f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nUrban planner Martin Lindholm argues that expanding dedicated bus-rapid-transit lanes always lowers regional carbon emissions. By offering faster peak-hour trips than congested highways, he maintains, dedicated bus corridors coax solo drivers out of personal automobiles across metropolitan areas.\n\n**Text 2**\nEvaluating ridership surveys in four mid-sized cities after new bus-rapid-transit lines opened, transport economist Mei-Ling Zhou found that over seventy percent of new riders had shifted from existing local buses or commuter rail rather than private cars. Emission reductions materialized only when cities simultaneously eliminated minimum parking mandates near stations.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Zhou (Text 2) most likely respond to Lindholm's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By arguing that bus-rapid-transit lanes rarely draw enough car drivers to cut emissions unless paired with parking reforms",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that dedicated bus corridors automatically coax a majority of solo drivers out of personal vehicles",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 finds over 70% of riders came from other transit modes, not private cars."
+      },
+      {
+        "key": "C",
+        "text": "By asserting that commuter rail lines emit more carbon per passenger than highway automobiles",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 makes no comparison of commuter rail vs. automobile per-passenger emissions."
+      },
+      {
+        "key": "D",
+        "text": "By recommending that mid-sized cities replace all existing local buses with highway toll lanes",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Highway toll lanes are never mentioned in Text 2."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 limits Text 1's claim by showing new BRT riders mostly came from other transit, so emission drops required pairing BRT with parking-mandate elimination.",
+    "explanation_steps": "1. Text 1 claims BRT lanes always lower emissions by converting car drivers.\n2. Text 2 shows most riders shifted from other transit and emissions fell only alongside parking reforms.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "e4169411-2af4-4629-a3cb-a4ada629c0c8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Migratory songbirds rely on a light-dependent magnetic compass in the retina to orient northward each spring across thousands of kilometers. In laboratory cages shielded from external radio interference, European robins consistently orient accurately toward magnetic north under dim blue light. However, when biologists exposed the same robins to weak broadband electromagnetic noise—far below national telecommunications safety thresholds—the birds scattered randomly until the cage walls were lined with grounded aluminum mesh, which restored normal northward orientation immediately. These findings strongly suggest that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "ambient electromagnetic noise at levels considered safe for humans can still disrupt avian magnetoreception.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "grounded aluminum mesh prevents European robins from perceiving dim blue light in laboratory cages.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Grounded aluminum mesh restored normal orientation under dim blue light."
+      },
+      {
+        "key": "C",
+        "text": "European robins orient exclusively by visual landmarks rather than Earth's magnetic field.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "The experiment explicitly tests their retinal magnetic compass."
+      },
+      {
+        "key": "D",
+        "text": "telecommunications safety thresholds are set too low to protect migratory birds from thermal tissue damage.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "The study shows compass disorientation, not thermal tissue damage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because weak broadband noise well below human safety limits scrambled orientation and shielding immediately restored it, sub-threshold EM noise can disrupt bird magnetoreception.",
+    "explanation_steps": "1. Weak noise below safety thresholds caused random scattering.\n2. Grounded shielding blocked the noise and restored orientation.\n3. Therefore, low-level EM noise disrupts magnetoreception.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "fdd20f33-342b-4d7e-b602-6f934d043f2f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her analysis of Mateo Silva's 1958 short-story collection *Salt and Timber*, literary scholar Hannah Cho questions the prevailing critical reading that the aging lighthouse keeper Tomás values solitude out of bitter misanthropy toward nearby coastal villagers. Examining several recurring scenes along the windswept pier, Cho argues instead that Tomás isolates himself on the rocky headland out of a misplaced sense of guilt, convinced that any companionship he enjoys will inevitably expose others to the sudden autumn storms that cost his original crew their lives years earlier.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *Salt and Timber* most effectively supports Cho's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Tomás waved the supply boat away from the pier before dusk, whispering that no deckhand deserved to share the bad luck that still clung to his oilskin coat.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Tomás polished the brass Fresnel lens each afternoon, taking quiet pride in the fact that no coastal freighter had missed the channel under his watch.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Illustrates professional diligence rather than guilt-driven avoidance of companionship."
+      },
+      {
+        "key": "C",
+        "text": "\"Whenever townsfolk arrived for the summer regatta, Tomás locked the boathouse because their noisy laughter spoiled the rhythm of the surf.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Depicts irritation with noisy crowds, supporting the misanthropy reading Cho rejects."
+      },
+      {
+        "key": "D",
+        "text": "\"Tomás kept three decades of barometric readings stacked beside his cot, marking every autumn gale in neat crimson ink.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows meteorological record-keeping without explaining his avoidance of people."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Tomás turning away the supply boat to spare deckhands from his perceived bad luck, confirming guilt rather than misanthropy.",
+    "explanation_steps": "1. Cho claims Tomás avoids company out of guilt lest his bad luck harm others.\n2. Only A shows him turning others away to protect them from his perceived misfortune.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "6620f72b-d6fa-4754-992d-a4e85942d07f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For decades, economists assumed that patent thickets—dense webs of overlapping intellectual-property claims in semiconductor design—invariably stifle innovation by forcing startups into costly licensing disputes. Yet a 2022 study of three hundred microelectronics firms found that mid-sized manufacturers actually increased annual research outlays after patent density doubled in their sector. Rather than halting product development, competing firms formed cross-licensing pools that traded broad portfolio access at zero marginal royalty, reserving litigation primarily for non-practicing holding companies. Dense patenting thus altered cooperative licensing structures without halting technical investment.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Although overlapping patents were expected to choke off innovation, semiconductor firms adapted through cross-licensing pools and sustained research spending.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Non-practicing holding companies financed most of the research outlays at three hundred microelectronics firms.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Holding companies are mentioned only as targets/participants in litigation, not research funders."
+      },
+      {
+        "key": "C",
+        "text": "Mid-sized semiconductor manufacturers abandoned product development whenever patent density doubled.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text states firms increased annual research outlays rather than halting development."
+      },
+      {
+        "key": "D",
+        "text": "Cross-licensing pools forced microelectronics startups to pay steep marginal royalties for every chip sold.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text explicitly states cross-licensing pools traded access at zero marginal royalty."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage contrasts the expectation that patent thickets stifle innovation with evidence that firms used cross-licensing pools and kept investing in research.",
+    "explanation_steps": "1. Economists expected patent thickets to stifle innovation.\n2. Firms formed zero-royalty cross-licensing pools and increased R&D spending.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "bb97d7a6-9aad-46b7-ab60-426f8b0f808c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When oceanic tectonic plates subduct beneath deep ocean trenches, seawater trapped inside porous basalt fractures and hydrated clay minerals is carried tens of kilometers down into Earth's upper mantle under immense lithostatic pressure. As surrounding temperatures climb above six hundred degrees Celsius, that chemically bound water escapes upward into the overlying mantle ______ dramatically lowering the melting point of surrounding silicate mantle rock and generating buoyant, gas-rich magma that routinely feeds explosive volcanic island arcs along active Pacific continental margins.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "wedge,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "wedge;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot join a main clause to a participial phrase ('lowering...')."
+      },
+      {
+        "key": "C",
+        "text": "wedge.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns the trailing participial phrase into a sentence fragment."
+      },
+      {
+        "key": "D",
+        "text": "wedge",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma needed before a nonrestrictive participial phrase modifying the preceding clause."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "A comma is required after \"wedge\" to set off the trailing participial phrase (\"lowering the melting point... and generating...\") from the independent clause.",
+    "explanation_steps": "1. Check what follows the blank: a participial phrase (\"lowering...\"), not an independent clause.\n2. Semicolons and periods would create a fragment; a comma cleanly attaches the participial modifier.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "29b488be-6fdd-4ce5-bdab-168211149746",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In 1977, marine geologists descending along the Galápagos Rift aboard the deep-sea research submersible *Alvin* photographed dense colonies of blind shrimp, giant clams, and white crabs clustered around superheated mineral chimneys more than two kilometers below the ocean surface. Prior to that historic expedition, biology textbooks taught that every complex food web on Earth depended ultimately on captured sunlight; ______ chemosynthetic bacteria harvesting chemical energy directly from dissolved hydrogen sulfide overturned that longstanding biological orthodoxy within a single decade of deep-sea exploration.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "discovering",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "to discover",
+        "trap_type": "formula_misuse",
+        "why_wrong": "An infinitive phrase here creates an awkward mismatch with the completed past action 'overturned'."
+      },
+      {
+        "key": "C",
+        "text": "they discovered",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused/ungrammatical clause before the finite verb 'overturned' without a relative pronoun."
+      },
+      {
+        "key": "D",
+        "text": "having been discovered",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Passive participial phrase has no grammatical subject to modify before 'chemosynthetic bacteria'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Discovering chemosynthetic bacteria...\" acts as a gerund phrase functioning as the subject of the finite verb \"overturned.\"",
+    "explanation_steps": "1. Identify the main verb after the semicolon: \"overturned.\"\n2. The blank opens the subject of \"overturned,\" requiring the active gerund \"discovering\" (not a finite clause \"they discovered\").",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "b96a955c-3977-46be-861a-3a516f3f97e9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When Chile introduced mandatory front-of-package black warning octagons on packaged foods high in added sugar, sodium, or saturated fat in 2016, major food industry groups predicted steep, lasting losses in national supermarket sales. Longitudinal household scanner data showed that consumer purchases of high-sugar beverages dropped by nearly a quarter within eighteen months of implementation. ______ food manufacturers quietly reformulated thousands of packaged breakfast cereals and dairy snacks to dip just below the regulatory thresholds, keeping overall national grocery revenues virtually unchanged.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Meanwhile,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Instead,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies reformulation replaced the drop in sugary beverage purchases rather than occurring alongside it."
+      },
+      {
+        "key": "C",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals a contradiction rather than a concurrent industry adaptation."
+      },
+      {
+        "key": "D",
+        "text": "For instance,",
+        "trap_type": "half_true",
+        "why_wrong": "Reformulating cereals and dairy snacks is not an example of households buying fewer sugary beverages."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Meanwhile,\" accurately links two concurrent responses to the 2016 labeling law: consumers bought fewer sugary drinks while manufacturers reformulated products.",
+    "explanation_steps": "1. Sentence 2 reports consumer shifts away from sugary drinks.\n2. Sentence 3 reports manufacturers concurrently reformulating other products, fitting 'Meanwhile,'.",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "d2ee5c52-ed57-430c-8737-0307de99bac9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching historical timber-framing joinery, a student has taken the following notes:\n- Traditional Japanese *kanawa-tsugi* joints interlock two wooden beams end-to-end without iron nails or glue.\n- Carpenters carve stepped mortises and tenons into each beam end, then drive a tapered wooden wedge pin (*shachi-sen*) through the center.\n- Tightening the wedge locks the joint under tension so it resists bending and seismic shear.\n- Because no metal fasteners corrode inside the wood, restorers can tap out the wedge centuries later to replace a single rotted beam.\n- Modern steel brackets often require cutting out adjacent sound timber during repairs.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both how *kanawa-tsugi* joints achieve structural strength without metal and why they simplify centuries-later repairs compared with steel brackets. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Using stepped mortises and a central wooden wedge pin to lock beams under tension, kanawa-tsugi joints resist seismic shear without metal and can be disassembled centuries later to swap a single rotted beam without cutting sound timber.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Unlike modern steel brackets, kanawa-tsugi joints avoid iron nails and glue by relying on traditional Japanese carpentry tools.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions avoiding metal but omits both the wedge-tension mechanism and the repair advantage."
+      },
+      {
+        "key": "C",
+        "text": "Because iron fasteners corrode inside damp wood, modern steel brackets often force restorers to cut away adjacent sound timber during structural repairs.",
+        "trap_type": "half_true",
+        "why_wrong": "Focuses only on repair drawbacks of steel without explaining how kanawa-tsugi achieves strength."
+      },
+      {
+        "key": "D",
+        "text": "Carving stepped mortises into wooden beams allows Japanese carpenters to build earthquake-resistant temples that never experience wood rot.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Incorrectly claims the timber never rots, contradicting the note about replacing rotted beams."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: strength via stepped mortises and a central wedge under tension, plus easy centuries-later disassembly compared with cutting sound timber for steel brackets.",
+    "explanation_steps": "1. Goal part 1: structural strength without metal (stepped mortises + central wedge under tension).\n2. Goal part 2: easier repair than steel brackets (tap out wedge for single rotted beam without cutting sound timber).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

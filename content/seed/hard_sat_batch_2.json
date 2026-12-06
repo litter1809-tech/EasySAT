@@ -1,0 +1,856 @@
+[
+  {
+    "id": "9fc6aa27-d670-4900-89d1-f0f8cbe77a17",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = x^2 + (2k + 3)x + k^2$$\n$$y = 5x - 12$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is an integer constant. If the system has no real solutions, what is the least possible value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Rounds down past the boundary k > -5.5, which yields a positive discriminant."
+      },
+      {
+        "key": "B",
+        "text": "$-5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-4$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Misses the smaller integer -5 that already makes -8k - 44 negative."
+      },
+      {
+        "key": "D",
+        "text": "$5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Drops the negative sign on the inequality threshold."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate the expressions to form x^2 + (2k - 2)x + (k^2 + 12) = 0, then set discriminant -8k - 44 < 0 to get k > -5.5.",
+    "explanation_steps": "1. Equate $y$: $x^2 + (2k - 2)x + (k^2 + 12) = 0$.\n2. Compute $\\Delta = (2k - 2)^2 - 4(k^2 + 12) = -8k - 44$.\n3. No real solutions require $-8k - 44 < 0$, so $k > -\\frac{11}{2} = -5.5$.\n4. The least integer greater than $-5.5$ is $-5$.",
+    "desmos_tip": "Graph both equations with slider k and find the smallest integer k where the line stays below the parabola.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "c0299ce5-18b8-4746-8101-8360c425e5f4",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The quadratic function $g(x) = 2x^2 + bx + c$, where $b$ and $c$ are constants, reaches its minimum value of $-17$ at $x = \\frac{3}{2}$.",
+    "svg_markup": null,
+    "prompt_md": "If $r$ and $s$ are the two solutions to $g(x) = 0$, what is the value of $r^2 + s^2$?",
+    "choices": null,
+    "correct_answer": "43/2",
+    "accepted_spr_answers": [
+      "43/2",
+      "21.5"
+    ],
+    "explanation_core": "Expand g(x) = 2(x - 3/2)^2 - 17 = 2x^2 - 6x - 25/2, then use r + s = 3 and rs = -25/4 in r^2 + s^2 = (r + s)^2 - 2rs.",
+    "explanation_steps": "1. Write $g(x) = 2\\left(x - \\frac{3}{2}\\right)^2 - 17 = 2x^2 - 6x - \\frac{25}{2}$.\n2. By Vieta's formulas, $r + s = \\frac{6}{2} = 3$ and $rs = \\frac{-25/2}{2} = -\\frac{25}{4}$.\n3. Compute $r^2 + s^2 = (r + s)^2 - 2rs = 3^2 - 2\\left(-\\frac{25}{4}\\right) = 9 + \\frac{25}{2} = \\frac{43}{2}$.",
+    "desmos_tip": "Graph g(x) = 2(x - 3/2)^2 - 17, click both x-intercepts to get r and s, then compute r^2 + s^2 (21.5 = 43/2).",
+    "target_seconds": 110,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "037f4eb2-4d2f-44e5-a4fc-67f6e9bf1f5c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{Ax - 7}{x^2 - x - 6} = \\frac{4}{x - 3} + \\frac{B}{x + 2}$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above is true for all $x \\notin \\{-2, 3\\}$, where $A$ and $B$ are constants. What is the value of $A + 2B$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-1$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes A - 2B instead of A + 2B."
+      },
+      {
+        "key": "B",
+        "text": "$9$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for A = 9 and stops before adding 2B."
+      },
+      {
+        "key": "C",
+        "text": "$14$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes A + B instead of A + 2B."
+      },
+      {
+        "key": "D",
+        "text": "$19$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply by (x - 3)(x + 2) to get Ax - 7 = (4 + B)x + (8 - 3B), giving B = 5, A = 9, and A + 2B = 19.",
+    "explanation_steps": "1. Multiply through by $(x - 3)(x + 2)$: $Ax - 7 = 4(x + 2) + B(x - 3) = (4 + B)x + (8 - 3B)$.\n2. Match constants: $8 - 3B = -7 \\implies B = 5$.\n3. Match $x$-coefficients: $A = 4 + 5 = 9$, so $A + 2B = 9 + 2(5) = 19$.",
+    "desmos_tip": "Create table x1 = [0, 1, 4, 5] and run regression (A*x1 - 7)/(x1^2 - x1 - 6) ~ 4/(x1 - 3) + B/(x1 + 2) to find A and B, then compute A + 2B.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "5cca58af-8c96-4c30-9f55-5caeb72570df",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The function $f$ is defined by $f(x) = 3(2)^{x - 1} + c$, where $c$ is a constant. The graph of $y = f(x)$ in the $xy$-plane passes through the point $(4, 19)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the $x$-coordinate of the $x$-intercept of the graph of $y = f(x) + 2$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the vertical-shift constant c = -5 instead of the x-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$0$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Solves 2^x = 1 instead of 2^(x - 1) = 1."
+      },
+      {
+        "key": "C",
+        "text": "$1$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Sets 3(2)^(x - 1) = 6 instead of 3 after shifting."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use f(4) = 19 to find c = -5, then set f(x) + 2 = 3(2)^(x - 1) - 3 = 0 to get 2^(x - 1) = 1 and x = 1.",
+    "explanation_steps": "1. Substitute $(4, 19)$: $3(2)^{4 - 1} + c = 24 + c = 19$, so $c = -5$.\n2. Shift up by $2$: $y = 3(2)^{x - 1} - 3$.\n3. Set $y = 0$: $2^{x - 1} = 1 \\implies x - 1 = 0 \\implies x = 1$.",
+    "desmos_tip": "Graph f(x) = 3(2)^(x - 1) + c with slider c (or run 19 ~ 3(2)^(4 - 1) + c) so f(4) = 19, then graph y = f(x) + 2 and click its x-intercept.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "9b6af1b4-41dc-48e4-896d-f84b46802197",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$\\frac{3}{4}x - ky = 12$$\n$$6x + 10y = 15$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "-5/4",
+    "accepted_spr_answers": [
+      "-5/4",
+      "-1.25"
+    ],
+    "explanation_core": "Multiply the first equation by 8 to match the x-coefficient 6: 6x - 8ky = 96. Setting -8k = 10 gives k = -5/4.",
+    "explanation_steps": "1. Multiply the first equation by $8$: $6x - 8ky = 96$.\n2. For parallel lines with no solution, match the $y$-coefficients: $-8k = 10$, so $k = -\\frac{5}{4}$.\n3. Since $96 \\neq 15$, the lines are distinct and parallel.",
+    "desmos_tip": "Graph (3/4)x - ky = 12 and 6x + 10y = 15 with slider k; adjust k until the two lines are parallel and never intersect.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "3d29a221-0909-4e4d-a533-254a6d44ee5a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For a linear function $f$, $f(2) = 11$ and $f(x + 3) - f(x) = -12$ for all real numbers $x$. The function $g$ is defined by $g(x) = f(2x - 1)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $g(4)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-49$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses -12 as the slope without dividing by the step size 3."
+      },
+      {
+        "key": "B",
+        "text": "$-17$",
+        "trap_type": "sign_error",
+        "why_wrong": "Evaluates f(2(4) + 1) = f(9) instead of f(2(4) - 1) = f(7)."
+      },
+      {
+        "key": "C",
+        "text": "$-9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(4) = 3 instead of g(4) = f(7)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find slope -12/3 = -4 so f(x) = -4x + 19, then evaluate g(4) = f(7) = -4(7) + 19 = -9.",
+    "explanation_steps": "1. Slope of $f$ is $\\frac{-12}{3} = -4$.\n2. Using $f(2) = 11$: $f(x) = -4(x - 2) + 11 = -4x + 19$.\n3. Evaluate $g(4) = f(2(4) - 1) = f(7) = -4(7) + 19 = -9$.",
+    "desmos_tip": "Enter (2, 11) and (5, -1) in a table, run y1 ~ m*x1 + b, define f(x) = m*x + b, and evaluate f(2(4) - 1).",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "53c42ee0-07be-43ab-a918-2f6e7bab1984",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A chemist mixes $x$ liters of a $15\\%$ acid solution with $y$ liters of a $40\\%$ acid solution to create a batch of at most $50$ liters that contains at least $14$ liters of pure acid.",
+    "svg_markup": null,
+    "prompt_md": "What is the minimum possible value of $y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes the acid difference 0.40 - 0.15 when solving the boundary."
+      },
+      {
+        "key": "B",
+        "text": "$24$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds x = 24 at the minimum-y boundary instead of y = 26."
+      },
+      {
+        "key": "C",
+        "text": "$26$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$35$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes 14 / 0.40 = 35 as if no 15% solution were present."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set x <= 50 - y into 0.15x + 0.40y >= 14: 0.15(50 - y) + 0.40y >= 14 gives 0.25y >= 6.5, so y >= 26.",
+    "explanation_steps": "1. Constraints: $x + y \\le 50$ and $0.15x + 0.40y \\ge 14$.\n2. To minimize $y$, maximize $x$ at $50 - y$: $0.15(50 - y) + 0.40y \\ge 14$.\n3. Simplify: $7.5 + 0.25y \\ge 14 \\implies 0.25y \\ge 6.5 \\implies y \\ge 26$.",
+    "desmos_tip": "Graph x + y <= 50, 0.15x + 0.40y >= 14, x >= 0, and y >= 0; click the lowest vertex of the shaded overlap to read the minimum y.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "da7f335e-942a-4e8e-82ff-1e903af3dcbb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In a circle with center $O$, points $A$ and $B$ lie on the circle such that minor arc $\\widehat{AB}$ has length $\\frac{20\\pi}{3}$ and sector $AOB$ has area $\\frac{100\\pi}{3}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of chord $AB$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5\\sqrt{3}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Finds half the chord length r*sin(60 deg) and forgets to double it."
+      },
+      {
+        "key": "B",
+        "text": "$10$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the radius r = 10 rather than the chord AB for a 120-degree central angle."
+      },
+      {
+        "key": "C",
+        "text": "$10\\sqrt{3}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$20$",
+        "trap_type": "unit_error",
+        "why_wrong": "Gives the diameter 2r = 20 instead of chord AB."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use sector area = (1/2)r * arc_length to get r = 10, find central angle 2pi/3 (120 deg), then chord AB = 2*10*sin(60 deg) = 10*sqrt(3).",
+    "explanation_steps": "1. Sector area $A = \\frac{1}{2}r s$: $\\frac{100\\pi}{3} = \\frac{1}{2}r\\left(\\frac{20\\pi}{3}\\right) \\implies r = 10$.\n2. Central angle $\\theta = \\frac{s}{r} = \\frac{2\\pi}{3}$ radians ($120^\\circ$).\n3. Chord $AB = 2r\\sin\\left(\\frac{\\theta}{2}\\right) = 2(10)\\sin(60^\\circ) = 10\\sqrt{3}$.",
+    "desmos_tip": null,
+    "target_seconds": 105,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "291caabf-5fe5-436d-a301-5e689e491f59",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $PQR$, $\\angle Q = 90^\\circ$, $\\tan P = \\frac{3}{4}$, and $PR = 35$. Altitude $\\overline{QS}$ is drawn from $Q$ to hypotenuse $\\overline{PR}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of $\\overline{PS}$?",
+    "choices": null,
+    "correct_answer": "112/5",
+    "accepted_spr_answers": [
+      "112/5",
+      "22.4"
+    ],
+    "explanation_core": "Use tan P = 3/4 with hypotenuse 35 to find PQ = 28, then use similar right triangles PS / PQ = PQ / PR to get PS = 28^2 / 35 = 22.4.",
+    "explanation_steps": "1. Since $\\tan P = \\frac{3}{4}$, $\\triangle PQR$ is a $3$-$4$-$5$ multiple: with $PR = 35 = 5(7)$, $QR = 21$ and $PQ = 28$.\n2. By similarity $\\triangle PSQ \\sim \\triangle PQR$, $\\frac{PS}{PQ} = \\frac{PQ}{PR}$.\n3. Thus $PS = \\frac{28^2}{35} = \\frac{784}{35} = \\frac{112}{5} = 22.4$.",
+    "desmos_tip": null,
+    "target_seconds": 100,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "9f161b13-6ff7-4e71-b379-2bf5314f828e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Set $A$ consists of $12$ numbers with a mean of $24$, and Set $B$ consists of $n$ numbers with a mean of $38$. When Set $A$ and Set $B$ are combined, the resulting set has a mean of $30$.",
+    "svg_markup": null,
+    "prompt_md": "If a single value of $54$ is removed from Set $B$, what is the new mean of Set $B$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$9$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the count n = 9 of Set B and stops."
+      },
+      {
+        "key": "B",
+        "text": "$28.8$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Removes 54 from the combined 21-item set? Actually (630 - 54)/20 = 28.8, computing the combined mean instead of Set B's mean."
+      },
+      {
+        "key": "C",
+        "text": "$32$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides the new sum 288 by the original count 9 instead of 8."
+      },
+      {
+        "key": "D",
+        "text": "$36$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solve (12*24 + 38n)/(12 + n) = 30 to get n = 9 (sum 342), subtract 54 to get 288, and divide by 8 remaining values for 36.",
+    "explanation_steps": "1. Equate combined sum: $12(24) + 38n = 30(12 + n) \\implies 288 + 38n = 360 + 30n \\implies n = 9$.\n2. Original sum of Set $B$ is $9 \\times 38 = 342$.\n3. After removing $54$, new mean is $\\frac{342 - 54}{9 - 1} = \\frac{288}{8} = 36$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "a6e81d94-4321-449a-ac3b-1d3bb0526387",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Although abalone nacre is composed almost entirely of brittle calcium carbonate tablets, its layered microstructure resists shattering far better than monolithic mineral crystals do. Using high-speed nanoindentation, materials scientist Kenji Takahashi observed that when an incipient crack encounters an organic protein seam between mineral platelets, the compliant interface deflects the tip sideways and disperses strain energy across neighboring layers. Rather than allowing a single flaw to cleave the entire shell, these microscopic boundaries ______ fracture propagation before structural failure can occur.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "arrest",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "accelerate",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means speed up, contradicting how the seams deflect cracks and disperse strain energy."
+      },
+      {
+        "key": "C",
+        "text": "fabricate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means invent or manufacture, which does not collocate with stopping fracture propagation."
+      },
+      {
+        "key": "D",
+        "text": "ratify",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means formally approve, a legal register word incompatible with physical crack growth."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Arrest\" means check or bring to a halt, directly matching how protein seams deflect cracks and stop structural failure.",
+    "explanation_steps": "1. Note the mechanism: seams deflect the crack tip and disperse energy instead of letting a flaw cleave the shell.\n2. \"Arrest\" accurately means halt or check propagation.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "ba0871d1-d7ee-4b24-83b9-6e758fe1c4bc",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Historians of medieval astronomy often highlight bespoke brass astrolabes commissioned for royal observatories, treating each instrument as a singular work of luxury metalwork. Recent metallurgical surveys of eleventh-century workshops in Toledo and Córdoba, however, point toward quasi-industrial standardization. <u>Metalworkers cast interchangeable rete rings in reusable clay molds and pre-engraved stacks of tympan plates calibrated to major Mediterranean trade latitudes long before a buyer placed an order.</u> Consequently, travelling navigators and provincial scholars could purchase accurately calibrated instruments off the shelf at a fraction of a royal commission's cost.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It details specific workshop practices that substantiate the claim of standardized astrolabe production.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It explains why royal observatories stopped commissioning brass astrolabes during the eleventh century.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Does not claim royal observatories stopped commissioning instruments."
+      },
+      {
+        "key": "C",
+        "text": "It argues that Toledo artisans copied Córdoba's clay-mold techniques without adapting latitude calibrations.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No claim of unadapted copying between the two cities appears in the passage."
+      },
+      {
+        "key": "D",
+        "text": "It contrasts the metallurgical durability of clay-cast rings with that of hand-forged royal astrolabes.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions clay molds but says nothing about comparing metallurgical durability."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence gives concrete manufacturing evidence (reusable molds, pre-engraved latitude plates) supporting the prior sentence's claim of standardization.",
+    "explanation_steps": "1. Sentence 2 introduces the claim of quasi-industrial standardization.\n2. The underlined sentence supplies the specific workshop methods (reusable molds, pre-engraved stock) that justify that claim.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "959afd4c-d62d-49fe-901c-17d920549cb9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nMacroeconomist Helen Vance argues that sovereign wealth funds reliably insulate resource-exporting nations from commodity price crashes. By automatically diverting windfall oil or mineral royalties into offshore reserves during boom years, she contends, finance ministries guarantee steady public spending when export revenues inevitably slump.\n\n**Text 2**\nExamining fiscal ledgers across fourteen commodity-dependent states, political scientist Carlos Méndez found that sovereign wealth funds stabilized budgets only when statutory withdrawal caps required supermajority legislative approval. Where executives could alter transfer formulas by decree, governments borrowed aggressively against fund balances during booms, leaving net public debt higher when prices fell.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Méndez (Text 2) most likely respond to Vance's argument in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that sovereign wealth funds stabilize spending only when strict legal checks prevent governments from borrowing against reserves",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By arguing that offshore reserves inevitably earn lower returns than domestic infrastructure investments",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 discusses governance rules and debt, not investment return rates."
+      },
+      {
+        "key": "C",
+        "text": "By agreeing that automatic royalty transfers eliminate public debt regardless of legislative oversight",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 shows weak oversight actually left net public debt higher."
+      },
+      {
+        "key": "D",
+        "text": "By concluding that commodity-exporting nations should abolish sovereign wealth funds during price booms",
+        "trap_type": "too_extreme",
+        "why_wrong": "Text 2 identifies conditions under which funds worked rather than advocating abolition."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 qualifies Text 1's universal claim by showing stabilization occurred only when statutory withdrawal caps and legislative supermajority rules blocked discretionary borrowing.",
+    "explanation_steps": "1. Text 1 claims sovereign wealth funds reliably insulate budgets.\n2. Text 2 limits that claim to funds backed by strict statutory withdrawal caps.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "67775ccb-3b4c-47bb-9361-582a9daa0b6b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Night-blooming campion flowers rely primarily on nocturnal hawkmoths for pollination, releasing peak volatile scent plumes shortly after dusk while replenishing nectar continuously until dawn. In a three-summer field experiment along suburban meadows, entomologist Priya Nair installed shielded amber streetlights over half the plots and kept control plots dark. Under streetlights, campion blossoms continued emitting normal dusk scent plumes and produced full nectar volumes, yet seed set dropped by forty-five percent because hawkmoths spent significantly less time hovering at illuminated patches. Nair therefore inferred that the drop in pollination under artificial light resulted from ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "altered pollinator foraging behavior rather than reduced floral scent or nectar availability.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "complete suppression of nocturnal nectar secretion in illuminated campion plots.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Contradicts the passage, which states illuminated blossoms produced full nectar volumes."
+      },
+      {
+        "key": "C",
+        "text": "diurnal bees outcompeting hawkmoths for campion pollen under amber streetlights.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Diurnal bees are never mentioned in the experiment."
+      },
+      {
+        "key": "D",
+        "text": "wind patterns dispersing volatile scent plumes faster in dark control plots than in lit plots.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Wind dispersal differences are not supported by the passage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because scent and nectar remained normal under streetlights while hawkmoths hovered less, the seed-set drop reflects changed pollinator behavior.",
+    "explanation_steps": "1. Floral scent and nectar stayed normal in lit plots.\n2. Hawkmoths spent less time hovering there, causing seed set to fall 45%.\n3. Thus the drop came from pollinator behavior, not floral rewards.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "ce0d98d2-d5e8-4da2-9fee-772e89c96bd5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In his essay on Julian Mercer's 1926 novel *The Cartographer's Ledger*, literary critic Owen Hale disputes the common interpretation that the surveyor protagonist Arthur's endless redrawing of coastal charts demonstrates scientific perfectionism. Focusing on the chapters set inside Arthur's rain-lashed harbor office, Hale contends instead that Arthur obsessively revises already verified soundings as a psychological refuge to avoid confronting his estranged brother's disappearance at sea. Far from advancing geographical precision, the redundant revisions serve as a private ritual of grief and denial.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Cartographer's Ledger* most effectively supports Hale's interpretation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Even after the admiralty certified his harbor bearings, Arthur stayed past midnight erasing and re-inking the same shoal where his brother's schooner had vanished.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Arthur calibrated his brass dividers twice each morning so that no merchant captain would run aground on an uncharted reef.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Illustrates genuine scientific/navigational rigor, supporting the perfectionism view Hale rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"After receiving a promotion from the survey office, Arthur locked his coastal charts in a cedar chest and sailed inland.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Depicts abandoning the charts rather than obsessively revising verified soundings."
+      },
+      {
+        "key": "D",
+        "text": "\"Arthur argued sharply with junior draftsmen whenever their tidal tables contradicted the previous decade's coastal almanac.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows professional disagreement over tidal data, not ritualized denial of his brother's loss."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly links Arthur's redundant re-inking of already certified bearings to the exact shoal where his brother's ship vanished.",
+    "explanation_steps": "1. Hale claims Arthur revises verified charts to avoid confronting his brother's disappearance.\n2. Only A shows him reworking already certified bearings at the site of his brother's loss.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "143f0ed7-4b9e-456e-b5ea-a4a5a33b1f6b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When North American railroads adopted four uniform hourly time zones in 1883, municipal leaders in several rural towns initially resisted abandoning local solar noon, arguing that federal commerce should not dictate daily civic life. Yet opposition faded rapidly once telegraph operators began distributing synchronized time signals to jewelers and regional banks at no charge. Even towns located far from main trunk lines found that aligning courthouse clocks with railway time prevented costly confusion in livestock auctions, postal dispatches, and intercity credit settlements. Practical commercial coordination thus accomplished what political mandates alone could not.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Rural towns quickly accepted standardized railway time because synchronized clocks solved everyday commercial coordination problems.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Railroad companies forced rural jewelers to pay steep fees for telegraphed time signals in 1883.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states telegraph operators distributed synchronized signals at no charge."
+      },
+      {
+        "key": "C",
+        "text": "Towns located far from main rail lines maintained local solar noon well into the twentieth century.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage notes even distant towns aligned courthouse clocks with railway time."
+      },
+      {
+        "key": "D",
+        "text": "Federal legislation in 1883 outlawed the use of solar clocks in all North American courthouse squares.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Passage contrasts practical coordination with political mandates rather than citing a federal ban."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains that initial rural resistance to railway time dissolved because free synchronized signals prevented costly confusion in commerce and mail.",
+    "explanation_steps": "1. Towns initially resisted standardized time.\n2. Free telegraph synchronization made adoption practically indispensable for auctions, mail, and credit.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "d4a432f7-938a-4e7d-8428-7b7a6bc70d40",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Unlike most terrestrial bacteria, whose cell membranes consist of two separate phospholipid bilayers that readily peel apart under extreme geothermal heat, thermoacidophilic archaea construct a single continuous monolayer of ether-linked lipids spanning the entire membrane width. Because strong covalent bonds tether opposite ends of each hydrocarbon chain together, the fused structure resists thermal disruption at boiling deep-sea volcanic vents; ______ conventional bacterial membranes rapidly lose structural integrity, leak essential cellular ions, and rupture completely under the same scalding, highly acidic conditions.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "meanwhile,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "meanwhile;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Places a semicolon after an introductory adverb, cutting it off from its clause."
+      },
+      {
+        "key": "C",
+        "text": "meanwhile",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma required after the introductory conjunctive adverb 'meanwhile'."
+      },
+      {
+        "key": "D",
+        "text": "meanwhile:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Uses a colon after an introductory transition word."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because a semicolon already separates the two independent clauses at \"vents;\", the introductory conjunctive adverb \"meanwhile,\" takes a trailing comma.",
+    "explanation_steps": "1. Identify the semicolon after \"vents;\" separating two complete clauses.\n2. \"Meanwhile,\" opens the second independent clause and requires a comma.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "b4a7bb93-6753-4c79-8fb9-220f2c5e1c46",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the sixteenth century, Venetian glassmakers working on the closely guarded island of Murano protected their silica-refining techniques under strict municipal guild statutes that forbade emigration to rival cities. Although popular legend attributes Murano's fame solely to secret oral apprenticeships, surviving ledgers from the *Arte dei Vetrai*—along with notarized export contracts detailing bulk shipments of purified soda ash from Levantine ports—______ that master artisans routinely adjusted furnace temperatures and raw chemical mineral ratios to produce cristallo glass of unprecedented visual clarity.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "confirms",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb fails to agree with the plural subject 'Surviving ledgers'."
+      },
+      {
+        "key": "B",
+        "text": "confirm",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has confirmed",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'Surviving ledgers'."
+      },
+      {
+        "key": "D",
+        "text": "confirming",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"Surviving ledgers\"), and the parenthetical em-dash phrase does not change its number, so the plural finite verb \"confirm\" is required.",
+    "explanation_steps": "1. Strip the prepositional phrase (\"from the Arte dei Vetrai\") and the em-dash aside.\n2. The plural subject \"Surviving ledgers\" requires the plural verb \"confirm.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "116e756b-974f-4e9e-8431-aaf590ce29c6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Utilities in several tropical island territories have begun pairing rooftop solar arrays with neighborhood-scale lithium-iron-phosphate batteries to stabilize grid voltage during brief afternoon cloud cover. Early pilots in rural coastal districts cut imported diesel generator runtime by nearly a third during sunny dry seasons, lowering wholesale fuel bills for local municipal cooperatives. ______ prolonged monsoon overcasts lasting five or more consecutive days still forced microgrid operators to dispatch backup diesel turbines because depleted battery banks could not recharge between storms.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "However,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Therefore,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals cause-and-effect, whereas monsoon diesel use contrasts with dry-season savings."
+      },
+      {
+        "key": "C",
+        "text": "Similarly,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Indicates likeness rather than a seasonal limitation contrasting with earlier success."
+      },
+      {
+        "key": "D",
+        "text": "In addition,",
+        "trap_type": "half_true",
+        "why_wrong": "Adds another point without signaling the clear contrast with dry-season diesel reductions."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"However,\" marks the contrast between dry-season diesel reductions and prolonged monsoon conditions that still require backup turbines.",
+    "explanation_steps": "1. Sentence 2 reports major diesel reductions during sunny dry seasons.\n2. Sentence 3 introduces a contrasting limitation during multi-day monsoons, requiring 'However,'.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "2a6b103b-d08c-40ad-baca-79d3dd3de84d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching Antarctic marine physiology, a student has taken the following notes:\n- Crocodile icefish (*Channichthyidae*) are the only known vertebrates whose blood lacks functional hemoglobin.\n- Their translucent blood plasma carries oxygen solely in dissolved physical solution.\n- Subzero Southern Ocean waters (-1.9 degrees Celsius) hold significantly more dissolved oxygen than temperate seas.\n- Icefish compensate for lower oxygen capacity per milliliter with enlarged hearts and wide-bore blood vessels.\n- Their resting metabolic rate is unusually low, reducing total tissue oxygen demand.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both how crocodile icefish deliver oxygen without hemoglobin and why their frigid habitat makes this possible. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Crocodile icefish circulate oxygen dissolved directly in translucent plasma via enlarged hearts and wide vessels, an adaptation viable because subzero Southern Ocean waters hold unusually high dissolved oxygen levels.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Unlike all other known vertebrates, crocodile icefish possess translucent blood plasma and maintain an unusually low resting metabolic rate.",
+        "trap_type": "half_true",
+        "why_wrong": "Omits both how oxygen is delivered (enlarged hearts/wide vessels in plasma) and why frigid water enables it."
+      },
+      {
+        "key": "C",
+        "text": "Subzero Southern Ocean waters at -1.9 degrees Celsius contain far more dissolved oxygen than warmer temperate seas do.",
+        "trap_type": "half_true",
+        "why_wrong": "States the habitat fact alone without explaining how icefish deliver oxygen."
+      },
+      {
+        "key": "D",
+        "text": "Because their blood lacks hemoglobin, crocodile icefish migrate to temperate seas whenever their resting metabolic rate rises.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Makes an unsupported and contradictory claim about migrating to warmer temperate seas."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both parts of the goal: oxygen delivery (dissolved in plasma, enlarged hearts, wide vessels) and why frigid water enables it (high dissolved O2).",
+    "explanation_steps": "1. Goal part 1: how icefish deliver oxygen (dissolved in plasma via enlarged hearts and wide vessels).\n2. Goal part 2: why frigid habitat enables it (subzero water holds more dissolved O2).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

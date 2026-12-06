@@ -1,0 +1,855 @@
+[
+  {
+    "id": "357b8f8e-a866-4eb5-973e-41c93213fdd1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = 4x^2 + bx + 11$$\n$$y = 2x + 7$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $b$ is a positive constant. If the system has exactly one real solution $(x_0, y_0)$, what is the value of $b - x_0 + y_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses b = -6 instead of the required positive b = 10."
+      },
+      {
+        "key": "B",
+        "text": "$10$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for b = 10 and stops."
+      },
+      {
+        "key": "C",
+        "text": "$14$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes b + x_0 + y_0 (10 - 1 + 5) instead of b - x_0 + y_0."
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate expressions to get 4x^2 + (b - 2)x + 4 = 0, set discriminant (b - 2)^2 - 64 = 0 with b > 0 to find b = 10, x_0 = -1, y_0 = 5, and 10 - (-1) + 5 = 16.",
+    "explanation_steps": "1. Equate $y$: $4x^2 + (b - 2)x + 4 = 0$.\n2. Set $\\Delta = (b - 2)^2 - 64 = 0 \\implies b - 2 = \\pm 8$.\n3. Since $b > 0$, $b = 10$, giving $4(x + 1)^2 = 0$, $x_0 = -1$, $y_0 = 5$, and $b - x_0 + y_0 = 10 - (-1) + 5 = 16$.",
+    "desmos_tip": "Graph both equations with slider b > 0 to confirm tangency at (-1, 5) when b = 10.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "44be72b3-bd93-4a15-9ed8-07e19e4a47fa",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A quadratic function $f$ satisfies $f(-1) = f(5) = 8$ and $f(0) = 1$.",
+    "svg_markup": null,
+    "prompt_md": "What is the minimum value of $f(x)$?",
+    "choices": null,
+    "correct_answer": "-23/5",
+    "accepted_spr_answers": [
+      "-23/5",
+      "-4.6"
+    ],
+    "explanation_core": "Write f(x) = a(x + 1)(x - 5) + 8, plug in f(0) = 1 to get -5a + 8 = 1 (a = 7/5), then evaluate at vertex x = 2: (7/5)(3)(-3) + 8 = -23/5 = -4.6.",
+    "explanation_steps": "1. Since $f(-1) = f(5) = 8$, write $f(x) = a(x + 1)(x - 5) + 8$.\n2. Use $f(0) = 1$: $a(1)(-5) + 8 = 1 \\implies -5a = -7 \\implies a = \\frac{7}{5}$.\n3. Minimum occurs at midpoint $x = \\frac{-1 + 5}{2} = 2$: $f(2) = \\frac{7}{5}(3)(-3) + 8 = -\\frac{63}{5} + 8 = -\\frac{23}{5} = -4.6$.",
+    "desmos_tip": "Put (-1,8), (5,8), and (0,1) in a table, run y1 ~ a*x1^2 + b*x1 + c, and click the vertex to read the minimum y-value.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "ac90d82e-cfed-446e-91e4-774bbbaeaa4b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{x^3 - 8}{x^2 + 2x + 4} + \\frac{x^2 - 9}{x + 3} = ax + b$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above holds for all $x > 0$, where $a$ and $b$ are constants. What is the value of $a^2 + b^2$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes a + b = 2 - 5 = -3 instead of a^2 + b^2."
+      },
+      {
+        "key": "B",
+        "text": "$13$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Factors x^3 - 8 or x^2 - 9 incorrectly, yielding b = -3."
+      },
+      {
+        "key": "C",
+        "text": "$21$",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts 4 from 25 instead of adding a^2 + b^2."
+      },
+      {
+        "key": "D",
+        "text": "$29$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Factor x^3 - 8 = (x - 2)(x^2 + 2x + 4) and x^2 - 9 = (x - 3)(x + 3) to simplify the LHS to (x - 2) + (x - 3) = 2x - 5, so 2^2 + (-5)^2 = 29.",
+    "explanation_steps": "1. Simplify first term: $\\frac{(x - 2)(x^2 + 2x + 4)}{x^2 + 2x + 4} = x - 2$.\n2. Simplify second term: $\\frac{(x - 3)(x + 3)}{x + 3} = x - 3$.\n3. Sum is $2x - 5$, so $a = 2$, $b = -5$, and $a^2 + b^2 = 4 + 25 = 29$.",
+    "desmos_tip": "Graph y = (x^3-8)/(x^2+2x+4) + (x^2-9)/(x+3) for x>0 to see the line y = 2x - 5, giving a=2, b=-5, and a^2+b^2=29.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "3c26c257-fe47-433d-8562-60a685f9f4fc",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\sqrt{4x + 17} = 2x - 1$$",
+    "svg_markup": null,
+    "prompt_md": "What is the sum of all real solutions to the equation above?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$1 - \\sqrt{5}$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Selects the extraneous root 1 - sqrt(5), for which 2x - 1 < 0."
+      },
+      {
+        "key": "B",
+        "text": "$1 + \\sqrt{5}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Sums both quadratic roots (1 + sqrt(5)) + (1 - sqrt(5)) = 2 without discarding the extraneous root."
+      },
+      {
+        "key": "D",
+        "text": "$-1 + \\sqrt{5}$",
+        "trap_type": "sign_error",
+        "why_wrong": "Reverses the sign of the constant term in the quadratic formula."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Square both sides to get x^2 - 2x - 4 = 0 (roots 1 +/- sqrt(5)), then enforce 2x - 1 >= 0 (x >= 1/2), which eliminates 1 - sqrt(5) and leaves 1 + sqrt(5).",
+    "explanation_steps": "1. Square both sides: $4x + 17 = 4x^2 - 4x + 1 \\implies x^2 - 2x - 4 = 0$, giving $x = 1 \\pm \\sqrt{5}$.\n2. Principal square root requires $2x - 1 \\ge 0$, i.e. $x \\ge \\frac{1}{2}$.\n3. Only $1 + \\sqrt{5} \\approx 3.24$ satisfies $x \\ge \\frac{1}{2}$ (whereas $1 - \\sqrt{5} < 0$ is extraneous).",
+    "desmos_tip": "Graph y = sqrt(4x + 17) and y = 2x - 1 to confirm there is only one intersection near x = 3.24.",
+    "target_seconds": 100,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "098e2f8f-d05e-457c-ae35-c6e62e2771af",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$3x - 4y = 14$$\n$$2x + 5y = 1$$",
+    "svg_markup": null,
+    "prompt_md": "If $(x, y)$ is the solution to the system of equations above, what is the value of $x - y$?",
+    "choices": null,
+    "correct_answer": "99/23",
+    "accepted_spr_answers": [
+      "99/23"
+    ],
+    "explanation_core": "Eliminate x (6x - 8y = 28 minus 6x + 15y = 3) to get y = -25/23, substitute to get x = 74/23, then x - y = 99/23.",
+    "explanation_steps": "1. Multiply equations by $2$ and $3$: $6x - 8y = 28$ and $6x + 15y = 3$.\n2. Subtract: $-23y = 25 \\implies y = -\\frac{25}{23}$.\n3. Substitute: $2x = 1 - 5\\left(-\\frac{25}{23}\\right) = \\frac{148}{23} \\implies x = \\frac{74}{23}$, so $x - y = \\frac{99}{23}$.",
+    "desmos_tip": "Graph 3x - 4y = 14 and 2x + 5y = 1, click their intersection (x, y), and subtract x - y.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "548c854f-dab9-408c-a49f-fe1f86e872d2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, the graph of a linear function $g$ passes through the points $(k, 7)$, $(k + 4, 19)$, and $(2k + 1, 31)$, where $k$ is a constant.",
+    "svg_markup": null,
+    "prompt_md": "What is the $y$-coordinate of the $y$-intercept of the graph of $y = g(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-14$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$-7$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes 7 - 3(7) as -7 instead of -14."
+      },
+      {
+        "key": "C",
+        "text": "$3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the slope 3 and stops."
+      },
+      {
+        "key": "D",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds k = 7 and stops before computing the y-intercept."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Slope is (19 - 7)/4 = 3; equal y-step +12 to (2k + 1, 31) forces (2k + 1) - (k + 4) = 4 so k = 7, giving point (7, 7) and y = 3x - 14.",
+    "explanation_steps": "1. Slope $m = \\frac{19 - 7}{(k + 4) - k} = 3$.\n2. Since $y$ rises by $12$ again from $19$ to $31$, $x$ must rise by $4$: $(2k + 1) - (k + 4) = 4 \\implies k = 7$.\n3. Line passes through $(7, 7)$ with slope $3$: $y - 7 = 3(x - 7) \\implies y = 3x - 14$, so $y$-intercept is $-14$.",
+    "desmos_tip": "Put (k,7), (k+4,19), and (2k+1,31) in a table with slider k; tune k until collinear, then run y1 ~ m*x1 + b to read b.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "7a4e90ef-473b-4dd6-99eb-f988032ed11c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A freight elevator rated for at most $2,400\\text{ kg}$ carries $x$ standard pallets weighing $45\\text{ kg}$ each and $y$ heavy pallets weighing $80\\text{ kg}$ each. The elevator must carry at least $12$ heavy pallets and at least twice as many standard pallets as heavy pallets.",
+    "svg_markup": null,
+    "prompt_md": "What is the maximum possible number of standard pallets $x$ the elevator can carry on this trip?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$12$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the minimum number of heavy pallets y = 12."
+      },
+      {
+        "key": "B",
+        "text": "$24$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Computes the minimum required standard pallets (2 * 12 = 24) rather than the maximum."
+      },
+      {
+        "key": "C",
+        "text": "$32$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$53$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides 2,400 by 45 without accounting for the 12 heavy pallets."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "To maximize x in 45x + 80y <= 2,400, minimize y at y = 12: 45x + 960 <= 2,400 gives 45x <= 1,440 and x <= 32 (which satisfies x >= 24).",
+    "explanation_steps": "1. Constraints: $y \\ge 12$, $x \\ge 2y$, and $45x + 80y \\le 2,400$.\n2. Set $y = 12$ to maximize $x$: $45x + 80(12) \\le 2,400 \\implies 45x \\le 1,440 \\implies x \\le 32$.\n3. Check $x = 32 \\ge 2(12) = 24$, so $32$ is valid.",
+    "desmos_tip": "Graph y >= 12, x >= 2y, and 45x + 80y <= 2400, then click the rightmost vertex of the shaded region to read max x.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "1cf9a8a2-dd56-4250-ab85-897fa220b3ac",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In a circle with center $O$, minor arc $\\widehat{AB}$ has length $6\\pi$ and corresponds to central angle $\\angle AOB = 72^\\circ$. Point $C$ lies on major arc $\\widehat{AB}$.",
+    "svg_markup": null,
+    "prompt_md": "What are the area of the circle and the measure of inscribed angle $\\angle ACB$, respectively?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$30\\pi$ and $36^\\circ$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes the circumference 30*pi instead of the area 225*pi."
+      },
+      {
+        "key": "B",
+        "text": "$225\\pi$ and $36^\\circ$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$225\\pi$ and $72^\\circ$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses central angle 72 deg instead of half-central inscribed angle 36 deg."
+      },
+      {
+        "key": "D",
+        "text": "$900\\pi$ and $36^\\circ$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Squares the diameter 30 instead of the radius 15 for the area."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "From (72/360)*2pi*r = 6pi get r = 15 so area = 225pi, and inscribed angle ACB = (1/2)(72 deg) = 36 deg.",
+    "explanation_steps": "1. Arc fraction $\\frac{72}{360} = \\frac{1}{5}$ of circumference $= 6\\pi$, so circumference $= 30\\pi$ and $r = 15$.\n2. Area $= \\pi(15^2) = 225\\pi$.\n3. Inscribed angle $\\angle ACB = \\frac{1}{2}\\angle AOB = \\frac{1}{2}(72^\\circ) = 36^\\circ$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "dd57470f-2148-410b-9274-60e2f7aa0576",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $ABC$, $\\angle C = 90^\\circ$, $AC = 12$, and $\\tan B = \\frac{3}{4}$. Point $D$ lies on side $\\overline{BC}$ such that $AD = 13$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\frac{BD}{BC}$?",
+    "choices": null,
+    "correct_answer": "11/16",
+    "accepted_spr_answers": [
+      "11/16",
+      ".6875"
+    ],
+    "explanation_core": "Use tan B = 12/BC = 3/4 to find BC = 16, apply Pythagorean theorem in triangle ACD (12-13) to get CD = 5, so BD = 11 and BD/BC = 11/16.",
+    "explanation_steps": "1. From $\\tan B = \\frac{AC}{BC} = \\frac{12}{BC} = \\frac{3}{4}$, solve $BC = 16$.\n2. In right $\\triangle ACD$, $CD = \\sqrt{AD^2 - AC^2} = \\sqrt{13^2 - 12^2} = 5$.\n3. Thus $BD = 16 - 5 = 11$, and $\\frac{BD}{BC} = \\frac{11}{16} = 0.6875$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "50cc3368-d470-4ac0-b00c-11b08b4649db",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A dataset of $9$ distinct positive integers has a mean of $20$ and a median of $18$. The largest integer in the dataset is replaced by an integer that is $27$ greater, and a new integer equal to $18$ is then added to the dataset.",
+    "svg_markup": null,
+    "prompt_md": "What is the mean of the resulting $10$-integer dataset?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$20.7$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Adds 27 to the sum but forgets to add the new value 18 before dividing by 10."
+      },
+      {
+        "key": "B",
+        "text": "$22.5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$23$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adds 3 instead of 2.5 to the original mean."
+      },
+      {
+        "key": "D",
+        "text": "$25$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides the new sum 225 by 9 instead of the new count 10."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Original sum is 9*20 = 180; adding 27 (from replacing the max) and 18 (the new element) gives 225 across 10 values, so mean = 225/10 = 22.5.",
+    "explanation_steps": "1. Original sum $= 9 \\times 20 = 180$.\n2. New sum $= 180 + 27 + 18 = 225$.\n3. New mean across $10$ values $= \\frac{225}{10} = 22.5$.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "114e03a9-ddc4-441c-97ec-b5719862b5d1",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Nineteenth-century textile dyers relied on imported cochineal beetles and madder root for crimson hues, yet both natural extracts faded unevenly when exposed to strong Mediterranean sunlight on outdoor awnings. Searching for a more durable pigment, industrial chemists synthesized alizarin crimson in 1869 and found that its crystalline structure bonded tightly with alum-treated cotton fibers. Unlike fugitive botanical extracts that washed out within two summers, synthetic alizarin proved remarkably ______ against harsh ultraviolet radiation, quickly capturing commercial upholstery and military uniform contracts.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "steadfast",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "precarious",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means unstable or fragile, contradicting how synthetic alizarin resisted fading."
+      },
+      {
+        "key": "C",
+        "text": "ambiguous",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means unclear in meaning, incompatible with physical ultraviolet resistance."
+      },
+      {
+        "key": "D",
+        "text": "superfluous",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means unnecessary, contradicting its rapid commercial adoption."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Steadfast\" means unwavering or resistant to change, matching how synthetic alizarin resisted fading under harsh ultraviolet radiation.",
+    "explanation_steps": "1. Natural extracts faded unevenly; synthetic alizarin bonded tightly and lasted.\n2. \"Steadfast\" fits resisting ultraviolet radiation.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "e754cda8-71fb-4c1c-ab7f-c9c5602990f3",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Geologists studying ancient river deltas on Mars once assumed that branching valley networks carved into Noachian highlands could only have formed under a persistently warm, rainy climate lasting millions of years. High-resolution orbital mineral maps of Jezero Crater, however, complicate that picture. <u>Rather than thick blankets of deeply weathered clay typical of tropical rainfall, crater walls preserve unaltered olivine and carbonate grains alongside brief, episodic flood-channel deposits.</u> Planetologists increasingly conclude that transient snowmelt pulses triggered by volcanic eruptions or asteroid impacts carved many Martian valleys.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It cites mineralogical observations that cast doubt on the hypothesis of a long-lived rainy Martian climate.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It proves that volcanic eruptions created all carbonate deposits inside Jezero Crater.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Suggests eruptions or impacts triggered snowmelt pulses, not that eruptions created all carbonates."
+      },
+      {
+        "key": "C",
+        "text": "It argues that olivine grains dissolve faster under tropical rainfall than under snowmelt pulses.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Mentions unaltered olivine without comparing dissolution rates."
+      },
+      {
+        "key": "D",
+        "text": "It concedes that Jezero Crater contains thick blankets of deeply weathered clay.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Explicitly contrasts unaltered olivine with the absence of thick weathered clay."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence presents the orbital mineral evidence (unaltered olivine/carbonates + episodic flood deposits) challenging the persistently rainy climate hypothesis.",
+    "explanation_steps": "1. Sentence 2 states Jezero Crater maps complicate the warm, rainy picture.\n2. The underlined sentence supplies the specific mineral evidence against long-term rainfall.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "be80d731-57da-4053-9d5e-2b37b0445b85",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nLabor economist Victor Morales argues that mandatory paid sick-leave ordinances invariably raise employer payroll expenses without improving workplace productivity. When small service firms must pay absent staff, he contends, managers simply absorb higher unit labor costs.\n\n**Text 2**\nTracking monthly absenteeism and store-level sales across two neighboring metropolitan counties after one enacted paid sick leave in 2018, economist Hannah Lee found that contagious respiratory absences among frontline cashiers actually fell by twenty-two percent. Sick employees stayed home early instead of infecting coworkers, leaving total store labor hours nearly unchanged.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Lee (Text 2) most likely respond to Morales's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By arguing that paid sick leave can curb workplace contagion enough to keep total labor hours and costs steady",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that mandatory sick leave sharply increases total contagious absences among frontline staff",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 found contagious absences fell by 22%."
+      },
+      {
+        "key": "C",
+        "text": "By asserting that small service firms raised retail prices to offset higher unit labor costs",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Retail pricing is never mentioned in Text 2."
+      },
+      {
+        "key": "D",
+        "text": "By concluding that paid sick leave improves sales only in counties without contagious respiratory illnesses",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Distorts the finding about reduced workplace contagion."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 counters Text 1's cost-only claim by showing paid sick leave reduced contagious absences by 22%, keeping total store labor hours nearly unchanged.",
+    "explanation_steps": "1. Text 1 claims paid sick leave raises unit labor costs without productivity gains.\n2. Text 2 shows sick workers staying home prevented contagion and kept total labor hours flat.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "0795998c-5ad2-4623-aec8-c6415fe67763",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Adult Pacific salmon return from open-ocean feeding grounds to spawn in the exact gravel tributaries where they originally hatched, guided in part by subtle chemical odors imprinted during juvenile downstream migration. Hatchery-raised salmon released directly into brackish downstream river mouths without spending several weeks in natal tributary water frequently stray into neighboring coastal streams as adults, whereas hatchery juveniles acclimated inside flow-through tanks fed continuously by their target creek return with nearly wild-type precision. Fisheries biologists therefore concluded that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "early exposure to target stream chemistry during juvenile development is critical for accurate adult homing.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "wild Pacific salmon orient exclusively by ocean currents rather than tributary chemical odors.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Directly contradicts the role of imprinted chemical odors."
+      },
+      {
+        "key": "C",
+        "text": "hatchery-raised salmon cannot survive in ocean feeding grounds unless released at river mouths.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Passage discusses adult homing accuracy, not ocean survival."
+      },
+      {
+        "key": "D",
+        "text": "flow-through tanks erase juvenile memory of chemical odors before adult migration begins.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Flow-through tanks fed by target creek water restored wild-type homing precision."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because skipping natal creek exposure caused straying while acclimating juveniles in target-creek tanks restored wild-type homing, early chemical exposure is critical.",
+    "explanation_steps": "1. Direct downstream release led to straying.\n2. Target-creek tank acclimation restored homing precision.\n3. Thus early exposure to target stream chemistry drives homing.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "ea58b19a-b5c0-4f1a-8712-e7fbcef44b99",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her study of Robert Hale's 1939 novel *The Copper Bell*, literary critic Maya Lin challenges the conventional reading that foundry owner Arthur's refusal to sell his aging ironworks to a national conglomerate reflects stubborn pride in his family name. Examining Arthur's late-night conversations with his chief metallurgist in Part Three, Lin argues instead that Arthur rejects the buyout because the conglomerate intends to dismantle the local foundry and transfer its pension obligations out of town, leaving retired town machinists unprotected.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Copper Bell* most effectively illustrates Lin's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Arthur pushed the syndicate's check across the blotter, vowing he would never sign a deed that stripped thirty-year molders of their promised town pensions.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Arthur polished the cast-iron family crest bolted above the foundry gate, determined that no outsider's signboard would ever replace the Hale name.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects family pride, supporting the conventional reading Lin rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Arthur spent all Friday inspecting incoming shipments of pig iron because the blast furnace lining had cracked during the January freeze.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Describes routine foundry operations rather than rejecting the buyout."
+      },
+      {
+        "key": "D",
+        "text": "\"Arthur refused to attend the county commerce dinner because he disliked listening to railroad executives boast about freight rates.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows social distaste rather than protecting retired workers' pensions."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Arthur rejecting the syndicate's buyout to protect veteran molders' promised town pensions.",
+    "explanation_steps": "1. Lin claims Arthur rejects the buyout to protect retired town machinists' pensions.\n2. Only A explicitly states that motive.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "99ffe1f5-d0ee-44e4-ba86-91c7987f8324",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Before standardized shipping containers transformed maritime freight in the 1950s, dockworkers in Seattle and Liverpool spent weeks manually slinging loose sacks, crates, and barrels out of ship holds one net at a time. When trucking entrepreneur Malcom McLean introduced sealed steel boxes transferable directly between ship decks and flatbed trailers, port turnaround times fell from ten days to less than twenty-four hours. Although waterfront unions resisted the sudden drop in dockside gang labor, lower stevedoring costs and virtually eliminated cargo pilferage soon made transoceanic manufacturing supply chains economically viable for everyday consumer goods.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Containerization slashed port turnaround times and cargo losses, transforming global manufacturing supply chains despite dockside labor resistance.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Waterfront unions invented sealed steel containers in the 1950s to eliminate manual sack slinging.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "McLean introduced containers, and waterfront unions resisted the resulting drop in gang labor."
+      },
+      {
+        "key": "C",
+        "text": "Seattle dockworkers unloaded loose cargo nets faster than Liverpool ports using flatbed trailers.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No speed comparison between Seattle and Liverpool appears."
+      },
+      {
+        "key": "D",
+        "text": "Standardized shipping containers increased cargo pilferage during ten-day port turnarounds.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Containerization cut turnaround to under 24 hours and virtually eliminated pilferage."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage summarizes how McLean's shipping containers cut turnaround and pilferage to enable global supply chains despite union resistance.",
+    "explanation_steps": "1. Pre-container loading took weeks.\n2. Sealed transferable boxes cut turnaround under 24h and curbed pilferage, reshaping global trade despite union pushback.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "5932a503-517f-4f3b-aedf-f2a8114fd1fd",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Inside subterranean volcanic lava tubes across northern Iceland, massive ice formations persist year-round even when summer air temperatures outside climb well above fifteen degrees Celsius. Dense, cold winter air sinks deeply into the downward-sloping basalt caverns and pools steadily along the dark rock floor, while warmer, lighter summer air remains trapped near the upper ______ this remarkably stable natural thermal stratification preserves ancient layered glacial ice cores that accurately archive many centuries of local atmospheric volcanic ash and mineral dust.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "ceiling;",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "ceiling,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a comma splice between two independent clauses."
+      },
+      {
+        "key": "C",
+        "text": "ceiling",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused run-on sentence between two independent clauses."
+      },
+      {
+        "key": "D",
+        "text": "ceiling, which",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Leaves 'this stable thermal stratification preserves...' ungrammatically attached after 'which'."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Two independent clauses meet at the blank (\"Cold winter air sinks...\" and \"this stable thermal stratification preserves...\"), so a semicolon is required after \"ceiling\".",
+    "explanation_steps": "1. Identify both halves as full independent clauses.\n2. Only a semicolon cleanly joins two independent clauses without a coordinating conjunction.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "43a6a5c3-6815-49c9-8cc1-cf5a10cdcaf2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Along the windswept rocky coastal cliffs of northern Scotland, sixteenth-century stone dovecotes—known locally in Scots as doocots—housed hundreds of nesting pigeons that supplied isolated rural estates with fresh winter meat and nitrogen-rich agricultural garden fertilizer. Detailed architectural inventories of forty-five surviving coastal towers—supplemented by estate account books recording annual lime-mortar wall repairs and heavy slate roof replacements—______ that Scottish landowners invested heavily in maintaining these specialized architectural structures well into the late nineteenth century across northern Scottish coastal farming parishes.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "demonstrates",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb disagrees with the plural subject 'Architectural inventories'."
+      },
+      {
+        "key": "B",
+        "text": "demonstrate",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has demonstrated",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'Architectural inventories'."
+      },
+      {
+        "key": "D",
+        "text": "demonstrating",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"Architectural inventories\"), unaffected by the em-dash aside, so the plural finite verb \"demonstrate\" is required.",
+    "explanation_steps": "1. Strip \"of forty-five surviving coastal towers\" and the em-dash aside.\n2. Plural subject \"Architectural inventories\" requires plural finite verb \"demonstrate.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "b8411040-7f29-44d5-b5a3-5e10d422e144",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Aerospace engineers designing reusable orbital rocket boosters initially assumed that lightweight aluminum-lithium propellant tanks would require complete structural replacement after only three or four orbital launches due to extreme thermal cycling. Post-flight ultrasonic inspections of recovered boosters returned from saltwater ocean landings, however, revealed minimal microscopic fatigue cracking along circumferential welded alloy seams. ______ orbital refurbishment teams were able to certify the same primary tank hulls for more than fifteen consecutive commercial orbital cargo flights, sharply slashing per-launch hardware costs.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas certifying hulls for 15+ flights follows directly from minimal fatigue cracking."
+      },
+      {
+        "key": "C",
+        "text": "By comparison,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies comparison rather than a causal consequence of the ultrasonic inspection findings."
+      },
+      {
+        "key": "D",
+        "text": "In contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals opposition instead of cause and effect."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Consequently,\" links the ultrasonic finding of minimal fatigue cracking to the resulting certification of hulls for over fifteen flights.",
+    "explanation_steps": "1. Sentence 2 reports minimal fatigue cracking in recovered hulls.\n2. Sentence 3 gives the resulting operational outcome ('Consequently, refurbishment teams...').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "824de1e4-c4db-436d-b6f4-e01bb14f3120",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching Roman concrete durability, a student has taken the following notes:\n- Modern Portland-cement seawalls often crumble within decades when saltwater corrodes embedded steel rebar.\n- Roman engineers mixed volcanic ash from Pozzuoli with quicklime and seawater to build Mediterranean breakwaters two thousand years ago.\n- High-resolution X-ray microscopy reveals microscopic lime clasts trapped inside ancient Roman harbor concrete.\n- When seawater seeps into tiny cracks, it dissolves those lime clasts and precipitates new calcium-rich crystals that seal the fissures.\n- Many unreinforced Roman piers remain structurally intact today despite two millennia of wave impact.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain the chemical self-healing mechanism that accounts for Roman marine concrete's multi-millennia durability compared with modern seawalls. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Unlike modern steel-reinforced seawalls that crumble within decades in saltwater, volcanic-ash Roman concrete contains trapped lime clasts that dissolve when seawater enters cracks, precipitating new crystals that seal fissures and preserve piers for millennia.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Roman engineers mixed volcanic ash from Pozzuoli with quicklime and seawater to construct Mediterranean harbor breakwaters two thousand years ago.",
+        "trap_type": "half_true",
+        "why_wrong": "Gives the recipe only without explaining the self-healing mechanism or comparing modern seawalls."
+      },
+      {
+        "key": "C",
+        "text": "Modern Portland-cement seawalls degrade rapidly because saltwater corrodes embedded steel rebar inside coastal piers.",
+        "trap_type": "half_true",
+        "why_wrong": "Covers only modern seawall failure and omits Roman concrete's self-healing chemistry."
+      },
+      {
+        "key": "D",
+        "text": "High-resolution X-ray microscopy shows that Roman piers survived two millennia because they used embedded steel rebar coated with quicklime.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Roman piers were unreinforced; embedded steel rebar is in modern seawalls."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: the chemical self-healing mechanism (lime clasts dissolving in seawater to precipitate crack-sealing crystals) and the contrast with modern steel-reinforced seawalls.",
+    "explanation_steps": "1. Goal part 1: chemical self-healing (lime clasts + seawater -> crack-sealing crystals).\n2. Goal part 2: comparison with modern seawalls.\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

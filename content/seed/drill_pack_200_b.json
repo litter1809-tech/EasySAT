@@ -428,7 +428,7 @@
     "section": "rw",
     "domain": "craft_and_structure",
     "sub_skill": "words_in_context",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "When translating classical Tang dynasty poetry into English, a translator who adheres strictly to word-for-word equivalents often forfeits the original's rhythmic concision, whereas one who prioritizes lyrical fluency risks ______ the historical allusions condensed within individual Chinese characters.",
     "svg_markup": null,
@@ -465,7 +465,7 @@
     "explanation_steps": "1. Literal translation loses rhythm; fluent translation carries an opposite risk.\n2. Prioritizing fluency can wipe out dense allusions.\n3. 'Effacing' means erasing or obliterating.",
     "desmos_tip": null,
     "target_seconds": 80,
-    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "blueprint_tag": "craft_and_structure-words_in_context-b6",
     "status": "active",
     "created_at": null
   },
@@ -851,7 +851,7 @@
     "section": "rw",
     "domain": "craft_and_structure",
     "sub_skill": "text_structure_purpose",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Popular retellings of seventeenth-century Dutch \"tulip mania\" portray an entire society swept up in irrational frenzy, with ordinary artisans mortgaging homes for single bulbs before prices collapsed in 1637. Archival study of Haarlem notary ledgers tells a narrower story: trading occurred largely among wealthy merchants through futures contracts requiring no upfront cash and carrying modest penalties if left unsettled. Far from proving mass delusion, the episode reflects growing pains in an early derivatives market lacking clear legal enforcement.",
     "svg_markup": null,
@@ -888,7 +888,7 @@
     "explanation_steps": "1. Contrasts popular myth ('entire society... frenzy') with notary archives.\n2. Shows trading was confined mainly to merchant futures contracts.\n3. Concludes it was an early financial-market issue.",
     "desmos_tip": null,
     "target_seconds": 85,
-    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b6",
     "status": "active",
     "created_at": null
   },
@@ -1274,7 +1274,7 @@
     "section": "rw",
     "domain": "craft_and_structure",
     "sub_skill": "cross_text_connections",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "**Text 1**\nArt conservator Matteo Rossi maintains that museum visitors should experience weathered Renaissance frescoes in something approaching their original vibrancy, and he defends carefully calibrated digital light projections onto damaged plaster because they restore missing color without altering fragile historic pigment.\n\n**Text 2**\nArt theorist Simone Laurent contends that even non-invasive light projections compromise aesthetic authenticity: by visually masking cracks and faded zones, illuminated reconstructions erase the tangible record of time's passage, inviting viewers to mistake modern conjecture for the artist's surviving hand.",
     "svg_markup": null,
@@ -1311,7 +1311,7 @@
     "explanation_steps": "1. Rossi defends projections because they leave pigment untouched.\n2. Laurent focuses on visual distortion and lost traces of age.\n3. Physical non-contact fails to resolve her authenticity critique.",
     "desmos_tip": null,
     "target_seconds": 85,
-    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b6",
     "status": "active",
     "created_at": null
   },
@@ -1603,7 +1603,7 @@
     "section": "rw",
     "domain": "information_and_ideas",
     "sub_skill": "central_ideas",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "When municipalities replace incandescent streetlights with energy-efficient LEDs, planners ordinarily project proportional drops in electricity consumption. Yet satellite night-light measurements show that lowering the per-lumen cost of illumination frequently prompts cities and businesses to install brighter lamps, light previously dark parking lots, and keep fixtures on longer. In many regions, this expansion in total light output absorbs a major share of anticipated savings—demonstrating how efficiency gains can paradoxically drive higher overall resource demand.",
     "svg_markup": null,
@@ -1640,7 +1640,7 @@
     "explanation_steps": "1. Planners expect LEDs to cut electricity proportionally.\n2. Lower illumination cost sparks brighter, wider, longer lighting.\n3. Rebound usage offsets much of the savings.",
     "desmos_tip": null,
     "target_seconds": 80,
-    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "blueprint_tag": "information_and_ideas-central_ideas-b6",
     "status": "active",
     "created_at": null
   },
@@ -1932,7 +1932,7 @@
     "section": "rw",
     "domain": "information_and_ideas",
     "sub_skill": "inferences",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Astrobiologists searching rocky exoplanets for life frequently treat atmospheric methane as a key biosignature because microbes produce most of Earth's methane and harsh sunlight destroys it quickly. Yet photochemical models of worlds orbiting dim red dwarf stars indicate that steady volcanic outgassing combined with gentler ultraviolet radiation could maintain abundant methane for millions of years without any living organisms. Consequently, astronomers detecting methane on a red-dwarf exoplanet cannot ______",
     "svg_markup": null,
@@ -1969,7 +1969,7 @@
     "explanation_steps": "1. On Earth, methane implies biological replenishment.\n2. Around red dwarfs, volcanoes + weak UV sustain methane abiotically.\n3. Methane alone isn't conclusive proof of life.",
     "desmos_tip": null,
     "target_seconds": 85,
-    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "blueprint_tag": "information_and_ideas-inferences-b6",
     "status": "active",
     "created_at": null
   },
@@ -2308,7 +2308,7 @@
     "section": "rw",
     "domain": "information_and_ideas",
     "sub_skill": "command_evidence_textual",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Planetary scientists observing Saturn's icy moon Enceladus noted bright plumes of water vapor erupting from warm fractures near its south pole. One research team hypothesized that these plumes originate from shallow pockets of melted ice heated solely by friction along sliding surface plates, rather than from a deep global ocean beneath the ice shell.",
     "svg_markup": null,
@@ -2345,7 +2345,7 @@
     "explanation_steps": "1. Team claims plumes come from shallow surface-ice friction.\n2. Deep rocky-core minerals require water reaching far below the ice shell.\n3. Choice D directly refutes the shallow-pocket-only model.",
     "desmos_tip": null,
     "target_seconds": 85,
-    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b6",
     "status": "active",
     "created_at": null
   },
@@ -3107,7 +3107,7 @@
     "section": "rw",
     "domain": "standard_english_conventions",
     "sub_skill": "boundaries",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "By analyzing annual growth rings in oak planks salvaged from a sunken Roman cargo vessel near Marseille, dendrochronologists narrowed the ship's construction window to a single ______ the timber's outer rings—still bearing traces of bark—matching reference chronologies from 142 CE.",
     "svg_markup": null,
@@ -3144,7 +3144,7 @@
     "explanation_steps": "1. Check the verb status after the blank: 'matching' is a participle, so the second part is an absolute phrase, not an independent clause.\n2. A semicolon (A) or period (B) would turn that absolute phrase into a fragment.\n3. Use a comma (Choice C) to link an absolute phrase to the main clause.",
     "desmos_tip": null,
     "target_seconds": 85,
-    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "blueprint_tag": "standard_english_conventions-boundaries-b6",
     "status": "active",
     "created_at": null
   },
@@ -3718,7 +3718,7 @@
     "section": "rw",
     "domain": "standard_english_conventions",
     "sub_skill": "form_structure_sense",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Designed by physicist William Thomson in 1872, the brass tide-predicting machine, which linked ten geared pulleys calibrated to lunar and solar cycles, ______ harbormasters to chart coastal tides a full year in advance.",
     "svg_markup": null,
@@ -3755,7 +3755,7 @@
     "explanation_steps": "1. Bracket off the nonrestrictive relative clause ', which linked ten geared pulleys calibrated to lunar and solar cycles,'.\n2. The main subject 'the brass tide-predicting machine' still needs a finite main verb.\n3. Eliminate nonfinite forms ('enabling', 'to enable') and present plural 'enable'; select 'enabled' (Choice C).",
     "desmos_tip": null,
     "target_seconds": 80,
-    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b6",
     "status": "active",
     "created_at": null
   },
@@ -4188,7 +4188,7 @@
     "section": "rw",
     "domain": "expression_of_ideas",
     "sub_skill": "rhetorical_synthesis",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "While researching a topic, a student has taken the following notes:\n- Antonio Stradivari crafted his celebrated violins in Cremona, Italy, between 1666 and 1737.\n- That era coincided with the Maunder Minimum, a cold phase of Europe's Little Ice Age.\n- Tree-ring researchers Lloyd Burckle and Henri Grissino-Mayer noted that cool summers during the Maunder Minimum produced alpine spruce with unusually narrow, uniform growth rings.\n- They hypothesized that this dense, slow-grown spruce gave Stradivarius instruments superior acoustic resonance.\n- However, chemist Joseph Nagyvary and other researchers contend that mineral-salt wood treatments—including borax and alum applied to deter woodworms—altered the wood's stiffness and acoustic properties just as strongly.",
     "svg_markup": null,
@@ -4225,7 +4225,7 @@
     "explanation_steps": "1. Identify both required elements: the climate hypothesis and the competing chemical explanation.\n2. Climate hypothesis (notes 2–4): Maunder Minimum cool summers -> dense, narrow-ringed spruce -> superior resonance.\n3. Competing explanation (note 5): mineral-salt wood treatments (borax/alum) altered stiffness and acoustics.\n4. Choice A frames both perspectives neutrally and accurately.",
     "desmos_tip": null,
     "target_seconds": 80,
-    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b6",
     "status": "active",
     "created_at": null
   },
@@ -4658,7 +4658,7 @@
     "section": "rw",
     "domain": "expression_of_ideas",
     "sub_skill": "transitions",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Conservation biologists working to reestablish wild American bison on fragmented tallgrass prairies needed to prevent genetic bottlenecks within small, fenced herds. ______ wildlife managers periodically translocate breeding animals among separate state and tribal preserves to maintain healthy genetic diversity.",
     "svg_markup": null,
@@ -4695,7 +4695,7 @@
     "explanation_steps": "1. Identify sentence 1 as a specific goal: biologists 'needed to prevent genetic bottlenecks'.\n2. Identify sentence 2 as the deliberate action taken to meet that goal: managers 'translocate breeding animals'.\n3. 'To that end,' (Choice D) means 'in order to achieve that goal'.",
     "desmos_tip": null,
     "target_seconds": 75,
-    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "blueprint_tag": "expression_of_ideas-transitions-b6",
     "status": "active",
     "created_at": null
   },
@@ -4942,7 +4942,7 @@
     "section": "math",
     "domain": "algebra",
     "sub_skill": "linear_eq_one_var",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "",
     "svg_markup": null,
@@ -4979,7 +4979,7 @@
     "explanation_steps": "1. Multiply both sides by $20$: $5m(x - 6) = 4n(x + 4)$.\n2. Expand: $5mx - 30m = 4nx + 16n$.\n3. Move $x$-terms left and constants right: $(5m - 4n)x = 30m + 16n$.\n4. Divide by $5m - 4n$: $x = \\frac{30m + 16n}{5m - 4n}$.",
     "desmos_tip": null,
     "target_seconds": 100,
-    "blueprint_tag": "algebra-linear_eq_one_var-b7",
+    "blueprint_tag": "algebra-linear_eq_one_var-b6",
     "status": "active",
     "created_at": null
   },
@@ -5225,7 +5225,7 @@
     "section": "math",
     "domain": "algebra",
     "sub_skill": "linear_functions",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "",
     "svg_markup": null,
@@ -5262,7 +5262,7 @@
     "explanation_steps": "1. Compose $r$ with itself: $r(r(x)) = c(cx + d) + d = c^2 x + (cd + d)$.\n2. Match $x$-coefficients: $c^2 = 16$; since $c < 0$, $c = -4$.\n3. Match constants: $(-4 + 1)d = -15 \\implies -3d = -15 \\implies d = 5$.",
     "desmos_tip": null,
     "target_seconds": 105,
-    "blueprint_tag": "algebra-linear_functions-b7",
+    "blueprint_tag": "algebra-linear_functions-b6",
     "status": "active",
     "created_at": null
   },
@@ -5531,7 +5531,7 @@
     "section": "math",
     "domain": "algebra",
     "sub_skill": "linear_eq_two_var",
-    "band": 7,
+    "band": 6,
     "format": "spr",
     "stimulus_md": "",
     "svg_markup": null,
@@ -5545,7 +5545,7 @@
     "explanation_steps": "1. Line $6x - 5y = 10$ has slope $\\frac{6}{5}$, so line $k$ has slope $-\\frac{5}{6}$.\n2. From $ax + by = 51$, slope is $-\\frac{a}{b} = -\\frac{5}{6}$, so $a = \\frac{5}{6}b$.\n3. Plug $(3, 6)$ into $ax + by = 51$: $3\\left(\\frac{5}{6}b\\right) + 6b = 51 \\implies \\frac{17}{2}b = 51 \\implies b = 6$.\n4. Then $a = 5$, so $a + b = 11$.",
     "desmos_tip": null,
     "target_seconds": 110,
-    "blueprint_tag": "algebra-linear_eq_two_var-b7",
+    "blueprint_tag": "algebra-linear_eq_two_var-b6",
     "status": "active",
     "created_at": null
   },
@@ -5791,7 +5791,7 @@
     "section": "math",
     "domain": "algebra",
     "sub_skill": "systems_linear_eq",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "$$\\begin{cases} ax + 6y = 24 \\\\ 4x + (a - 2)y = 16 \\end{cases}$$",
     "svg_markup": null,
@@ -5828,7 +5828,7 @@
     "explanation_steps": "1. Equate variable coefficient ratios: $\\frac{4}{a} = \\frac{a - 2}{6} \\implies a^2 - 2a - 24 = 0$.\n2. Factor: $(a - 6)(a + 4) = 0$, so $a = 6$ or $a = -4$.\n3. At $a = 6$, $\\frac{4}{6} = \\frac{16}{24}$, giving infinitely many solutions.\n4. At $a = -4$, $\\frac{4}{-4} = -1 \\neq \\frac{16}{24}$, giving no solution.",
     "desmos_tip": "Graph both equations with slider $a$ and verify the lines are parallel and distinct at $a = -4$.",
     "target_seconds": 105,
-    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "blueprint_tag": "algebra-systems_linear_eq-b6",
     "status": "active",
     "created_at": null
   },
@@ -6097,7 +6097,7 @@
     "section": "math",
     "domain": "algebra",
     "sub_skill": "linear_inequalities",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "",
     "svg_markup": null,
@@ -6134,7 +6134,7 @@
     "explanation_steps": "1. $(2, 11)$ is in the solution set: $11 \\ge 2m + b$.\n2. $(6, 3)$ is not in the solution set: $3 < 6m + b$, or $-3 > -6m - b$.\n3. Add the inequalities: $8 > -4m$.\n4. Divide by $-4$ and flip the sign: $m > -2$.",
     "desmos_tip": null,
     "target_seconds": 110,
-    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "blueprint_tag": "algebra-linear_inequalities-b6",
     "status": "active",
     "created_at": null
   },
@@ -6450,7 +6450,7 @@
     "section": "math",
     "domain": "advanced_math",
     "sub_skill": "nonlinear_functions",
-    "band": 7,
+    "band": 6,
     "format": "spr",
     "stimulus_md": "",
     "svg_markup": null,
@@ -6464,7 +6464,7 @@
     "explanation_steps": "1. Since $b > 1$, $b^x \\to 0$ as $x \\to -\\infty$, so the horizontal asymptote is $y = c = -4$.\n2. Plug in $(0, -1)$: $a \\cdot b^0 - 4 = -1 \\implies a = 3$.\n3. Plug in $(2, 23)$: $3b^2 - 4 = 23 \\implies 3b^2 = 27 \\implies b = 3$ (since $b > 1$).\n4. Sum: $a + b + c = 3 + 3 + (-4) = 2$.",
     "desmos_tip": "Graph $y = 3 \\cdot b^x - 4$ with slider $b > 1$ and verify it passes through $(0, -1)$ and $(2, 23)$ at $b = 3$.",
     "target_seconds": 105,
-    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "blueprint_tag": "advanced_math-nonlinear_functions-b6",
     "status": "active",
     "created_at": null
   },
@@ -7298,7 +7298,7 @@
     "section": "math",
     "domain": "advanced_math",
     "sub_skill": "nonlinear_eq_systems",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "$$x^4 - 13x^2 + 36 = 0$$",
     "svg_markup": null,
@@ -7335,7 +7335,7 @@
     "explanation_steps": "1. Substitute u = x^2: u^2 - 13u + 36 = (u - 4)(u - 9) = 0.\n2. Solve x^2 = 4 and x^2 = 9 for positive x: x = 2 and x = 3.\n3. Multiply the positive solutions: 2 * 3 = 6.",
     "desmos_tip": "Graph y=x^4-13x^2+36 and multiply the positive x-intercepts.",
     "target_seconds": 75,
-    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
     "status": "active",
     "created_at": null
   },
@@ -7393,7 +7393,7 @@
     "section": "math",
     "domain": "advanced_math",
     "sub_skill": "nonlinear_eq_systems",
-    "band": 7,
+    "band": 6,
     "format": "spr",
     "stimulus_md": "$$2x^2 - 12x + 11 = 0$$",
     "svg_markup": null,
@@ -7408,7 +7408,7 @@
     "explanation_steps": "1. Divide by 2: x^2 - 6x + 11/2 = 0.\n2. Complete the square: (x - 3)^2 = 9 - 11/2 = 7/2.\n3. Take square roots: x = 3 +- sqrt(7/2), so p = 3 and q = 7/2 = 3.5.\n4. Add p + q = 3 + 3.5 = 6.5 (or 13/2).",
     "desmos_tip": null,
     "target_seconds": 90,
-    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
     "status": "active",
     "created_at": null
   },
@@ -7520,25 +7520,25 @@
     "choices": [
       {
         "key": "A",
-        "text": "\\frac{3x^2 + 6x + 9}{(x + 2)(x - 1)}",
+        "text": "$\\frac{3x^2 + 6x + 9}{(x + 2)(x - 1)}$",
         "trap_type": null,
         "why_wrong": null
       },
       {
         "key": "B",
-        "text": "\\frac{3x^2 - 4x - 19}{(x + 2)(x - 1)}",
+        "text": "$\\frac{3x^2 - 4x - 19}{(x + 2)(x - 1)}$",
         "trap_type": "sign_error",
         "why_wrong": "Fails to distribute the negative sign to -5x and -14 in the second expanded product."
       },
       {
         "key": "C",
-        "text": "\\frac{3x^2 + 6x - 19}{(x + 2)(x - 1)}",
+        "text": "$\\frac{3x^2 + 6x - 19}{(x + 2)(x - 1)}$",
         "trap_type": "sign_error",
         "why_wrong": "Subtracts 14 from -5 instead of subtracting -14."
       },
       {
         "key": "D",
-        "text": "\\frac{5x^2 - 4x + 9}{(x + 2)(x - 1)}",
+        "text": "$\\frac{5x^2 - 4x + 9}{(x + 2)(x - 1)}$",
         "trap_type": "arithmetic",
         "why_wrong": "Adds 4x^2 and x^2 instead of subtracting."
       }
@@ -7750,7 +7750,7 @@
     "sub_skill": "percentages",
     "band": 5,
     "format": "mcq",
-    "stimulus_md": "A regional transit pass cost $80 in January. In April, the price increased by 25%. In August, the April price was discounted by 20%.",
+    "stimulus_md": "A regional transit pass cost \\$80 in January. In April, the price increased by 25%. In August, the April price was discounted by 20%.",
     "svg_markup": null,
     "prompt_md": "Compared with the January price, what was the net percent change in the price of the pass in August?",
     "choices": [
@@ -7776,13 +7776,13 @@
         "key": "D",
         "text": "10% decrease",
         "trap_type": "arithmetic",
-        "why_wrong": "Subtracts $20 instead of 20% from the April price."
+        "why_wrong": "Subtracts \\$20 instead of 20% from the April price."
       }
     ],
     "correct_answer": "A",
     "accepted_spr_answers": null,
-    "explanation_core": "Increasing $80 by 25% gives $100 in April. Discounting $100 by 20% returns the price to $80 in August, a net change of 0%.",
-    "explanation_steps": "1. Calculate the April price: 80 * 1.25 = $100.\n2. Calculate the August price: 100 * 0.80 = $80.\n3. Compare $80 to $80: the net percent change is 0%.",
+    "explanation_core": "Increasing \\$80 by 25% gives \\$100 in April. Discounting \\$100 by 20% returns the price to \\$80 in August, a net change of 0%.",
+    "explanation_steps": "1. Calculate the April price: 80 * 1.25 = \\$100.\n2. Calculate the August price: 100 * 0.80 = \\$80.\n3. Compare \\$80 to \\$80: the net percent change is 0%.",
     "desmos_tip": null,
     "target_seconds": 55,
     "blueprint_tag": "problem_solving_data_analysis-percentages-b5",
@@ -7992,25 +7992,25 @@
     "choices": [
       {
         "key": "A",
-        "text": "\\frac{2}{15}",
+        "text": "$\\frac{2}{15}$",
         "trap_type": "misread_prompt",
         "why_wrong": "Computes the probability that a Line B board failed (8/60) instead of conditioning on passed boards."
       },
       {
         "key": "B",
-        "text": "\\frac{2}{5}",
+        "text": "$\\frac{2}{5}$",
         "trap_type": null,
         "why_wrong": null
       },
       {
         "key": "C",
-        "text": "\\frac{26}{75}",
+        "text": "$\\frac{26}{75}$",
         "trap_type": "misread_prompt",
         "why_wrong": "Divides 52 by all 150 boards instead of restricting to the 130 boards that passed."
       },
       {
         "key": "D",
-        "text": "\\frac{13}{15}",
+        "text": "$\\frac{13}{15}$",
         "trap_type": "solved_wrong_target",
         "why_wrong": "Computes the probability that a Line B board passed (52/60) rather than the conditional probability given a passed board."
       }
@@ -8290,7 +8290,7 @@
     "section": "math",
     "domain": "geometry_trigonometry",
     "sub_skill": "area_volume",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "Cube A has a surface area of 96 square meters. Every edge length of Cube B is 2.5 times the edge length of Cube A.",
     "svg_markup": null,
@@ -8327,7 +8327,7 @@
     "explanation_steps": "1. Use surface area 6s^2 = 96 to get s^2 = 16, so Cube A's edge is 4 m.\n2. Multiply by 2.5 to find Cube B's edge: 2.5 * 4 = 10 m.\n3. Cube the edge length for volume: 10^3 = 1,000 m^3.",
     "desmos_tip": null,
     "target_seconds": 70,
-    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "blueprint_tag": "geometry_trigonometry-area_volume-b6",
     "status": "active",
     "created_at": null
   },
@@ -8534,25 +8534,25 @@
     "choices": [
       {
         "key": "A",
-        "text": "\\frac{8}{17}",
+        "text": "$\\frac{8}{17}$",
         "trap_type": "formula_misuse",
         "why_wrong": "Computes cos(A) = adjacent/hypotenuse instead of sin(A)."
       },
       {
         "key": "B",
-        "text": "\\frac{8}{15}",
+        "text": "$\\frac{8}{15}$",
         "trap_type": "formula_misuse",
         "why_wrong": "Computes adjacent/opposite instead of opposite/hypotenuse."
       },
       {
         "key": "C",
-        "text": "\\frac{15}{17}",
+        "text": "$\\frac{15}{17}$",
         "trap_type": null,
         "why_wrong": null
       },
       {
         "key": "D",
-        "text": "\\frac{17}{15}",
+        "text": "$\\frac{17}{15}$",
         "trap_type": "reverse_logic",
         "why_wrong": "Inverts the sine ratio to hypotenuse over opposite."
       }
@@ -8581,25 +8581,25 @@
     "choices": [
       {
         "key": "A",
-        "text": "\\frac{7}{25}",
+        "text": "$\\frac{7}{25}$",
         "trap_type": null,
         "why_wrong": null
       },
       {
         "key": "B",
-        "text": "\\frac{24}{25}",
+        "text": "$\\frac{24}{25}$",
         "trap_type": "formula_misuse",
         "why_wrong": "Computes sin(R) or cos(T) instead of sin(T)."
       },
       {
         "key": "C",
-        "text": "\\frac{7}{24}",
+        "text": "$\\frac{7}{24}$",
         "trap_type": "formula_misuse",
         "why_wrong": "Computes tan(T) instead of sin(T)."
       },
       {
         "key": "D",
-        "text": "\\frac{24}{7}",
+        "text": "$\\frac{24}{7}$",
         "trap_type": "formula_misuse",
         "why_wrong": "Computes tan(R) instead of sin(T)."
       }
@@ -8620,7 +8620,7 @@
     "section": "math",
     "domain": "geometry_trigonometry",
     "sub_skill": "right_triangles_trig",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "A 25-foot ladder leans against a vertical wall with its base on level ground 7 feet from the wall. The top of the ladder slips down the wall by 4 feet while the ladder remains straight and in contact with both the wall and the ground.",
     "svg_markup": null,
@@ -8657,7 +8657,7 @@
     "explanation_steps": "1. Find initial height: sqrt(25^2 - 7^2) = sqrt(576) = 24 ft.\n2. Find new height after slipping 4 ft: 24 - 4 = 20 ft.\n3. Find new base distance: sqrt(25^2 - 20^2) = sqrt(225) = 15 ft.\n4. Subtract original base distance: 15 - 7 = 8 ft.",
     "desmos_tip": null,
     "target_seconds": 80,
-    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b6",
     "status": "active",
     "created_at": null
   },
@@ -8746,25 +8746,25 @@
     "choices": [
       {
         "key": "A",
-        "text": "5\\pi",
+        "text": "$5\\pi$",
         "trap_type": "arithmetic",
         "why_wrong": "Divides the arc length by 2, or uses 9 instead of 18 for the radius."
       },
       {
         "key": "B",
-        "text": "10\\pi",
+        "text": "$10\\pi$",
         "trap_type": null,
         "why_wrong": null
       },
       {
         "key": "C",
-        "text": "20\\pi",
+        "text": "$20\\pi$",
         "trap_type": "formula_misuse",
         "why_wrong": "Uses the diameter 36 instead of the radius 18 in the arc length formula."
       },
       {
         "key": "D",
-        "text": "90\\pi",
+        "text": "$90\\pi$",
         "trap_type": "formula_misuse",
         "why_wrong": "Applies the sector area formula (1/2)r^2*theta instead of arc length r*theta."
       }
@@ -8785,7 +8785,7 @@
     "section": "math",
     "domain": "geometry_trigonometry",
     "sub_skill": "circles",
-    "band": 7,
+    "band": 6,
     "format": "mcq",
     "stimulus_md": "$$x^2 + y^2 - 14x + 8y + 29 = 0$$",
     "svg_markup": null,
@@ -8822,7 +8822,7 @@
     "explanation_steps": "1. Complete the square: (x^2 - 14x + 49) + (y^2 + 8y + 16) = -29 + 49 + 16 = 36.\n2. Read the original center (7, -4) and r^2 = 36.\n3. Add 3 to x and 5 to y: new center is (10, 1).\n4. Write the new equation: (x - 10)^2 + (y - 1)^2 = 36.",
     "desmos_tip": "Graph x^2+y^2-14x+8y+29=0 to see its center (7, -4), then shift by (+3, +5).",
     "target_seconds": 85,
-    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "blueprint_tag": "geometry_trigonometry-circles-b6",
     "status": "active",
     "created_at": null
   }

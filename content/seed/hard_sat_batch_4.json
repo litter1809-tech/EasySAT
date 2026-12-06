@@ -1,0 +1,857 @@
+[
+  {
+    "id": "f55a6b6a-eb7d-40e6-bd91-d2b5687f2514",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = 2x^2 + kx + 7$$\n$$y = x^2 + 3x - 2$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a negative constant. If the graphs of the two equations intersect at exactly one point $(x_0, y_0)$ in the $xy$-plane, what is the value of $y_0 - k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for k = -3 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$13$",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes y0 + k = 16 + (-3) instead of y0 - k."
+      },
+      {
+        "key": "C",
+        "text": "$16$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds y0 = 16 and forgets to subtract k = -3."
+      },
+      {
+        "key": "D",
+        "text": "$19$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set the equations equal to get x^2 + (k - 3)x + 9 = 0, use discriminant = 0 with k < 0 to find k = -3 and x0 = 3, then y0 = 16 and y0 - k = 19.",
+    "explanation_steps": "1. Equate $y$: $x^2 + (k - 3)x + 9 = 0$.\n2. Discriminant $\\Delta = (k - 3)^2 - 36 = 0 \\implies k - 3 = \\pm 6$.\n3. Since $k < 0$, $k = -3$, giving $(x - 3)^2 = 0$, $x_0 = 3$, and $y_0 = 3^2 + 3(3) - 2 = 16$.\n4. Thus $y_0 - k = 16 - (-3) = 19$.",
+    "desmos_tip": "Graph both parabolas with slider k < 0 to locate tangency at (3, 16) when k = -3.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "b1ddac19-9734-4d13-9eba-6648c8b1b094",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$f(x) = \\frac{3}{x - 1} + \\frac{4}{x + 2}$$",
+    "svg_markup": null,
+    "prompt_md": "What is the sum of all real values of $x$ that satisfy $f(x) = 2$?",
+    "choices": null,
+    "correct_answer": "5/2",
+    "accepted_spr_answers": [
+      "5/2",
+      "2.5"
+    ],
+    "explanation_core": "Clear denominators to obtain 2x^2 - 5x - 6 = 0, verify neither x = 1 nor x = -2 is a root and discriminant > 0, then sum = 5/2.",
+    "explanation_steps": "1. Multiply by $(x - 1)(x + 2)$: $3(x + 2) + 4(x - 1) = 2(x^2 + x - 2)$.\n2. Simplify: $7x + 2 = 2x^2 + 2x - 4 \\implies 2x^2 - 5x - 6 = 0$.\n3. Since $\\Delta = 25 + 48 = 73 > 0$ and neither $1$ nor $-2$ is a root, the sum of real solutions is $\\frac{5}{2} = 2.5$.",
+    "desmos_tip": "Graph y = 3/(x - 1) + 4/(x + 2) and y = 2, click both intersection points, and sum their x-coordinates.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "3510f1de-2219-4651-8c4e-4da1d48db070",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{4x^2 - 9}{2x^2 + ax - 15} = \\frac{2x + 3}{x + 5}$$",
+    "svg_markup": null,
+    "prompt_md": "The equation above holds for all $x > 3$, where $a$ is a constant. What is the value of $2a + 1$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-13$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses (2x + 3)(x - 5) instead of (2x - 3)(x + 5), giving a = -7."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds a = 7 and stops before computing 2a + 1."
+      },
+      {
+        "key": "C",
+        "text": "$15$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$27$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Expands (2x + 3)(x + 5) to get a = 13."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Factor 4x^2 - 9 = (2x - 3)(2x + 3), so canceling (2x - 3) requires denominator (2x - 3)(x + 5) = 2x^2 + 7x - 15, giving a = 7 and 2a + 1 = 15.",
+    "explanation_steps": "1. Factor numerator: $(2x - 3)(2x + 3)$.\n2. For the fraction to reduce to $\\frac{2x + 3}{x + 5}$, the denominator must be $(2x - 3)(x + 5) = 2x^2 + 7x - 15$.\n3. Thus $a = 7$ and $2a + 1 = 15$.",
+    "desmos_tip": "Create list x1 = [4, 5, 6] and run (4x1^2 - 9)/(2x1^2 + a*x1 - 15) ~ (2x1 + 3)/(x1 + 5) to find a, then compute 2a + 1.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "85971aa6-24aa-49cc-8067-da38f631b762",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, a parabola has vertex $(h, -18)$ and $x$-intercepts at $(2, 0)$ and $(8, 0)$. The parabola also passes through the point $(10, k)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the vertex x-coordinate h = 5 instead of k."
+      },
+      {
+        "key": "B",
+        "text": "$16$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes leading coefficient a = 1 instead of solving for a = 2."
+      },
+      {
+        "key": "C",
+        "text": "$32$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$50$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Evaluates 2(10 - 5)^2 without subtracting 18."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use symmetry h = 5 and y = a(x - 2)(x - 8), plug in (5, -18) to get a = 2, then evaluate k = 2(10 - 2)(10 - 8) = 32.",
+    "explanation_steps": "1. Vertex $x$-coordinate is $h = \\frac{2 + 8}{2} = 5$.\n2. Write $y = a(x - 2)(x - 8)$ and plug in $(5, -18)$: $-18 = a(3)(-3) \\implies a = 2$.\n3. At $x = 10$: $k = 2(10 - 2)(10 - 8) = 32$.",
+    "desmos_tip": "Graph y = a(x - 2)(x - 8) with slider a, adjust a so the vertex has y = -18, then evaluate y at x = 10.",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "344f00de-15ec-4e34-bc41-e91808b57041",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A chemist combines $x$ grams of a $12\\%$ salt solution with $y$ grams of a $30\\%$ salt solution to produce $150$ grams of a $22\\%$ salt solution.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\frac{x}{y}$?",
+    "choices": null,
+    "correct_answer": "4/5",
+    "accepted_spr_answers": [
+      "4/5",
+      "0.8",
+      ".8"
+    ],
+    "explanation_core": "Equate salt mass 0.12x + 0.30y = 0.22(x + y) to get 0.10x = 0.08y, so x/y = 8/10 = 4/5.",
+    "explanation_steps": "1. Total salt equation: $0.12x + 0.30y = 0.22(x + y)$.\n2. Rearrange: $0.30y - 0.22y = 0.22x - 0.12x \\implies 0.08y = 0.10x$.\n3. Divide: $\\frac{x}{y} = \\frac{0.08}{0.10} = \\frac{4}{5} = 0.8$.",
+    "desmos_tip": "Graph x + y = 150 and 0.12x + 0.30y = 0.22(150), click the intersection (x, y), and compute x/y.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "8c9408e2-8406-470f-ae68-1977d1abcec1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A print shop charges a fixed setup fee of $F$ dollars plus a constant rate of $c$ dollars per booklet. An order of $200$ booklets costs $\\$540$, and an order of $500$ booklets costs $\\$1,140$.",
+    "svg_markup": null,
+    "prompt_md": "If a client has a total budget of $\\$799$, what is the maximum whole number of booklets the client can order?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$140$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the setup fee F = 140 instead of the booklet count."
+      },
+      {
+        "key": "B",
+        "text": "$329$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$330$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Rounds 329.5 up to 330, exceeding the \\$799 budget."
+      },
+      {
+        "key": "D",
+        "text": "$399$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides \\$799 by \\$2 per booklet without subtracting the \\$140 setup fee."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find unit rate c = (1140 - 540)/300 = 2 and setup fee F = 140, then solve 140 + 2n <= 799 to get n <= 329.5, so max integer n = 329.",
+    "explanation_steps": "1. Unit cost $c = \\frac{1140 - 540}{500 - 200} = 2$ dollars/booklet.\n2. Setup fee $F = 540 - 2(200) = 140$ dollars.\n3. Budget inequality: \\$140 + 2n \\le 799 \\implies 2n \\le 659 \\implies n \\le 329.5$, so $329$ booklets.",
+    "desmos_tip": "Enter (200, 540) and (500, 1140) in a table, run y1 ~ m*x1 + b, then intersect y = m*x + b with y = 799 and round down.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "d7c777d9-9991-4dac-976e-b41a18b09fa5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$|3x - 7| \\le k$$",
+    "svg_markup": null,
+    "prompt_md": "If the inequality above is satisfied by the integers $-1, 0, 1, 2, 3, 4, 5$ and by no other integers, which of the following describes all possible values of the constant $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$8 \\le k < 11$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Uses the x = 5 value (8) instead of x = -1 (10) as the lower bound for k."
+      },
+      {
+        "key": "B",
+        "text": "$10 \\le k < 11$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$10 \\le k \\le 11$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Includes k = 11, which would allow x = 6 since |3(6) - 7| = 11."
+      },
+      {
+        "key": "D",
+        "text": "$10 \\le k < 13$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Checks x = -2 (13) but overlooks x = 6 (11)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "To include -1..5, k >= max(|-10|, |8|) = 10; to exclude -2 and 6, k < min(|-13|, |11|) = 11, giving 10 <= k < 11.",
+    "explanation_steps": "1. Evaluate $|3x - 7|$ at the included endpoints: $|-10| = 10$ at $x = -1$ and $|8| = 8$ at $x = 5$, requiring $k \\ge 10$.\n2. Evaluate at the nearest excluded integers: $|-13| = 13$ at $x = -2$ and $|11| = 11$ at $x = 6$, requiring $k < 11$.\n3. Combine: $10 \\le k < 11$.",
+    "desmos_tip": "Graph y = |3x - 7| and y = k with slider k; find the k range where y <= k includes x = -1..5 but excludes x = -2 and x = 6.",
+    "target_seconds": 105,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "1c9621f8-811f-4809-b6b6-1875c81a075b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Points $A$, $B$, $C$, and $D$ lie on a circle in that order, and chords $\\overline{AC}$ and $\\overline{BD}$ intersect at point $E$. Minor arc $\\widehat{AB}$ has measure $(3x + 14)^\\circ$, minor arc $\\widehat{CD}$ has measure $(5x - 10)^\\circ$, and $\\angle AEB = 94^\\circ$.",
+    "svg_markup": null,
+    "prompt_md": "What is the measure, in degrees, of minor arc $\\widehat{CD}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$23$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for x = 23 instead of minor arc CD."
+      },
+      {
+        "key": "B",
+        "text": "$83$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Computes minor arc AB = 83 degrees instead of CD."
+      },
+      {
+        "key": "C",
+        "text": "$105$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$115$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes 5(23) without subtracting 10."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Apply the intersecting-chords angle theorem ((3x + 14) + (5x - 10))/2 = 94 to get x = 23, then CD = 5(23) - 10 = 105 degrees.",
+    "explanation_steps": "1. Angle of intersecting chords: $\\frac{(3x + 14) + (5x - 10)}{2} = 94$.\n2. Simplify: $8x + 4 = 188 \\implies 8x = 184 \\implies x = 23$.\n3. Minor arc $\\widehat{CD} = 5(23) - 10 = 105^\\circ$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "5eee7be6-5bff-4fba-8621-24a585da59ac",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $ABC$, $\\angle C = 90^\\circ$ and $\\sin A = \\frac{7}{25}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\sin A \\cdot \\tan B + \\cos B$?",
+    "choices": null,
+    "correct_answer": "31/25",
+    "accepted_spr_answers": [
+      "31/25",
+      "1.24"
+    ],
+    "explanation_core": "Use a 7-24-25 right triangle (a = 7, b = 24, c = 25) to get tan B = 24/7 and cos B = 7/25, so (7/25)(24/7) + 7/25 = 31/25.",
+    "explanation_steps": "1. With opposite $a = 7$ and hypotenuse $c = 25$, adjacent side $b = \\sqrt{25^2 - 7^2} = 24$.\n2. Then $\\tan B = \\frac{24}{7}$ and $\\cos B = \\frac{7}{25}$.\n3. Compute $\\frac{7}{25} \\cdot \\frac{24}{7} + \\frac{7}{25} = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25} = 1.24$.",
+    "desmos_tip": "In Radians, define A = arcsin(7/25) and B = pi/2 - A, then evaluate sin(A)*tan(B) + cos(B) directly.",
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "b0c8f26a-6808-4e8e-8c23-9c167a87a03d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A random sample of $400$ registered voters yields a $95\\%$ confidence interval of $(0.49, 0.57)$ for the proportion supporting a municipal transit bond. Planners want to conduct a new independent survey at the same $95\\%$ confidence level with a margin of error of $0.01$.",
+    "svg_markup": null,
+    "prompt_md": "Assuming the sample proportion remains unchanged, what minimum sample size is required?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$1,600$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies sample size by 4 instead of 4^2 = 16 when quartering the margin of error."
+      },
+      {
+        "key": "B",
+        "text": "$3,200$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Doubles 1,600 instead of squaring the 4-fold reduction factor."
+      },
+      {
+        "key": "C",
+        "text": "$6,400$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$12,800$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Confuses the interval width (0.08) with the margin of error (0.04) and mis-scales."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Margin of error is half the interval width: (0.57 - 0.49)/2 = 0.04. Quartering ME to 0.01 requires 4^2 = 16 times the sample size: 400 * 16 = 6,400.",
+    "explanation_steps": "1. Current margin of error: $\\frac{0.57 - 0.49}{2} = 0.04$.\n2. Target margin of error is $0.01 = \\frac{0.04}{4}$.\n3. Since $\\text{ME} \\propto \\frac{1}{\\sqrt{n}}$, $n_{\\text{new}} = 400 \\times 4^2 = 6,400$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b7",
+    "status": "active"
+  },
+  {
+    "id": "a45036df-4c20-41cc-901b-f27160eea7b1",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In early twentieth-century soil science, agronomists widely assumed that deep moldboard plowing boosted long-term cereal yields by aerating compacted clay subsoils. Subsequent multi-decade field trials on Great Plains loam, however, showed that annual inversion rapidly oxidized organic humus and destroyed fungal pore networks, leaving topsoil far more vulnerable to wind erosion during dry summers. Rather than sustaining fertility, aggressive tillage ultimately ______ the very soil structure that dryland wheat crops required to retain scarce summer moisture across consecutive dryland growing seasons.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "undermined",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "bolstered",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means strengthened, contradicting the destruction of fungal pore networks and moisture retention."
+      },
+      {
+        "key": "C",
+        "text": "emulated",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means imitated, which cannot logically describe tillage damaging soil structure."
+      },
+      {
+        "key": "D",
+        "text": "prescribed",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means recommended or directed, incompatible with a physical process degrading soil."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Undermined\" means weakened or eroded from beneath, matching how annual inversion oxidized humus and destroyed fungal pore networks.",
+    "explanation_steps": "1. Note the contrast: \"Rather than sustaining fertility,\" tillage oxidized humus and destroyed pore networks.\n2. \"Undermined\" accurately fits weakening the soil structure.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "56c69e48-f23f-434d-aa12-bebe8ddc4154",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Architectural historians long assumed that seventeenth-century Dutch canal houses owed their narrow street facades primarily to municipal property taxes assessed per unit of street frontage. Consulting Amsterdam municipal tax rolls from 1610 to 1680, however, economic historian Bram Vermeer found that assessments were calculated on total rental valuation rather than facade width. <u>Instead, speculative builders subdivided deep, marshy plots into narrow strips so that each buyer could afford the costly pinewood pilings driven twenty meters through peat down to solid sand.</u> Narrow fronts thus reflected subsurface foundation economics rather than tax avoidance.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It presents the alternative economic mechanism that explains why canal houses had narrow facades.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It proves that Amsterdam builders avoided driving pinewood pilings beneath wide commercial warehouses.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Makes no claim about wide commercial warehouses avoiding pilings."
+      },
+      {
+        "key": "C",
+        "text": "It argues that municipal tax assessors secretly penalized builders who used deep peat foundations.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No secret tax penalty on foundations is mentioned."
+      },
+      {
+        "key": "D",
+        "text": "It concedes that frontage taxes remained the primary determinant of house width after 1680.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Explicitly replaces the frontage-tax explanation with foundation costs."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "After Vermeer disproves the frontage-tax theory, the underlined sentence supplies the true cause: splitting deep plots made expensive pinewood pilings affordable.",
+    "explanation_steps": "1. Sentences 1-2 reject the frontage-tax explanation.\n2. The underlined sentence gives the actual economic reason (shared piling costs on narrow strips).",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "dc32d12e-2606-4e5b-ac66-ba5714ab2e21",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nEconomist Nadia Al-Mansoor contends that congestion pricing on downtown bridges always reduces regional delivery delays. By charging commercial vans a peak-hour toll, she argues, municipal authorities push discretionary passenger trips onto off-peak hours, clearing arterial lanes for freight.\n\n**Text 2**\nTracking GPS logs from four hundred urban couriers after two European capitals enacted bridge tolls, logistics researcher Henrik Lind found that toll-paying vans indeed crossed central bridges twelve percent faster. Yet overall parcel delivery times worsened slightly because strict storefront receiving windows prevented couriers from shifting schedules, forcing vans to queue along untolled ring roads.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Lind (Text 2) most likely respond to Al-Mansoor's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that faster bridge crossings can be offset by bottlenecks on untolled ring roads when delivery windows are inflexible",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that commercial vans easily reschedule deliveries to midnight to avoid peak bridge tolls",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 states strict storefront receiving windows prevented couriers from shifting schedules."
+      },
+      {
+        "key": "C",
+        "text": "By asserting that passenger drivers never adjust their travel times in response to downtown bridge tolls",
+        "trap_type": "too_extreme",
+        "why_wrong": "Text 2 confirms vans crossed central bridges 12% faster, not that passenger drivers never shifted."
+      },
+      {
+        "key": "D",
+        "text": "By recommending that cities abolish storefront receiving windows before collecting GPS courier data",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 offers no policy recommendation to abolish receiving windows."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 qualifies Text 1 by showing that although central bridges cleared, inflexible delivery windows caused queuing on untolled ring roads and worsened net delivery times.",
+    "explanation_steps": "1. Text 1 predicts congestion pricing always reduces regional delivery delays.\n2. Text 2 finds net delivery times worsened slightly due to fixed receiving windows and ring-road queues.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "d772f50c-6689-49d9-83de-90267b349348",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Honeybee colonies regulate brood-comb temperatures within half a degree of thirty-five degrees Celsius to ensure proper larval development. During sudden spring cold snaps, nurse bees generate metabolic heat by shivering their thoracic flight muscles while pressing against sealed brood cells. In an apiary study, biologist Elena Rostova supplied half of her test hives with supplemental pollen patties rich in amino acids while withholding pollen from control hives that still had abundant stored honey. After a three-day frost, only the pollen-supplemented hives sustained full brood-comb temperatures, indicating that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "stored honey alone is insufficient to sustain prolonged colony thermoregulation without adequate dietary protein.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "nurse bees stop shivering their flight muscles whenever ambient temperatures fall below thirty-five degrees.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Shivering is triggered precisely by cold snaps to keep brood at 35 C."
+      },
+      {
+        "key": "C",
+        "text": "supplemental pollen patties completely replace honey as the primary carbohydrate source during winter.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The passage notes pollen is rich in amino acids, not a complete replacement for honey."
+      },
+      {
+        "key": "D",
+        "text": "brood larvae generate more metabolic heat than adult nurse bees during spring frosts.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Adult nurse bees generate the heat by shivering their thoracic flight muscles."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Control hives had abundant stored honey yet failed to maintain 35 C during the frost, whereas amino-acid-rich pollen hives succeeded, showing honey alone is not enough.",
+    "explanation_steps": "1. Both groups had stored honey.\n2. Only hives given amino-acid-rich pollen sustained brood temperature.\n3. Thus honey alone is insufficient for prolonged thermoregulation without protein.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "97388383-79e8-4ed1-b99f-9cb8362d9a37",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her critique of Samuel Thorne's 1934 regional novel *The Quarrymen*, literary historian Miriam Osei challenges the standard critical view that foreman Gideon's stubborn refusal to adopt pneumatic rock drills stems from nostalgic attachment to hand-forged chisels. Studying Gideon's private ledger entries and union correspondence in Part II, Osei argues instead that Gideon fiercely resists mechanization because he fears new compressed-air drills will allow the quarry's absentee mine owners to replace seasoned village stonecutters with much lower-paid transient seasonal laborers from outside.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Quarrymen* most effectively supports Osei's interpretation?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Gideon watched the crate of air hoses unloaded at the siding and muttered that once machines bit the granite, the company would have no further use for men who had spent thirty winters learning its grain.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Gideon oiled his father's iron mallet every Sunday evening, admiring the worn hickory handle polished smooth by two generations of palms.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects sentimental nostalgia for hand tools, supporting the conventional view Osei rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"When the compressor boiler sprang a steam leak in November, Gideon ordered the entire quarry crew to haul timber props down to the lower shaft.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows routine quarry crisis management, not opposition to replacing skilled cutters."
+      },
+      {
+        "key": "D",
+        "text": "\"Gideon argued with the railway agent over freight charges for blasting powder, insisting the county tariff applied to every wagonload.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Involves freight tariffs on powder, unrelated to pneumatic drills or labor replacement."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly links Gideon's hostility toward pneumatic machines to his fear that the company will discard veteran cutters.",
+    "explanation_steps": "1. Osei claims Gideon opposes drills to protect seasoned cutters from replacement.\n2. Only A explicitly voices that fear.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "c4bb6407-4e9b-4f85-b520-7372f9f76001",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Throughout the eighteenth century, European botanical gardens competed fiercely to cultivate tropical breadfruit and cinchona saplings brought back on naval voyages, yet over ninety percent of potted specimens perished from salt spray and erratic deck watering before reaching port. In 1829, London physician Nathaniel Ward sealed fern spores inside a tight glass terrarium and noticed moisture condensing on the panes and trickling back into the soil indefinitely. Adapted into sturdy wooden Wardian cases, these self-watering glass enclosures slashed transit mortality below ten percent, transforming imperial plant transfers from fragile curiosities into reliable global agricultural supply chains.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The sealed Wardian glass case solved sea-transit plant mortality by recycling moisture, turning delicate botanical collecting into dependable agricultural transport.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "European naval officers refused to water potted saplings during eighteenth-century ocean crossings.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Cites erratic deck watering and salt spray, not deliberate refusal by officers."
+      },
+      {
+        "key": "C",
+        "text": "Nathaniel Ward invented sealed glass terrariums specifically to cultivate tropical breadfruit in London.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Ward initially sealed fern spores in London before the design was adapted for sea transport."
+      },
+      {
+        "key": "D",
+        "text": "Over ninety percent of saplings shipped inside wooden Wardian cases still died from salt spray.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Wardian cases slashed transit mortality below ten percent."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage traces how Ward's sealed moisture-recycling glass case cut shipboard plant mortality from over 90% to under 10%, enabling global agricultural transfers.",
+    "explanation_steps": "1. Prior sea transport lost >90% of specimens.\n2. Ward's sealed glass case recycled moisture and dropped mortality below 10%.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "4d6d28c5-7305-4642-a738-b382cd3bb057",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Astronomers tracking distant exoplanet atmospheres with high-resolution infrared spectroscopy must separate faint starlight filtered through tenuous planetary clouds from overwhelming thermal glare emitted continuously by the host star itself. Even microscopic mechanical vibrations inside a space telescope's onboard cryocooler can shift delicate detector pixels by fractions of a nanometer; ______ instrument calibration teams record continuous photometric reference frames on nearby bright standard stars to subtract all instrumental drift before accurately interpreting faint planetary molecular absorption lines across multiple infrared wavelengths.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "accordingly,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "accordingly;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Places a semicolon after an introductory conjunctive adverb, severing it from its clause."
+      },
+      {
+        "key": "C",
+        "text": "accordingly",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma required after the introductory transitional adverb 'accordingly'."
+      },
+      {
+        "key": "D",
+        "text": "accordingly:",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Uses a colon after an introductory conjunctive adverb."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "A semicolon already joins the two independent clauses at \"nanometer;\", so the introductory conjunctive adverb \"accordingly,\" must be followed by a comma.",
+    "explanation_steps": "1. Note the semicolon after \"nanometer;\" separating two complete clauses.\n2. \"Accordingly,\" begins the second clause and requires a comma.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "4c15eef1-368c-47d5-8fae-63b937ebe78c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Beneath the hyperarid Taklamakan Desert in northwestern China, archaeologists mapping ancient Silk Road oasis towns have traced extensive subterranean *karez* irrigation channels engineered to carry alpine snowmelt for dozens of kilometers without surface evaporation. A comprehensive field survey of forty-two collapsed vertical access shafts—supplemented by optically stimulated luminescence dating of fine alluvial quartz grains embedded in the fired clay tunnel linings—______ that local desert farming communities maintained the hydraulic network continuously across nearly nine consecutive centuries of thriving desert oasis agriculture.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "demonstrates",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "demonstrate",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Plural verb disagrees with the singular head noun 'survey'."
+      },
+      {
+        "key": "C",
+        "text": "have demonstrated",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Plural auxiliary 'have' disagrees with the singular subject 'A comprehensive survey'."
+      },
+      {
+        "key": "D",
+        "text": "demonstrating",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is singular (\"A comprehensive survey\"), regardless of the plural object \"shafts\" and the em-dash aside, so the singular verb \"demonstrates\" is required.",
+    "explanation_steps": "1. Strip \"of forty-two collapsed shafts\" and the em-dash phrase.\n2. Singular subject \"A comprehensive survey\" requires singular finite verb \"demonstrates.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "884173ea-53f2-4fb0-b7f5-b718d61f5b9e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Urban economists evaluating public transit subsidies often worry that fare-free bus programs primarily attract pedestrians who would otherwise have walked short neighborhood trips rather than commuters abandoning private automobiles. In a two-year natural experiment across three mid-sized German municipalities, transit agencies paired zero-fare weekends with automated occupancy sensors along major downtown parking corridors across every district. ______ municipal garage entries fell by eighteen percent on Saturdays, demonstrating that free weekend transit did pull substantial numbers of suburban drivers off the road.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Indeed,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "However,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas an 18% drop in garage entries confirms drivers shifted to free transit—actually wait: Sentence 1 voices worry it only attracts pedestrians, Sentence 2 describes the pilot, Sentence 3 shows garage entries fell 18%."
+      },
+      {
+        "key": "C",
+        "text": "Otherwise,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Indicates a conditional alternative rather than an empirical outcome of the pilot."
+      },
+      {
+        "key": "D",
+        "text": "In contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Does not fit between introducing the pilot's sensors and reporting what those sensors measured."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Indeed,\" reinforces and delivers the concrete empirical finding from the occupancy sensors introduced in the preceding sentence, refuting the initial worry.",
+    "explanation_steps": "1. Sentence 2 introduces the pilot with parking-corridor occupancy sensors.\n2. Sentence 3 reports the concrete finding from those sensors ('Indeed, downtown garage entries fell...').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "e5ad8b26-88eb-4805-8ab9-13c150c65829",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching nocturnal desert ecology, a student has taken the following notes:\n- Fog-basking darkling beetles (*Onymacris unguicularis*) inhabit the hyperarid Namib Desert, where annual rainfall averages under fifteen millimeters.\n- Before dawn, the beetles climb coastal sand-dune crests and tilt their abdomens into incoming ocean fog.\n- Microscopic bumps on their wing covers (*elytra*) have water-attracting tips surrounded by waxy, water-repelling troughs.\n- Tiny fog droplets coalesce on the tips until they grow heavy enough to roll down channels straight toward the beetle's mouthparts.\n- Engineers have adapted this dual-surface geometry to design passive fog-harvesting meshes for arid villages.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both the microscopic mechanism by which Namib beetles harvest fog and how engineers have applied that principle. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By combining water-attracting bump tips with waxy, water-repelling troughs on their wing covers to funnel coalesced fog droplets to their mouths, Namib darkling beetles have inspired engineers to build passive fog-harvesting meshes for arid villages.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Living in the hyperarid Namib Desert where annual rainfall averages under fifteen millimeters, darkling beetles climb coastal dune crests before dawn to face incoming ocean fog.",
+        "trap_type": "half_true",
+        "why_wrong": "Describes beetle behavior and habitat but omits both the microscopic wing-cover mechanism and the engineering application."
+      },
+      {
+        "key": "C",
+        "text": "Engineers have designed passive fog-harvesting meshes for arid villages that experience less than fifteen millimeters of annual rainfall.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions the engineering meshes but omits the beetle's microscopic surface mechanism."
+      },
+      {
+        "key": "D",
+        "text": "Microscopic bumps on the wing covers of Namib darkling beetles prevent coastal sand from sticking to their mouths during desert windstorms.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Invents an unsupported claim about desert windstorms and sand."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: the microscopic dual-surface wing-cover mechanism (water-attracting tips + waxy troughs) and the engineering application (passive fog-harvesting meshes).",
+    "explanation_steps": "1. Goal part 1: microscopic fog-harvesting mechanism (water-attracting tips + waxy troughs funneling droplets).\n2. Goal part 2: engineering application (passive fog-harvesting meshes).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

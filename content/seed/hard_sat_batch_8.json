@@ -1,0 +1,855 @@
+[
+  {
+    "id": "cac9c229-5635-4d45-8a09-c8a629867e47",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = a(x - 4)^2 + 3$$\n$$y = 2x - 9$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $a$ is a positive constant. If the system has exactly one real solution $(x_0, y_0)$, what is the value of $4a + y_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{1}{4}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for a = 1/4 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$7$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds y_0 = 7 and omits adding 4a = 1."
+      },
+      {
+        "key": "C",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$9$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes 4a + x_0 = 1 + 8 instead of 4a + y_0."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate expressions to get ax^2 - (8a + 2)x + (16a + 12) = 0, set discriminant 4 - 16a = 0 to get a = 1/4, x_0 = 8, y_0 = 7, and 4a + y_0 = 8.",
+    "explanation_steps": "1. Equate $y$: $a(x^2 - 8x + 16) + 3 = 2x - 9 \\implies ax^2 - (8a + 2)x + (16a + 12) = 0$.\n2. Set $\\Delta = (8a + 2)^2 - 4a(16a + 12) = 4 - 16a = 0 \\implies a = \\frac{1}{4}$.\n3. Then $\\frac{1}{4}(x - 8)^2 = 0$, so $x_0 = 8$, $y_0 = 2(8) - 9 = 7$, and $4a + y_0 = 1 + 7 = 8$.",
+    "desmos_tip": "Graph both equations with slider a > 0 to confirm tangency at (8, 7) when a = 0.25.",
+    "target_seconds": 110,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "caee7972-1418-48b9-b504-0543e4e652f5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the parabola $y = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants, has vertex $(3, 14)$ and passes through the point $(-1, 2)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $b + c$?",
+    "choices": null,
+    "correct_answer": "47/4",
+    "accepted_spr_answers": [
+      "47/4",
+      "11.75"
+    ],
+    "explanation_core": "Use y = a(x - 3)^2 + 14 with (-1, 2) to get a = -3/4, then note y(1) = a + b + c = -3/4(4) + 14 = 11, so b + c = 11 - (-3/4) = 47/4.",
+    "explanation_steps": "1. Vertex form: $y = a(x - 3)^2 + 14$. Plugging in $(-1, 2)$ gives $16a + 14 = 2 \\implies a = -\\frac{3}{4}$.\n2. Evaluate at $x = 1$: $y(1) = a + b + c = -\\frac{3}{4}(1 - 3)^2 + 14 = 11$.\n3. Therefore $b + c = 11 - \\left(-\\frac{3}{4}\\right) = \\frac{47}{4} = 11.75$.",
+    "desmos_tip": "Graph f(x)=a(x-3)^2+14 with slider a until it hits (-1,2) (a=-0.75); then compute f(1)-a since f(1)=a+b+c.",
+    "target_seconds": 100,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "f728b40d-730a-4bf2-8e88-5d78c793a37f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$\\frac{6}{\\sqrt{x} - \\sqrt{y}} - \\frac{6}{\\sqrt{x} + \\sqrt{y}} = \\frac{k\\sqrt{y}}{x - y}$$",
+    "svg_markup": null,
+    "prompt_md": "If the equation above holds for all $x > y > 0$, where $k$ is a constant, what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$0$",
+        "trap_type": "sign_error",
+        "why_wrong": "Cancels sqrt(y) instead of sqrt(x) when subtracting the numerators."
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses 6 instead of 6 - (-6) = 12 for the coefficient of sqrt(y)."
+      },
+      {
+        "key": "C",
+        "text": "$12$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$24$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Doubles the numerator coefficient erroneously."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Combine over common denominator x - y: 6(sqrt(x) + sqrt(y)) - 6(sqrt(x) - sqrt(y)) = 12*sqrt(y), so k = 12.",
+    "explanation_steps": "1. Common denominator is $(\\sqrt{x} - \\sqrt{y})(\\sqrt{x} + \\sqrt{y}) = x - y$.\n2. Numerator is $6(\\sqrt{x} + \\sqrt{y}) - 6(\\sqrt{x} - \\sqrt{y}) = 12\\sqrt{y}$.\n3. Comparing with $\\frac{k\\sqrt{y}}{x - y}$ gives $k = 12$.",
+    "desmos_tip": "Test x=4, y=1 in Desmos: compute (6/(sqrt(4)-sqrt(1))-6/(sqrt(4)+sqrt(1)))*(4-1)/sqrt(1) to get k directly.",
+    "target_seconds": 80,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "90ca2e36-8f63-4dfb-a703-f7e5f345e7d2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A radioactive isotope has a half-life of $4$ hours. At $t = 0$, a laboratory sample has an initial mass of $M_0$ grams. After $12$ hours, $28$ grams of the isotope have decayed.",
+    "svg_markup": null,
+    "prompt_md": "What was the initial mass $M_0$, in grams?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$32$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$36$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Adds 8 grams directly to 28 instead of dividing 28 by 7/8."
+      },
+      {
+        "key": "C",
+        "text": "$56$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses 2 half-lives instead of 3 half-lives over 12 hours."
+      },
+      {
+        "key": "D",
+        "text": "$224$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Treats 28 grams as the remaining mass (1/8 of M_0) rather than the decayed mass."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "12 hours is 3 half-lives, leaving (1/2)^3 = 1/8 of M_0 and decaying 7/8 of M_0; setting (7/8)M_0 = 28 gives M_0 = 32.",
+    "explanation_steps": "1. Number of half-lives in $12$ hours is $\\frac{12}{4} = 3$.\n2. Remaining fraction is $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$, so decayed fraction is $1 - \\frac{1}{8} = \\frac{7}{8}$.\n3. Solve $\\frac{7}{8}M_0 = 28 \\implies M_0 = 32$.",
+    "desmos_tip": "Graph y=x(1-0.5^(12/4)) and y=28 and click their intersection (or compute 28/(1-0.5^3) directly).",
+    "target_seconds": 85,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "19af8f7d-9285-41ad-8b1c-c720ceaa5b01",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$2x + 5y = 21$$\n$$cx - 3y = 11$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $c$ is a constant. If the solution $(x, y)$ satisfies $x = 2y$, what is the value of $c$?",
+    "choices": null,
+    "correct_answer": "27/7",
+    "accepted_spr_answers": [
+      "27/7"
+    ],
+    "explanation_core": "Substitute x = 2y into 2x + 5y = 21 to get 9y = 21 (y = 7/3, x = 14/3), then plug into cx - 3y = 11 to find c = 27/7.",
+    "explanation_steps": "1. Plug $x = 2y$ into $2x + 5y = 21$: $9y = 21 \\implies y = \\frac{7}{3}$ and $x = \\frac{14}{3}$.\n2. Plug into $cx - 3y = 11$: $c\\left(\\frac{14}{3}\\right) - 7 = 11 \\implies \\frac{14c}{3} = 18 \\implies c = \\frac{54}{14} = \\frac{27}{7}$.",
+    "desmos_tip": "Graph 2x+5y=21 and x=2y, click their intersection, then graph cx-3y=11 with slider c until it passes through that point.",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "7ee5e810-67aa-4d6f-8ff7-63f468310505",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "For a linear function $f$, $f(4) - f(-2) = 18$ and $f(1) = 5$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $f(7) - 2f(0)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$3$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the slope m = 3 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$19$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$21$",
+        "trap_type": "sign_error",
+        "why_wrong": "Evaluates f(0) = 1 instead of 2."
+      },
+      {
+        "key": "D",
+        "text": "$23$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds f(7) = 23 and forgets to subtract 2f(0)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find slope 18/(4 - (-2)) = 3 so f(x) = 3x + 2, then compute f(7) - 2f(0) = 23 - 2(2) = 19.",
+    "explanation_steps": "1. Slope $m = \\frac{f(4) - f(-2)}{4 - (-2)} = \\frac{18}{6} = 3$.\n2. With $f(1) = 5$, $f(x) = 3(x - 1) + 5 = 3x + 2$.\n3. Compute $f(7) - 2f(0) = 23 - 2(2) = 19$.",
+    "desmos_tip": "Define f(x)=m(x-1)+5 with slider m and adjust m until f(4)-f(-2)=18, then evaluate f(7)-2f(0).",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "f5de8f10-d72f-450b-a0d2-2371a7044678",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$-3 < 2x - 5 \\le 7$$\n$$y = 4 - 3x$$",
+    "svg_markup": null,
+    "prompt_md": "If $x$ satisfies the inequality above, what is the sum of the greatest possible integer value of $y$ and the least possible integer value of $y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-15$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Uses -15 as the lower bound on y."
+      },
+      {
+        "key": "B",
+        "text": "$-14$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$-13$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Includes y = 1 by treating 1 < x as 1 <= x."
+      },
+      {
+        "key": "D",
+        "text": "$-11$",
+        "trap_type": "sign_error",
+        "why_wrong": "Miscomputes the endpoints of x when solving -3 < 2x - 5 <= 7."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solve 1 < x <= 6, so -14 <= y < 1; least integer y is -14 and greatest integer y is 0, giving sum -14.",
+    "explanation_steps": "1. Add $5$ and divide by $2$: $1 < x \\le 6$.\n2. Since $y = 4 - 3x$, multiplying by $-3$ and adding $4$ reverses signs: $-14 \\le y < 1$.\n3. Least integer is $-14$ and greatest integer is $0$, so sum $= -14 + 0 = -14$.",
+    "desmos_tip": "Graph -3<2x-5<=7 and y=4-3x; click where the line meets the shaded strip edges to read the y-bounds (-14<=y<1).",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "6976886b-5dbe-4b24-8288-c56d7ade8a8f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In $\\triangle ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ such that $\\overline{DE} \\parallel \\overline{BC}$. The lengths are $AD = 6$ and $DB = 4$, and the area of $\\triangle ADE$ is $27$.",
+    "svg_markup": null,
+    "prompt_md": "What is the area of trapezoid $DBCE$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$12$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Scales area by (4/6)^2 * 27 instead of subtracting triangle ADE from triangle ABC."
+      },
+      {
+        "key": "B",
+        "text": "$45$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Scales area linearly by 10/6 to get 45 for triangle ABC."
+      },
+      {
+        "key": "C",
+        "text": "$48$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$75$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds the total area of triangle ABC (75) without subtracting triangle ADE (27)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Scale factor from triangle ADE to ABC is 10/6 = 5/3, so area(ABC) = 27*(5/3)^2 = 75 and trapezoid DBCE = 75 - 27 = 48.",
+    "explanation_steps": "1. Since $\\overline{DE} \\parallel \\overline{BC}$, $\\triangle ADE \\sim \\triangle ABC$ with linear scale factor $\\frac{AB}{AD} = \\frac{6 + 4}{6} = \\frac{5}{3}$.\n2. Area of $\\triangle ABC = 27 \\cdot \\left(\\frac{5}{3}\\right)^2 = 75$.\n3. Area of trapezoid $DBCE = 75 - 27 = 48$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  },
+  {
+    "id": "99ded136-23b0-4ad7-a783-788c506ae931",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A closed right rectangular box has a square base of side length $s\\text{ cm}$ and a height of $2s\\text{ cm}$. The total surface area of the box is $62.5\\text{ cm}^2$.",
+    "svg_markup": null,
+    "prompt_md": "What is the volume of the box, in cubic centimeters?",
+    "choices": null,
+    "correct_answer": "125/4",
+    "accepted_spr_answers": [
+      "125/4",
+      "31.25"
+    ],
+    "explanation_core": "Set total surface area 2s^2 + 4s(2s) = 10s^2 = 62.5 to get s = 2.5, then V = 2s^3 = 2*(5/2)^3 = 125/4 = 31.25.",
+    "explanation_steps": "1. Total surface area $= 2s^2 + 4s(2s) = 10s^2 = 62.5 \\implies s^2 = 6.25 \\implies s = \\frac{5}{2}$.\n2. Volume $V = s^2(2s) = 2\\left(\\frac{5}{2}\\right)^3 = \\frac{125}{4} = 31.25$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "86499f8f-f651-429d-b77a-fedd998b51e2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "An exponential function $P(t)$ satisfies $P(0) = 160$, $P(2) = 360$, and $P(4) = 810$.",
+    "svg_markup": null,
+    "prompt_md": "What is the average rate of change of $P(t)$ from $t = 1$ to $t = 5$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$162.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes the average rate of change from t = 0 to t = 4 instead of t = 1 to t = 5."
+      },
+      {
+        "key": "B",
+        "text": "$243.75$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$325$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses linear interpolation instead of exponential growth to estimate P(1) and P(5)."
+      },
+      {
+        "key": "D",
+        "text": "$975$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes P(5) - P(1) = 975 without dividing by 5 - 1 = 4."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Find 1-unit growth factor sqrt(360/160) = 1.5, so P(1) = 240 and P(5) = 1,215, giving average rate (1,215 - 240)/4 = 243.75.",
+    "explanation_steps": "1. Over $2$ units, growth factor is $\\frac{360}{160} = \\frac{9}{4}$, so $1$-unit factor is $\\frac{3}{2} = 1.5$.\n2. Thus $P(1) = 160(1.5) = 240$ and $P(5) = 810(1.5) = 1,215$.\n3. Average rate of change $= \\frac{1,215 - 240}{5 - 1} = \\frac{975}{4} = 243.75$.",
+    "desmos_tip": "Enter (0,160), (2,360), (4,810) in a table and run y1~a*b^x1; then compute (a*b^5-a*b^1)/(5-1).",
+    "target_seconds": 100,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "23709ab5-71ef-4638-8245-b50cd4aad3bf",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Architectural conservationists restoring limestone cathedrals across northern Europe often discover that early twentieth-century cement mortar repairs accelerate stone decay rather than halting it. Because dense Portland cement traps migrating groundwater behind the facade, dissolved salts crystallize inside the softer historic limestone pores whenever winter frosts strike, flaking away carved tracery. Modern masons therefore chip out rigid cement patches and repoint joints with breathable hydraulic lime mortar, choosing a permeable binder designed to ______ moisture safely outward before destructive salt crystals can form inside the carved stonework.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "channel",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "confine",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means trap inside, describing what Portland cement wrongly did rather than what breathable lime mortar does."
+      },
+      {
+        "key": "C",
+        "text": "obliterate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means destroy completely, which makes no physical sense with guiding moisture outward."
+      },
+      {
+        "key": "D",
+        "text": "corroborate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means confirm with evidence, incompatible with directing physical moisture."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Channel\" means direct or guide along a path, matching how permeable lime mortar safely routes moisture outward.",
+    "explanation_steps": "1. Rigid cement trapped moisture; breathable lime mortar lets it exit safely.\n2. \"Channel\" fits directing moisture safely outward.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "84b4dd78-8a5c-43a0-b04a-723117bb89c4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Economic historians studying medieval Mediterranean shipping once assumed that Venetian merchant convoys abandoned open-water winter voyages primarily because wooden galleys could not withstand rough seasonal gales. Consulting Venetian Senate maritime decrees from 1315 to 1420, however, historian Marco Bellini points to a different institutional constraint. <u>Senate insurance statutes explicitly voided state-backed cargo guarantees for any galley departing Alexandria after November tenth, forcing shipowners to winter in harbor even during unusually calm Mediterranean seasons.</u> Legal liability rules, rather than hull fragility alone, thus dictated the annual shipping calendar.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It cites a specific legal policy to substantiate the claim that institutional rules drove winter shipping pauses.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It proves that Venetian galleys were structurally stronger than rival ships from Alexandria.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Makes no comparison between Venetian and Alexandrian ship strength."
+      },
+      {
+        "key": "C",
+        "text": "It explains why Mediterranean winter gales grew milder between 1315 and 1420.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Does not claim winter weather grew milder over that century."
+      },
+      {
+        "key": "D",
+        "text": "It argues that Venetian shipowners ignored Senate decrees whenever profits were high.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "States the statutes forced shipowners to winter in harbor."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence provides the concrete legal decree (voiding state cargo guarantees after November 10) supporting Bellini's institutional explanation.",
+    "explanation_steps": "1. Sentence 2 introduces an institutional constraint.\n2. The underlined sentence cites the specific insurance cutoff decree that forced ships to stay in port.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "13f84ced-f11d-4ce3-bca4-5544da074443",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nGeomorphologist Samuel Grant contends that removing obsolete hydroelectric dams always restores native salmon spawning gravel downstream within two winters. Once concrete spillways are breached, he argues, spring snowmelt sweeps accumulated reservoir silt cleanly out to sea, uncovering coarse cobble beds.\n\n**Text 2**\nMonitoring three Pacific Northwest rivers for five years after dam removals, hydrologist Tessa Morales found that cobble beds recovered rapidly only in steep mountain canyons. In low-gradient valley reaches, released reservoir sand settled into sluggish pools and smothered salmon redds for years until rare hundred-year floods finally flushed the fines downstream.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Morales (Text 2) most likely respond to Grant's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that rapid gravel recovery depends on river gradient and may stall for years in flatter valley reaches",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that spring snowmelt clears reservoir silt from every river channel within two winters",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 shows flat valley reaches remained smothered for years."
+      },
+      {
+        "key": "C",
+        "text": "By arguing that hydroelectric dams should remain standing in steep mountain canyons",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 notes steep canyons actually recovered rapidly; it does not oppose dam removal there."
+      },
+      {
+        "key": "D",
+        "text": "By asserting that native salmon prefer spawning in fine reservoir sand rather than coarse cobble beds",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 states released sand smothered salmon redds."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 qualifies Grant's universal timeline by showing rapid recovery occurred only in steep canyons, while low-gradient valleys stayed choked with sand for years.",
+    "explanation_steps": "1. Text 1 claims dam removal always restores cobble within two winters.\n2. Text 2 limits rapid recovery to steep canyons, citing multi-year siltation in flat valleys.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "dbff74ba-fe55-43cd-ab4c-0289bf12b5fa",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "African elephants communicate across several kilometers of savanna using low-frequency infrasonic rumbles that travel both through air and as seismic waves along the ground. To test whether elephants actually detect ground-borne vibrations, bioacoustician Caitlin O'Connell placed buried geophones near watering holes and played recorded alarm calls solely through underground seismic transducers, with zero airborne sound. Herds approaching the water stopped abruptly, bunched tightly around calves, and oriented directly toward the buried transducer—yet showed no reaction when researchers played identical seismic recordings of unfamiliar distant herds. O'Connell therefore inferred that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "elephants can perceive ground-transmitted vibrations and distinguish socially relevant alarm signals within them.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "elephants rely exclusively on airborne rumbles to detect approaching predators near watering holes.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Herds reacted to underground seismic transducers with zero airborne sound."
+      },
+      {
+        "key": "C",
+        "text": "buried geophones amplify unfamiliar distant calls more strongly than local alarm calls.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No amplification difference is mentioned."
+      },
+      {
+        "key": "D",
+        "text": "calves are unable to sense seismic waves until they separate from adult herds.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Passage notes adults bunched around calves, not calf sensory limits."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because herds reacted defensively to silent underground alarm calls yet ignored unfamiliar distant recordings, elephants both sense seismic waves and discriminate their social content.",
+    "explanation_steps": "1. Zero airborne sound was played, yet herds reacted.\n2. They reacted to local alarm calls but not unfamiliar distant calls, showing discrimination.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "73569b09-03af-475f-82be-97dd97a26c73",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her critical study of David Chen's 1983 novel *The Observatory*, literary scholar Simone Laurent disputes the prevailing critical view that astronomer Lydia's stubborn refusal to publish her comet orbital calculations stems from fear of mathematical error. Examining Lydia's private journal entries in Part Three, Laurent argues instead that Lydia withholds the completed paper because a rival institute director offered to fund her junior colleague's doctoral fellowship only if the comet discovery remained unattributed until his annual October board address.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Observatory* most effectively illustrates Laurent's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Lydia locked the finished orbital proofs in her desk, unwilling to risk young Marcus's promised stipend before the director's October speech.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Lydia checked her logarithm tables three times past midnight, terrified that a misplaced decimal would invite ridicule from Greenwich.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects fear of mathematical error, supporting the conventional view Laurent rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Lydia spent every clear Tuesday calibrating the brass equatorial mount so the dome shutter would open without sticking.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Describes routine telescope maintenance rather than withholding publication."
+      },
+      {
+        "key": "D",
+        "text": "\"Lydia declined to attend the institute's winter banquet because she disliked formal speeches and crowded reception halls.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows social preference rather than protecting a colleague's fellowship."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Lydia locking away finished proofs to protect Marcus's promised stipend until after the director's October speech.",
+    "explanation_steps": "1. Laurent claims Lydia withholds her paper to protect her junior colleague's fellowship funding.\n2. Only A explicitly states that motive.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "718e52c5-ece2-479d-9666-1c8a275d2d5b",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the 1970s, fisheries biologists noticed that commercial cod catches off Newfoundland fluctuated wildly from decade to decade even when ocean temperatures held steady. Rather than attributing every dip to overfishing alone, oceanographer Kenneth Frank analyzed forty years of plankton-recorder tows and discovered that intense winter winds mixed cold surface water deep into spawning banks, delaying spring diatom blooms by three weeks. When cod larvae hatched before their microscopic copepod prey peaked, survival plummeted regardless of fleet size. Wind-driven timing mismatches between predators and prey thus explained huge swings in annual recruitment.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Sharp swings in Newfoundland cod populations were driven largely by wind-induced timing mismatches between larval hatching and plankton blooms.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Commercial fishing fleets had no measurable impact on Newfoundland cod populations during the 1970s.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Passage says fluctuations weren't from overfishing 'alone,' not that fleets had zero impact."
+      },
+      {
+        "key": "C",
+        "text": "Warm ocean temperatures caused winter diatom blooms to arrive three weeks earlier than cod larvae hatched.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Cold wind mixing delayed spring blooms by three weeks even when temperatures held steady."
+      },
+      {
+        "key": "D",
+        "text": "Adult cod fed exclusively on winter diatoms rather than copepods during decades of low recruitment.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Cod larvae fed on copepods; adult cod diets are not discussed."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains Frank's finding that winter wind mixing delayed plankton blooms, creating a larval-prey timing mismatch that drove large cod population swings.",
+    "explanation_steps": "1. Cod catches swung wildly even at steady temperatures.\n2. Delayed plankton blooms starved newly hatched larvae, explaining recruitment swings.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "483aa2f0-9a19-424c-88db-d4e77b71f261",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the late Bronze Age, Mediterranean tin merchants transported heavy metallic ingots along treacherous coastal sea-lanes stretching from Anatolia and Sardinia to major copper-smelting centers on Crete and Cyprus. Marine archaeologists excavating the fourteenth-century BCE Uluburun shipwreck off southern Turkey recovered over a metric ton of pure metallic tin alongside hundreds of Cypriot copper ______ a remarkably intact royal merchant cargo confirming that ancient Bronze Age palace workshops relied on tightly coordinated long-distance maritime trade networks across the eastern Mediterranean.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "oxhides,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "oxhides;",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A semicolon cannot join an independent clause to a noun-phrase appositive ('a remarkably intact cargo...')."
+      },
+      {
+        "key": "C",
+        "text": "oxhides.",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A period turns the trailing appositive phrase into a sentence fragment."
+      },
+      {
+        "key": "D",
+        "text": "oxhides",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma required before a nonrestrictive appositive phrase."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "What follows the blank (\"a remarkably intact cargo confirming...\") is a nonrestrictive appositive noun phrase, so a comma is required after \"oxhides\".",
+    "explanation_steps": "1. Check the structure after the blank: noun phrase (\"a remarkably intact cargo...\"), not an independent clause.\n2. Only a comma properly attaches the appositive.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "f000b8ed-3bca-468d-ac03-89ac6b53a8b8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Across the cool volcanic highlands of central Ethiopia, smallholder farmers cultivate *enset*, a drought-tolerant perennial relative of the banana whose starchy underground pseudostem feeds millions of rural households during failed seasonal rains. Detailed botanical field surveys of forty-eight cultivated village landraces—paired with comprehensive genomic sequencing of wild forest banana populations growing along shaded mountain river gorges—______ that Ethiopian highland farming communities domesticated the resilient staple food crop independently from local wild forest ancestors several millennia ago in highland East Africa.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "shows",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb disagrees with the plural subject 'surveys'."
+      },
+      {
+        "key": "B",
+        "text": "show",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has shown",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'surveys'."
+      },
+      {
+        "key": "D",
+        "text": "showing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"Detailed botanical surveys\"), unaffected by the em-dash aside, so the plural finite verb \"show\" is required.",
+    "explanation_steps": "1. Strip \"of forty-eight cultivated landraces\" and the em-dash aside.\n2. Plural subject \"Detailed botanical surveys\" requires plural finite verb \"show.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "ba0d5337-0d7e-4d2d-90c9-2a91229ef533",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Municipal water utilities routinely dose drinking-water distribution mains with chlorine to eliminate harmful waterborne pathogens between central treatment plants and household kitchen taps. When treated river water still carries trace dissolved organic matter washed from upstream forests, however, residual chlorine reacts slowly inside aging cast-iron pipes to form regulated trihalomethane byproducts. ______ several Great Lakes municipal utilities have installed granular activated-carbon filters ahead of chlorination to strip out organic precursors before chemical disinfectant ever enters the aging municipal water distribution network.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas installing carbon filters is a direct response to the byproduct problem."
+      },
+      {
+        "key": "C",
+        "text": "Similarly,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Indicates likeness rather than a corrective action prompted by the preceding problem."
+      },
+      {
+        "key": "D",
+        "text": "In contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals opposition instead of cause-and-effect problem solving."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Consequently,\" links the problem of chlorine reacting with organic matter to form byproducts with the utilities' decision to install carbon filters first.",
+    "explanation_steps": "1. Sentence 2 describes trihalomethane byproduct formation from organic matter + chlorine.\n2. Sentence 3 gives the resulting utility action ('Consequently,').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "0d46433d-5329-4601-a0cf-1b7aff812ff6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching early twentieth-century architectural acoustics, a student has taken the following notes:\n- In 1895, Harvard physicist Wallace Clement Sabine was asked to fix severe reverberation in the newly built Fogg Art Museum lecture hall.\n- Sabine measured how long an organ pipe's sound lingered after cutoff using a stopwatch and ear.\n- By systematically bringing seat cushions from Sanders Theatre into the hall, he found that reverberation time is directly proportional to room volume and inversely proportional to total sound absorption.\n- Sabine's empirical equation enabled architects to calculate acoustic clarity before pouring concrete.\n- Previously, concert-hall acoustics relied largely on trial-and-error imitation of older European rooms.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain how Sabine's Fogg Art Museum experiment transformed architectural acoustics from guesswork into a predictive discipline. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Using a stopwatch and Sanders Theatre seat cushions to quantify how room volume and absorption govern reverberation time in the Fogg lecture hall, Sabine formulated an empirical equation that replaced trial-and-error imitation with pre-construction acoustic calculation.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "In 1895, Harvard physicist Wallace Clement Sabine carried seat cushions from Sanders Theatre into the newly built Fogg Art Museum lecture hall.",
+        "trap_type": "half_true",
+        "why_wrong": "Describes the cushion setup without explaining the equation or the shift from guesswork to prediction."
+      },
+      {
+        "key": "C",
+        "text": "Before 1895, European concert-hall designers imitated older rooms using trial and error without measuring organ pipes.",
+        "trap_type": "half_true",
+        "why_wrong": "Covers only the pre-Sabine background and omits Sabine's experiment and equation."
+      },
+      {
+        "key": "D",
+        "text": "Sabine's equation demonstrated that pouring concrete inside lecture halls eliminates reverberation regardless of room volume.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Contradicts the note that reverberation depends directly on room volume and absorption."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both how Sabine conducted the Fogg experiment (stopwatch + cushions -> volume/absorption equation) and how it replaced trial-and-error with pre-construction calculation.",
+    "explanation_steps": "1. Goal part 1: Sabine's Fogg experiment (stopwatch + cushions -> volume/absorption relation).\n2. Goal part 2: transformation from trial-and-error to predictive calculation.\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

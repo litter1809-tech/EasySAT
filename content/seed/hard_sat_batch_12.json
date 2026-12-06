@@ -1,0 +1,395 @@
+[
+  {
+    "id": "1baa00f2-d827-4dd0-8ca8-4ef5797ae1d6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A cyclist rides $18\\text{ kilometers}$ uphill at a constant speed of $12\\text{ kilometers per hour}$ and then rides back down the same $18\\text{-kilometer}$ route at a constant speed of $36\\text{ kilometers per hour}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the cyclist's average speed, in meters per second, for the entire round trip?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2.5$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Uses one-way distance 18 km over total time 2 h instead of the 36 km round trip."
+      },
+      {
+        "key": "B",
+        "text": "$5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$6.67$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Takes the arithmetic mean (12 + 36)/2 = 24 km/h instead of total distance divided by total time."
+      },
+      {
+        "key": "D",
+        "text": "$18$",
+        "trap_type": "unit_error",
+        "why_wrong": "Leaves the average speed in kilometers per hour instead of converting to meters per second."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Total time is 18/12 + 18/36 = 2 hours for 36 km, giving 18 km/h = 18,000 m / 3,600 s = 5 m/s.",
+    "explanation_steps": "1. Total time $= \\frac{18}{12} + \\frac{18}{36} = 1.5 + 0.5 = 2\\text{ hours}$.\n2. Average speed $= \\frac{36\\text{ km}}{2\\text{ h}} = 18\\text{ km/h}$.\n3. Convert: $18 \\cdot \\frac{1,000}{3,600} = 5\\text{ m/s}$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b7",
+    "status": "active"
+  },
+  {
+    "id": "d23bebdd-fe33-46b1-9059-05c60bc40521",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "ratios_rates_proportions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In a jar, the ratio of red beads to blue beads is $3 : 5$, and the ratio of blue beads to green beads is $4 : 7$. After $18$ green beads are removed from the jar, the ratio of red beads to green beads becomes $12 : 29$.",
+    "svg_markup": null,
+    "prompt_md": "What fraction of the beads remaining in the jar are blue?",
+    "choices": null,
+    "correct_answer": "20/61",
+    "accepted_spr_answers": [
+      "20/61"
+    ],
+    "explanation_core": "Combine ratios to R:B:G = 12k:20k:35k, solve 12k/(35k - 18) = 12/29 to get k = 3 (R=36, B=60, G=105 -> 87), so blue fraction is 60/183 = 20/61.",
+    "explanation_steps": "1. Scale to common blue term: $R:B:G = 12k : 20k : 35k$.\n2. Set $\\frac{12k}{35k - 18} = \\frac{12}{29} \\implies 35k - 18 = 29k \\implies 6k = 18 \\implies k = 3$.\n3. Remaining counts: $R = 36$, $B = 60$, $G = 105 - 18 = 87$ (total $183$), so $\\frac{60}{183} = \\frac{20}{61}$.",
+    "desmos_tip": null,
+    "target_seconds": 110,
+    "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b7",
+    "status": "active"
+  },
+  {
+    "id": "85f73541-9d73-4232-8118-5bcf6076c54b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A scatterplot of $(x, \\ln y)$ data is modeled by the linear equation $\\ln y = 0.4x + 1.2$, where $y > 0$.",
+    "svg_markup": null,
+    "prompt_md": "If $x$ increases by $5$ units, by what factor does $y$ multiply according to the model?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats the additive change in ln y (+2) as the multiplicative factor on y."
+      },
+      {
+        "key": "B",
+        "text": "$e^{0.4}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the 1-unit multiplier instead of the 5-unit multiplier."
+      },
+      {
+        "key": "C",
+        "text": "$e^2$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$e^{3.2}$",
+        "trap_type": "copied_constant",
+        "why_wrong": "Includes the intercept 1.2 in the multiplier exponent."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Increasing x by 5 increases ln y by 0.4(5) = 2, so y_new / y_old = e^2.",
+    "explanation_steps": "1. Let $x_2 = x_1 + 5$. Then $\\ln y_2 - \\ln y_1 = 0.4(5) = 2$.\n2. Rewrite: $\\ln\\left(\\frac{y_2}{y_1}\\right) = 2 \\implies \\frac{y_2}{y_1} = e^2$.",
+    "desmos_tip": "Define f(x) = e^(0.4x + 1.2) and compute f(5)/f(0) to match the decimal value of the choices.",
+    "target_seconds": 85,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "05166f50-2a17-4ca3-aaa6-7b20ae0b61c3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A least-squares regression line $\\hat{y} = ax + 7$, where $a$ is a constant, models a dataset of $6$ points whose $x$-values have a mean of $5$ and whose $y$-values have a sum of $141$.",
+    "svg_markup": null,
+    "prompt_md": "For the data point $(8, 29)$ in the dataset, what is the residual ($y - \\hat{y}$)?",
+    "choices": null,
+    "correct_answer": "-22/5",
+    "accepted_spr_answers": [
+      "-22/5",
+      "-4.4"
+    ],
+    "explanation_core": "Find y-mean = 141/6 = 23.5, plug (5, 23.5) into y = ax + 7 to get a = 3.3, then yhat(8) = 33.4 and residual = 29 - 33.4 = -4.4 = -22/5.",
+    "explanation_steps": "1. Mean of $y$ is $\\bar{y} = \\frac{141}{6} = 23.5$.\n2. Since the regression line passes through $(\\bar{x}, \\bar{y}) = (5, 23.5)$, $23.5 = 5a + 7 \\implies a = 3.3$.\n3. At $x = 8$, $\\hat{y} = 3.3(8) + 7 = 33.4$, so residual $= 29 - 33.4 = -4.4 = -\\frac{22}{5}$.",
+    "desmos_tip": null,
+    "target_seconds": 105,
+    "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "1aa0abc4-37fe-4e45-9480-62ce05173547",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "inference_margin_error",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A random sample of $625$ households in District A estimates that $54\\%$ support municipal solar incentives, with a $95\\%$ confidence margin of error of $3.9\\%$.",
+    "svg_markup": null,
+    "prompt_md": "Which value is NOT a plausible true percentage of District A households supporting solar incentives at the $95\\%$ confidence level, and what would the margin of error become if the sample size were increased to $2,500$ under the same conditions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$49.5\\%$; halves to $1.95\\%$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$49.5\\%$; quarters to $0.975\\%$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Divides margin of error by 4 instead of sqrt(4) = 2 when quadrupling sample size."
+      },
+      {
+        "key": "C",
+        "text": "$50.5\\%$; halves to $1.95\\%$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "50.5% lies inside the 95% confidence interval (50.1%, 57.9%)."
+      },
+      {
+        "key": "D",
+        "text": "$58.2\\%$; stays $3.9\\%$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes increasing sample size from 625 to 2,500 does not reduce margin of error."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The 95% CI is (50.1%, 57.9%), so 49.5% is outside; quadrupling n from 625 to 2,500 divides margin of error by sqrt(4) = 2 to 1.95%.",
+    "explanation_steps": "1. Confidence interval: $54\\% \\pm 3.9\\% = (50.1\\%, 57.9\\%)$, so $49.5\\%$ is not plausible.\n2. Increasing $n$ by factor $4$ scales $\\text{ME} \\propto \\frac{1}{\\sqrt{n}}$ by $\\frac{1}{2}$, giving $1.95\\%$.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b7",
+    "status": "active"
+  },
+  {
+    "id": "c6cd05ea-8083-4f88-9c40-dc9941c79118",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A clinical researcher tracked $1,200$ adult volunteers over five years and observed that participants who drank at least three cups of green tea daily had a $28\\%$ lower incidence of hypertension than non-tea drinkers, even after adjusting for age. However, the green-tea group also averaged twice as many weekly hours of aerobic exercise.",
+    "svg_markup": null,
+    "prompt_md": "Which conclusion is best supported by the study?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Drinking green tea is associated with lower hypertension incidence in the study, but causation cannot be established because exercise frequency is a confounding variable.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Drinking three cups of green tea daily directly causes a 28% reduction in hypertension for all adults.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Draws a causal conclusion from an observational study with an unadjusted confounder."
+      },
+      {
+        "key": "C",
+        "text": "Aerobic exercise has no effect on hypertension incidence because the researcher adjusted the data for age.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Adjusting for age does not control for or rule out exercise's effect."
+      },
+      {
+        "key": "D",
+        "text": "The sample of 1,200 volunteers is too small to detect any association between diet and hypertension.",
+        "trap_type": "too_extreme",
+        "why_wrong": "An association was observed; the limitation is confounding and non-random assignment, not sample size."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because volunteers were not randomly assigned and differed in aerobic exercise, the study shows an association but cannot prove green tea causes lower hypertension.",
+    "explanation_steps": "1. Observational tracking without random assignment cannot prove causation.\n2. Twice as much aerobic exercise in the tea group is an explicit confounder.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b7",
+    "status": "active"
+  },
+  {
+    "id": "b3e30301-d4ce-4222-8a12-1d0cbac4250f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A chemist mixes $40\\text{ liters}$ of a $p\\%$ acid solution with $60\\text{ liters}$ of a $35\\%$ acid solution. After $20\\text{ liters}$ of pure water evaporates from the combined mixture, the remaining $80\\text{-liter}$ solution is $40\\%$ acid.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $p$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$11$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the 11 liters of acid from the 40-liter solution instead of its percentage p."
+      },
+      {
+        "key": "B",
+        "text": "$22.5$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes 0.40(80) - 0.35(60)."
+      },
+      {
+        "key": "C",
+        "text": "$27.5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$47.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes 0.40(100) = 40 liters of total acid instead of 0.40(80) = 32 liters."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Total acid in the final 80 L is 0.40(80) = 32 L; subtracting 0.35(60) = 21 L leaves 11 L in 40 L, so p = 11/40 * 100 = 27.5.",
+    "explanation_steps": "1. Pure acid after evaporation $= 0.40(80) = 32\\text{ L}$ (water evaporation removes no acid).\n2. Acid from $60\\text{ L}$ of $35\\%$ $= 0.35(60) = 21\\text{ L}$.\n3. Remaining acid $= 32 - 21 = 11\\text{ L}$ in $40\\text{ L}$, so $p = \\frac{11}{40} \\times 100 = 27.5$.",
+    "desmos_tip": "Graph y = 0.4x + 0.35(60) and y = 0.40(80), then click the intersection to read p = 27.5.",
+    "target_seconds": 90,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
+    "status": "active"
+  },
+  {
+    "id": "4e6281bb-c827-4214-80ad-96bea65bb3eb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Data Set $A$ consists of $10$ integers: four $12$s, two $15$s, and four $18$s. Data Set $B$ is formed by replacing one $12$ and one $18$ in Data Set $A$ with two $15$s.",
+    "svg_markup": null,
+    "prompt_md": "How do the mean and standard deviation of Data Set $B$ compare with those of Data Set $A$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The mean of Data Set $B$ is equal to that of Data Set $A$, and the standard deviation of Data Set $B$ is less than that of Data Set $A$.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The mean of Data Set $B$ is equal to that of Data Set $A$, and the standard deviation of Data Set $B$ is greater than that of Data Set $A$.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Replacing extreme values (12 and 18) with the mean (15) reduces spread, not increases it."
+      },
+      {
+        "key": "C",
+        "text": "The mean of Data Set $B$ is greater than that of Data Set $A$, and the standard deviation of Data Set $B$ is less than that of Data Set $A$.",
+        "trap_type": "arithmetic",
+        "why_wrong": "Replacing 12 + 18 = 30 with 15 + 15 = 30 leaves the sum and mean unchanged at 15."
+      },
+      {
+        "key": "D",
+        "text": "Both the mean and the standard deviation of Data Set $B$ are equal to those of Data Set $A$.",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Standard deviation depends on spread from the mean, which shrinks when 12 and 18 move to 15."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Replacing 12 and 18 (sum 30) with two 15s (sum 30) preserves the mean (15) while pulling two points to the mean, decreasing standard deviation.",
+    "explanation_steps": "1. Both sets sum to $150$ across $10$ values, so both have mean $15$.\n2. Replacing $12$ and $18$ (distance $3$ from mean) with $15$ (distance $0$) reduces squared deviations, so standard deviation decreases.",
+    "desmos_tip": "Enter lists A and B, then evaluate mean(A), mean(B), stdev(A), and stdev(B) to compare directly.",
+    "target_seconds": 75,
+    "blueprint_tag": "problem_solving_data_analysis-one_var_data-b7",
+    "status": "active"
+  },
+  {
+    "id": "2c740342-2f49-4f82-9765-9fcc86b01abb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "probability",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A box contains $5$ defective sensors and $7$ working sensors. Two sensors are selected at random from the box without replacement.",
+    "svg_markup": null,
+    "prompt_md": "Given that at least one of the two selected sensors is defective, what is the probability that both selected sensors are defective?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{5}{33}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Computes the unconditional probability P(both defective) = 10/66 instead of conditioning on at least one defective."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{25}{144}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes selection with replacement and ignores the given condition."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{2}{9}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{10}{21}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Divides both-defective pairs (10) by both-working pairs (21) instead of at-least-one-defective pairs (45)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Out of C(12, 2) = 66 pairs, C(7, 2) = 21 have zero defectives, leaving 45 pairs with at least one defective and C(5, 2) = 10 with both defective: 10/45 = 2/9.",
+    "explanation_steps": "1. Total pairs $= \\binom{12}{2} = 66$; both-working pairs $= \\binom{7}{2} = 21$.\n2. Pairs with at least one defective $= 66 - 21 = 45$.\n3. Pairs with both defective $= \\binom{5}{2} = 10$, so $P = \\frac{10}{45} = \\frac{2}{9}$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "problem_solving_data_analysis-probability-b7",
+    "status": "active"
+  },
+  {
+    "id": "9c282c9a-f968-49b3-8b4d-b4c866a3489a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "lines_angles_triangles",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In right triangle $ABC$, $\\angle B = 90^\\circ$, $AB = 9$, and $BC = 12$. Point $D$ lies on hypotenuse $\\overline{AC}$ such that $\\overline{BD} \\perp \\overline{AC}$, and point $E$ is the midpoint of $\\overline{AC}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the length of segment $\\overline{DE}$?",
+    "choices": null,
+    "correct_answer": "21/10",
+    "accepted_spr_answers": [
+      "21/10",
+      "2.1"
+    ],
+    "explanation_core": "Find AC = 15 (9-12-15) so AE = 7.5, use similar triangles AD = AB^2 / AC = 81/15 = 5.4, then DE = 7.5 - 5.4 = 2.1 = 21/10.",
+    "explanation_steps": "1. Hypotenuse $AC = \\sqrt{9^2 + 12^2} = 15$, so midpoint $E$ gives $AE = 7.5$.\n2. By similarity $\\triangle ADB \\sim \\triangle ABC$, $AD = \\frac{AB^2}{AC} = \\frac{81}{15} = 5.4$.\n3. Thus $DE = AE - AD = 7.5 - 5.4 = 2.1 = \\frac{21}{10}$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "geometry_trigonometry-lines_angles_triangles-b7",
+    "status": "active"
+  }
+]

@@ -1,0 +1,855 @@
+[
+  {
+    "id": "29de2b4c-be6b-4298-82b8-2c7acf4079b0",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = 3x^2 + 6x - 5$$\n$$y = kx - 8$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a positive constant. If the system has exactly one real solution $(x_0, y_0)$, what is the value of $k - y_0$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for y_0 = 4 and stops before subtracting from k."
+      },
+      {
+        "key": "B",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$12$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds k = 12 and forgets to subtract y_0 = 4."
+      },
+      {
+        "key": "D",
+        "text": "$16$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adds k + y_0 = 12 + 4 instead of subtracting."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate expressions to get 3x^2 + (6 - k)x + 3 = 0, set discriminant (6 - k)^2 - 36 = 0 with k > 0 to find k = 12, then x_0 = 1, y_0 = 4, and k - y_0 = 8.",
+    "explanation_steps": "1. Equate $y$: $3x^2 + (6 - k)x + 3 = 0$.\n2. Discriminant $\\Delta = (6 - k)^2 - 36 = 0 \\implies 6 - k = \\pm 6$.\n3. Since $k > 0$, $k = 12$, giving $3(x - 1)^2 = 0$, $x_0 = 1$, $y_0 = 4$, and $k - y_0 = 8$.",
+    "desmos_tip": "Graph both equations with slider k > 0 to confirm tangency at (1, 4) when k = 12.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "0b1425f5-f8c2-4d36-b587-002f26e373d8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "The polynomial function $f$ is defined by $f(x) = a(x + 3)(x - 1)(x - 4)$, where $a$ is a nonzero constant. In the $xy$-plane, the graph of $y = f(x)$ passes through $(2, 7)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $f(0)$?",
+    "choices": null,
+    "correct_answer": "-42/5",
+    "accepted_spr_answers": [
+      "-42/5",
+      "-8.4"
+    ],
+    "explanation_core": "Plug in (2, 7) to get a(5)(1)(-2) = -10a = 7 so a = -7/10, then compute f(0) = (-7/10)(3)(-1)(-4) = -42/5 = -8.4.",
+    "explanation_steps": "1. Substitute $(2, 7)$: $a(2 + 3)(2 - 1)(2 - 4) = -10a = 7 \\implies a = -\\frac{7}{10}$.\n2. Evaluate $f(0) = -\\frac{7}{10}(3)(-1)(-4) = -\\frac{84}{10} = -\\frac{42}{5} = -8.4$.",
+    "desmos_tip": "Define f(x)=a(x+3)(x-1)(x-4) with a=7/((2+3)(2-1)(2-4)), then type f(0) (or click the y-intercept on the graph).",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "a09bdcf8-e96d-4f01-b5ab-e8527db2d071",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$x + \\frac{1}{x} = 5$$",
+    "svg_markup": null,
+    "prompt_md": "For any nonzero real number $x$ satisfying the equation above, what is the value of $x^3 + \\frac{1}{x^3}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$23$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes x^2 + 1/x^2 = 23 instead of x^3 + 1/x^3."
+      },
+      {
+        "key": "B",
+        "text": "$110$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$125$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Cubes 5 directly without subtracting the cross term 3(x + 1/x) = 15."
+      },
+      {
+        "key": "D",
+        "text": "$140$",
+        "trap_type": "sign_error",
+        "why_wrong": "Adds 15 to 125 instead of subtracting 15."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Cube both sides: (x + 1/x)^3 = x^3 + 1/x^3 + 3(x + 1/x), so 125 = x^3 + 1/x^3 + 15 and x^3 + 1/x^3 = 110.",
+    "explanation_steps": "1. Expand $\\left(x + \\frac{1}{x}\\right)^3 = x^3 + \\frac{1}{x^3} + 3\\left(x + \\frac{1}{x}\\right)$.\n2. Substitute $x + \\frac{1}{x} = 5$: $5^3 = x^3 + \\frac{1}{x^3} + 3(5)$.\n3. Solve $x^3 + \\frac{1}{x^3} = 125 - 15 = 110$.",
+    "desmos_tip": "Graph y=x+1/x and y=5, click an intersection to read x, then compute x^3+1/x^3 directly.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "7d925547-8cfc-43df-90b2-f2d4d7454dad",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "The value $V(t)$ of an investment, in dollars, $t$ years after purchase is modeled by $V(t) = A(1 + r)^{\\frac{t}{2}}$, where $A$ and $r$ are positive constants. If $V(2) = 600$ and $V(6) = 1,350$,",
+    "svg_markup": null,
+    "prompt_md": "what is the value of $V(0) + V(8)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$400$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds V(0) = 400 and stops before adding V(8)."
+      },
+      {
+        "key": "B",
+        "text": "$1,950$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Assumes linear growth of $375 per 2 years instead of exponential growth."
+      },
+      {
+        "key": "C",
+        "text": "$2,025$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds V(8) = 2,025 and forgets to add V(0)."
+      },
+      {
+        "key": "D",
+        "text": "$2,425$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Over 4 years V multiplies by 1350/600 = 9/4, so the 2-year factor is sqrt(9/4) = 3/2. Thus V(0) = 600/(3/2) = 400, V(8) = 1350*(3/2) = 2,025, sum = 2,425.",
+    "explanation_steps": "1. Over $4$ years ($t = 2$ to $t = 6$), $(1 + r)^2 = \\frac{1,350}{600} = \\frac{9}{4}$, so $1 + r = \\frac{3}{2}$.\n2. Step back $2$ years: $V(0) = \\frac{600}{3/2} = 400$.\n3. Step forward $2$ years: $V(8) = 1,350 \\cdot \\frac{3}{2} = 2,025$, so $V(0) + V(8) = 2,425$.",
+    "desmos_tip": "Put (2,600) and (6,1350) in a table and run y1~a*b^x1 to fit V(t); then evaluate a*b^0+a*b^8.",
+    "target_seconds": 105,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "59f04738-2c77-4919-8cc1-afa066c73336",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$(2a + 1)x - 9y = 12$$\n$$5x + (3b - 2)y = 8$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $a + b$?",
+    "choices": null,
+    "correct_answer": "23/12",
+    "accepted_spr_answers": [
+      "23/12"
+    ],
+    "explanation_core": "Match coefficient ratios to 12/8 = 3/2: (2a + 1)/5 = 3/2 gives a = 13/4, and -9/(3b - 2) = 3/2 gives b = -4/3, so a + b = 23/12.",
+    "explanation_steps": "1. Infinitely many solutions require ratio $\\frac{12}{8} = \\frac{3}{2}$.\n2. Set $\\frac{2a + 1}{5} = \\frac{3}{2} \\implies 4a + 2 = 15 \\implies a = \\frac{13}{4}$.\n3. Set $\\frac{-9}{3b - 2} = \\frac{3}{2} \\implies 3b - 2 = -6 \\implies b = -\\frac{4}{3}$, so $a + b = \\frac{39 - 16}{12} = \\frac{23}{12}$.",
+    "desmos_tip": "Graph (2a+1)x-9y=12 and 5x+(3b-2)y=8 with sliders a and b; adjust both sliders until the two lines coincide.",
+    "target_seconds": 105,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "2b278a8b-f10f-45dc-8d6b-030692666f28",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $\\ell$ has equation $3x + 4y = 24$. Line $m$ is perpendicular to line $\\ell$ and passes through the point $(6, 4)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the area of the triangle bounded by line $m$, the $x$-axis, and the $y$-axis?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$4.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses slope 3/4 instead of perpendicular slope 4/3."
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$12$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies the intercepts 3 * 4 without taking 1/2 for triangle area."
+      },
+      {
+        "key": "D",
+        "text": "$24$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes the triangle area bounded by line l instead of line m."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Line l has slope -3/4 so line m has slope 4/3 through (6, 4): y = (4/3)x - 4, with intercepts (3, 0) and (0, -4) and triangle area (1/2)(3)(4) = 6.",
+    "explanation_steps": "1. Slope of $\\ell$ is $-\\frac{3}{4}$, so perpendicular line $m$ has slope $\\frac{4}{3}$.\n2. Equation of $m$: $y - 4 = \\frac{4}{3}(x - 6) \\implies y = \\frac{4}{3}x - 4$.\n3. Intercepts are $(3, 0)$ and $(0, -4)$, so area $= \\frac{1}{2}(3)(4) = 6$.",
+    "desmos_tip": "Graph 3x+4y=24 and perpendicular line y-4=(4/3)(x-6), click its x- and y-intercepts (3,0) and (0,-4), then compute 0.5*3*4.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "e3319e05-7672-4fcd-af30-e329fb622245",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$2x + y \\le 9$$\n$$y > x$$",
+    "svg_markup": null,
+    "prompt_md": "How many ordered pairs of positive integers $(x, y)$ satisfy the system of inequalities above?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$6$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Counts only the solutions with x = 1 and misses x = 2."
+      },
+      {
+        "key": "B",
+        "text": "$9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$10$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Incorrectly includes (3, 3), which violates the strict inequality y > x."
+      },
+      {
+        "key": "D",
+        "text": "$12$",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Includes x = 0, which is not a positive integer."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Test positive integers x: for x = 1, y in {2..7} gives 6 pairs; for x = 2, y in {3..5} gives 3 pairs; x >= 3 yields none, for 9 pairs total.",
+    "explanation_steps": "1. For $x = 1$: $1 < y \\le 7$ gives $y \\in \\{2, 3, 4, 5, 6, 7\\}$ ($6$ pairs).\n2. For $x = 2$: $2 < y \\le 5$ gives $y \\in \\{3, 4, 5\\}$ ($3$ pairs).\n3. For $x \\ge 3$: $y > x$ and $2x + y \\le 9$ have no integer solutions, so $6 + 3 = 9$ pairs.",
+    "desmos_tip": "Graph 2x+y<=9, y>x, x>=1, and y>=1, then count the integer points (x,y) inside the shaded region (excluding y=x).",
+    "target_seconds": 90,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "45bd35a6-2044-4c6c-bcab-8a842487d209",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In a circle with center $O$ and radius $12$, points $A$ and $B$ lie on the circle such that central angle $\\angle AOB$ measures $120^\\circ$.",
+    "svg_markup": null,
+    "prompt_md": "What is the area of the minor circular segment bounded by chord $\\overline{AB}$ and minor arc $\\widehat{AB}$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$24\\pi - 36\\sqrt{3}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Uses 60/360 instead of 120/360 for the sector area."
+      },
+      {
+        "key": "B",
+        "text": "$48\\pi - 72\\sqrt{3}$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Omits the 1/2 factor when computing the area of triangle AOB."
+      },
+      {
+        "key": "C",
+        "text": "$48\\pi - 36\\sqrt{3}$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$48\\pi$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes the full sector area without subtracting triangle AOB."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Subtract triangle AOB area (1/2)(12^2)sin(120 deg) = 36*sqrt(3) from sector area (120/360)*pi*12^2 = 48*pi.",
+    "explanation_steps": "1. Sector area $= \\frac{120}{360}\\pi(12^2) = 48\\pi$.\n2. Triangle area $= \\frac{1}{2}(12)(12)\\sin(120^\\circ) = 72\\left(\\frac{\\sqrt{3}}{2}\\right) = 36\\sqrt{3}$.\n3. Minor segment area $= 48\\pi - 36\\sqrt{3}$.",
+    "desmos_tip": null,
+    "target_seconds": 95,
+    "blueprint_tag": "geometry_trigonometry-circles-b7",
+    "status": "active"
+  },
+  {
+    "id": "95abbac5-28be-498a-b4fe-191d53d387d0",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "A right circular cylindrical beaker with an inner radius of $4\\text{ cm}$ contains water to a depth of $10\\text{ cm}$. A solid metal sphere with a radius of $3\\text{ cm}$ is lowered into the beaker until it is completely submerged without any water overflowing.",
+    "svg_markup": null,
+    "prompt_md": "By how many centimeters does the water level in the beaker rise?",
+    "choices": null,
+    "correct_answer": "9/4",
+    "accepted_spr_answers": [
+      "9/4",
+      "2.25"
+    ],
+    "explanation_core": "Equate displaced water volume pi*4^2*dh = 16*pi*dh to sphere volume (4/3)*pi*3^3 = 36*pi, giving dh = 36/16 = 9/4 = 2.25.",
+    "explanation_steps": "1. Sphere volume: $V = \\frac{4}{3}\\pi(3^3) = 36\\pi\\text{ cm}^3$.\n2. Displaced cylinder slice: $\\pi(4^2)\\Delta h = 16\\pi\\Delta h$.\n3. Set $16\\pi\\Delta h = 36\\pi \\implies \\Delta h = \\frac{36}{16} = \\frac{9}{4} = 2.25$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "540733b7-3e06-4c52-9fcc-a74d9d38c66e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "evaluating_claims",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A fitness app surveyed $500$ users who logged at least $20$ workouts per month and found that $78\\%$ reported lower resting heart rates after three months. In a separate random sample of $1,500$ app users who logged fewer than $5$ workouts per month, $18\\%$ reported lower resting heart rates.",
+    "svg_markup": null,
+    "prompt_md": "What percentage of the combined $2,000$ surveyed users reported lower resting heart rates, and why can the $78\\%$ figure NOT be generalized to all users of the app?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$33\\%$; the $78\\%$ group was restricted to high-frequency users rather than randomly sampled from all users.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$48\\%$; the two groups had unequal sample sizes and were surveyed over different months.",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Takes an unweighted average (78% + 18%)/2 = 48% instead of weighting by 500 and 1,500."
+      },
+      {
+        "key": "C",
+        "text": "$33\\%$; a sample size of $500$ is always too small to represent an app's user base.",
+        "trap_type": "too_extreme",
+        "why_wrong": "The flaw is selection bias (high-frequency users only), not sample size 500."
+      },
+      {
+        "key": "D",
+        "text": "$63\\%$; users who log fewer than $5$ workouts per month cannot experience heart-rate changes.",
+        "trap_type": "arithmetic",
+        "why_wrong": "Reverses the weights (0.78*1500 + 0.18*500)/2000 = 63% and adds an unsupported claim."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Weighted average is (0.78*500 + 0.18*1500)/2000 = 660/2000 = 33%, and 78% cannot generalize to all users because it sampled only high-frequency users.",
+    "explanation_steps": "1. Combined count $= 0.78(500) + 0.18(1,500) = 390 + 270 = 660$.\n2. Combined percentage $= \\frac{660}{2,000} = 33\\%$.\n3. Restricting to users with >= 20 workouts/month introduces selection bias, preventing generalization to all users.",
+    "desmos_tip": null,
+    "target_seconds": 90,
+    "blueprint_tag": "problem_solving_data_analysis-evaluating_claims-b7",
+    "status": "active"
+  },
+  {
+    "id": "d8763606-b553-4357-a955-31f413188224",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In nineteenth-century European symphony concert halls, acoustic engineers frequently draped heavy velvet curtains across carved plaster balconies to tame harsh echoes during full orchestral performances. While thick textiles successfully damped high-pitched brass glare, they also absorbed delicate upper-register violin harmonics, leaving quiet string passages sounding muffled in rear gallery tiers. Modern concert-hall designers therefore avoid blanket drapery and instead sculpt geometric wooden diffusers behind the stage to ______ unwanted slap-back echoes without deadening the natural tonal brilliance of acoustic orchestral strings.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "mitigate",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "exacerbate",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means worsen, contradicting the goal of reducing unwanted echoes."
+      },
+      {
+        "key": "C",
+        "text": "substantiate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means prove with evidence, which cannot act on physical echoes."
+      },
+      {
+        "key": "D",
+        "text": "emulate",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means imitate, making no sense with unwanted slap-back echoes."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Mitigate\" means make less severe or intense, matching how geometric diffusers reduce unwanted echoes without deadening violin brilliance.",
+    "explanation_steps": "1. Designers want to tame echoes without muffling strings.\n2. \"Mitigate\" accurately describes reducing unwanted echoes.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "3f9a41fb-e4a3-4dee-a8a1-28393c5d8936",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Biologists studying deep-ocean benthic ecosystems long assumed that seasonal temperature swings in sunlit surface waters had virtually no bearing on life along abyssal seafloors four thousand meters below. Long-term sediment traps anchored off the California coast, however, reveal a tight coupling between surface weather and abyssal food webs. <u>Within weeks of brisk spring upwelling at the surface, dense pulses of sinking diatom detritus rain down onto the ocean floor, triggering synchronized spawning bursts among deep-sea sea cucumbers and brittle stars.</u> Abyssal communities thus operate on an unmistakable seasonal calendar dictated from above.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It details the biological pathway through which surface seasonal shifts rapidly influence deep-seafloor organisms.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It argues that sea cucumbers and brittle stars migrate four thousand meters upward to feed on diatoms.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "States diatom detritus sinks down to the seafloor, not that organisms swim up."
+      },
+      {
+        "key": "C",
+        "text": "It proves that surface upwelling occurs only along the California coast during spring months.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Does not claim upwelling occurs exclusively off California."
+      },
+      {
+        "key": "D",
+        "text": "It explains why sediment traps failed to record seasonal changes at abyssal depths.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sediment traps revealed the tight seasonal coupling."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence specifies the mechanism (sinking spring diatom detritus triggering spawning bursts) behind the prior sentence's surface-to-abyssal coupling claim.",
+    "explanation_steps": "1. Sentence 2 asserts tight coupling between surface weather and abyssal food webs.\n2. The underlined sentence explains how sinking spring diatoms trigger deep-sea spawning.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "98ea8c78-cd21-4251-8e38-c800498a3d3c",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nAgricultural policy analyst Marcus Reid contends that expanding crop-insurance subsidies always encourages farmers to adopt riskier monoculture planting. When federal programs cushion revenue losses from bad weather, he argues, growers abandon diverse crop rotations in favor of whichever single cash crop pays highest in normal years.\n\n**Text 2**\nAnalyzing county-level planting records across six Midwestern states after subsidy expansions in 2014, agronomist Priya Desai found that monoculture surged only on farms lacking local grain-elevator storage for specialty legumes. Where regional buyers offered forward contracts for oats and peas, insured growers maintained three-crop rotations to break rootworm cycles.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Desai (Text 2) most likely respond to Reid's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By arguing that insurance subsidies promote monoculture primarily where local buyers and storage for alternative crops are absent",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that insured Midwestern farmers universally abandoned crop rotations after 2014",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 shows insured growers kept three-crop rotations where regional buyers offered contracts."
+      },
+      {
+        "key": "C",
+        "text": "By claiming that specialty legumes require more federal revenue subsidies than corn or soybeans",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Text 2 discusses local storage and forward contracts, not legume subsidy rates."
+      },
+      {
+        "key": "D",
+        "text": "By asserting that rootworm cycles cannot be interrupted by rotating oats and peas",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 notes growers kept three-crop rotations specifically to break rootworm cycles."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 limits Text 1's universal claim by showing subsidized monoculture surged only where local storage and forward contracts for alternative crops were lacking.",
+    "explanation_steps": "1. Text 1 claims subsidies always drive farmers to abandon crop rotations.\n2. Text 2 shows insured farmers kept rotations when local elevators and contracts existed.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "d55bf303-6c76-4fa9-a62f-58c3bc109aae",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Many urban trees planted along paved sidewalks suffer chronic drought stress even in rainy climates because compacted roadbed gravel beneath concrete slabs blocks rainwater infiltration. To test whether porous asphalt pavements could relieve that stress, urban foresters monitored street-side red maples across three summers. Trees bordered by porous pavement received significantly more infiltrated rainwater than trees surrounded by conventional concrete; nevertheless, midday leaf water stress remained nearly identical between the two groups whenever soil temperatures beneath the dark porous asphalt exceeded thirty-five degrees Celsius. Consequently, the foresters concluded that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "elevated root-zone heat under dark porous asphalt can offset the physiological benefits of increased water infiltration.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "conventional concrete slabs allow more rainwater to reach maple roots than porous asphalt does.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states porous-pavement trees received significantly more infiltrated rainwater."
+      },
+      {
+        "key": "C",
+        "text": "red maples require compacted roadbed gravel to maintain healthy leaf water status during summer.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Compacted gravel caused chronic drought stress by blocking infiltration."
+      },
+      {
+        "key": "D",
+        "text": "porous asphalt completely prevents soil temperatures from rising above thirty-five degrees Celsius.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Soil temperatures beneath dark porous asphalt did exceed 35 C."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Although porous pavement increased water infiltration, leaf water stress matched concrete controls whenever soil under dark asphalt topped 35 C, showing heat offset the moisture gain.",
+    "explanation_steps": "1. Porous asphalt increased rainwater infiltration.\n2. Yet midday stress matched controls when dark asphalt soil exceeded 35 C.\n3. Thus root-zone heat can offset increased water.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "82b17ff3-8d28-4e9b-98f5-28cd6b007c6a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her critical monograph on Arthur Vance's 1971 novel *The Salt Marsh*, literary critic Evelyn Brooks rejects the widespread interpretation that field biologist Claire's decision to burn her decade-long field notebooks reflects bitter disillusionment with scientific accuracy. Reading Claire's tense final conversation with her sister in Chapter Twelve, Brooks argues instead that Claire destroys the weathered field notebooks deliberately in order to prevent a speculative coastal resort developer from using her unpublished tidal-elevation charts to secure commercial coastal dredging permits.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Salt Marsh* most effectively illustrates Brooks's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"Claire tossed the leather binders onto the driftwood fire, saying she would rather lose ten years of tide tables than hand the syndicate a blueprint for draining the heronry.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Claire frowned at her salt-stained ink margins, doubting whether any hand-recorded gauge could ever capture the shifting estuary.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reflects doubt in scientific accuracy, supporting the view Brooks rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Claire packed her brass barometer and rubber waders into the skiff before dawn so she could catch the low tide at Pelican Spit.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Describes routine fieldwork preparation, unrelated to burning notebooks."
+      },
+      {
+        "key": "D",
+        "text": "\"Claire argued with the county tax clerk over whether the marshland boundary followed the old stone seawall or the winter high-water mark.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Involves a property boundary dispute rather than destroying notebooks to block dredging."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Claire burning her tide tables so the development syndicate cannot use them to drain the heronry.",
+    "explanation_steps": "1. Brooks claims Claire burns her notebooks to block a developer from using her tidal charts for dredging.\n2. Only A explicitly voices that motive.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "b33a6c78-dbfc-4b59-a12e-2b20adb9f3d2",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the 1890s, municipal streetcar companies in American cities installed coal-fired powerhouses to drive electric trolley lines during weekday rush hours, leaving massive steam dynamos sitting idle every evening and Sunday. Rather than letting expensive generating capacity sit unused, transit executives acquired suburban meadows along the outer tracks and built illuminated amusement parks, charging families a single nickel trolley fare to ride out for concerts and carousels. By turning off-peak commuter infrastructure into weekend leisure destinations, electric utilities balanced daily electrical loads while financing rapid suburban rail expansion.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Streetcar companies built weekend amusement parks along outer rail lines to monetize idle off-peak power capacity and boost ridership.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Coal-fired powerhouses proved too unreliable to operate electric trolley lines during weekday rush hours.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Passage states powerhouses drove weekday rush-hour lines and were idle only evenings/Sundays."
+      },
+      {
+        "key": "C",
+        "text": "American families refused to ride electric streetcars on Sundays unless transit fares were eliminated entirely.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Families paid a nickel trolley fare to visit the parks."
+      },
+      {
+        "key": "D",
+        "text": "Municipal regulators forced streetcar executives to sell suburban meadows to private concert promoters.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Transit executives built and operated the parks themselves; no regulatory sale is mentioned."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains how transit firms built trolley-end amusement parks to use idle evening/Sunday power capacity, balancing electrical loads and funding rail growth.",
+    "explanation_steps": "1. Trolley dynamos sat idle on evenings and Sundays.\n2. Building amusement parks along outer tracks filled off-peak rides and balanced power loads.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "9f57da99-b885-460a-88fd-358fc0ecb43f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "High above the arid Atacama Desert in northern Chile, international astronomers operate arrays of millimeter-wavelength radio dishes designed to peer through dense interstellar dust clouds where newborn stars slowly coalesce. Because water vapor in Earth's lower atmosphere strongly absorbs those faint cosmic millimeter signals, observatory engineers sited the radio telescopes on a windswept Andean desert plateau five thousand meters above sea ______ arid, high-altitude air ensures crystal-clear atmospheric transparency for astronomical observations for nearly three hundred nights every single year.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "level; that",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "level, that",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a comma splice between two independent clauses."
+      },
+      {
+        "key": "C",
+        "text": "level that",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused run-on sentence without punctuation between independent clauses."
+      },
+      {
+        "key": "D",
+        "text": "level; which",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Follows a semicolon with a relative clause ('which arid altitude...') rather than an independent clause."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Two independent clauses meet at the blank (\"observatory engineers sited...\" and \"that arid altitude ensures...\"), so a semicolon is required between \"level\" and \"that\".",
+    "explanation_steps": "1. Verify both halves are full independent clauses.\n2. \"level; that\" joins them cleanly without a comma splice or fragment.",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "5ca38bca-c52e-4c53-b568-cedb7c2639e7",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In sixteenth-century Antwerp, Flemish commercial cartographers compiled intricate maritime sea atlases prized by Dutch and Portuguese navigators venturing across uncharted Atlantic and Indian Ocean spice trade routes. A close examination of surviving engraved copperplate printing blocks preserved in the Plantin-Moretus museum archive—alongside handwritten marginal depth corrections added by experienced harbor pilots returning from Java, Malacca, and Brazil—______ how swiftly European mapmakers revised and updated printed coastal contours and shoal markings whenever fresh hydrographic soundings arrived in Antwerp's bustling commercial port.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "reveals",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "reveal",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Plural verb disagrees with the singular head noun 'examination'."
+      },
+      {
+        "key": "C",
+        "text": "have revealed",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Plural auxiliary 'have' disagrees with the singular subject 'A close examination'."
+      },
+      {
+        "key": "D",
+        "text": "revealing",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is singular (\"A close examination\"), unaffected by \"of copperplate printing blocks\" or the em-dash aside, so singular \"reveals\" is required.",
+    "explanation_steps": "1. Strip \"of copperplate printing blocks...\" and the em-dash aside.\n2. Singular subject \"A close examination\" requires singular finite verb \"reveals.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "9847b6fa-4903-4ae8-b074-b0caafbccf37",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Materials engineers developing sodium-ion batteries for stationary electrical grid storage initially struggled with short cycle life because sodium ions are noticeably larger than lithium ions and repeatedly crack conventional layered graphite electrodes during rapid charging. Replacing flat graphite sheets with disordered hard-carbon anodes containing microscopic pores solved that mechanical fracture problem by giving sodium ions roomy pockets to occupy. ______ utility grid operators can now deploy cobalt-free sodium battery banks built from abundant mineral salts at substantially lower material cost.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "As a result,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Nevertheless,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas commercial deployment follows directly from solving the electrode cracking."
+      },
+      {
+        "key": "C",
+        "text": "By contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies opposition between the hard-carbon breakthrough and grid deployment."
+      },
+      {
+        "key": "D",
+        "text": "For instance,",
+        "trap_type": "half_true",
+        "why_wrong": "Grid deployment is an outcome of the breakthrough, not an example of microscopic pores."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"As a result,\" signals the cause-and-effect link between solving sodium-ion electrode cracking and deploying affordable grid-scale sodium batteries.",
+    "explanation_steps": "1. Sentence 2 explains the hard-carbon fix that solved cracking.\n2. Sentence 3 gives the practical consequence ('As a result, grid operators can now deploy...').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "7def9d36-3a28-4409-9e7c-cb9a8e99eb74",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching acoustic ecology in temperate forests, a student has taken the following notes:\n- North American ovenbirds (*Seiurus aurocapilla*) are ground-nesting warblers that rely on crisp territorial songs to attract mates.\n- High-frequency song notes attenuate rapidly when sound waves bounce off dense leaves and tree trunks.\n- Along busy interstate highways, low-frequency traffic roar masks the lower notes of birdsong.\n- Field recordings show male ovenbirds near noisy highways shift their songs upward in pitch, sacrificing long-distance travel to stay audible over traffic.\n- Ovenbirds in quiet interior forests sing lower-pitched songs that carry farther through dense undergrowth.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain the acoustic trade-off highway noise imposes on male ovenbirds compared with birds in quiet interior forests. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Unlike interior-forest ovenbirds that sing lower-pitched songs to carry far through undergrowth, highway-side males shift their pitch upward to avoid low-frequency traffic masking, sacrificing long-distance reach because higher notes scatter faster off foliage.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "North American ovenbirds are ground-nesting warblers that sing territorial songs to attract mates in temperate forests.",
+        "trap_type": "half_true",
+        "why_wrong": "Gives background only and omits both highway noise masking and the pitch-vs-distance trade-off."
+      },
+      {
+        "key": "C",
+        "text": "Low-frequency interstate traffic roar masks birdsong, while high-frequency sound waves bounce off dense leaves and tree trunks.",
+        "trap_type": "half_true",
+        "why_wrong": "States two acoustic facts without explaining how ovenbirds shift pitch or how that compares with quiet forests."
+      },
+      {
+        "key": "D",
+        "text": "Highway-side ovenbirds sing louder and lower-pitched songs than interior-forest males so their calls can penetrate dense undergrowth.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the finding: highway males shift upward in pitch, whereas quiet-forest males sing lower."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers the full trade-off and comparison: quiet-forest males sing lower to carry far, while highway males pitch up to escape traffic masking and lose distance.",
+    "explanation_steps": "1. Comparison: interior-forest males sing lower-pitched songs for range.\n2. Trade-off: highway males shift pitch up to escape traffic masking, losing range to foliage attenuation.\n3. Only A captures both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]

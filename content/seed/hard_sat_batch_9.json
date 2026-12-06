@@ -1,0 +1,857 @@
+[
+  {
+    "id": "7b89ce5e-7b06-4aa7-930b-107900648c9f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_eq_systems",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y = x^2 - 4x + c$$\n$$y = 6x - 20$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $c$ is a constant. The system has two distinct real solutions $(x_1, y_1)$ and $(x_2, y_2)$ such that $x_1^2 + x_2^2 = 58$. What is the value of $|y_1 - y_2|$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$1$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for the constant c = 1 and stops."
+      },
+      {
+        "key": "B",
+        "text": "$4$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes |x_1 - x_2| = 4 instead of |y_1 - y_2|."
+      },
+      {
+        "key": "C",
+        "text": "$21$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the root product x_1*x_2 = 21."
+      },
+      {
+        "key": "D",
+        "text": "$24$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Equate expressions to get x^2 - 10x + (c + 20) = 0, use x_1^2 + x_2^2 = 100 - 2(c + 20) = 58 to find c = 1 (roots 3 and 7), then |y_1 - y_2| = 6|7 - 3| = 24.",
+    "explanation_steps": "1. Equate $y$: $x^2 - 10x + (c + 20) = 0$, so $x_1 + x_2 = 10$ and $x_1 x_2 = c + 20$.\n2. Use $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 100 - 2(c + 20) = 58 \\implies c + 20 = 21 \\implies c = 1$.\n3. Solve $x^2 - 10x + 21 = 0$ for $x = 3, 7$; then $|y_1 - y_2| = |(42 - 20) - (18 - 20)| = 24$.",
+    "desmos_tip": "Graph y=x^2-4x+c with slider c and y=6x-20; adjust c until the intersection x-values satisfy x1^2+x2^2=58 (at c=1), then find |y1-y2|.",
+    "target_seconds": 110,
+    "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
+    "status": "active"
+  },
+  {
+    "id": "0dcfaa7b-217c-4760-943d-51d1a9c671a5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "In the $xy$-plane, the graph of $g(x) = ax^2 + bx + 18$, where $a$ and $b$ are constants, has $x$-intercepts at $(-3, 0)$ and $\\left(\\frac{4}{3}, 0\\right)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $b$?",
+    "choices": null,
+    "correct_answer": "-15/2",
+    "accepted_spr_answers": [
+      "-15/2",
+      "-7.5"
+    ],
+    "explanation_core": "Write g(x) = a(x + 3)(x - 4/3) = a(x^2 + (5/3)x - 4), set -4a = 18 to get a = -9/2, then b = a*(5/3) = -15/2 = -7.5.",
+    "explanation_steps": "1. Factored form: $g(x) = a(x + 3)\\left(x - \\frac{4}{3}\\right) = a\\left(x^2 + \\frac{5}{3}x - 4\\right)$.\n2. Match constant term: $-4a = 18 \\implies a = -\\frac{9}{2}$.\n3. Match $x$-coefficient: $b = \\left(-\\frac{9}{2}\\right)\\left(\\frac{5}{3}\\right) = -\\frac{15}{2} = -7.5$.",
+    "desmos_tip": "Put (-3,0), (4/3,0), and (0,18) in a table and run y1~a*x1^2+b*x1+18 to read b directly.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "2711691a-2425-4695-837f-b6860e81fc20",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "equivalent_expressions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "When the polynomial $4x^3 - 8x^2 + kx - 6$, where $k$ is a constant, is divided by $2x - 1$, the remainder is $-3$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-9$",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the solved value of k."
+      },
+      {
+        "key": "B",
+        "text": "$3$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Miscomputes 4(1/2)^3 - 8(1/2)^2."
+      },
+      {
+        "key": "C",
+        "text": "$9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$15$",
+        "trap_type": "sign_error",
+        "why_wrong": "Sets the remainder equal to +3 instead of -3."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "By the Remainder Theorem, evaluate at x = 1/2: 4(1/8) - 8(1/4) + k/2 - 6 = -3, giving k/2 - 15/2 = -3 and k = 9.",
+    "explanation_steps": "1. Set $2x - 1 = 0 \\implies x = \\frac{1}{2}$.\n2. Evaluate $4\\left(\\frac{1}{8}\\right) - 8\\left(\\frac{1}{4}\\right) + \\frac{k}{2} - 6 = -3$.\n3. Simplify: $\\frac{1}{2} - 2 - 6 + \\frac{k}{2} = -3 \\implies \\frac{k}{2} = \\frac{9}{2} \\implies k = 9$.",
+    "desmos_tip": "Define f(x)=4x^3-8x^2+kx-6 with slider k and adjust k until f(0.5)=-3 (or graph y=4(0.5)^3-8(0.5)^2+0.5x-6 and y=-3).",
+    "target_seconds": 90,
+    "blueprint_tag": "advanced_math-equivalent_expressions-b7",
+    "status": "active"
+  },
+  {
+    "id": "8b2d5ca9-3d6b-4b9b-965b-93f714edcf1c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Let $f(x) = x^2 - 4x + 7$ and $g(x) = \\sqrt{2x + k}$, where $k$ is a constant. If $f(g(5)) = 19$,",
+    "svg_markup": null,
+    "prompt_md": "what is the value of $k$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the negative root t = -2, which cannot equal a principal square root g(5)."
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Finds g(5) = 6 and stops before solving sqrt(10 + k) = 6."
+      },
+      {
+        "key": "C",
+        "text": "$16$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Subtracts 20 instead of 10 from 36."
+      },
+      {
+        "key": "D",
+        "text": "$26$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Solve t^2 - 4t + 7 = 19 for t >= 0 to get t = g(5) = 6, then set sqrt(10 + k) = 6 to get k = 26.",
+    "explanation_steps": "1. Let $t = g(5) \\ge 0$. Then $t^2 - 4t + 7 = 19 \\implies t^2 - 4t - 12 = 0 \\implies (t - 6)(t + 2) = 0$.\n2. Since $t \\ge 0$, $g(5) = 6$.\n3. Solve $\\sqrt{2(5) + k} = 6 \\implies 10 + k = 36 \\implies k = 26$.",
+    "desmos_tip": "Define f(x)=x^2-4x+7, then graph y=f(sqrt(10+x)) and y=19; click the intersection's x-value to get k.",
+    "target_seconds": 95,
+    "blueprint_tag": "advanced_math-nonlinear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "157c3b53-e28e-4bcc-8c4a-bd68ab6ff9e1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "$$\\frac{2}{3}x + \\frac{5}{4}y = 7$$\n$$10x + ky = 12$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of equations above, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+    "choices": null,
+    "correct_answer": "75/4",
+    "accepted_spr_answers": [
+      "75/4",
+      "18.75"
+    ],
+    "explanation_core": "Multiply the first equation by 15 to match the x-coefficient 10: 10x + (75/4)y = 105. Setting k = 75/4 = 18.75 makes the lines parallel and distinct.",
+    "explanation_steps": "1. Multiply the first equation by $15$: $10x + \\frac{75}{4}y = 105$.\n2. For parallel lines with no solution, match the $y$-coefficients: $k = \\frac{75}{4} = 18.75$.\n3. Since $105 \\neq 12$, the system has no solution.",
+    "desmos_tip": "Graph (2/3)x+(5/4)y=7 and 10x+ky=12 with slider k; adjust k until the two lines are parallel (never intersect).",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-systems_linear_eq-b7",
+    "status": "active"
+  },
+  {
+    "id": "eed3bfbd-8177-4288-91dc-8018c1f1db86",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In the $xy$-plane, line $p$ has equation $ax + by = 36$, where $a$ and $b$ are positive constants. The $x$-intercept of line $p$ is $3$ times its $y$-intercept, and line $p$ passes through the point $(6, 4)$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $a + b$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$2$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for a = 2 and stops before adding b = 6."
+      },
+      {
+        "key": "B",
+        "text": "$6$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Solves for b = 6 and stops before adding a = 2."
+      },
+      {
+        "key": "C",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$12$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the intercept relation to a = 3b instead of b = 3a."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Set 36/a = 3*(36/b) to get b = 3a, substitute (6, 4) into ax + 3ay = 36 to get 18a = 36 (a = 2, b = 6), so a + b = 8.",
+    "explanation_steps": "1. Intercepts are $\\left(\\frac{36}{a}, 0\\right)$ and $\\left(0, \\frac{36}{b}\\right)$, so $\\frac{36}{a} = 3\\left(\\frac{36}{b}\\right) \\implies b = 3a$.\n2. Plug $(6, 4)$ into $ax + 3ay = 36$: $6a + 12a = 36 \\implies a = 2$ and $b = 6$.\n3. Thus $a + b = 8$.",
+    "desmos_tip": "Use b=3a from the intercepts, then graph ax+3ay=36 with slider a and plot (6,4); adjust a until the line hits (6,4), then find 4a.",
+    "target_seconds": 95,
+    "blueprint_tag": "algebra-linear_functions-b7",
+    "status": "active"
+  },
+  {
+    "id": "e878bce4-46b9-4d14-a568-3872b172efc0",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_inequalities",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "$$y \\ge \\frac{2k - 1}{3}x + 4$$\n$$y \\le 5x - 9$$",
+    "svg_markup": null,
+    "prompt_md": "In the system of inequalities above, $k$ is a constant. For what value of $k$ does the system have NO solutions $(x, y)$ in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$-7$",
+        "trap_type": "sign_error",
+        "why_wrong": "Sets (2k - 1)/3 = -5 instead of +5."
+      },
+      {
+        "key": "B",
+        "text": "$5$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Reports the slope 5 rather than solving for k."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{13}{2}$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Solves 2k + 2 = 15 instead of 2k - 1 = 15."
+      },
+      {
+        "key": "D",
+        "text": "$8$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "For parallel boundaries where y >= mx + 4 and y <= mx - 9 never overlap, equate slopes (2k - 1)/3 = 5, giving 2k = 16 and k = 8.",
+    "explanation_steps": "1. If the two boundary lines have different slopes, they intersect and the system has solutions.\n2. Equate slopes: $\\frac{2k - 1}{3} = 5 \\implies 2k - 1 = 15 \\implies k = 8$.\n3. At $k = 8$, $5x + 4 \\le y \\le 5x - 9$, which has no solution.",
+    "desmos_tip": "Graph y>=((2k-1)/3)x+4 and y<=5x-9 with slider k; adjust k until the boundary lines are parallel and the shaded regions never overlap.",
+    "target_seconds": 85,
+    "blueprint_tag": "algebra-linear_inequalities-b7",
+    "status": "active"
+  },
+  {
+    "id": "719cdb9b-acfd-4076-bd46-6a1952877dc1",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In right triangle $ABC$, $\\angle C = 90^\\circ$. For some positive number $x$, $\\sin A = \\frac{x}{17}$ and $\\cos A = \\frac{x + 7}{17}$.",
+    "svg_markup": null,
+    "prompt_md": "What is the value of $\\tan B$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$\\frac{8}{17}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives sin A = 8/17 instead of tan B."
+      },
+      {
+        "key": "B",
+        "text": "$\\frac{8}{15}$",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Computes tan A = 8/15 instead of tan B = 15/8."
+      },
+      {
+        "key": "C",
+        "text": "$\\frac{15}{17}$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives cos A = 15/17 instead of tan B."
+      },
+      {
+        "key": "D",
+        "text": "$\\frac{15}{8}$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Apply sin^2 A + cos^2 A = 1 to get x^2 + (x + 7)^2 = 289, giving x = 8 (an 8-15-17 triangle), so tan B = cos A / sin A = 15/8.",
+    "explanation_steps": "1. Use $\\sin^2 A + \\cos^2 A = 1$: $x^2 + (x + 7)^2 = 289 \\implies 2x^2 + 14x - 240 = 0 \\implies (x + 15)(x - 8) = 0$.\n2. Since $x > 0$, $x = 8$, so $\\sin A = \\frac{8}{17}$ and $\\cos A = \\frac{15}{17}$.\n3. Since $B = 90^\\circ - A$, $\\tan B = \\frac{\\sin B}{\\cos B} = \\frac{\\cos A}{\\sin A} = \\frac{15}{8}$.",
+    "desmos_tip": "Graph y=(x/17)^2+((x+7)/17)^2 and y=1, click the positive intersection (x=8), then compute (8+7)/8 for tan B.",
+    "target_seconds": 100,
+    "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
+    "status": "active"
+  },
+  {
+    "id": "4e2a0c5c-2b59-4401-a3f0-3e6bf142c5da",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "area_volume",
+    "band": 7,
+    "format": "spr",
+    "stimulus_md": "Two solid spheres have surface areas in the ratio $9 : 25$. The volume of the smaller sphere is $36\\pi\\text{ cm}^3$.",
+    "svg_markup": null,
+    "prompt_md": "What is the volume, in cubic centimeters, of the larger sphere divided by $\\pi$?",
+    "choices": null,
+    "correct_answer": "500/3",
+    "accepted_spr_answers": [
+      "500/3",
+      "166.7",
+      "166.6"
+    ],
+    "explanation_core": "Take sqrt(25/9) = 5/3 for the radius scale factor, cube it to get volume ratio 125/27, then multiply 36 * (125/27) = 500/3.",
+    "explanation_steps": "1. Surface area ratio $k^2 = \\frac{25}{9}$, so linear scale factor $k = \\frac{5}{3}$.\n2. Volume ratio is $k^3 = \\frac{125}{27}$.\n3. Larger volume $= 36\\pi \\cdot \\frac{125}{27} = \\frac{500}{3}\\pi$, so dividing by $\\pi$ gives $\\frac{500}{3}$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "geometry_trigonometry-area_volume-b7",
+    "status": "active"
+  },
+  {
+    "id": "ff31c777-4904-48ca-8b83-55e18c75963a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "percentages",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "A retailer marks up a jacket by $60\\%$ above its wholesale cost $w$, then offers a $25\\%$ discount off the marked-up price, and finally applies an $8\\%$ sales tax to the discounted price. A customer pays $\\$194.40$ in total.",
+    "svg_markup": null,
+    "prompt_md": "What was the wholesale cost $w$, in dollars?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$135$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Combines percentages linearly (+60% - 25% + 8% = +43%) instead of multiplying factors."
+      },
+      {
+        "key": "B",
+        "text": "$150$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$162$",
+        "trap_type": "arithmetic",
+        "why_wrong": "Applies tax reduction 0.92 instead of dividing by 1.08."
+      },
+      {
+        "key": "D",
+        "text": "$180$",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the pre-tax discounted price ($180) instead of wholesale cost w."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Multiply factors 1.60 * 0.75 * 1.08 = 1.296, then solve 1.296w = 194.40 to get w = 150.",
+    "explanation_steps": "1. Marked-up price $= 1.60w$; discounted price $= 0.75(1.60w) = 1.20w$.\n2. Taxed total $= 1.08(1.20w) = 1.296w = 194.40$.\n3. Divide: $w = \\frac{194.40}{1.296} = 150$.",
+    "desmos_tip": "Type 194.40/(1.08*0.75*1.60) directly, or graph y=1.08*0.75*1.60x and y=194.40 and click the intersection.",
+    "target_seconds": 90,
+    "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
+    "status": "active"
+  },
+  {
+    "id": "548b667d-8709-4ee3-ae3f-d1d0487497f6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "words_in_context",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Classical economic textbooks once treated urban informal street markets solely as symptoms of weak municipal tax enforcement that inevitably vanish as formal supermarkets expand. Conducting multi-year household expenditure surveys across Lima and Nairobi, however, urban geographer Mateo Rojas found that even middle-income neighborhoods with modern grocery chains continued buying fresh produce daily from mobile sidewalk vendors. Rather than being displaced by corporate retail, neighborhood street vending proved remarkably ______ because shoppers valued flexible micro-portions, personal credit, and zero commuting time above standardized supermarket packaging.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical and precise word?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "resilient",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "ephemeral",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Means short-lived, contradicting how street vending persisted alongside supermarkets."
+      },
+      {
+        "key": "C",
+        "text": "redundant",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means unnecessary, contradicting shoppers' continued preference for vendors."
+      },
+      {
+        "key": "D",
+        "text": "clandestine",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Means secret, whereas the passage describes open sidewalk markets valued for convenience."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"Resilient\" means able to endure or recover despite pressure, matching how street vending persisted rather than being displaced by supermarkets.",
+    "explanation_steps": "1. Textbooks predicted street markets would vanish; surveys showed they endured.\n2. \"Resilient\" fits enduring despite competition.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "craft_and_structure-words_in_context-b7",
+    "status": "active"
+  },
+  {
+    "id": "d5475dc8-9d9e-4d99-87a3-f2c9cca0ec79",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "text_structure_purpose",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Paleontologists reconstructing Jurassic food webs once assumed that giant long-necked sauropods migrated continuously across barren floodplains because local fern beds could never regenerate fast enough to sustain multi-ton herds. Chemical isotope profiles sampled from fossilized sauropod teeth in Wyoming, however, point toward far smaller annual home ranges. <u>Seasonal strontium and oxygen ratios preserved inside tooth enamel layers match upland conifer valleys less than fifty kilometers from lowland nesting quarries, indicating brief altitudinal circuits rather than continental treks.</u> Rapidly growing gymnosperm foliage apparently supported dense herds within compact river basins.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "It presents chemical evidence from tooth enamel that supports the claim of limited annual sauropod movement.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "It argues that Wyoming sauropods ate lowland ferns exclusively throughout every season of the year.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Mentions upland conifer valleys and gymnosperm foliage rather than exclusive fern diets."
+      },
+      {
+        "key": "C",
+        "text": "It explains why strontium isotopes degrade rapidly in fossilized teeth buried near nesting quarries.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "States ratios were preserved inside enamel layers, not degraded."
+      },
+      {
+        "key": "D",
+        "text": "It concedes that Jurassic sauropods migrated across entire continents every spring.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Explicitly argues against continental treks."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The underlined sentence gives the geochemical data (strontium/oxygen ratios matching nearby upland valleys <50 km away) substantiating smaller home ranges.",
+    "explanation_steps": "1. Sentence 2 claims isotope profiles point to smaller home ranges.\n2. The underlined sentence supplies the specific enamel isotope match within 50 km.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "craft_and_structure-text_structure_purpose-b7",
+    "status": "active"
+  },
+  {
+    "id": "eac2f959-65ed-492e-aaa1-6290bba75892",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "craft_and_structure",
+    "sub_skill": "cross_text_connections",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "**Text 1**\nBehavioral economist Claire Bennett argues that mandatory calorie counts printed on restaurant menus always prompt diners to choose lower-calorie meals. Once consumers see exact energy numbers beside familiar entrees, she contends, calorie awareness nudges household ordering habits permanently downward.\n\n**Text 2**\nAnalyzing two million receipt transactions across a national sandwich chain before and after federal menu labeling took effect, health economist Samir Patel found that average calories per order dipped briefly for six weeks before rebounding completely to baseline. Meaningful reductions persisted only among first-time customers, whereas habitual regulars continued ordering their accustomed meals unchanged.",
+    "svg_markup": null,
+    "prompt_md": "Based on the texts, how would Patel (Text 2) most likely respond to Bennett's claim in Text 1?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "By noting that menu calorie labels produce only a fleeting aggregate dip because habitual diners quickly revert to routine choices",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "By agreeing that calorie counts permanently reduce meal sizes for all repeat restaurant patrons",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Text 2 finds habitual regulars returned to baseline ordering unchanged."
+      },
+      {
+        "key": "C",
+        "text": "By asserting that sandwich chains intentionally obscured calorie numbers on printed menus",
+        "trap_type": "out_of_scope",
+        "why_wrong": "No claim of obscuring labels appears in Text 2."
+      },
+      {
+        "key": "D",
+        "text": "By concluding that federal menu labeling should be restricted exclusively to first-time restaurant visitors",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Reports empirical difference without proposing restricting labels."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Text 2 challenges Text 1's permanent-reduction claim by showing aggregate calories rebounded after six weeks because habitual regulars kept their old orders.",
+    "explanation_steps": "1. Text 1 claims menu labels permanently lower calorie choices.\n2. Text 2 finds only a 6-week dip before returning to baseline among habitual diners.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "craft_and_structure-cross_text_connections-b7",
+    "status": "active"
+  },
+  {
+    "id": "0847d28c-90ce-4f1d-8e9c-87586355af7d",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "inferences",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Boreal spruce budworms undergo dramatic population outbreaks roughly every thirty-five years, defoliating millions of hectares of Canadian timber before collapsing suddenly. Forest entomologists long attributed those crashes solely to starvation once caterpillars stripped every host needle. Yet a twenty-year monitoring project in Quebec revealed that budworm populations frequently plummeted even in lightly grazed stands still flush with green foliage; in every declining stand, microscopic surveys detected exponential spikes in parasitic wasps and viral infections synchronized with peak larval density. Researchers therefore concluded that ______",
+    "svg_markup": null,
+    "prompt_md": "Which choice most logically completes the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "density-dependent natural enemies can terminate budworm outbreaks before food resources are exhausted.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "spruce budworm caterpillars refuse to eat green foliage once parasitic wasps arrive in Quebec.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Does not claim caterpillars refused foliage; wasps and viruses caused the crash."
+      },
+      {
+        "key": "C",
+        "text": "viral infections occur only in heavily defoliated stands where host needles have been stripped.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Spikes were detected in lightly grazed stands still flush with foliage."
+      },
+      {
+        "key": "D",
+        "text": "outbreak cycles repeat every thirty-five years because spruce trees take thirty-five years to regrow needles.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Needle regrowth duration is never stated as 35 years."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Because budworms crashed in lightly grazed stands full of green needles alongside spikes in wasps and viruses, natural enemies can end outbreaks prior to starvation.",
+    "explanation_steps": "1. Foliage remained abundant in crashing stands.\n2. Parasitic wasps and viruses spiked at peak density.\n3. Thus density-dependent enemies can end outbreaks before food runs out.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "information_and_ideas-inferences-b7",
+    "status": "active"
+  },
+  {
+    "id": "321b1623-26f3-4dda-93ef-95466b710d42",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_textual",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In her critical study of Samuel Reed's 1954 novel *The Timber Line*, literary critic Nora Alvarez disputes the conventional critical reading that surveyor Julian's meticulous daily entries in his leather field book reflect restless ambition for promotion within the regional forestry bureau. Examining Julian's solitary winter camp scenes in Part Two, Alvarez argues instead that Julian records snow depths and pine rings compulsively to impose a reassuring sense of daily order against the disorienting isolation of the high snowy mountain timberline.",
+    "svg_markup": null,
+    "prompt_md": "Which quotation from *The Timber Line* most effectively illustrates Alvarez's claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "\"When gale-force blizzards erased every ridge trail for a fourth straight week, Julian calmed his racing pulse by ruling neat ink columns and logging each snowdrift to the quarter inch.\"",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "\"Julian mailed his cleanest elevation tables ahead to the regional commissioner, hoping the neatness of his triangulation notes would earn him the spring district post.\"",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Shows career ambition for promotion, supporting the view Alvarez rejects."
+      },
+      {
+        "key": "C",
+        "text": "\"Julian packed his brass clinometer inside a wool-lined satchel so freezing sleet would not jam the sighting needle during steep ascents.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Describes equipment care rather than psychological comfort from record-keeping."
+      },
+      {
+        "key": "D",
+        "text": "\"Julian traded two tins of lamp oil with passing trappers for fresh spruce boughs to insulate the floor of his canvas tent.\"",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Shows camp supply trading, unrelated to his field-book entries."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Option A directly shows Julian calming himself during isolating blizzards by imposing neat, precise order in his field book.",
+    "explanation_steps": "1. Alvarez claims Julian keeps meticulous logs to impose calming order against isolation.\n2. Only A explicitly shows that psychological function.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-command_evidence_textual-b7",
+    "status": "active"
+  },
+  {
+    "id": "842cc8e2-c57c-43b4-9b17-d3244a4ac388",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "central_ideas",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "During the 1840s, British telegraph companies strung copper wires along railway embankments, yet early insulated cables laid beneath damp coastal tunnels frequently suffered mysterious signal blurring over distances exceeding thirty miles. Investigating the delay, physicist Michael Faraday demonstrated that copper wires wrapped in gutta-percha and buried in wet earth behaved like gigantic cylindrical capacitors, storing electrical charge in the surrounding soil before releasing it slowly down the line. By recognizing that subterranean cables required reshaped pulse timing rather than simply higher battery voltages, telegraph engineers overcame signal distortion across the first submarine links.",
+    "svg_markup": null,
+    "prompt_md": "Which choice best states the central idea of the text?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Faraday's discovery that buried telegraph lines acted as capacitors enabled engineers to fix signal blurring by adjusting pulse timing rather than boosting voltage.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "British railway companies abandoned underground telegraph cables in favor of overhead copper wires during the 1840s.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Passage states engineers overcame distortion on submarine links rather than abandoning buried lines."
+      },
+      {
+        "key": "C",
+        "text": "Higher battery voltages eliminated capacitive charge storage inside wet gutta-percha telegraph insulation.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Explicitly contrasts reshaped pulse timing with simply raising battery voltages."
+      },
+      {
+        "key": "D",
+        "text": "Michael Faraday invented gutta-percha insulation to protect railway embankments from coastal flooding.",
+        "trap_type": "out_of_scope",
+        "why_wrong": "Faraday explained the capacitive behavior of gutta-percha cables; he did not invent it for flood protection."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The passage explains how Faraday diagnosed signal blurring as capacitive charge storage, guiding engineers to reshape pulse timing on buried and submarine cables.",
+    "explanation_steps": "1. Buried cables blurred signals over 30 miles.\n2. Faraday showed they acted like capacitors, leading engineers to adjust pulse timing.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "information_and_ideas-central_ideas-b7",
+    "status": "active"
+  },
+  {
+    "id": "50c82a19-603c-45c5-b757-2cddda28aa5e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "boundaries",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Along the shallow limestone reefs of the Florida Keys, staghorn coral colonies once formed dense, branching underwater thickets that shielded fragile coastal mangroves from destructive hurricane wave energy. Over the past four decades, however, repeated summer bleaching events have thinned many wild reefs by more than eighty percent, leaving solitary surviving polyps too far apart to fertilize one another during annual synchronous ______ marine biologists now outplant nursery-raised coral fragments in tight clusters to restore reproductive reef density across damaged coastal shoals.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "spawning; consequently,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "spawning, consequently,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a comma splice before 'consequently' joining two independent clauses."
+      },
+      {
+        "key": "C",
+        "text": "spawning; consequently",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Omits the comma required after the introductory conjunctive adverb 'consequently'."
+      },
+      {
+        "key": "D",
+        "text": "spawning consequently,",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "Creates a fused run-on sentence between two independent clauses."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Two independent clauses meet at the blank; a semicolon must precede the conjunctive adverb \"consequently,\" and a comma must follow it.",
+    "explanation_steps": "1. Identify two independent clauses (\"Over the past four decades...\" and \"marine biologists now outplant...\").\n2. Conjunctive adverb \"consequently\" requires \"; consequently,\".",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-boundaries-b7",
+    "status": "active"
+  },
+  {
+    "id": "5140ede0-1e1a-41b2-8926-0fa54b81e3c8",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "standard_english_conventions",
+    "sub_skill": "form_structure_sense",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "High in the Peruvian Andes, pre-Inca agricultural engineers constructed stepped stone terraces reinforced with tightly interlocking volcanic retaining walls to prevent severe frost damage on steep mountain slopes. Recent automated thermal sensor deployments across three restored hillside terrace complexes—complemented by archival soil-moisture and yield records compiled by local village irrigation collectives over twenty consecutive growing seasons—______ that sun-warmed stone risers release stored daytime heat slowly after sunset, shielding delicate young potato shoots from severe overnight freezing at four thousand meters.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "confirms",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular verb disagrees with the plural subject 'deployments'."
+      },
+      {
+        "key": "B",
+        "text": "confirm",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "has confirmed",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Singular auxiliary 'has' disagrees with the plural subject 'deployments'."
+      },
+      {
+        "key": "D",
+        "text": "confirming",
+        "trap_type": "wrong_punctuation",
+        "why_wrong": "A participle leaves the main clause without a finite verb."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The core subject is plural (\"Recent thermal sensor deployments\"), unaffected by the em-dash aside, so the plural finite verb \"confirm\" is required.",
+    "explanation_steps": "1. Strip \"across three restored hillside complexes\" and the em-dash aside.\n2. Plural subject \"deployments\" requires plural finite verb \"confirm.\"",
+    "desmos_tip": null,
+    "target_seconds": 65,
+    "blueprint_tag": "standard_english_conventions-form_structure_sense-b7",
+    "status": "active"
+  },
+  {
+    "id": "ec3621ef-8db4-46fc-a6e6-f377de442f9f",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "transitions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "In 1974, municipal transit planners in Curitiba, Brazil, sought to curb rapid suburban sprawl without building an expensive underground subway network across the sprawling metropolis. Instead of widening congested downtown avenues for private passenger cars, city engineers converted central arterial lanes into exclusive express busways equipped with raised glass boarding tubes where commuters paid fares before boarding. ______ daily transit ridership surged past seventy percent of all commuters within a decade, inspiring bus-rapid-transit corridors across dozens of growing cities worldwide.",
+    "svg_markup": null,
+    "prompt_md": "Which choice completes the text with the most logical transition?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "As a result,",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "However,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Signals contrast, whereas surging transit ridership is the direct outcome of exclusive busways."
+      },
+      {
+        "key": "C",
+        "text": "By contrast,",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Implies opposition between the busway design and its high ridership."
+      },
+      {
+        "key": "D",
+        "text": "Meanwhile,",
+        "trap_type": "half_true",
+        "why_wrong": "Signals simultaneity rather than the clear causal result of the busway system."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "\"As a result,\" captures the cause-and-effect link between converting central lanes into pre-paid busways and surging commuter ridership.",
+    "explanation_steps": "1. Sentence 2 describes Curitiba's exclusive pre-paid busway system.\n2. Sentence 3 reports the resulting surge in ridership ('As a result,').",
+    "desmos_tip": null,
+    "target_seconds": 70,
+    "blueprint_tag": "expression_of_ideas-transitions-b7",
+    "status": "active"
+  },
+  {
+    "id": "36f54be8-c2c4-46d9-bea3-d6c8a80c3c90",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "expression_of_ideas",
+    "sub_skill": "rhetorical_synthesis",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "While researching historical maritime navigation, a student has taken the following notes:\n- Polynesian wayfinders crossed thousands of kilometers of open Pacific Ocean in double-hulled canoes without magnetic compasses or charts.\n- Navigators memorized a 'star compass' grouping rising and setting points of bright stars along the horizon.\n- When daytime clouds obscured the stars, wayfinders read subtle rhythmic swells refracted around distant unseen islands.\n- In 1976, the traditional voyaging canoe *Hōkūleʻa* sailed from Hawaii to Tahiti using solely non-instrument navigation.\n- Modern GPS tracking confirmed that *Hōkūleʻa* stayed within a few nautical miles of its intended course.",
+    "svg_markup": null,
+    "prompt_md": "The student wants to explain both how Polynesian wayfinders navigated across open ocean under varying sky conditions and how the 1976 *Hōkūleʻa* voyage validated those methods. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Navigating by memorized horizon star compasses at night and island-refracted ocean swells under daytime clouds, traditional Polynesian wayfinding was validated in 1976 when the canoe Hōkūleʻa sailed from Hawaii to Tahiti without instruments and stayed within a few miles of course.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Polynesian wayfinders crossed thousands of kilometers of Pacific Ocean in double-hulled canoes without magnetic compasses or printed charts.",
+        "trap_type": "half_true",
+        "why_wrong": "Gives general background without explaining the star/swell techniques or the 1976 validation."
+      },
+      {
+        "key": "C",
+        "text": "In 1976, modern GPS tracking followed the traditional canoe Hōkūleʻa as it sailed across the Pacific Ocean from Hawaii to Tahiti.",
+        "trap_type": "half_true",
+        "why_wrong": "Mentions the 1976 voyage without explaining either the star-compass or swell-reading methods."
+      },
+      {
+        "key": "D",
+        "text": "Because magnetic compasses failed near Pacific islands, Polynesian navigators relied exclusively on daytime cloud formations to steer.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Invents compass failure and claims exclusive reliance on daytime clouds rather than stars and swells."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Only A covers both goals: navigation under varying sky conditions (star compasses + refracted ocean swells under clouds) and 1976 Hōkūleʻa validation.",
+    "explanation_steps": "1. Goal part 1: methods under varying skies (star compass + swell reading under clouds).\n2. Goal part 2: 1976 Hōkūleʻa validation (sailed Hawaii to Tahiti within miles of course).\n3. Only A includes both.",
+    "desmos_tip": null,
+    "target_seconds": 80,
+    "blueprint_tag": "expression_of_ideas-rhetorical_synthesis-b7",
+    "status": "active"
+  }
+]
