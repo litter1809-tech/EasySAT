@@ -90,6 +90,8 @@ def _render_mcq_fragment(
 
     for choice in choices:
         choice_text = escape_currency_dollars(choice.text, html_entity=False)
+        if "\\" in choice_text and "$" not in choice_text and not choice_text.startswith("\\$"):
+            choice_text = f"${choice_text}$"
         label = (
             f"~~{choice.key}. {choice_text}~~"
             if choice.key in struck
