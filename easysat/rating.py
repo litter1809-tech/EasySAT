@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from easysat.models import ScoreEstimate, SkillState
+from easysat.models import ScoreEstimate, SkillState, ensure_utc
 from easysat.taxonomy import BAND_ELO, subskill_blueprint_weight, subskills_for_section
 
 _SCORE_ANCHORS: tuple[tuple[float, float], ...] = (
-    (850.0, 375.0),
+    (800.0, 200.0),
     (900.0, 400.0),
     (1100.0, 500.0),
     (1300.0, 600.0),
@@ -16,6 +16,18 @@ _SCORE_ANCHORS: tuple[tuple[float, float], ...] = (
     (1650.0, 750.0),
     (1800.0, 800.0),
 )
+
+
+def sat_to_elo(section_score: float) -> float:
+    """Invert _SCORE_ANCHORS to map a 200-800 section SAT score to Elo."""
+    if section_score <= _SCORE_ANCHORS[0][1]:
+        return _SCORE_ANCHORS[0][0]
+    if section_score >= _SCORE_ANCHORS[-1][1]:
+        return _SCORE_ANCHORS[-1][0]
+    for (e0, s0), (e1, s1) in zip(_SCORE_ANCHORS, _SCORE_ANCHORS[1:]):
+        if s0 <= section_score <= s1:
+            return e0 + ((section_score - s0) / (s1 - s0)) * (e1 - e0)
+    return _SCORE_ANCHORS[-1][0]
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -56,8 +68,9 @@ def update_skill_state(
     k_multiplier: float = 1.0,
 ) -> SkillState:
     """Update a sub-skill's Elo rating, RD, miss streak, and time ratio after one attempt."""
+    now_utc = ensure_utc(now)
     clamped_elapsed = clamp_elapsed_seconds(elapsed_seconds)
-    days = (now - state.updated_at).total_seconds() / 86400.0
+    days = (now_utc - ensure_utc(state.updated_at)).total_seconds() / 86400.0
     effective_rd = state.rd
     if days > 14.0 and effective_rd < 180.0:
         effective_rd = min(180.0, effective_rd + 5.0 * ((days - 14.0) / 7.0))
@@ -83,7 +96,7 @@ def update_skill_state(
             "attempts_count": attempts_new,
             "recent_misses_streak": streak_new,
             "avg_time_ratio": avg_time_ratio_new,
-            "updated_at": now,
+            "updated_at": now_utc,
         }
     )
 

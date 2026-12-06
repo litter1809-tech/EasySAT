@@ -104,6 +104,20 @@ def test_taxonomy_helpers_reject_unknown_keys():
         subskill_blueprint_weight("unknown_skill")
 
 
+def test_format_label_handles_acronyms_and_connectors():
+    from easysat.taxonomy import format_label
+
+    assert format_label("sat") == "SAT"
+    assert format_label("rw") == "Reading & Writing"
+    assert format_label("desmos") == "Desmos"
+    assert format_label("smart_mix") == "Smart Mix"
+    assert format_label("solved_wrong_target") == "Solved Wrong Target"
+    assert format_label("misread_prompt") == "Misread Prompt"
+    assert format_label("sign_error") == "Sign Error"
+    assert format_label("out_of_scope") == "Out of Scope"
+    assert format_label("in_the_sat_for_students") == "In the SAT for Students"
+
+
 def test_question_validates_mcq_and_rejects_mismatched_taxonomy():
     q = Question(**_base_mcq_kwargs())
     assert q.band_elo == 1200

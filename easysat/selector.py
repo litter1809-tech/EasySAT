@@ -7,7 +7,8 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import uuid
 
-from easysat.models import Question, ReviewItem, SkillState
+from easysat.models import Question, ReviewItem, SkillState, ensure_utc
+from easysat.rating import sat_to_elo
 from easysat.taxonomy import (
     BAND_ELO,
     DOMAINS,
@@ -55,8 +56,7 @@ def _section_mean_rating(skills: dict[str, SkillState], section: str) -> float:
 
 
 def _target_score_to_elo(target_score: int) -> float:
-    raw = 900.0 + ((target_score / 2.0) - 400.0) * 2.25
-    return max(1200.0, min(1850.0, raw))
+    return max(1200.0, min(1850.0, sat_to_elo(target_score / 2.0)))
 
 
 def update_review_item(
@@ -262,7 +262,12 @@ def _pick_weakness(
 
     scored.sort(key=lambda entry: (-entry[0], entry[1]))
     top = [sub for _, sub in scored[:3]]
-    chosen_sub = top[session_index % min(3, len(top))]
+    weakness_turn = sum(
+        1
+        for i in range(session_index)
+        if (i % 20) not in _REVIEW_SLOTS and (i % 20) not in _STRETCH_SLOTS
+    )
+    chosen_sub = top[weakness_turn % min(3, len(top))]
     user_rating = _skill_rating(skills, chosen_sub)
 
     candidates = sorted(
@@ -300,10 +305,12 @@ def select_next_drill(
     if not eligible:
         return SelectionResult(question=None, reason="empty_pool")
 
+    now_utc = ensure_utc(now)
     fresh = [
         q
         for q in eligible
-        if q.id not in recent_attempts or (now - recent_attempts[q.id]) >= timedelta(days=14)
+        if q.id not in recent_attempts
+        or (now_utc - ensure_utc(recent_attempts[q.id])) >= timedelta(days=14)
     ]
 
     slot = session_index % 20
@@ -313,46 +320,40 @@ def select_next_drill(
             fresh,
             review_queue,
             recent_attempts,
-            now,
+            now_utc,
             section_filter,
             subskill_filter,
             allow_resurface=True,
         )
         if primary is not None:
             return primary
-        fallback_order = ("weakness", "stretch")
+        res = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index)
+        if res is not None:
+            return res
     elif slot in _STRETCH_SLOTS:
         primary = _pick_recovery_or_stretch(fresh, skills, recent_attempts, band13_capped_sections)
         if primary is not None:
             return primary
-        fallback_order = ("weakness", "review")
     else:
         primary = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index)
         if primary is not None:
             return primary
-        fallback_order = ("stretch", "review")
 
-    for step in fallback_order:
-        if step == "weakness":
-            res = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index)
-        elif step == "stretch":
-            res = _pick_recovery_or_stretch(fresh, skills, recent_attempts, band13_capped_sections)
-        else:
-            res = _pick_due_review(
-                eligible,
-                fresh,
-                review_queue,
-                recent_attempts,
-                now,
-                section_filter,
-                subskill_filter,
-                allow_resurface=False,
-            )
-        if res is not None:
-            return res
+    res = _pick_due_review(
+        eligible,
+        fresh,
+        review_queue,
+        recent_attempts,
+        now_utc,
+        section_filter,
+        subskill_filter,
+        allow_resurface=False,
+    )
+    if res is not None:
+        return res
 
-    min_dt = datetime.min.replace(tzinfo=now.tzinfo if now.tzinfo is not None else timezone.utc)
-    oldest = min(eligible, key=lambda q: (recent_attempts.get(q.id, min_dt), q.id))
+    min_dt = datetime.min.replace(tzinfo=timezone.utc)
+    oldest = min(eligible, key=lambda q: (ensure_utc(recent_attempts.get(q.id, min_dt)), q.id))
     return SelectionResult(question=oldest, reason="pool_exhausted", exhausted_pool=True)
 
 

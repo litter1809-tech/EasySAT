@@ -310,23 +310,8 @@ def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
         "circles": _skill("circles", rating=1700.0, rd=60.0),
     }
 
-    # session_index=1 (weakness slot): 1 % 3 == 1 -> second of top 3; use index=0 fallback or 3 subskills
-    # Let's test exact top-1 selection with session_index=3 (no due review -> falls back to weakness with index%3==0)
+    # session_index=1 is the first weakness slot (weakness_turn=0) -> top[0] (linear_eq_one_var)
     res_top0 = select_next_drill(
-        questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
-        skills=skills,
-        review_queue=[],
-        recent_attempts={},
-        target_score=1500,
-        session_index=3,
-        now=NOW,
-    )
-    assert res_top0.question is not None
-    assert res_top0.question.id == "q-b4"
-    assert res_top0.reason == "weakness"
-
-    # session_index=1 rotates to rank #2 subskill (percentages)
-    res_top1 = select_next_drill(
         questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
         skills=skills,
         review_queue=[],
@@ -335,9 +320,37 @@ def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
         session_index=1,
         now=NOW,
     )
+    assert res_top0.question is not None
+    assert res_top0.question.id == "q-b4"
+    assert res_top0.reason == "weakness"
+
+    # session_index=2 is the second weakness slot (weakness_turn=1) -> rank #2 subskill (percentages)
+    res_top1 = select_next_drill(
+        questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
+        skills=skills,
+        review_queue=[],
+        recent_attempts={},
+        target_score=1500,
+        session_index=2,
+        now=NOW,
+    )
     assert res_top1.question is not None
     assert res_top1.question.id == "q-lw"
     assert res_top1.reason == "weakness"
+
+    # session_index=7 wraps back to top[0] (non-review/non-stretch slots 1,2,5 -> weakness_turn=3 -> 3 % 3 == 0)
+    res_wrap = select_next_drill(
+        questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
+        skills=skills,
+        review_queue=[],
+        recent_attempts={},
+        target_score=1500,
+        session_index=7,
+        now=NOW,
+    )
+    assert res_wrap.question is not None
+    assert res_wrap.question.id == "q-b4"
+    assert res_wrap.reason == "weakness"
 
 
 def test_band13_recovery_at_slot_5_and_stretch_breadth():

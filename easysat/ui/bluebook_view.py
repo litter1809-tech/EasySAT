@@ -104,20 +104,25 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
                 taken_dt = datetime(
                     taken_date.year, taken_date.month, taken_date.day, tzinfo=timezone.utc
                 )
-                db.add_bluebook_log(
-                    user_id=user_id,
-                    test_name=test_name,
-                    rw_score=rw_int,
-                    math_score=math_int,
-                    weak_domains=list(weak_domains),
-                    notes=str(notes).strip(),
-                    taken_at=taken_dt,
-                )
-                st.success(f"Logged {test_name} ({rw_int + math_int}).")
-                existing_logs = db.list_bluebook_logs(user_id)
-                if use_cache:
-                    st.session_state["_bluebook_logs_cache"] = (user_id, existing_logs)
-                st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
+                try:
+                    db.add_bluebook_log(
+                        user_id=user_id,
+                        test_name=test_name,
+                        rw_score=rw_int,
+                        math_score=math_int,
+                        weak_domains=list(weak_domains),
+                        notes=str(notes).strip(),
+                        taken_at=taken_dt,
+                    )
+                except Exception as exc:
+                    st.error(f"Could not log Bluebook score: {exc}")
+                else:
+                    st.success(f"Logged {test_name} ({rw_int + math_int}).")
+                    existing_logs = db.list_bluebook_logs(user_id)
+                    if use_cache:
+                        st.session_state["_bluebook_logs_cache"] = (user_id, existing_logs)
+                    st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
+                    st.rerun()
 
     if existing_logs:
         st.subheader("Logged Official Bluebook Scores")

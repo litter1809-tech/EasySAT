@@ -48,16 +48,28 @@ def publish_micro_lessons(admin_client: Any, path: Path) -> int:
     return len(rows)
 
 
+def _publish_drill_items(admin_client: Any, items: Any, source: Path) -> int:
+    if not isinstance(items, list):
+        raise ValueError(f"Expected a JSON array of questions in {source}")
+    rows: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for item in items:
+        row = _question_to_row(Question.model_validate(item))
+        qid = row["id"]
+        if qid in seen_ids:
+            raise ValueError(f"Duplicate question id {qid!r} in {source}")
+        seen_ids.add(qid)
+        rows.append(row)
+    for start in range(0, len(rows), 200):
+        admin_client.table("questions").upsert(rows[start : start + 200], on_conflict="id").execute()
+    return len(rows)
+
+
 def publish_drill_pack(admin_client: Any, path: Path) -> int:
     """Validate and upsert a JSON array of Question objects into public.questions."""
     raw = _read_json(path)
     items = raw["questions"] if isinstance(raw, dict) and "questions" in raw else raw
-    if not isinstance(items, list):
-        raise ValueError(f"Expected a JSON array of questions in {path}")
-    rows = [_question_to_row(Question.model_validate(item)) for item in items]
-    if rows:
-        admin_client.table("questions").upsert(rows, on_conflict="id").execute()
-    return len(rows)
+    return _publish_drill_items(admin_client, items, path)
 
 
 def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
@@ -72,7 +84,7 @@ def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
     }
 
     lesson_files: list[Path] = []
-    drill_files: list[Path] = []
+    drill_payloads: list[tuple[Path, list[Any]]] = []
 
     for json_path in sorted(root.glob("*.json")):
         payload = _read_json(json_path)
@@ -80,12 +92,14 @@ def publish_seed_directory(admin_client: Any, seed_dir: Path) -> dict[str, int]:
             if payload and isinstance(payload[0], dict) and "rule_summary_md" in payload[0]:
                 lesson_files.append(json_path)
             else:
-                drill_files.append(json_path)
+                drill_payloads.append((json_path, payload))
+        elif isinstance(payload, dict) and isinstance(payload.get("questions"), list):
+            drill_payloads.append((json_path, payload["questions"]))
 
     for path in lesson_files:
         totals["micro_lessons"] += publish_micro_lessons(admin_client, path)
 
-    for path in drill_files:
-        totals["questions"] += publish_drill_pack(admin_client, path)
+    for path, items in drill_payloads:
+        totals["questions"] += _publish_drill_items(admin_client, items, path)
 
     return totals

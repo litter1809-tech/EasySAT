@@ -171,3 +171,53 @@ def subskill_blueprint_weight(sub_skill: str) -> float:
     """Return a sub-skill's section blueprint weight (domain weight split evenly)."""
     spec = SUBSKILLS[sub_skill]
     return DOMAINS[spec.domain].weight / _DOMAIN_SUBSKILL_COUNTS[spec.domain]
+
+
+def band_to_difficulty(band: int) -> float:
+    """Map canonical Band 1-7 to the 1.0-10.0 display difficulty scale."""
+    return round(1.0 + (band - 1) * 1.5, 1)
+
+
+_EXPLICIT_LABELS: dict[str, str] = {
+    "sat": "SAT",
+    "rw": "Reading & Writing",
+    "desmos": "Desmos",
+    "smart_mix": "Smart Mix",
+    "solved_wrong_target": "Solved Wrong Target",
+    "misread_prompt": "Misread Prompt",
+    "sign_error": "Sign Error",
+    "half_true": "Half-True",
+}
+_SMALL_CONNECTORS = frozenset({"and", "of", "the", "in", "to", "for"})
+_TOKEN_ACRONYMS: dict[str, str] = {
+    "sat": "SAT",
+    "rw": "Reading & Writing",
+    "desmos": "Desmos",
+}
+
+
+def format_label(raw_value: str) -> str:
+    """Format an enum, slug, or snake_case identifier into a clean UI label."""
+    raw = str(raw_value or "").strip()
+    if not raw:
+        return ""
+    low = raw.lower()
+    if low in _EXPLICIT_LABELS:
+        return _EXPLICIT_LABELS[low]
+    if raw in DOMAINS:
+        return DOMAINS[raw].label
+    if raw in SUBSKILLS:
+        return SUBSKILLS[raw].label
+    if "_" not in raw:
+        return raw
+    words: list[str] = []
+    for idx, token in enumerate(low.split("_")):
+        if not token:
+            continue
+        if token in _TOKEN_ACRONYMS:
+            words.append(_TOKEN_ACRONYMS[token])
+        elif idx > 0 and token in _SMALL_CONNECTORS:
+            words.append(token)
+        else:
+            words.append(token.capitalize())
+    return " ".join(words)

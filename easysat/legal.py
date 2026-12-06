@@ -19,7 +19,7 @@ Welcome to EasySAT. By creating an account or using this application, you agree 
 You must be at least **13 years old** to create an account or use EasySAT. By checking the signup confirmation box, you confirm that you meet this age requirement.
 
 ## 2. Educational Purpose & No Score Guarantee
-EasySAT is an independent educational Digital SAT practice tool provided **"as-is"** and **"as available"** without warranties of any kind. Estimated scores and mock results are study indicators only and do not guarantee any official SAT score outcome.
+EasySAT is an independent educational Digital SAT practice tool provided **"as-is"** and **"as available"** without warranties of any kind. Estimated scores are study indicators only and do not guarantee any official SAT score outcome.
 
 ## 3. Acceptable Use
 You agree to use EasySAT solely for personal, non-commercial test preparation. You must not scrape content, run automated bots against the service, attempt to bypass authentication or row-level security controls, or interfere with service availability for other learners.
@@ -37,7 +37,7 @@ EasySAT is built to help students study for the Digital SAT while collecting the
 
 ## 1. Information We Collect
 - **Account Credentials:** Your email address and password. Passwords are transmitted over HTTPS/TLS directly to Supabase Auth, hashed with bcrypt, and **never** stored in plaintext by EasySAT.
-- **Study Activity:** Your target SAT score, diagnostic and drill responses, adaptive sub-skill ratings, spaced-review schedule, timed mock attempts, estimated score snapshots, self-logged official Bluebook scores, and question flags.
+- **Study Activity:** Your target SAT score, diagnostic and drill responses, adaptive sub-skill ratings, spaced-review schedule, estimated score snapshots, self-logged official Bluebook scores, and question flags.
 - **What We Do Not Collect:** We do not collect your real name, phone number, school, mailing address, or birthdate.
 
 ## 2. How We Protect Your Data

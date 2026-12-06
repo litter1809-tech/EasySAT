@@ -87,12 +87,16 @@ def _restore_diag_state(db: EasySATDB, user_id: str, saved: dict) -> dict | None
     return state
 
 
-def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
-    estimate = db.save_diagnostic_completion(
-        user_id,
-        diag_state["rw_results"],
-        diag_state["math_results"],
-    )
+def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> bool:
+    try:
+        estimate = db.save_diagnostic_completion(
+            user_id,
+            diag_state["rw_results"],
+            diag_state["math_results"],
+        )
+    except Exception as exc:
+        st.error(f"Could not save diagnostic results: {exc}")
+        return False
     if isinstance(st.session_state.get("profile"), dict):
         st.session_state["profile"]["diagnostic_completed"] = True
         st.session_state["profile"]["diagnostic_state_json"] = None
@@ -100,6 +104,7 @@ def _complete_diagnostic(db: EasySATDB, user_id: str, diag_state: dict) -> None:
     diag_state["current_question"] = None
     diag_state["completed"] = True
     st.session_state["_data_version"] = st.session_state.get("_data_version", 0) + 1
+    return True
 
 
 def _pick_next_diagnostic_question(db: EasySATDB, user_id: str, diag_state: dict) -> None:
@@ -274,14 +279,29 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
         )
 
     nonce = diag_state["item_nonce"]
+    submit_clicked = False
+
+    def _render_diag_right_footer() -> None:
+        nonlocal submit_clicked
+        if st.button(
+            "Submit Answer",
+            type="primary",
+            key=f"diag_submit_{question.id}_{nonce}",
+            use_container_width=True,
+        ):
+            submit_clicked = True
+
     selected_mcq, raw_spr = render_question_workspace(
         question,
         key_prefix=f"diag_{question.id}_{nonce}",
         disabled=False,
         allow_strikethrough=True,
+        hud_progress=f"Question {answered_total + 1} of {2 * _SECTION_TARGET_ITEMS}",
+        hud_timer=f"Target {question.target_seconds}s",
+        right_footer=_render_diag_right_footer,
     )
 
-    if st.button("Submit Answer", type="primary", key=f"diag_submit_{question.id}_{nonce}"):
+    if submit_clicked:
         valid, answer, is_correct, err = validate_and_grade_answer(
             question, selected_mcq, raw_spr
         )
@@ -318,17 +338,24 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             diag_state["target_band"] = 4
             diag_state["miss_streak"] = 0
 
+        old_prefix = f"diag_{question.id}_{nonce}_"
+        for k in [k for k in st.session_state if k.startswith(old_prefix)]:
+            del st.session_state[k]
         diag_state["item_nonce"] += 1
         diag_state["current_question"] = None
         if (
             len(diag_state["rw_results"]) >= _SECTION_TARGET_ITEMS
             and len(diag_state["math_results"]) >= _SECTION_TARGET_ITEMS
         ):
-            _complete_diagnostic(db, user_id, diag_state)
+            if _complete_diagnostic(db, user_id, diag_state):
+                st.rerun()
         else:
             saved_payload = _serialize_diag_state(diag_state)
             if isinstance(profile, dict):
                 profile["diagnostic_state_json"] = saved_payload
             if hasattr(db, "save_diagnostic_progress"):
-                db.save_diagnostic_progress(user_id, saved_payload)
-        st.rerun()
+                try:
+                    db.save_diagnostic_progress(user_id, saved_payload)
+                except Exception:
+                    st.warning("Progress saved locally; sync to server will retry on next answer.")
+            st.rerun()

@@ -5,11 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 from typing import Any
+import uuid
 
 from pydantic import ValidationError
 
 from easysat.models import Question
 from easysat.spr import is_spr_correct, parse_spr
+from easysat.taxonomy import TRAP_TYPES
 
 MAX_EXPLANATION_CORE_CHARS = 280
 
@@ -64,6 +66,20 @@ def validate_draft_batch(
 
         reasons: list[str] = []
 
+        try:
+            parsed_uuid = uuid.UUID(question.id)
+            if parsed_uuid.version != 4:
+                reasons.append(f"Question id {question.id!r} must be a UUIDv4")
+        except ValueError:
+            reasons.append(f"Question id {question.id!r} is not a valid UUID")
+
+        if question.format == "mcq":
+            for choice in question.choices:
+                if choice.trap_type and choice.trap_type not in TRAP_TYPES:
+                    reasons.append(
+                        f"Choice {choice.key} has unknown trap_type {choice.trap_type!r}"
+                    )
+
         if len(question.explanation_core.strip()) > MAX_EXPLANATION_CORE_CHARS:
             reasons.append(
                 f"explanation_core exceeds {MAX_EXPLANATION_CORE_CHARS} characters "
@@ -101,6 +117,8 @@ def validate_draft_batch(
             blind_entry = blind_answers.get(question.id)
             if blind_entry is None:
                 reasons.append("Missing entry in blind_answers")
+            elif not isinstance(blind_entry, dict):
+                reasons.append("Malformed entry in blind_answers (expected dict)")
             elif bool(blind_entry.get("ambiguous")) is True:
                 reasons.append("Flagged as ambiguous by blind verifier")
             else:

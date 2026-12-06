@@ -110,17 +110,97 @@ def inject_exam_css() -> None:
     st.markdown(
         """
         <style>
+        #MainMenu,
+        footer,
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        [data-testid="stStatusWidget"],
+        [data-testid="stHeaderActionElements"],
+        a[href^="#"] {
+            display: none !important;
+        }
+        header[data-testid="stHeader"] {
+            background: transparent !important;
+            pointer-events: none !important;
+        }
+        header[data-testid="stHeader"] button,
+        [data-testid="stSidebarCollapsedControl"] {
+            pointer-events: auto !important;
+        }
         .block-container {
-            padding-top: 1.5rem;
+            padding-top: 1.25rem;
             padding-bottom: 2.5rem;
-            max-width: 1120px;
+            max-width: 1280px;
+        }
+        .easysat-hud {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.6rem 1rem;
+            margin-bottom: 0.9rem;
+        }
+        .easysat-hud-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .easysat-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #F1F5F9;
+            color: #334155;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.22rem 0.65rem;
+        }
+        .easysat-badge-accent {
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+        .easysat-trap-pill {
+            display: inline-block;
+            background-color: #F1F5F9;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.1rem 0.55rem;
+            margin-right: 0.35rem;
+            vertical-align: middle;
+        }
+        .easysat-time-note {
+            font-size: 0.82rem;
+            color: #64748B;
+            margin-top: -0.65rem;
+            margin-bottom: 0;
+        }
+        [class*="st-key-question_left_card_"] {
+            min-height: 360px !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 12px !important;
+            padding: 1.5rem !important;
+        }
+        [class*="st-key-question_left_card_"] p,
+        [class*="st-key-question_left_card_"] li {
+            font-size: 1.1rem !important;
+            line-height: 1.6 !important;
         }
         .easysat-stimulus {
-            background-color: #FFFFFF;
-            border-left: 4px solid #1E3A5F;
-            padding: 0.9rem 1.15rem;
-            line-height: 1.65;
-            font-size: 1.01rem;
+            background: transparent;
+            border-left: none;
+            padding: 0.25rem 0.25rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
             color: #0F172A;
         }
         .easysat-stimulus u {
@@ -136,6 +216,207 @@ def inject_exam_css() -> None:
         .easysat-svg svg {
             max-width: 100%;
             height: auto;
+        }
+        .st-key-back_to_dashboard {
+            width: auto !important;
+            overflow: visible !important;
+            position: relative;
+            z-index: 2;
+            pointer-events: auto !important;
+        }
+        .st-key-back_to_dashboard button {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #475569 !important;
+            min-height: 38px !important;
+            padding: 0.45rem 0.75rem !important;
+            line-height: 1.2 !important;
+            width: auto !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            border-radius: 9999px !important;
+            font-size: 0.9rem !important;
+            font-weight: 500 !important;
+            pointer-events: auto !important;
+        }
+        .st-key-back_to_dashboard button:hover {
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
+        }
+        [class^="st-key-choice_row_"],
+        [class*=" st-key-choice_row_"] {
+            min-height: 52px;
+            background-color: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.25rem 0.75rem !important;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        [class^="st-key-choice_row_"] [data-testid="stHorizontalBlock"],
+        [class*=" st-key-choice_row_"] [data-testid="stHorizontalBlock"] {
+            align-items: center !important;
+            gap: 0.25rem !important;
+        }
+        [class^="st-key-choice_row_"] [data-testid="stElementContainer"],
+        [class*=" st-key-choice_row_"] [data-testid="stElementContainer"] {
+            margin-bottom: 0 !important;
+        }
+        [class^="st-key-choice_row_"]:hover,
+        [class*=" st-key-choice_row_"]:hover {
+            border-color: #2563EB;
+            background-color: #EFF6FF;
+        }
+        [class^="st-key-choice_row_"]:has(button[kind="primary"]),
+        [class*=" st-key-choice_row_"]:has(button[kind="primary"]),
+        [class^="st-key-choice_row_"]:has(button[data-testid="stBaseButton-primary"]),
+        [class*=" st-key-choice_row_"]:has(button[data-testid="stBaseButton-primary"]) {
+            border: 2px solid #2563EB;
+            background-color: #EFF6FF;
+        }
+        [class^="st-key-choice_row_"] [class*="_choice_"] button,
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button {
+            display: flex !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            text-align: left !important;
+            padding: 0.5rem 0.5rem !important;
+            border-radius: 8px !important;
+            min-height: 2.5rem;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            color: #0F172A !important;
+            font-weight: 500;
+            font-size: 1rem !important;
+            font-variant: normal !important;
+            text-transform: none !important;
+        }
+        [class^="st-key-choice_row_"] [class*="_choice_"] button > div,
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button > div,
+        [class^="st-key-choice_row_"] [class*="_choice_"] button [data-testid="stMarkdownContainer"],
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button [data-testid="stMarkdownContainer"],
+        [class^="st-key-choice_row_"] [class*="_choice_"] button p,
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button p,
+        [class^="st-key-choice_row_"] [class*="_choice_"] button strong,
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button strong {
+            text-align: left !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            margin: 0 !important;
+            font-family: inherit !important;
+            font-size: 1rem !important;
+            font-variant: normal !important;
+        }
+        [class^="st-key-choice_row_"] [class*="_choice_"] button strong,
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button strong {
+            width: auto !important;
+            font-weight: 700 !important;
+        }
+        [class^="st-key-choice_row_"] [class*="_choice_"] button[kind="primary"],
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button[kind="primary"],
+        [class^="st-key-choice_row_"] [class*="_choice_"] button[data-testid="stBaseButton-primary"],
+        [class*=" st-key-choice_row_"] [class*="_choice_"] button[data-testid="stBaseButton-primary"] {
+            color: #1E3A8A !important;
+            font-weight: 600 !important;
+        }
+        [class^="st-key-choice_row_"] [class*="_crossout_"],
+        [class*=" st-key-choice_row_"] [class*="_crossout_"] {
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+        [class^="st-key-choice_row_"]:hover [class*="_crossout_"],
+        [class*=" st-key-choice_row_"]:hover [class*="_crossout_"],
+        [class^="st-key-choice_row_"][class*="_struck"] [class*="_crossout_"],
+        [class*=" st-key-choice_row_"][class*="_struck"] [class*="_crossout_"] {
+            opacity: 1;
+        }
+        [class^="st-key-choice_row_"] [class*="_crossout_"] button,
+        [class*=" st-key-choice_row_"] [class*="_crossout_"] button {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #64748B !important;
+            padding: 0.25rem !important;
+            min-height: 2rem !important;
+            border-radius: 9999px !important;
+            font-size: 1rem !important;
+        }
+        [class^="st-key-choice_row_"] [class*="_crossout_"] button:hover:not(:disabled),
+        [class*=" st-key-choice_row_"] [class*="_crossout_"] button:hover:not(:disabled) {
+            background-color: #E2E8F0 !important;
+            color: #0F172A !important;
+        }
+        [class^="st-key-choice_row_"][class*="_struck"],
+        [class*=" st-key-choice_row_"][class*="_struck"] {
+            background-color: #F1F5F9 !important;
+            border-color: transparent !important;
+        }
+        [class^="st-key-choice_row_"][class*="_struck"] [class*="_choice_"] button,
+        [class*=" st-key-choice_row_"][class*="_struck"] [class*="_choice_"] button {
+            opacity: 0.35 !important;
+            position: relative;
+        }
+        [class^="st-key-choice_row_"][class*="_struck"] [class*="_choice_"] button::after,
+        [class*=" st-key-choice_row_"][class*="_struck"] [class*="_choice_"] button::after {
+            content: "";
+            position: absolute;
+            left: 0.5rem;
+            right: 0.5rem;
+            top: 50%;
+            border-top: 2.5px solid #0F172A;
+            pointer-events: none;
+        }
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[kind="secondary"],
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[data-testid="stBaseButton-secondary"] {
+            border: none !important;
+            background: transparent !important;
+            justify-content: flex-start !important;
+            text-align: left !important;
+            color: #334155 !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[kind="secondary"]:hover,
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[data-testid="stBaseButton-secondary"]:hover {
+            background-color: #F1F5F9 !important;
+            color: #0F172A !important;
+        }
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[kind="primary"],
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button[data-testid="stBaseButton-primary"] {
+            background-color: #2563EB !important;
+            border-color: #2563EB !important;
+            color: #FFFFFF !important;
+            justify-content: flex-start !important;
+            text-align: left !important;
+        }
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button > div,
+        [data-testid="stSidebar"] [class*="st-key-nav_"] button p {
+            text-align: left !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+        }
+        .easysat-footer-disclaimer {
+            text-align: center;
+            font-size: 12px;
+            color: #64748B;
+            margin-bottom: 0.25rem;
+        }
+        .easysat-footer-links {
+            text-align: center;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 0.25rem;
+            margin-bottom: 0;
+        }
+        .easysat-footer-links a {
+            color: #64748B;
+            text-decoration: none;
+            margin: 0 0.45rem;
+        }
+        .easysat-footer-links a:hover {
+            color: #0F172A;
+            text-decoration: underline;
         }
         </style>
         """,
@@ -217,12 +498,8 @@ _MATH_SPAN_RE = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$\n]+\$")
 
 
 def _unescape_math_entities(match: re.Match[str]) -> str:
-    return (
-        match.group(0)
-        .replace("&amp;", "&")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-    )
+    text = match.group(0).replace("&amp;", "&").replace("&gt;", ">")
+    return re.sub(r"&lt;(?![/!?]|[a-zA-Z][a-zA-Z0-9-]*[\s>/])", "<", text)
 
 
 def sanitize_stimulus_html(text: str) -> str:

@@ -59,14 +59,32 @@ def parse_spr(raw: str) -> SPRParseResult:
     return _parse_spr_internal(raw, enforce_length=True)
 
 
-def is_spr_correct(raw: str, accepted_answers: list[str], tol: float = 1e-4) -> bool:
-    """Return True if raw is a valid SPR answer matching any accepted answer within tol."""
+def is_spr_correct(raw: str, accepted_answers: list[str], tol: float | None = None) -> bool:
+    """Return True if raw is a valid SPR answer matching any accepted answer."""
     parsed = parse_spr(raw)
     if not parsed.valid or parsed.value is None:
         return False
 
+    is_long_decimal = (
+        tol is None
+        and "." in parsed.normalized
+        and "/" not in parsed.normalized
+        and (len(parsed.normalized.split(".", 1)[1]) >= 3 or len(parsed.normalized) >= 5)
+    )
+    eff_tol = tol
+    if eff_tol is None:
+        if is_long_decimal:
+            frac_digits = len(parsed.normalized.split(".", 1)[1])
+            eff_tol = max(1e-4, 10.0 ** (-frac_digits))
+        else:
+            eff_tol = 1e-4
+
     for ans in accepted_answers:
         acc = _parse_spr_internal(ans, enforce_length=False)
-        if acc.valid and acc.value is not None and abs(parsed.value - acc.value) <= tol:
+        if not acc.valid or acc.value is None:
+            continue
+        if tol is None and acc.value != 0.0 and parsed.value == 0.0:
+            continue
+        if abs(parsed.value - acc.value) <= eff_tol:
             return True
     return False

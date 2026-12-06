@@ -12,16 +12,7 @@ import streamlit as st
 from easysat.db import EasySATDB
 from easysat.models import BluebookLog, ScoreEstimate, SkillState, parse_utc
 from easysat.rating import estimate_scores
-from easysat.taxonomy import DOMAINS, SUBSKILLS
-
-_TRAP_LABELS: dict[str, str] = {
-    "out_of_scope": "Out of Scope",
-    "too_extreme": "Too Extreme",
-    "half_true": "Half-True",
-    "reverse_logic": "Reverse Logic",
-    "wrong_punctuation": "Wrong Punctuation",
-    "misread_prompt": "Misread Prompt",
-}
+from easysat.taxonomy import DOMAINS, SUBSKILLS, format_label
 
 
 def _rating_to_difficulty(rating: float) -> float:
@@ -253,9 +244,9 @@ def _render_domain_breakdown(
         with st.container(border=True):
             st.markdown("**Top R&W Trap Types Missed**")
             for trap, count in list(rw_trap_counts.items())[:5]:
-                label = _TRAP_LABELS.get(trap, trap.replace("_", " ").title())
+                label = format_label(trap)
                 noun = "miss" if count == 1 else "misses"
-                st.markdown(f"- **{label}** (`{trap}`): {count} {noun}")
+                st.markdown(f"- **{label}**: {count} {noun}")
 
 
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:

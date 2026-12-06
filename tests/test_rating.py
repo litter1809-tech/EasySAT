@@ -191,3 +191,25 @@ def test_score_estimator_anchors_and_uncertainty_shrinks_with_coverage_and_rd():
     est_sparse = estimate_scores(sparse_high_rd, {"rw": [], "math": []}, 6, 6)
     assert est_sparse.rw_uncertainty >= est_1300.rw_uncertainty
     assert est_sparse.total_uncertainty >= est_1300.total_uncertainty
+
+
+def test_sat_to_elo_floor_and_naive_utc():
+    from easysat.rating import sat_to_elo
+
+    assert sat_to_elo(200) == 800.0
+    assert sat_to_elo(800) == 1800.0
+    assert sat_to_elo(500) < 1200.0
+
+    naive_now = NOW.replace(tzinfo=None)
+    state = SkillState(
+        user_id="u1",
+        sub_skill="linear_eq_one_var",
+        rating=1300.0,
+        rd=120.0,
+        attempts_count=1,
+        updated_at=naive_now,
+    )
+    updated = update_skill_state(
+        state, band=4, is_correct=True, elapsed_seconds=45, target_seconds=75, now=naive_now
+    )
+    assert updated.updated_at.tzinfo is not None

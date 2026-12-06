@@ -94,12 +94,16 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
 
     st.subheader("Export Study Data")
     st.write("Download a JSON copy of your profile, attempts, skill ratings, and Bluebook logs.")
+    data_version = st.session_state.get("_data_version", 0)
+    if st.session_state.get("settings_export_version") != data_version:
+        st.session_state.pop("settings_export_json", None)
     if st.button("Prepare Export", key="settings_prepare_export"):
         try:
             export_payload = db.export_user_data(user["id"])
             st.session_state["settings_export_json"] = json.dumps(
                 export_payload, indent=2, default=str
             )
+            st.session_state["settings_export_version"] = data_version
         except Exception:
             st.error("Unable to prepare study data export right now.")
     export_json = st.session_state.get("settings_export_json")

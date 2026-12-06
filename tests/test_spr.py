@@ -70,3 +70,10 @@ def test_spr_equivalence_matching():
     assert is_spr_correct("0.333333", ["1/3"]) is False
     assert is_spr_correct("0.74", ["0.75"]) is False
     assert is_spr_correct("0.74", ["0.75"], tol=0.02) is True
+
+
+def test_spr_band7_rounded_decimals_and_zero_rejection():
+    assert is_spr_correct("1.667", ["1.666667"]) is True
+    assert is_spr_correct(".048", ["0.0481"]) is True
+    assert is_spr_correct("0", ["0.0001"]) is False
+    assert is_spr_correct("0", ["0"]) is True

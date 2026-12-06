@@ -6,10 +6,13 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
+import logging
 from typing import Any
 import uuid
 
 from supabase import Client, ClientOptions, create_client
+
+_LOG = logging.getLogger(__name__)
 
 from easysat.models import (
     BluebookLog,
@@ -30,7 +33,6 @@ from easysat.rating import (
 from easysat.selector import update_review_item
 from easysat.taxonomy import SUBSKILLS
 
-_VALID_STAGES = frozenset({"rw_m1", "rw_m2", "break", "math_m1", "math_m2", "done"})
 _SECRET_FIELDS = frozenset(
     {
         "password",
@@ -324,35 +326,55 @@ class EasySATDB:
             for row in (resp.data or [])
         }
 
-    def get_review_queue(self, user_id: str) -> list[ReviewItem]:
-        resp = (
-            self.client.table("review_queue")
-            .select("*")
-            .eq("user_id", user_id)
-            .order("due_at")
-            .execute()
-        )
-        return [ReviewItem.model_validate(row) for row in (resp.data or [])]
+    def get_review_queue(
+        self, user_id: str, due_only: bool = False
+    ) -> list[ReviewItem]:
+        page_size = 1000
+        offset = 0
+        items: list[ReviewItem] = []
+        while True:
+            query = (
+                self.client.table("review_queue")
+                .select("*")
+                .eq("user_id", user_id)
+            )
+            if due_only:
+                query = query.eq("status", "due")
+            resp = query.order("due_at").range(offset, offset + page_size - 1).execute()
+            rows = resp.data or []
+            items.extend(ReviewItem.model_validate(row) for row in rows)
+            if len(rows) < page_size:
+                break
+            offset += page_size
+        return items
 
     def get_recent_attempt_timestamps(
         self, user_id: str, days: int = 14
     ) -> dict[str, datetime]:
         cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-        resp = (
-            self.client.table("attempts")
-            .select("question_id, created_at")
-            .eq("user_id", user_id)
-            .gte("created_at", cutoff)
-            .order("created_at", desc=True)
-            .execute()
-        )
         latest: dict[str, datetime] = {}
-        for row in resp.data or []:
-            qid = row["question_id"]
-            ts = parse_utc(row["created_at"])
-            prev = latest.get(qid)
-            if prev is None or ts > prev:
-                latest[qid] = ts
+        page_size = 1000
+        offset = 0
+        while True:
+            resp = (
+                self.client.table("attempts")
+                .select("question_id, created_at")
+                .eq("user_id", user_id)
+                .gte("created_at", cutoff)
+                .order("created_at", desc=True)
+                .range(offset, offset + page_size - 1)
+                .execute()
+            )
+            rows = resp.data or []
+            for row in rows:
+                qid = row["question_id"]
+                ts = parse_utc(row["created_at"])
+                prev = latest.get(qid)
+                if prev is None or ts > prev:
+                    latest[qid] = ts
+            if len(rows) < page_size:
+                break
+            offset += page_size
         return latest
 
     def get_recent_band13_outcomes(
@@ -449,8 +471,8 @@ class EasySATDB:
                         },
                         "rw_trap_counts": ordered_traps,
                     }
-            except Exception:
-                pass
+            except Exception as exc:
+                _LOG.warning("get_performance_diagnostics RPC fallback: %s", exc)
 
         subskill_counts: dict[str, list[int]] = {}
         domain_counts: dict[str, list[int]] = {}
@@ -779,22 +801,20 @@ class EasySATDB:
     ) -> ScoreEstimate:
         now_dt = ensure_utc(now)
         all_results = [*rw_results, *math_results]
-        if all_results:
-            attempt_rows = [
-                {
-                    "id": str(uuid.uuid4()),
-                    "user_id": user_id,
-                    "question_id": q.id,
-                    "mode": "diagnostic",
-                    "mock_attempt_id": None,
-                    "selected_answer": selected,
-                    "is_correct": bool(is_correct),
-                    "elapsed_seconds": clamp_elapsed_seconds(elapsed),
-                    "created_at": now_dt.isoformat(),
-                }
-                for q, selected, is_correct, elapsed in all_results
-            ]
-            self.client.table("attempts").insert(attempt_rows).execute()
+        attempt_rows = [
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": user_id,
+                "question_id": q.id,
+                "mode": "diagnostic",
+                "mock_attempt_id": None,
+                "selected_answer": selected,
+                "is_correct": bool(is_correct),
+                "elapsed_seconds": clamp_elapsed_seconds(elapsed),
+                "created_at": now_dt.isoformat(),
+            }
+            for q, selected, is_correct, elapsed in all_results
+        ]
 
         existing_skills = self.get_skill_states(user_id)
         states_to_upsert: list[SkillState] = []
@@ -841,28 +861,104 @@ class EasySATDB:
                 else:
                     states_to_upsert.append(st)
 
-        if states_to_upsert:
-            (
-                self.client.table("user_skill_state")
-                .upsert(
-                    [_skill_state_row(st) for st in states_to_upsert],
-                    on_conflict="user_id,sub_skill",
-                )
-                .execute()
+        skill_rows = [_skill_state_row(st) for st in states_to_upsert]
+
+        existing_reviews = {
+            item.question_id: item
+            for item in self.get_review_queue(user_id)
+        }
+        review_rows: list[dict[str, Any]] = []
+        for q, _, is_correct, _ in all_results:
+            if is_correct:
+                continue
+            updated_review = update_review_item(
+                existing_reviews.get(q.id), user_id, q, is_correct=False, now=now_dt
+            )
+            if updated_review is None:
+                continue
+            existing_reviews[q.id] = updated_review
+            review_rows.append(
+                {
+                    "id": updated_review.id,
+                    "user_id": user_id,
+                    "question_id": updated_review.question_id,
+                    "sub_skill": updated_review.sub_skill,
+                    "due_at": ensure_utc(updated_review.due_at).isoformat(),
+                    "interval_days": updated_review.interval_days,
+                    "repetitions": updated_review.repetitions,
+                    "status": updated_review.status,
+                }
             )
 
-        for q, _, is_correct, _ in all_results:
-            if not is_correct:
-                self._sync_review_item(user_id, q, is_correct=False, now_dt=now_dt)
-
-        self.mark_diagnostic_completed(user_id)
-
-        skills = self.get_skill_states(user_id)
+        skills = dict(existing_skills)
         for st in states_to_upsert:
             skills[st.sub_skill] = st
-        return self._insert_score_snapshot_if_unlocked(
-            user_id, "diagnostic", skills, now_dt
+
+        recent_b13 = self.get_recent_band13_outcomes(user_id)
+        for sec, sec_results in (("rw", rw_results), ("math", math_results)):
+            new_b13 = [bool(ok) for q, _, ok, _ in reversed(sec_results) if q.band <= 3]
+            if new_b13:
+                recent_b13[sec] = (new_b13 + recent_b13.get(sec, []))[:15]
+        rw_count, math_count = self.get_attempt_counts(user_id)
+        rw_count += len(rw_results)
+        math_count += len(math_results)
+        estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
+        snapshot_row = (
+            {
+                "id": str(uuid.uuid4()),
+                "user_id": user_id,
+                "source": "diagnostic",
+                "rw_score": estimate.rw_score,
+                "math_score": estimate.math_score,
+                "total_score": estimate.total_score,
+                "uncertainty": estimate.total_uncertainty,
+                "created_at": now_dt.isoformat(),
+            }
+            if estimate.unlocked
+            else None
         )
+
+        rpc_done = False
+        if hasattr(self.client, "rpc"):
+            try:
+                (
+                    self.client.rpc(
+                        "complete_baseline_diagnostic",
+                        {
+                            "p_attempts": attempt_rows,
+                            "p_skill_states": skill_rows,
+                            "p_review_items": review_rows,
+                            "p_snapshot": snapshot_row,
+                        },
+                    ).execute()
+                )
+                rpc_done = True
+            except Exception as exc:
+                msg = str(exc)
+                if "PGRST202" not in msg and "complete_baseline_diagnostic" not in msg:
+                    raise
+                _LOG.warning("complete_baseline_diagnostic RPC unavailable, falling back: %s", exc)
+
+        if not rpc_done:
+            if attempt_rows:
+                self.client.table("attempts").insert(attempt_rows).execute()
+            if skill_rows:
+                (
+                    self.client.table("user_skill_state")
+                    .upsert(skill_rows, on_conflict="user_id,sub_skill")
+                    .execute()
+                )
+            if review_rows:
+                (
+                    self.client.table("review_queue")
+                    .upsert(review_rows, on_conflict="user_id,question_id")
+                    .execute()
+                )
+            self.mark_diagnostic_completed(user_id)
+            if snapshot_row is not None:
+                self.client.table("score_snapshots").insert(snapshot_row).execute()
+
+        return estimate
 
 
     def list_score_snapshots(self, user_id: str) -> list[dict[str, Any]]:

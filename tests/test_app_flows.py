@@ -745,25 +745,35 @@ def test_legal_footer_accessible_pre_and_post_login():
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Pre-login footer -> Terms of Service
-    at.button(key="footer_tos_btn").click().run()
+    # Pre-login footer has direct ?page=terms and ?page=privacy links
+    pre_md = "\n".join(m.value for m in at.markdown)
+    assert "?page=terms" in pre_md
+    assert "?page=privacy" in pre_md
+
+    # Direct URL routing: ?page=terms without logging in
+    at.query_params["page"] = "terms"
+    at.run()
     assert not at.exception
     assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
 
-    # Pre-login footer -> Privacy Policy
-    at.button(key="footer_privacy_btn").click().run()
+    # Direct URL routing: ?page=privacy without logging in, and Back button clears query_params
+    at.query_params["page"] = "privacy"
+    at.run()
     assert not at.exception
     assert "never sold" in "\n".join(m.value for m in at.markdown).lower()
+    at.button(key="legal_qp_back_btn").click().run()
+    assert not at.exception
+    assert "page" not in at.query_params
 
-    # Post-login footer -> Terms of Service
+    # Post-login footer also has direct ?page=terms and ?page=privacy links
     fake_db.profiles["u-1"] = {"user_id": "u-1", "target_score": 1500, "diagnostic_completed": False}
     at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
     at.session_state["access_token"] = "jwt-1"
     at.session_state["current_page"] = "Dashboard"
     at.run()
-    at.button(key="footer_tos_btn").click().run()
-    assert not at.exception
-    assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
+    post_md = "\n".join(m.value for m in at.markdown)
+    assert "?page=terms" in post_md
+    assert "?page=privacy" in post_md
 
 
 def test_settings_export_delete_guard_and_logout_wipe():
@@ -1189,34 +1199,26 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert DOMAINS[rw_q.domain].label not in before_rw
     assert "Nadia Okafor" in before_rw
 
-    # Crossout mode: single checkbox toggles crossout without selecting; persists when toggled off
-    crossout_boxes = [c for c in at.checkbox if "crossout" in c.label.lower()]
-    assert len(crossout_boxes) == 1
-    assert not any("strike " in c.label.lower() for c in at.checkbox)
-    crossout_boxes[0].check().run()
-    assert not at.exception
-    _choice_button(at, "A").click().run()
+    # Inline crossout pill icon toggles strikethrough without selecting; persists across reruns
+    assert not any("crossout" in c.label.lower() or "strike " in c.label.lower() for c in at.checkbox)
+    crossout_a = [b for b in at.button if b.key and b.key.endswith("_crossout_A")][0]
+    crossout_a.click().run()
     assert not at.exception
     assert _choice_button(at, "A").label.startswith("~~")
     assert _choice_button(at, "A").proto.type == "secondary"
     assert len(fake_db.attempts) == 1
 
-    # Turn off crossout mode -> choice A stays crossed out
-    next(c for c in at.checkbox if "crossout" in c.label.lower()).uncheck().run()
-    assert not at.exception
-    assert _choice_button(at, "A").label.startswith("~~")
-
-    # Select choice A, then click again to unpick it
+    # Select choice A, then click again to unpick it (crossout remains until undone)
     _choice_button(at, "A").click().run()
     assert _choice_button(at, "A").proto.type == "primary"
     _choice_button(at, "A").click().run()
     assert _choice_button(at, "A").proto.type == "secondary"
+    assert _choice_button(at, "A").label.startswith("~~")
 
-    # Turn crossout mode back on and click choice A to un-cross it, then turn off
-    next(c for c in at.checkbox if "crossout" in c.label.lower()).check().run()
-    _choice_button(at, "A").click().run()
+    # Click crossout icon again to un-cross choice A
+    [b for b in at.button if b.key and b.key.endswith("_crossout_A")][0].click().run()
+    assert not at.exception
     assert not _choice_button(at, "A").label.startswith("~~")
-    next(c for c in at.checkbox if "crossout" in c.label.lower()).uncheck().run()
 
     # Pick wrong answer "A" and submit
     _choice_button(at, "A").click().run()
@@ -1229,15 +1231,10 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert "Core Takeaway" in after_rw_text
     assert "Clean Solution" in after_rw_text
     assert "Why Wrong Choices Fail" in after_rw_text
-    assert "reverse_logic" in after_rw_text
+    assert "Reverse Logic" in after_rw_text
+    assert "reverse_logic" not in after_rw_text
     assert "Contradicts the goal" in after_rw_text
-    assert "Why I missed this" in after_rw_text
-
-    # Click 1-click error reason button for "trap_choice"
-    trap_btn = [b for b in at.button if "trap" in b.label.lower()][0]
-    trap_btn.click().run()
-    assert not at.exception
-    assert fake_db.attempts[1]["error_reason"] == "trap_choice"
+    assert "Why I missed this" not in after_rw_text
 
     # Flag confusing question safely (XSS payload does not break or render raw script)
     assert any("flag confusing question" in exp.label.lower() for exp in at.expander)
@@ -1583,8 +1580,10 @@ def test_dashboard_renders_domain_subskill_accuracy_and_top_rw_traps():
     assert "25%" in text
     assert "100%" in text
     assert "Top R&W Trap Types Missed" in text
-    assert "reverse_logic" in text
-    assert "out_of_scope" in text
+    assert "Reverse Logic" in text
+    assert "Out of Scope" in text
+    assert "reverse_logic" not in text
+    assert "out_of_scope" not in text
     assert "wrong_punctuation" not in text
 
 
@@ -1658,6 +1657,36 @@ def test_escape_currency_dollars_handles_latex_and_prose_currency():
     assert escape_currency_dollars("($400 < $750) and ($ millions)") == "(&#36;400 < &#36;750) and (&#36; millions)"
     assert escape_currency_dollars("$2ab$ and $3x$ and $11$") == "$2ab$ and $3x$ and $11$"
     assert escape_currency_dollars(r"Costs $\$54$", html_entity=False) == r"Costs \$54"
+
+
+def test_sanitize_stimulus_html_blocks_xss_inside_math():
+    from easysat.ui.styles import sanitize_stimulus_html
+
+    xss = sanitize_stimulus_html("$<script>alert(1)</script>$")
+    assert "<script" not in xss.lower()
+    assert "&lt;script" in xss
+
+    math_ineq = sanitize_stimulus_html("$x < 5$ and $a<b$")
+    assert "$x < 5$" in math_ineq
+    assert "$a<b$" in math_ineq
+
+
+def test_auth_gate_guest_preview_sample_question():
+    fake_db = FakeAppDB()
+    at = AppTest.from_file(str(APP_PATH), default_timeout=15)
+    at.session_state["_test_db"] = fake_db
+    at.run()
+    assert not at.exception
+
+    at.button(key="auth_guest_preview_btn").click().run()
+    assert not at.exception
+    assert _has_mcq_choices(at)
+
+    _choice_button(at, "B").click().run()
+    at.button(key="guest_preview_submit").click().run()
+    assert not at.exception
+    assert "Correct!" in _all_rendered_text(at)
+    assert "Core Takeaway" in _all_rendered_text(at)
 
 
 

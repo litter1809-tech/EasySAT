@@ -62,6 +62,11 @@ def _jwt_expiring_soon(token: str | None, leeway_seconds: int = 60) -> bool:
     return False
 
 
+def _is_auth_error(exc: Exception) -> bool:
+    msg = str(exc).lower()
+    return any(tok in msg for tok in ("401", "jwt", "expired", "invalid", "unauthorized", "refresh_token"))
+
+
 def get_db() -> EasySATDB | None:
     """Return injected test DB or construct/reuse a per-session anon Supabase DB client."""
     test_db = st.session_state.get("_test_db")
@@ -108,9 +113,9 @@ def get_db() -> EasySATDB | None:
         )
         st.session_state["_cached_db"] = (new_key, db_obj)
         return db_obj
-    except Exception:
+    except Exception as exc:
         st.session_state.pop("_cached_db", None)
-        if access_token or refresh_token or st.session_state.get("user"):
+        if _is_auth_error(exc) and (access_token or refresh_token or st.session_state.get("user")):
             clear_auth_session_state()
             st.session_state["auth_error_notice"] = "Session expired — please log in again"
             try:
@@ -129,14 +134,15 @@ def navigate_to(page_name: str) -> None:
 def render_legal_footer() -> None:
     """Render persistent Terms of Service and Privacy Policy navigation footer."""
     st.divider()
-    st.caption(TRADEMARK_DISCLAIMER)
-    col_tos, col_priv = st.columns(2)
-    with col_tos:
-        if st.button("Terms of Service", key="footer_tos_btn", use_container_width=True):
-            navigate_to("Terms of Service")
-    with col_priv:
-        if st.button("Privacy Policy", key="footer_privacy_btn", use_container_width=True):
-            navigate_to("Privacy Policy")
+    st.markdown(
+        f'<p class="easysat-footer-disclaimer">{TRADEMARK_DISCLAIMER}</p>'
+        '<p class="easysat-footer-links">'
+        '<a href="?page=terms" target="_self">Terms of Service</a>'
+        ' · '
+        '<a href="?page=privacy" target="_self">Privacy Policy</a>'
+        '</p>',
+        unsafe_allow_html=True,
+    )
 
 
 def _render_legal_page(body_md: str, *, authenticated: bool) -> None:
@@ -154,6 +160,14 @@ def main() -> None:
         layout="wide",
     )
     inject_exam_css()
+
+    qp_page = st.query_params.get("page")
+    if qp_page in ("privacy", "terms"):
+        if st.button("← Back to EasySAT", key="legal_qp_back_btn"):
+            st.query_params.clear()
+            st.rerun()
+        st.markdown(PRIVACY_POLICY_MD if qp_page == "privacy" else TERMS_OF_SERVICE_MD)
+        return
 
     db = get_db()
     user = st.session_state.get("user")
@@ -182,10 +196,13 @@ def main() -> None:
     else:
         try:
             fetched_profile = db.get_profile(user_id)
-        except Exception:
-            clear_auth_session_state()
-            st.session_state["auth_error_notice"] = "Session expired — please log in again"
-            st.rerun()
+        except Exception as exc:
+            if _is_auth_error(exc):
+                clear_auth_session_state()
+                st.session_state["auth_error_notice"] = "Session expired — please log in again"
+                st.rerun()
+                return
+            st.error("Unable to load your profile right now. Please refresh and try again.")
             return
 
         profile = fetched_profile or {
@@ -198,6 +215,18 @@ def main() -> None:
     if current_page not in (*NAV_PAGES, "Terms of Service", "Privacy Policy"):
         current_page = "Dashboard"
         st.session_state["current_page"] = current_page
+
+    prev_page = st.session_state.get("_last_page")
+    if prev_page != current_page:
+        if prev_page == "Adaptive Drills":
+            ds = st.session_state.get("drill_state")
+            if isinstance(ds, dict):
+                ds["shown_at"] = None
+        elif prev_page == "Baseline Diagnostic":
+            dg = st.session_state.get("diag_state")
+            if isinstance(dg, dict):
+                dg["paused"] = True
+        st.session_state["_last_page"] = current_page
 
     with st.sidebar:
         st.title("EasySAT")
