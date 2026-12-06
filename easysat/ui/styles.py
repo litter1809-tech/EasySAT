@@ -402,21 +402,27 @@ def inject_exam_css() -> None:
             color: #64748B;
             margin-bottom: 0.25rem;
         }
-        .easysat-footer-links {
-            text-align: center;
-            font-size: 12px;
-            color: #64748B;
-            margin-top: 0.25rem;
-            margin-bottom: 0;
+        .st-key-footer_tos_btn button,
+        .st-key-footer_privacy_btn button {
+            border: none !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            padding: 0.1rem 0.5rem !important;
+            min-height: 0 !important;
+            color: #64748B !important;
+            font-size: 12px !important;
+            font-weight: 400 !important;
         }
-        .easysat-footer-links a {
-            color: #64748B;
-            text-decoration: none;
-            margin: 0 0.45rem;
+        .st-key-footer_tos_btn button p,
+        .st-key-footer_privacy_btn button p {
+            font-size: 12px !important;
+            color: #64748B !important;
         }
-        .easysat-footer-links a:hover {
-            color: #0F172A;
-            text-decoration: underline;
+        .st-key-footer_tos_btn button:hover,
+        .st-key-footer_privacy_btn button:hover {
+            color: #0F172A !important;
+            text-decoration: underline !important;
+            background: transparent !important;
         }
         </style>
         """,

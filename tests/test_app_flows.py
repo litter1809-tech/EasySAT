@@ -745,35 +745,31 @@ def test_legal_footer_accessible_pre_and_post_login():
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Pre-login footer has direct ?page=terms and ?page=privacy links
-    pre_md = "\n".join(m.value for m in at.markdown)
-    assert "?page=terms" in pre_md
-    assert "?page=privacy" in pre_md
-
-    # Direct URL routing: ?page=terms without logging in
-    at.query_params["page"] = "terms"
-    at.run()
+    # Pre-login footer -> Terms of Service sets ?page=terms
+    at.button(key="footer_tos_btn").click().run()
     assert not at.exception
+    assert at.query_params["page"] == "terms"
     assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
 
-    # Direct URL routing: ?page=privacy without logging in, and Back button clears query_params
-    at.query_params["page"] = "privacy"
-    at.run()
+    # Pre-login footer -> Privacy Policy sets ?page=privacy, and Back clears query_params
+    at.button(key="footer_privacy_btn").click().run()
     assert not at.exception
+    assert at.query_params["page"] == "privacy"
     assert "never sold" in "\n".join(m.value for m in at.markdown).lower()
     at.button(key="legal_qp_back_btn").click().run()
     assert not at.exception
     assert "page" not in at.query_params
 
-    # Post-login footer also has direct ?page=terms and ?page=privacy links
+    # Post-login footer -> Terms of Service sets ?page=terms while preserving session
     fake_db.profiles["u-1"] = {"user_id": "u-1", "target_score": 1500, "diagnostic_completed": False}
     at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
     at.session_state["access_token"] = "jwt-1"
     at.session_state["current_page"] = "Dashboard"
     at.run()
-    post_md = "\n".join(m.value for m in at.markdown)
-    assert "?page=terms" in post_md
-    assert "?page=privacy" in post_md
+    at.button(key="footer_tos_btn").click().run()
+    assert not at.exception
+    assert at.query_params["page"] == "terms"
+    assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
 
 
 def test_settings_export_delete_guard_and_logout_wipe():

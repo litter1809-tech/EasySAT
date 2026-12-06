@@ -135,14 +135,18 @@ def render_legal_footer() -> None:
     """Render persistent Terms of Service and Privacy Policy navigation footer."""
     st.divider()
     st.markdown(
-        f'<p class="easysat-footer-disclaimer">{TRADEMARK_DISCLAIMER}</p>'
-        '<p class="easysat-footer-links">'
-        '<a href="?page=terms" target="_self">Terms of Service</a>'
-        ' · '
-        '<a href="?page=privacy" target="_self">Privacy Policy</a>'
-        '</p>',
+        f'<p class="easysat-footer-disclaimer">{TRADEMARK_DISCLAIMER}</p>',
         unsafe_allow_html=True,
     )
+    _, col_tos, col_priv, _ = st.columns([3, 1.2, 1.2, 3])
+    with col_tos:
+        if st.button("Terms of Service", key="footer_tos_btn"):
+            st.query_params["page"] = "terms"
+            st.rerun()
+    with col_priv:
+        if st.button("Privacy Policy", key="footer_privacy_btn"):
+            st.query_params["page"] = "privacy"
+            st.rerun()
 
 
 def _render_legal_page(body_md: str, *, authenticated: bool) -> None:
@@ -167,6 +171,7 @@ def main() -> None:
             st.query_params.clear()
             st.rerun()
         st.markdown(PRIVACY_POLICY_MD if qp_page == "privacy" else TERMS_OF_SERVICE_MD)
+        render_legal_footer()
         return
 
     db = get_db()
