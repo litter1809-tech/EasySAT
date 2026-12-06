@@ -34,7 +34,7 @@ def _band7_rules(section: str, fmt: str) -> str:
         return (
             shared
             + "- Chain 2-3 concepts in one problem (e.g., unknown constants with system conditions, circle tangents with line distance, "
-            "quadratic shapes with vertex/root/discriminant rules, or 3D scaling with missing side lengths).\n"
+            "quadratic shapes with vertex/root/$b^2 - 4ac$ rules, or 3D scaling with missing side lengths).\n"
             + "- Ask for a parameter value, expression, or constraint requiring real algebra rather than plugging one line into Desmos.\n"
             + spr_note
             + "- Build MCQ distractors around realistic slips: stopping one step early, mixing up radius and diameter, "

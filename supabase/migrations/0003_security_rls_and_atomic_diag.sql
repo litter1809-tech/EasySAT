@@ -3,7 +3,7 @@ CREATE POLICY questions_select_authenticated
     ON public.questions
     FOR SELECT
     TO authenticated
-    USING (is_active = TRUE);
+    USING (status = 'active');
 
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER
@@ -163,32 +163,29 @@ BEGIN
         INSERT INTO public.user_skill_state (
             user_id,
             sub_skill,
-            section,
             rating,
             rd,
             attempts_count,
-            correct_count,
             recent_misses_streak,
+            avg_time_ratio,
             updated_at
         )
         SELECT
             v_uid,
             r->>'sub_skill',
-            r->>'section',
             (r->>'rating')::DOUBLE PRECISION,
             (r->>'rd')::DOUBLE PRECISION,
             (r->>'attempts_count')::INTEGER,
-            (r->>'correct_count')::INTEGER,
             (r->>'recent_misses_streak')::INTEGER,
+            COALESCE((r->>'avg_time_ratio')::DOUBLE PRECISION, 1.0),
             (r->>'updated_at')::TIMESTAMPTZ
         FROM jsonb_array_elements(p_skill_states) AS r
         ON CONFLICT (user_id, sub_skill) DO UPDATE SET
-            section = EXCLUDED.section,
             rating = EXCLUDED.rating,
             rd = EXCLUDED.rd,
             attempts_count = EXCLUDED.attempts_count,
-            correct_count = EXCLUDED.correct_count,
             recent_misses_streak = EXCLUDED.recent_misses_streak,
+            avg_time_ratio = EXCLUDED.avg_time_ratio,
             updated_at = EXCLUDED.updated_at;
     END IF;
 
@@ -198,6 +195,7 @@ BEGIN
             user_id,
             question_id,
             sub_skill,
+            band,
             due_at,
             interval_days,
             repetitions,
@@ -208,12 +206,14 @@ BEGIN
             v_uid,
             (r->>'question_id')::UUID,
             r->>'sub_skill',
+            COALESCE((r->>'band')::INTEGER, 4),
             (r->>'due_at')::TIMESTAMPTZ,
             (r->>'interval_days')::INTEGER,
             (r->>'repetitions')::INTEGER,
             r->>'status'
         FROM jsonb_array_elements(p_review_items) AS r
         ON CONFLICT (user_id, question_id) DO UPDATE SET
+            band = EXCLUDED.band,
             due_at = EXCLUDED.due_at,
             interval_days = EXCLUDED.interval_days,
             repetitions = EXCLUDED.repetitions,

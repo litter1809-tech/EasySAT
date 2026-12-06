@@ -229,6 +229,7 @@ def main() -> None:
                 dg["paused"] = True
         st.session_state["_last_page"] = current_page
 
+    diagnostic_completed = bool(profile.get("diagnostic_completed", False))
     with st.sidebar:
         logo_uri = get_logo_data_uri()
         if logo_uri:
@@ -241,8 +242,9 @@ def main() -> None:
             )
         else:
             st.title("EasySAT")
-        st.caption(user.get("email", ""))
         for page_name in NAV_PAGES:
+            if diagnostic_completed and page_name == "Baseline Diagnostic":
+                continue
             btn_type = "primary" if current_page == page_name else "secondary"
             if st.button(
                 page_name,

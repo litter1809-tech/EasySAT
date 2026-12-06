@@ -9996,7 +9996,7 @@
         "key": "C",
         "text": "$4x + 3y = 5$",
         "trap_type": "formula_misuse",
-        "why_wrong": "Inverted the slope ratio as $\\frac{\\Delta x}{\\Delta y}$ instead of $\\frac{\\Delta y}{\\Delta x}$."
+        "why_wrong": "Inverted the slope ratio as $\\frac{\\text{change in }x}{\\text{change in }y}$ instead of $\\frac{\\text{change in }y}{\\text{change in }x}$."
       },
       {
         "key": "D",
@@ -11003,13 +11003,13 @@
         "key": "B",
         "text": "$9$",
         "trap_type": "half_true",
-        "why_wrong": "Only accounted for $x^2 - 6x + k$ having discriminant $0$ and missed the shared-root case."
+        "why_wrong": "Only accounted for $x^2 - 6x + k$ having $b^2 - 4ac$ $0$ and missed the shared-root case."
       },
       {
         "key": "C",
         "text": "$10$",
         "trap_type": "arithmetic",
-        "why_wrong": "Miscomputed one of the two valid $k$ values when solving the shared-root or discriminant equation."
+        "why_wrong": "Miscomputed one of the two valid $k$ values when solving the shared-root or $b^2 - 4ac$ value equation."
       },
       {
         "key": "D",
@@ -11021,7 +11021,7 @@
     "correct_answer": "D",
     "accepted_spr_answers": null,
     "explanation_core": "Two distinct real zeros occur either when $x^2 - 6x + k = 0$ has a repeated root ($36 - 4k = 0 \\implies k = 9$) or when $x = 5$ is a root ($25 - 30 + k = 0 \\implies k = 5$). Their sum is $9 + 5 = 14$.",
-    "explanation_steps": "1. Case 1 (repeated root in the quadratic): set the discriminant to $0$: $(-6)^2 - 4(1)(k) = 0 \\implies k = 9$, giving zeros $5$ and $3$.\n2. Case 2 ($x = 5$ is also a zero of the quadratic): $5^2 - 6(5) + k = 0 \\implies k = 5$, giving $f(x) = (x - 5)^2(x - 1)$ with zeros $5$ and $1$.\n3. Sum of possible values: $9 + 5 = 14$.",
+    "explanation_steps": "1. Case 1 (repeated root in the quadratic): set the $b^2 - 4ac$ value to $0$: $(-6)^2 - 4(1)(k) = 0 \\implies k = 9$, giving zeros $5$ and $3$.\n2. Case 2 ($x = 5$ is also a zero of the quadratic): $5^2 - 6(5) + k = 0 \\implies k = 5$, giving $f(x) = (x - 5)^2(x - 1)$ with zeros $5$ and $1$.\n3. Sum of possible values: $9 + 5 = 14$.",
     "desmos_tip": null,
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b6",
@@ -11541,7 +11541,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "The $y$-intercept occurs at $x = 0$, so $g(0) = f(-3) + 4$. Substituting $x = -3$ gives $f(-3) = 2(9) + 24 + 11 = 53$, and $53 + 4 = 57$.",
     "explanation_steps": "1. Set $x = 0$ in $g(x) = f(x - 3) + 4$ to get $g(0) = f(-3) + 4$.\n2. Compute $f(-3) = 2(-3)^2 - 8(-3) + 11 = 18 + 24 + 11 = 53$.\n3. Add $4$: $g(0) = 53 + 4 = 57$, so the $y$-intercept is $(0, 57)$.",
-    "desmos_tip": "Define `f(x)=2x^2-8x+11` and `g(x)=f(x-3)+4`, then evaluate `g(0)`.",
+    "desmos_tip": "Define $f(x)=2x^2-8x+11$ and $g(x)=f(x-3)+4$, then evaluate $g(0)$.",
     "target_seconds": 65,
     "blueprint_tag": "advanced_math-nonlinear_functions-b5",
     "status": "active",
@@ -11588,7 +11588,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Since $y = 3$ is the horizontal asymptote and $b > 1$, $c = 3$. Using $(0, 7)$ gives $a + 3 = 7$, so $a = 4$; using $(2, 39)$ gives $4b^2 + 3 = 39$, so $b = 3$. Thus $h(3) = 4(3^3) + 3 = 111$.",
     "explanation_steps": "1. From the horizontal asymptote $y = 3$, deduce $c = 3$.\n2. Substitute $(0, 7)$: $a \\cdot b^0 + 3 = 7 \\implies a = 4$.\n3. Substitute $(2, 39)$: $4b^2 + 3 = 39 \\implies b^2 = 9 \\implies b = 3$ (since $b > 0$).\n4. Evaluate $h(3) = 4(3)^3 + 3 = 108 + 3 = 111$.",
-    "desmos_tip": "Graph `y = a*b^x + 3` with sliders or solve `4b^2 + 3 = 39` directly.",
+    "desmos_tip": "Graph $y = a*b^x + 3$ with sliders or solve $4b^2 + 3 = 39$ directly.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_functions-b6",
     "status": "active",
@@ -11612,7 +11612,7 @@
     ],
     "explanation_core": "By symmetry, the vertex $x$-coordinate is $\\frac{2 + 8}{2} = 5$, so $f(x) = a(x - 5)^2 + 13$. Using $f(2) = -5$ gives $9a + 13 = -5$, so $a = -2$, and $f(1) = -2(-4)^2 + 13 = -19$.",
     "explanation_steps": "1. Points $(2, -5)$ and $(8, -5)$ share the same $y$-value, so the axis of symmetry is $x = \\frac{2 + 8}{2} = 5$.\n2. Write vertex form with maximum $13$: $f(x) = a(x - 5)^2 + 13$.\n3. Plug in $(2, -5)$: $a(2 - 5)^2 + 13 = -5 \\implies 9a = -18 \\implies a = -2$.\n4. Compute $f(1) = -2(1 - 5)^2 + 13 = -32 + 13 = -19$.",
-    "desmos_tip": "Enter vertex form `f(x)=a(x-5)^2+13` with a slider for `a` and match `f(2)=-5`.",
+    "desmos_tip": "Enter vertex form $f(x)=a(x-5)^2+13$ with a slider for `a` and match $f(2)=-5$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_functions-b6",
     "status": "active",
@@ -11734,7 +11734,7 @@
         "key": "B",
         "text": "$4$",
         "trap_type": "solved_wrong_target",
-        "why_wrong": "This finds $c - 3 = 4$ or sets the discriminant of $x^2 + 4x + c = 0$ to zero."
+        "why_wrong": "This finds $c - 3 = 4$ or sets the $b^2 - 4ac$ value of $x^2 + 4x + c = 0$ to zero."
       },
       {
         "key": "C",
@@ -11751,8 +11751,8 @@
     ],
     "correct_answer": "C",
     "accepted_spr_answers": null,
-    "explanation_core": "Equating $y$ gives $x^2 + 4x + (c - 3) = 0$. For exactly one real solution, the discriminant $4^2 - 4(1)(c - 3) = 0$, so $16 - 4c + 12 = 0$ and $c = 7$.",
-    "explanation_steps": "1. Substitute $y = 2x + 3$ into the quadratic: $x^2 + 6x + c = 2x + 3 \\implies x^2 + 4x + (c - 3) = 0$.\n2. Set the discriminant to zero for one solution: $b^2 - 4ac = 4^2 - 4(1)(c - 3) = 0$.\n3. Solve $16 - 4c + 12 = 0 \\implies 4c = 28 \\implies c = 7$.",
+    "explanation_core": "Equating $y$ gives $x^2 + 4x + (c - 3) = 0$. For exactly one real solution, $b^2 - 4ac$ $4^2 - 4(1)(c - 3) = 0$, so $16 - 4c + 12 = 0$ and $c = 7$.",
+    "explanation_steps": "1. Substitute $y = 2x + 3$ into the quadratic: $x^2 + 6x + c = 2x + 3 \\implies x^2 + 4x + (c - 3) = 0$.\n2. Set the $b^2 - 4ac$ value to zero for one solution: $b^2 - 4ac = 4^2 - 4(1)(c - 3) = 0$.\n3. Solve $16 - 4c + 12 = 0 \\implies 4c = 28 \\implies c = 7$.",
     "desmos_tip": "Graph both equations with a slider for `c` and adjust `c` until the line is tangent to the parabola.",
     "target_seconds": 70,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b5",
@@ -11894,7 +11894,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Substituting $y = x^2 - 5$ into $x^2 + y^2 = 25$ gives $x^2 + (x^2 - 5)^2 = 25$, or $x^4 - 9x^2 = 0$. Factoring $x^2(x - 3)(x + 3) = 0$ yields $x = 0, 3, -3$, giving $3$ solutions.",
     "explanation_steps": "1. Substitute $y = x^2 - 5$ into the circle equation: $x^2 + (x^2 - 5)^2 = 25$.\n2. Expand and simplify: $x^2 + x^4 - 10x^2 + 25 = 25 \\implies x^4 - 9x^2 = 0$.\n3. Factor: $x^2(x^2 - 9) = 0$, yielding $x = 0, 3, -3$.\n4. Each $x$ gives one $y$ via $y = x^2 - 5$: $(0, -5)$, $(3, 4)$, and $(-3, 4)$, for $3$ distinct solutions.",
-    "desmos_tip": "Graph `x^2 + y^2 = 25` and `y = x^2 - 5` together to count the intersection points directly.",
+    "desmos_tip": "Graph $x^2 + y^2 = 25$ and $y = x^2 - 5$ together to count the intersection points directly.",
     "target_seconds": 75,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
     "status": "active",
@@ -11963,7 +11963,7 @@
         "key": "A",
         "text": "$4$",
         "trap_type": "arithmetic",
-        "why_wrong": "At $k = 4$, the discriminant is $100 - 96 = 4 > 0$, giving two real solutions."
+        "why_wrong": "At $k = 4$, the $b^2 - 4ac$ value is $100 - 96 = 4 > 0$, giving two real solutions."
       },
       {
         "key": "B",
@@ -11986,8 +11986,8 @@
     ],
     "correct_answer": "B",
     "accepted_spr_answers": null,
-    "explanation_core": "For no real solutions, the discriminant must be negative: $(-10)^2 - 4(k)(6) < 0$, so $100 - 24k < 0$, giving $k > \\frac{25}{6} \\approx 4.17$. The least integer $k$ is $5$.",
-    "explanation_steps": "1. Set the discriminant $b^2 - 4ac < 0$: $(-10)^2 - 4(k)(6) < 0$.\n2. Simplify: $100 - 24k < 0 \\implies 24k > 100 \\implies k > \\frac{25}{6} = 4\\frac{1}{6}$.\n3. Since $k$ is an integer, the least value greater than $4\\frac{1}{6}$ is $5$.",
+    "explanation_core": "For no real solutions, the $b^2 - 4ac$ value must be negative: $(-10)^2 - 4(k)(6) < 0$, so $100 - 24k < 0$, giving $k > \\frac{25}{6} \\approx 4.17$. The least integer $k$ is $5$.",
+    "explanation_steps": "1. Set $b^2 - 4ac$ $b^2 - 4ac < 0$: $(-10)^2 - 4(k)(6) < 0$.\n2. Simplify: $100 - 24k < 0 \\implies 24k > 100 \\implies k > \\frac{25}{6} = 4\\frac{1}{6}$.\n3. Since $k$ is an integer, the least value greater than $4\\frac{1}{6}$ is $5$.",
     "desmos_tip": "Graph $y = kx^2 - 10x + 6$ with an integer slider for $k$ and find the smallest $k$ with no $x$-intercepts.",
     "target_seconds": 70,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -12034,7 +12034,7 @@
     "correct_answer": "C",
     "accepted_spr_answers": null,
     "explanation_core": "The equation has no real solutions when $b^2 - 4(2)(8) < 0$, or $b^2 < 64$, meaning $-8 < b < 8$. The integers from $-7$ to $7$ inclusive give $7 - (-7) + 1 = 15$ values.",
-    "explanation_steps": "1. Set the discriminant less than zero: $b^2 - 4(2)(8) < 0 \\implies b^2 < 64$.\n2. Take square roots: $-8 < b < 8$.\n3. Count the integers from $-7$ through $7$: $7 - (-7) + 1 = 15$.",
+    "explanation_steps": "1. Set the $b^2 - 4ac$ value less than zero: $b^2 - 4(2)(8) < 0 \\implies b^2 < 64$.\n2. Take square roots: $-8 < b < 8$.\n3. Count the integers from $-7$ through $7$: $7 - (-7) + 1 = 15$.",
     "desmos_tip": "Graph $y = 2x^2 + bx + 8$ with a slider for $b$ to confirm it stays above the $x$-axis for $-7 \\le b \\le 7$.",
     "target_seconds": 75,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -12057,8 +12057,8 @@
     "accepted_spr_answers": [
       "6"
     ],
-    "explanation_core": "Equating $y$ gives $x^2 - 5x + 6 = x - 2$, or $x^2 - 6x + 8 = 0$. By Vieta's formulas (or factoring into $(x - 2)(x - 4) = 0$), the sum of the $x$-coordinates is $6$.",
-    "explanation_steps": "1. Equate the two expressions for $y$: $x^2 - 5x + 6 = x - 2$.\n2. Rearrange into standard form: $x^2 - 6x + 8 = 0$.\n3. By Vieta's formulas, $x_1 + x_2 = -\\frac{-6}{1} = 6$ (and $(x - 2)(x - 4) = 0$ confirms $2 + 4 = 6$).",
+    "explanation_core": "Equating $y$ gives $x^2 - 5x + 6 = x - 2$, or $x^2 - 6x + 8 = 0$. Using the sum and product of solutions shortcuts, (or factoring into $(x - 2)(x - 4) = 0$), the sum of the $x$-coordinates is $6$.",
+    "explanation_steps": "1. Equate the two expressions for $y$: $x^2 - 5x + 6 = x - 2$.\n2. Rearrange into standard form: $x^2 - 6x + 8 = 0$.\n3. Using the sum and product of solutions shortcuts, $x_1 + x_2 = -\\frac{-6}{1} = 6$ (and $(x - 2)(x - 4) = 0$ confirms $2 + 4 = 6$).",
     "desmos_tip": "Graph both equations in Desmos, click the two intersection points, and add their $x$-coordinates.",
     "target_seconds": 55,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b5",
@@ -12105,8 +12105,8 @@
     "accepted_spr_answers": [
       "15"
     ],
-    "explanation_core": "By Vieta's formulas, $r + s = \\frac{18}{3} = 6$. Together with $r - s = 4$, this gives $r = 5$ and $s = 1$. Since $rs = \\frac{c}{3}$, we have $5(1) = \\frac{c}{3}$, so $c = 15$.",
-    "explanation_steps": "1. Use Vieta's sum of roots: $r + s = -\\frac{-18}{3} = 6$.\n2. Solve the system $r + s = 6$ and $r - s = 4$ to find $r = 5$ and $s = 1$.\n3. Use Vieta's product of roots: $rs = \\frac{c}{3} \\implies 5 \\cdot 1 = \\frac{c}{3} \\implies c = 15$.",
+    "explanation_core": "Using the sum and product of solutions shortcuts, $r + s = \\frac{18}{3} = 6$. Together with $r - s = 4$, this gives $r = 5$ and $s = 1$. Since $rs = \\frac{c}{3}$, we have $5(1) = \\frac{c}{3}$, so $c = 15$.",
+    "explanation_steps": "1. Use solution sum/product's sum of roots: $r + s = -\\frac{-18}{3} = 6$.\n2. Solve the system $r + s = 6$ and $r - s = 4$ to find $r = 5$ and $s = 1$.\n3. Use solution sum/product's product of roots: $rs = \\frac{c}{3} \\implies 5 \\cdot 1 = \\frac{c}{3} \\implies c = 15$.",
     "desmos_tip": "Graph $y = 3x^2 - 18x + c$ with a slider for $c$ until the two $x$-intercepts are $4$ units apart.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -12390,7 +12390,7 @@
     ],
     "explanation_core": "The original solution contains $0.25(40) = 10$ liters of saline. Adding $w$ liters of pure water keeps saline at $10$ liters, so $\\frac{10}{40 + w} = 0.10$, giving $40 + w = 100$ and $w = 60$.",
     "explanation_steps": "1. Find the volume of saline: $0.25 \\times 40 = 10$ liters.\n2. Let $w$ be the liters of water added; the total volume becomes $40 + w$.\n3. Set up the equation: $\\frac{10}{40 + w} = 0.10 \\implies 40 + w = 100 \\implies w = 60$.",
-    "desmos_tip": "Solve `10 / (40 + x) = 0.10` in Desmos by graphing both sides.",
+    "desmos_tip": "Solve $10 / (40 + x) = 0.10$ in Desmos by graphing both sides.",
     "target_seconds": 65,
     "blueprint_tag": "problem_solving_data_analysis-ratios_rates_proportions-b5",
     "status": "active",
@@ -12484,7 +12484,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "If $P$ is the original price, the discounted price is $0.72P$ and the taxed total is $1.08(0.72P) = 0.7776P$. Solving $0.7776P = 972$ gives $P = \\$1,250$.",
     "explanation_steps": "1. Let $P$ be the original price. A $28\\%$ discount leaves $0.72P$.\n2. Adding $8\\%$ tax multiplies by $1.08$: $1.08(0.72P) = 0.7776P$.\n3. Set $0.7776P = 972 \\implies P = \\frac{972}{0.7776} = 1,250$.",
-    "desmos_tip": "Compute `972 / (0.72 * 1.08)` directly in Desmos.",
+    "desmos_tip": "Compute $972 / (0.72 * 1.08)$ directly in Desmos.",
     "target_seconds": 70,
     "blueprint_tag": "problem_solving_data_analysis-percentages-b6",
     "status": "active",
@@ -12838,7 +12838,7 @@
     ],
     "explanation_core": "The greatest plausible proportion is $58\\% + 4\\% = 62\\%$. Multiplying by the town's $15,000$ households gives $0.62 \\times 15,000 = 9,300$.",
     "explanation_steps": "1. Find the upper bound of the plausible percentage: $58\\% + 4\\% = 62\\%$.\n2. Multiply by total households in the town: $0.62 \\times 15,000 = 9,300$.",
-    "desmos_tip": "Compute `15000 * (0.58 + 0.04)` in Desmos.",
+    "desmos_tip": "Compute $15000 * (0.58 + 0.04)$ in Desmos.",
     "target_seconds": 55,
     "blueprint_tag": "problem_solving_data_analysis-inference_margin_error-b6",
     "status": "active",
@@ -13893,7 +13893,7 @@
         "key": "D",
         "text": "$V(t) = \\frac{2}{3}t + 38$",
         "trap_type": "formula_misuse",
-        "why_wrong": "Inverted the slope formula as $\\frac{\\Delta t}{\\Delta V}$ instead of $\\frac{\\Delta V}{\\Delta t}$."
+        "why_wrong": "Inverted the slope formula as $\\frac{b^2 - 4ac t}{b^2 - 4ac V}$ instead of $\\frac{b^2 - 4ac V}{b^2 - 4ac t}$."
       }
     ],
     "correct_answer": "A",
@@ -15143,7 +15143,7 @@
         "key": "C",
         "text": "$9$",
         "trap_type": "misread_prompt",
-        "why_wrong": "Included the boundary $k = 9$, which makes the discriminant $0$ (one real solution) rather than negative."
+        "why_wrong": "Included the boundary $k = 9$, which makes $b^2 - 4ac$ $0$ (one real solution) rather than negative."
       },
       {
         "key": "D",
@@ -15154,8 +15154,8 @@
     ],
     "correct_answer": "D",
     "accepted_spr_answers": null,
-    "explanation_core": "For no real solutions, the discriminant must be negative: $(k + 3)^2 - 4(4)(9) < 0$, so $(k + 3)^2 < 144$. Thus $-12 < k + 3 < 12$, giving $-15 < k < 9$, so the greatest integer is $8$.",
-    "explanation_steps": "1. Set the discriminant less than $0$: $[-(k + 3)]^2 - 4(4)(9) < 0$.\n2. Simplify: $(k + 3)^2 < 144 \\implies -12 < k + 3 < 12$.\n3. Subtract $3$: $-15 < k < 9$.\n4. Since $k$ is an integer strictly less than $9$, its greatest value is $8$.",
+    "explanation_core": "For no real solutions, the $b^2 - 4ac$ value must be negative: $(k + 3)^2 - 4(4)(9) < 0$, so $(k + 3)^2 < 144$. Thus $-12 < k + 3 < 12$, giving $-15 < k < 9$, so the greatest integer is $8$.",
+    "explanation_steps": "1. Set the $b^2 - 4ac$ value less than $0$: $[-(k + 3)]^2 - 4(4)(9) < 0$.\n2. Simplify: $(k + 3)^2 < 144 \\implies -12 < k + 3 < 12$.\n3. Subtract $3$: $-15 < k < 9$.\n4. Since $k$ is an integer strictly less than $9$, its greatest value is $8$.",
     "desmos_tip": "Graph $y = 4x^2 - (k + 3)x + 9$ with a slider for $k$; find the largest integer $k$ where the parabola stays strictly above the $x$-axis.",
     "target_seconds": 75,
     "blueprint_tag": "advanced_math-nonlinear_functions-b6",
@@ -15919,13 +15919,13 @@
         "key": "B",
         "text": "$8$",
         "trap_type": "reverse_logic",
-        "why_wrong": "Selects a value of $c < 12$, which makes the discriminant positive and gives two real solutions."
+        "why_wrong": "Selects a value of $c < 12$, which makes the $b^2 - 4ac$ value positive and gives two real solutions."
       },
       {
         "key": "C",
         "text": "$12$",
         "trap_type": "misread_prompt",
-        "why_wrong": "Selects the boundary value $c = 12$, where the discriminant is $0$ and the equation has one real solution."
+        "why_wrong": "Selects the boundary value $c = 12$, where the $b^2 - 4ac$ value is $0$ and the equation has one real solution."
       },
       {
         "key": "D",
@@ -15936,8 +15936,8 @@
     ],
     "correct_answer": "D",
     "accepted_spr_answers": null,
-    "explanation_core": "A quadratic has no real solutions when its discriminant $b^2 - 4ac < 0$. Here $(-12)^2 - 4(3)(c) < 0$ gives $144 - 12c < 0$, so $c > 12$; only $15$ satisfies this.",
-    "explanation_steps": "1. Compute the discriminant: $\\Delta = (-12)^2 - 4(3)(c) = 144 - 12c$.\n2. Set $\\Delta < 0$ for no real solutions: $144 - 12c < 0$.\n3. Solve for $c$: $12c > 144$, so $c > 12$.\n4. Among the choices, only $15 > 12$.",
+    "explanation_core": "A quadratic has no real solutions when its $b^2 - 4ac$ $b^2 - 4ac < 0$. Here $(-12)^2 - 4(3)(c) < 0$ gives $144 - 12c < 0$, so $c > 12$; only $15$ satisfies this.",
+    "explanation_steps": "1. Compute the $b^2 - 4ac$ value: $b^2 - 4ac = (-12)^2 - 4(3)(c) = 144 - 12c$.\n2. Set $b^2 - 4ac < 0$ for no real solutions: $144 - 12c < 0$.\n3. Solve for $c$: $12c > 144$, so $c > 12$.\n4. Among the choices, only $15 > 12$.",
     "desmos_tip": "Graph y=3x^2-12x+c with a slider for c and test which value lifts the parabola above the x-axis.",
     "target_seconds": 65,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b5",
@@ -16037,7 +16037,7 @@
         "key": "B",
         "text": "$4$",
         "trap_type": "misread_prompt",
-        "why_wrong": "Sets $k - 4 = 0$ instead of setting the discriminant $(k - 4)^2 - 36$ equal to $0$."
+        "why_wrong": "Sets $k - 4 = 0$ instead of setting $b^2 - 4ac$ $(k - 4)^2 - 36$ equal to $0$."
       },
       {
         "key": "C",
@@ -16054,8 +16054,8 @@
     ],
     "correct_answer": "C",
     "accepted_spr_answers": null,
-    "explanation_core": "Equating the expressions gives $x^2 + (k - 4)x + 9 = 0$. Setting the discriminant $(k - 4)^2 - 36 = 0$ yields $k = 10$ or $k = -2$, whose sum is $8$.",
-    "explanation_steps": "1. Substitute $y = 4x + 1$ into the first equation: $x^2 + kx + 10 = 4x + 1$, or $x^2 + (k - 4)x + 9 = 0$.\n2. For exactly one real solution, set the discriminant to $0$: $(k - 4)^2 - 4(1)(9) = 0$.\n3. Solve $(k - 4)^2 = 36$: $k - 4 = \\pm 6$, so $k = 10$ or $k = -2$.\n4. Sum the values: $10 + (-2) = 8$.",
+    "explanation_core": "Equating the expressions gives $x^2 + (k - 4)x + 9 = 0$. Setting $b^2 - 4ac$ $(k - 4)^2 - 36 = 0$ yields $k = 10$ or $k = -2$, whose sum is $8$.",
+    "explanation_steps": "1. Substitute $y = 4x + 1$ into the first equation: $x^2 + kx + 10 = 4x + 1$, or $x^2 + (k - 4)x + 9 = 0$.\n2. For exactly one real solution, set the $b^2 - 4ac$ value to $0$: $(k - 4)^2 - 4(1)(9) = 0$.\n3. Solve $(k - 4)^2 = 36$: $k - 4 = \\pm 6$, so $k = 10$ or $k = -2$.\n4. Sum the values: $10 + (-2) = 8$.",
     "desmos_tip": "Graph both equations with a slider for k and find the two values of k where the line is tangent to the parabola.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -16101,8 +16101,8 @@
     ],
     "correct_answer": "B",
     "accepted_spr_answers": null,
-    "explanation_core": "Letting $u = x^2 - 4x$ gives $(u + 5)(u - 2) = 0$. The equation $x^2 - 4x + 5 = 0$ has discriminant $-4 < 0$ (no real roots), while $x^2 - 4x - 2 = 0$ has two real roots whose product is $c/a = -2$.",
-    "explanation_steps": "1. Substitute $u = x^2 - 4x$: $u^2 + 3u - 10 = (u + 5)(u - 2) = 0$, so $u = -5$ or $u = 2$.\n2. Test $x^2 - 4x = -5 \\implies x^2 - 4x + 5 = 0$: discriminant $(-4)^2 - 4(1)(5) = -4 < 0$, so no real solutions.\n3. Test $x^2 - 4x = 2 \\implies x^2 - 4x - 2 = 0$: discriminant $16 + 8 = 24 > 0$, so two real solutions.\n4. By Vieta's formulas, the product of those two real solutions is $\\frac{-2}{1} = -2$.",
+    "explanation_core": "Letting $u = x^2 - 4x$ gives $(u + 5)(u - 2) = 0$. The equation $x^2 - 4x + 5 = 0$ has $b^2 - 4ac$ $-4 < 0$ (no real roots), while $x^2 - 4x - 2 = 0$ has two real roots whose product is $c/a = -2$.",
+    "explanation_steps": "1. Substitute $u = x^2 - 4x$: $u^2 + 3u - 10 = (u + 5)(u - 2) = 0$, so $u = -5$ or $u = 2$.\n2. Test $x^2 - 4x = -5 \\implies x^2 - 4x + 5 = 0$: $b^2 - 4ac$ $(-4)^2 - 4(1)(5) = -4 < 0$, so no real solutions.\n3. Test $x^2 - 4x = 2 \\implies x^2 - 4x - 2 = 0$: $b^2 - 4ac$ $16 + 8 = 24 > 0$, so two real solutions.\n4. Using the sum and product of solutions shortcuts, the product of those two real solutions is $\\frac{-2}{1} = -2$.",
     "desmos_tip": "Graph y=(x^2-4x)^2+3(x^2-4x)-10, find the x-intercepts, and multiply them.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -16173,7 +16173,7 @@
     "correct_answer": "A",
     "accepted_spr_answers": null,
     "explanation_core": "If the roots are $r_1$ and $r_2$, then $r_1 + r_2 = \\frac{p}{2}$ and $r_1 r_2 = 2$. Using $r_1^2 + r_2^2 = (r_1 + r_2)^2 - 2r_1 r_2 = 21$ gives $\\frac{p^2}{4} - 4 = 21$, so $p = 10$.",
-    "explanation_steps": "1. By Vieta's formulas, $r_1 + r_2 = \\frac{p}{2}$ and $r_1 r_2 = \\frac{4}{2} = 2$.\n2. Express the sum of squares: $r_1^2 + r_2^2 = (r_1 + r_2)^2 - 2r_1 r_2 = \\frac{p^2}{4} - 4$.\n3. Set equal to $21$: $\\frac{p^2}{4} - 4 = 21 \\implies \\frac{p^2}{4} = 25 \\implies p^2 = 100$.\n4. Since $p > 0$, $p = 10$.",
+    "explanation_steps": "1. Using the sum and product of solutions shortcuts, $r_1 + r_2 = \\frac{p}{2}$ and $r_1 r_2 = \\frac{4}{2} = 2$.\n2. Express the sum of squares: $r_1^2 + r_2^2 = (r_1 + r_2)^2 - 2r_1 r_2 = \\frac{p^2}{4} - 4$.\n3. Set equal to $21$: $\\frac{p^2}{4} - 4 = 21 \\implies \\frac{p^2}{4} = 25 \\implies p^2 = 100$.\n4. Since $p > 0$, $p = 10$.",
     "desmos_tip": null,
     "target_seconds": 100,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -16214,7 +16214,7 @@
         "key": "D",
         "text": "$\\frac{101}{4}$",
         "trap_type": "misread_prompt",
-        "why_wrong": "Sets the discriminant of $y^2 + y + (k - 25) = 0$ to $0$, which gives tangent points and only $2$ solutions."
+        "why_wrong": "Sets the $b^2 - 4ac$ value of $y^2 + y + (k - 25) = 0$ to $0$, which gives tangent points and only $2$ solutions."
       }
     ],
     "correct_answer": "B",
@@ -17071,7 +17071,7 @@
     "correct_answer": "C",
     "accepted_spr_answers": null,
     "explanation_core": "The submerged sphere displaces a volume of $\\frac{4}{3}\\pi(6)^3 = 288\\pi\\text{ cm}^3$. Dividing by the cylinder's base area $\\pi(8)^2 = 64\\pi\\text{ cm}^2$ gives a height increase of $\\frac{288\\pi}{64\\pi} = 4.5$ centimeters.",
-    "explanation_steps": "1. Compute the sphere's volume: $V = \\frac{4}{3}\\pi(6)^3 = \\frac{4}{3}\\pi(216) = 288\\pi$.\n2. Compute the cylinder's base area: $A = \\pi(8)^2 = 64\\pi$.\n3. Divide volume displaced by base area: $\\Delta h = \\frac{288\\pi}{64\\pi} = \\frac{9}{2} = 4.5$ cm.",
+    "explanation_steps": "1. Compute the sphere's volume: $V = \\frac{4}{3}\\pi(6)^3 = \\frac{4}{3}\\pi(216) = 288\\pi$.\n2. Compute the cylinder's base area: $A = \\pi(8)^2 = 64\\pi$.\n3. Divide volume displaced by base area: $\\text{change in }h = \\frac{288\\pi}{64\\pi} = \\frac{9}{2} = 4.5$ cm.",
     "desmos_tip": null,
     "target_seconds": 65,
     "blueprint_tag": "geometry_trigonometry-area_volume-b4",

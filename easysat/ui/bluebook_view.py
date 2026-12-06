@@ -64,6 +64,7 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
             "Official Bluebook Test",
             options=[name for name, _ in _BLUEBOOK_MILESTONES],
             key="bb_test_name",
+            accept_new_options=False,
         )
         score_cols = st.columns(2)
         with score_cols[0]:

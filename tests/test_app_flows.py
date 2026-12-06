@@ -1545,32 +1545,15 @@ def test_diagnostic_retake_preserves_existing_skill_states_and_shows_note():
     at.run()
     assert not at.exception
 
-    # Retake screen explains existing skill progress is preserved
-    pre_retake_text = _all_rendered_text(at).lower()
-    assert "preserved" in pre_retake_text
-    assert "refine" in pre_retake_text
+    sidebar_labels = [b.label for b in at.sidebar.button]
+    assert "Baseline Diagnostic" not in sidebar_labels
+    assert "student@example.com" not in _all_rendered_text(at)
 
-    _button_by_label(at.button, "Retake Baseline Diagnostic").click().run()
-    assert not at.exception
-
-    tested_diag_qs: list[Question] = []
-    for _ in range(16):
-        cur_q = at.session_state["diag_state"]["current_question"]
-        if cur_q is not None:
-            tested_diag_qs.append(cur_q)
-        if _has_mcq_choices(at):
-            _choice_button(at, "A").click().run()
-        else:
-            at.text_input[0].set_value("5")
-        _button_by_label(at.button, "Submit Answer").click().run()
-        assert not at.exception
-
+    lock_text = _all_rendered_text(at).lower()
+    assert "already completed" in lock_text
+    assert all(b.label != "Retake Baseline Diagnostic" for b in at.button)
+    assert at.session_state["diag_state"]["current_question"] is None
     assert fake_db.skill_states[("u-1", "circles")] == prior_circles
-    assert any(q.sub_skill == first_rw.sub_skill for q in tested_diag_qs)
-    updated_tested = fake_db.skill_states[("u-1", first_rw.sub_skill)]
-    assert updated_tested.attempts_count > prior_tested.attempts_count
-    assert updated_tested.rd < prior_tested.rd
-    assert abs(updated_tested.rating - prior_tested.rating) < 80.0
 
 
 def test_dashboard_renders_domain_subskill_accuracy_and_top_rw_traps():
@@ -1785,6 +1768,8 @@ def test_math_explanation_shows_desmos_speed_trick():
     text = _all_rendered_text(at)
     assert "Desmos Speed Trick" in text
     assert "Desmos" in text
+    assert at.session_state["drill_state"]["elapsed_seconds"] >= 1
+    assert "0s /" not in text
 
 
 def test_five_minute_blitz_flow_summary_and_personal_best():
@@ -1866,6 +1851,27 @@ def test_review_missed_questions_spaced_order_and_empty_state():
     _button_by_label(at.button, "Next Question").click().run()
     assert not at.exception
     assert at.session_state["drill_state"]["current_question"].id == q_newer.id
+
+
+def test_plain_language_math_and_desmos_formatting():
+    from easysat.ui.drill_view import _format_desmos_math, _plain_language_math
+
+    assert _plain_language_math("Use Factoring, Discriminant, and Vieta Shortcuts") == (
+        "Count Solutions and Find Their Sum or Product"
+    )
+    cleaned = _plain_language_math(
+        r"Check the discriminant $\Delta = b^2 - 4ac$. By Vieta's formula, sum is $-b/a$."
+    )
+    assert "discriminant" not in cleaned.lower()
+    assert "vieta" not in cleaned.lower()
+    assert r"\Delta" not in cleaned
+
+    assert _format_desmos_math("Graph `y = 2x^2 + 5x - 12` in Desmos.") == (
+        "Graph $y = 2x^2 + 5x - 12$ in Desmos."
+    )
+    assert _format_desmos_math("Run `y1 ~ m*x1 + b` in Desmos.") == (
+        r"Run $y_1 \sim m*x_1 + b$ in Desmos."
+    )
 
 
 

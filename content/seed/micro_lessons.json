@@ -88,7 +88,7 @@
     "title": "Interpret Slope as Rate and Intercept as Start",
     "rule_summary_md": "In $f(x) = mx + b$, $m$ is the constant change in output per $1$-unit increase in $x$, and $b$ is the starting output when $x = 0$. Given two points $(x_1, y_1)$ and $(x_2, y_2)$, compute $m = (y_2 - y_1)/(x_2 - x_1)$ first.",
     "worked_example_md": "**Model:** $C(h) = 45h + 60$ for repair cost in dollars after $h$ hours.  \n**Meaning:** $60$ is the base diagnostic fee ($h = 0$), and $45$ is the hourly labor rate.",
-    "common_trap_md": "Swapping the meaning of slope and $y$-intercept, or putting $\\Delta x / \\Delta y$ upside down when computing slope."
+    "common_trap_md": "Swapping the meaning of slope and $y$-intercept, or putting change in $x$ over change in $y$ upside down when computing slope."
   },
   {
     "sub_skill": "linear_eq_two_var",
@@ -120,10 +120,10 @@
   },
   {
     "sub_skill": "nonlinear_eq_systems",
-    "title": "Use Factoring, Discriminant, and Vieta Shortcuts",
-    "rule_summary_md": "For $ax^2 + bx + c = 0$, the discriminant is $b^2 - 4ac$ (the part under the square root in the quadratic formula). It tells you how many real solutions exist: if $b^2 - 4ac > 0$ (positive), there are two real solutions; if $b^2 - 4ac = 0$, there is one real solution; and if $b^2 - 4ac < 0$ (negative), there are zero real solutions. For the solutions (roots) themselves, the sum of the roots is $-b/a$ and the product of the roots is $c/a$.",
-    "worked_example_md": "**Problem:** Find the sum of all solutions to $2x^2 - 10x + 7 = 0$.  \n**Step:** Using the sum-of-roots shortcut $-b/a$, the sum is $-(-10)/2 = 5$.",
-    "common_trap_md": "Squaring an equation with radicals (like $\\sqrt{x+2} = x - 4$) and forgetting to plug solutions back in to drop extraneous roots."
+    "title": "Count Solutions and Find Their Sum or Product",
+    "rule_summary_md": "For $ax^2 + bx + c = 0$, the expression $b^2 - 4ac$ tells you how many real solutions (or $x$-intercepts) the quadratic has: if $b^2 - 4ac > 0$ (positive), there are two real solutions; if $b^2 - 4ac = 0$, there is one real solution; and if $b^2 - 4ac < 0$ (negative), there are zero real solutions. Without solving, the sum of the solutions is $-b/a$ and the product of the solutions is $c/a$.",
+    "worked_example_md": "**Problem:** Find the sum of all solutions to $2x^2 - 10x + 7 = 0$.  \n**Step:** Using the sum of solutions $-b/a$, the sum is $-(-10)/2 = 5$.",
+    "common_trap_md": "Squaring an equation with a square root (like $\\sqrt{x+2} = x - 4$) and forgetting to plug your answers back in to check for fake solutions."
   },
   {
     "sub_skill": "equivalent_expressions",

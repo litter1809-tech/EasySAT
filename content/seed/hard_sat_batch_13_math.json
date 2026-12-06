@@ -178,8 +178,8 @@
     "accepted_spr_answers": [
       "7"
     ],
-    "explanation_core": "Setting the equations equal gives $2x^2 - (5 + k)x + 18 = 0$; tangency requires discriminant $(5 + k)^2 - 144 = 0$, so $k = 7$ since $k > 0$.",
-    "explanation_steps": "1. Equate $y$-values: $2x^2 - 5x + 11 = kx - 7$, which rearranges to $2x^2 - (5 + k)x + 18 = 0$.\n2. For a single point of intersection, the discriminant $\\Delta = (5 + k)^2 - 4(2)(18) = 0$.\n3. Thus $(5 + k)^2 = 144$. Since $k > 0$, $5 + k = 12$, giving $k = 7$.",
+    "explanation_core": "Setting the equations equal gives $2x^2 - (5 + k)x + 18 = 0$; tangency requires $b^2 - 4ac$ $(5 + k)^2 - 144 = 0$, so $k = 7$ since $k > 0$.",
+    "explanation_steps": "1. Equate $y$-values: $2x^2 - 5x + 11 = kx - 7$, which rearranges to $2x^2 - (5 + k)x + 18 = 0$.\n2. For a single point of intersection, $b^2 - 4ac$ $b^2 - 4ac = (5 + k)^2 - 4(2)(18) = 0$.\n3. Thus $(5 + k)^2 = 144$. Since $k > 0$, $5 + k = 12$, giving $k = 7$.",
     "desmos_tip": "Graph $y = 2x^2 - 5x + 11$ and $y = kx - 7$ with a slider for $k > 0$ and adjust until they touch at one point.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",

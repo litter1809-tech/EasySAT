@@ -1034,3 +1034,51 @@ def test_export_user_data_paginates_past_1000_attempts():
     assert len(exported["attempts"]) == 1050
 
 
+def test_migration_0003_and_0004_invariants():
+    sql_0003 = Path("supabase/migrations/0003_security_rls_and_atomic_diag.sql").read_text(encoding="utf-8").lower()
+    assert "is_active" not in sql_0003
+    assert "status = 'active'" in sql_0003
+    assert "avg_time_ratio" in sql_0003
+    assert "band" in sql_0003
+
+    sql_0004 = Path("supabase/migrations/0004_sprint_bests.sql").read_text(encoding="utf-8").lower()
+    assert "sprint_bests_json" in sql_0004
+
+
+def test_save_diagnostic_completion_includes_band_in_review_rows():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    client.tables["profiles"].append({"user_id": uid, "target_score": 1500, "diagnostic_completed": False})
+    q_rw = _make_question(_uuid(2001), pool="drill", sub_skill="words_in_context", band=5)
+    q_math = _make_question(_uuid(2002), pool="drill", sub_skill="linear_eq_one_var", band=6)
+    db = EasySATDB(client)
+
+    db.save_diagnostic_completion(
+        uid,
+        rw_results=[(q_rw, "B", False, 35)],
+        math_results=[(q_math, "A", True, 40)],
+        now=NOW,
+    )
+    assert len(client.tables["review_queue"]) == 1
+    assert client.tables["review_queue"][0]["band"] == 5
+
+
+def test_record_drill_attempt_skip_review_sync_avoids_review_table():
+    client = _FakeSupabaseClient()
+    uid = _uuid(1)
+    q = _make_question(_uuid(2003), pool="drill", sub_skill="linear_eq_one_var", band=4)
+    db = EasySATDB(client)
+
+    db.record_drill_attempt(
+        uid,
+        q,
+        "A",
+        is_correct=True,
+        elapsed_seconds=25,
+        now=NOW,
+        skip_review_sync=True,
+    )
+    assert len(client.tables["attempts"]) == 1
+    assert len(client.tables["review_queue"]) == 0
+
+

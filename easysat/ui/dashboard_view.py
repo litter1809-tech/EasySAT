@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 from datetime import datetime
 from typing import Any
 
@@ -293,6 +294,17 @@ def _render_sprint_bests_card(profile: dict) -> None:
         st.caption(f"Math Best: {math_text} · R&W Best: {rw_text}")
 
 
+def _render_start_practice_button() -> None:
+    if st.button(
+        "Start Targeted Practice",
+        type="primary",
+        key="dash_start_practice",
+        use_container_width=True,
+    ):
+        st.session_state["current_page"] = "Adaptive Drills"
+        st.rerun()
+
+
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render the Home Dashboard with score estimates, trends, mastery, and readiness."""
     logo_uri = get_logo_data_uri()
@@ -322,13 +334,20 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
         bluebook_logs = cache["bluebook_logs"]
         perf = cache["perf"]
     else:
-        skills = db.get_skill_states(user_id)
-        recent_b13 = db.get_recent_band13_outcomes(user_id)
-        rw_count, math_count = db.get_attempt_counts(user_id)
-        snapshots = db.list_score_snapshots(user_id)
-        bluebook_logs = db.list_bluebook_logs(user_id)
-        perf = db.get_performance_diagnostics(user_id)
         if use_cache:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                f_skills = pool.submit(db.get_skill_states, user_id)
+                f_b13 = pool.submit(db.get_recent_band13_outcomes, user_id)
+                f_counts = pool.submit(db.get_attempt_counts, user_id)
+                f_snaps = pool.submit(db.list_score_snapshots, user_id)
+                f_bb = pool.submit(db.list_bluebook_logs, user_id)
+                f_perf = pool.submit(db.get_performance_diagnostics, user_id)
+            skills = f_skills.result()
+            recent_b13 = f_b13.result()
+            rw_count, math_count = f_counts.result()
+            snapshots = f_snaps.result()
+            bluebook_logs = f_bb.result()
+            perf = f_perf.result()
             st.session_state["_dashboard_cache"] = {
                 "key": (user_id, data_version),
                 "skills": skills,
@@ -338,6 +357,13 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
                 "bluebook_logs": bluebook_logs,
                 "perf": perf,
             }
+        else:
+            skills = db.get_skill_states(user_id)
+            recent_b13 = db.get_recent_band13_outcomes(user_id)
+            rw_count, math_count = db.get_attempt_counts(user_id)
+            snapshots = db.list_score_snapshots(user_id)
+            bluebook_logs = db.list_bluebook_logs(user_id)
+            perf = db.get_performance_diagnostics(user_id)
 
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
     target_score = int(profile.get("target_score", 1500) or 1500)
@@ -359,6 +385,7 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
                 math_count=math_count,
                 diagnostic_completed=diagnostic_completed,
             )
+            _render_start_practice_button()
         with col_chart:
             with st.container(border=True):
                 st.subheader("Score Trend")
@@ -398,11 +425,8 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
             math_count=math_count,
             diagnostic_completed=diagnostic_completed,
         )
+        _render_start_practice_button()
         _render_bluebook_card(bluebook_logs)
         _render_sprint_bests_card(profile)
-
-    if st.button("Start Targeted Practice", type="primary", key="dash_start_practice"):
-        st.session_state["current_page"] = "Adaptive Drills"
-        st.rerun()
 
     _render_domain_breakdown(skills, perf)

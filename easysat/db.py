@@ -614,9 +614,15 @@ class EasySATDB:
         source: str,
         skills: dict[str, SkillState],
         now_dt: datetime,
+        recent_b13: dict[str, list[bool]] | None = None,
+        attempt_counts: tuple[int, int] | None = None,
     ) -> ScoreEstimate:
-        recent_b13 = self.get_recent_band13_outcomes(user_id)
-        rw_count, math_count = self.get_attempt_counts(user_id)
+        if recent_b13 is None:
+            recent_b13 = self.get_recent_band13_outcomes(user_id)
+        if attempt_counts is None:
+            rw_count, math_count = self.get_attempt_counts(user_id)
+        else:
+            rw_count, math_count = attempt_counts
         estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
         if estimate.unlocked:
             (
@@ -734,6 +740,10 @@ class EasySATDB:
         review_item_id: str | None = None,
         current_state: SkillState | None = None,
         drill_count_after: int | None = None,
+        skills: dict[str, SkillState] | None = None,
+        recent_b13: dict[str, list[bool]] | None = None,
+        attempt_counts: tuple[int, int] | None = None,
+        skip_review_sync: bool = False,
     ) -> tuple[str, SkillState]:
         if question.pool != "drill":
             raise ValueError("Drill attempts can only record pool='drill' questions.")
@@ -795,9 +805,10 @@ class EasySATDB:
             .execute()
         )
 
-        self._sync_review_item(
-            user_id, question, is_correct, now_dt, review_item_id=review_item_id
-        )
+        if not skip_review_sync:
+            self._sync_review_item(
+                user_id, question, is_correct, now_dt, review_item_id=review_item_id
+            )
 
         drill_count = (
             drill_count_after
@@ -805,10 +816,15 @@ class EasySATDB:
             else self.count_drill_attempts(user_id)
         )
         if drill_count > 0 and drill_count % 10 == 0:
-            skills = self.get_skill_states(user_id)
-            skills[updated_state.sub_skill] = updated_state
+            all_skills = dict(skills) if skills is not None else self.get_skill_states(user_id)
+            all_skills[updated_state.sub_skill] = updated_state
             self._insert_score_snapshot_if_unlocked(
-                user_id, "drill_milestone", skills, now_dt
+                user_id,
+                "drill_milestone",
+                all_skills,
+                now_dt,
+                recent_b13=recent_b13,
+                attempt_counts=attempt_counts,
             )
 
         return attempt_id, updated_state
@@ -929,6 +945,7 @@ class EasySATDB:
                     "user_id": user_id,
                     "question_id": updated_review.question_id,
                     "sub_skill": updated_review.sub_skill,
+                    "band": updated_review.band,
                     "due_at": ensure_utc(updated_review.due_at).isoformat(),
                     "interval_days": updated_review.interval_days,
                     "repetitions": updated_review.repetitions,

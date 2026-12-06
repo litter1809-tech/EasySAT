@@ -15,7 +15,7 @@
         "key": "A",
         "text": "$-6$",
         "trap_type": "sign_error",
-        "why_wrong": "Rounds down past the boundary k > -5.5, which yields a positive discriminant."
+        "why_wrong": "Rounds down past the boundary k > -5.5, which yields a positive $b^2 - 4ac$ value."
       },
       {
         "key": "B",
@@ -38,8 +38,8 @@
     ],
     "correct_answer": "B",
     "accepted_spr_answers": null,
-    "explanation_core": "Equate the expressions to form x^2 + (2k - 2)x + (k^2 + 12) = 0, then set discriminant -8k - 44 < 0 to get k > -5.5.",
-    "explanation_steps": "1. Equate $y$: $x^2 + (2k - 2)x + (k^2 + 12) = 0$.\n2. Compute $\\Delta = (2k - 2)^2 - 4(k^2 + 12) = -8k - 44$.\n3. No real solutions require $-8k - 44 < 0$, so $k > -\\frac{11}{2} = -5.5$.\n4. The least integer greater than $-5.5$ is $-5$.",
+    "explanation_core": "Equate the expressions to form x^2 + (2k - 2)x + (k^2 + 12) = 0, then set $b^2 - 4ac$ -8k - 44 < 0 to get k > -5.5.",
+    "explanation_steps": "1. Equate $y$: $x^2 + (2k - 2)x + (k^2 + 12) = 0$.\n2. Compute $b^2 - 4ac = (2k - 2)^2 - 4(k^2 + 12) = -8k - 44$.\n3. No real solutions require $-8k - 44 < 0$, so $k > -\\frac{11}{2} = -5.5$.\n4. The least integer greater than $-5.5$ is $-5$.",
     "desmos_tip": "Graph both equations with slider k and find the smallest integer k where the line stays below the parabola.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
@@ -63,7 +63,7 @@
       "21.5"
     ],
     "explanation_core": "Expand g(x) = 2(x - 3/2)^2 - 17 = 2x^2 - 6x - 25/2, then use r + s = 3 and rs = -25/4 in r^2 + s^2 = (r + s)^2 - 2rs.",
-    "explanation_steps": "1. Write $g(x) = 2\\left(x - \\frac{3}{2}\\right)^2 - 17 = 2x^2 - 6x - \\frac{25}{2}$.\n2. By Vieta's formulas, $r + s = \\frac{6}{2} = 3$ and $rs = \\frac{-25/2}{2} = -\\frac{25}{4}$.\n3. Compute $r^2 + s^2 = (r + s)^2 - 2rs = 3^2 - 2\\left(-\\frac{25}{4}\\right) = 9 + \\frac{25}{2} = \\frac{43}{2}$.",
+    "explanation_steps": "1. Write $g(x) = 2\\left(x - \\frac{3}{2}\\right)^2 - 17 = 2x^2 - 6x - \\frac{25}{2}$.\n2. Using the sum and product of solutions shortcuts, $r + s = \\frac{6}{2} = 3$ and $rs = \\frac{-25/2}{2} = -\\frac{25}{4}$.\n3. Compute $r^2 + s^2 = (r + s)^2 - 2rs = 3^2 - 2\\left(-\\frac{25}{4}\\right) = 9 + \\frac{25}{2} = \\frac{43}{2}$.",
     "desmos_tip": "Graph g(x) = 2(x - 3/2)^2 - 17, click both x-intercepts to get r and s, then compute r^2 + s^2 (21.5 = 43/2).",
     "target_seconds": 110,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",

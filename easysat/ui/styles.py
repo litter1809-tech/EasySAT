@@ -559,6 +559,29 @@ def inject_exam_css() -> None:
             color: #0F172A;
             text-decoration: underline;
         }
+        [data-testid="stSelectbox"] [data-baseweb="select"] {
+            cursor: pointer;
+        }
+        [data-testid="stSelectbox"] input {
+            caret-color: transparent !important;
+            pointer-events: none !important;
+            cursor: pointer !important;
+            user-select: none !important;
+        }
+        [data-testid="stAlert"] p,
+        [data-testid="stAlert"] li {
+            font-family: inherit !important;
+            font-size: 1rem !important;
+            line-height: 1.55 !important;
+            color: #0F172A !important;
+        }
+        [data-testid="stAlert"] code {
+            font-family: inherit !important;
+            font-size: 1rem !important;
+            background: transparent !important;
+            color: #0F172A !important;
+            padding: 0 !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,

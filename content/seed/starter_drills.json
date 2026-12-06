@@ -1448,7 +1448,7 @@
         "key": "B",
         "text": "3",
         "trap_type": "arithmetic",
-        "why_wrong": "Forgot to subtract 2x from -4x before computing the discriminant."
+        "why_wrong": "Forgot to subtract 2x from -4x before computing the $b^2 - 4ac$ value."
       },
       {
         "key": "C",
@@ -1460,12 +1460,12 @@
         "key": "D",
         "text": "7",
         "trap_type": "solved_wrong_target",
-        "why_wrong": "Set the constant term 7 - c = 0 instead of the discriminant b^2 - 4ac = 0."
+        "why_wrong": "Set the constant term 7 - c = 0 instead of $b^2 - 4ac$ b^2 - 4ac = 0."
       }
     ],
     "correct_answer": "C",
     "accepted_spr_answers": null,
-    "explanation_core": "Equate both expressions and set the quadratic discriminant b^2 - 4ac equal to zero for a single tangent point.",
+    "explanation_core": "Equate both expressions and set the quadratic $b^2 - 4ac$ b^2 - 4ac equal to zero for a single tangent point.",
     "explanation_steps": "1. $x^2 - 4x + 7 = 2x + c \\implies x^2 - 6x + (7 - c) = 0$.\n2. One intersection requires $(-6)^2 - 4(1)(7 - c) = 0$.\n3. $36 - 28 + 4c = 0 \\implies 4c = -8 \\implies c = -2$.",
     "desmos_tip": "Graph y = x^2 - 4x + 7 and y = 2x + c with slider c until the line touches the parabola at one point.",
     "target_seconds": 75,

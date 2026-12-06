@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import threading
+import time
 
 import streamlit as st
 
@@ -37,6 +39,7 @@ def _new_diag_state(user_id: str, *, started: bool) -> dict:
         "covered_math_domains": [],
         "current_question": None,
         "shown_at": None,
+        "started_at_mono": None,
         "summary_estimate": None,
     }
 
@@ -210,13 +213,12 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
         diag_state = restored if restored is not None else _new_diag_state(user_id, started=not already_completed)
         st.session_state["diag_state"] = diag_state
 
-    if not diag_state["started"] and not diag_state["completed"]:
+    if already_completed and not diag_state["completed"]:
         st.info(
-            "You have already completed the Baseline Diagnostic. "
-            "If you retake it, your existing skill progress is preserved and diagnostic "
-            "answers incrementally refine your baseline without wiping prior ratings."
+            "You have already completed the one-time Baseline Diagnostic. "
+            "Use Adaptive Drills to continue practicing and refining your skills."
         )
-        cols = st.columns(3)
+        cols = st.columns(2)
         with cols[0]:
             if st.button("View Dashboard", type="primary", key="diag_done_dash"):
                 st.session_state["current_page"] = "Dashboard"
@@ -225,24 +227,15 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             if st.button("Go to Adaptive Drills", key="diag_done_drills"):
                 st.session_state["current_page"] = "Adaptive Drills"
                 st.rerun()
-        with cols[2]:
-            if st.button("Retake Baseline Diagnostic", key="diag_retake_btn"):
-                st.session_state["diag_state"] = _new_diag_state(user_id, started=True)
-                st.rerun()
         return
 
     if diag_state["completed"]:
         _render_summary(diag_state)
         return
 
-    if already_completed:
-        st.caption(
-            "Retake mode: existing skill progress is preserved and your diagnostic "
-            "answers incrementally refine your baseline."
-        )
-
     if diag_state.pop("paused", False):
         diag_state["shown_at"] = datetime.now(timezone.utc)
+        diag_state["started_at_mono"] = time.monotonic()
 
     top_col1, top_col2 = st.columns([3, 1])
     with top_col2:
@@ -261,6 +254,9 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
     if question is None:
         st.warning("No diagnostic drill questions are available right now.")
         return
+
+    if diag_state.get("started_at_mono") is None:
+        diag_state["started_at_mono"] = time.monotonic()
 
     answered_total = len(diag_state["rw_results"]) + len(diag_state["math_results"])
     section_label = "Reading & Writing" if question.section == "rw" else "Math"
@@ -309,10 +305,13 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             st.error(err or "Please provide a valid answer.")
             return
 
-        shown_at = diag_state.get("shown_at") or datetime.now(timezone.utc)
-        elapsed_seconds = clamp_elapsed_seconds(
-            (datetime.now(timezone.utc) - shown_at).total_seconds()
-        )
+        started_mono = diag_state.get("started_at_mono")
+        if isinstance(started_mono, (int, float)):
+            raw_elapsed = max(1, round(time.monotonic() - started_mono))
+        else:
+            shown_at = diag_state.get("shown_at") or datetime.now(timezone.utc)
+            raw_elapsed = max(1, round((datetime.now(timezone.utc) - shown_at).total_seconds()))
+        elapsed_seconds = clamp_elapsed_seconds(raw_elapsed)
         entry = (question, answer, is_correct, elapsed_seconds)
 
         if question.section == "rw":
@@ -343,6 +342,7 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             del st.session_state[k]
         diag_state["item_nonce"] += 1
         diag_state["current_question"] = None
+        diag_state["started_at_mono"] = None
         if (
             len(diag_state["rw_results"]) >= _SECTION_TARGET_ITEMS
             and len(diag_state["math_results"]) >= _SECTION_TARGET_ITEMS
@@ -354,8 +354,17 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             if isinstance(profile, dict):
                 profile["diagnostic_state_json"] = saved_payload
             if hasattr(db, "save_diagnostic_progress"):
-                try:
-                    db.save_diagnostic_progress(user_id, saved_payload)
-                except Exception:
-                    st.warning("Progress saved locally; sync to server will retry on next answer.")
+                if st.session_state.get("_test_db") is None:
+                    def _bg_save() -> None:
+                        try:
+                            db.save_diagnostic_progress(user_id, saved_payload)
+                        except Exception:
+                            pass
+
+                    threading.Thread(target=_bg_save, daemon=True).start()
+                else:
+                    try:
+                        db.save_diagnostic_progress(user_id, saved_payload)
+                    except Exception:
+                        st.warning("Progress saved locally; sync to server will retry on next answer.")
             st.rerun()

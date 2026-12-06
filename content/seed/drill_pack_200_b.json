@@ -5170,7 +5170,7 @@
         "key": "B",
         "text": "$q(x) = \\frac{2}{3}x - 9$",
         "trap_type": "formula_misuse",
-        "why_wrong": "Inverted the slope ratio as $\\frac{\\Delta x}{\\Delta y}$ instead of $\\frac{\\Delta y}{\\Delta x}$."
+        "why_wrong": "Inverted the slope ratio as $\\frac{\\text{change in }x}{\\text{change in }y}$ instead of $\\frac{\\text{change in }y}{\\text{change in }x}$."
       },
       {
         "key": "C",
@@ -7049,8 +7049,8 @@
     ],
     "correct_answer": "C",
     "accepted_spr_answers": null,
-    "explanation_core": "For ax^2 + bx + c = 0 with real roots, the sum of the solutions is -b/a. Here, -(-18)/2 = 9 (discriminant 44 > 0 confirms two real solutions).",
-    "explanation_steps": "1. Check the discriminant: (-18)^2 - 4(2)(35) = 324 - 280 = 44 > 0, so two real solutions exist.\n2. Apply the sum-of-roots formula: sum = -b/a = -(-18)/2 = 9.",
+    "explanation_core": "For ax^2 + bx + c = 0 with real roots, the sum of the solutions is -b/a. Here, -(-18)/2 = 9 ($b^2 - 4ac$ 44 > 0 confirms two real solutions).",
+    "explanation_steps": "1. Check the $b^2 - 4ac$ value: (-18)^2 - 4(2)(35) = 324 - 280 = 44 > 0, so two real solutions exist.\n2. Apply the sum-of-roots formula: sum = -b/a = -(-18)/2 = 9.",
     "desmos_tip": "Graph y=2x^2-18x+35, click both x-intercepts, and add them.",
     "target_seconds": 55,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
@@ -7232,13 +7232,13 @@
         "key": "D",
         "text": "79",
         "trap_type": "formula_misuse",
-        "why_wrong": "Uses k < 80 instead of k^2 < 80 in the discriminant."
+        "why_wrong": "Uses k < 80 instead of k^2 < 80 in the $b^2 - 4ac$ value."
       }
     ],
     "correct_answer": "B",
     "accepted_spr_answers": null,
-    "explanation_core": "No real solutions requires discriminant k^2 - 4(1)(20) < 0, so k^2 < 80. Since 8^2 = 64 < 80 and 9^2 = 81 > 80, the greatest integer value is 8.",
-    "explanation_steps": "1. Set the discriminant negative: k^2 - 4(1)(20) < 0.\n2. Simplify to k^2 < 80.\n3. Test integers: 8^2 = 64 < 80 while 9^2 = 81 > 80, so the greatest integer is 8.",
+    "explanation_core": "No real solutions requires $b^2 - 4ac$ k^2 - 4(1)(20) < 0, so k^2 < 80. Since 8^2 = 64 < 80 and 9^2 = 81 > 80, the greatest integer value is 8.",
+    "explanation_steps": "1. Set the $b^2 - 4ac$ value negative: k^2 - 4(1)(20) < 0.\n2. Simplify to k^2 < 80.\n3. Test integers: 8^2 = 64 < 80 while 9^2 = 81 > 80, so the greatest integer is 8.",
     "desmos_tip": "Graph y=x^2+kx+20 with an integer slider for k and find the largest k with no x-intercepts.",
     "target_seconds": 70,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
@@ -7284,8 +7284,8 @@
     ],
     "correct_answer": "B",
     "accepted_spr_answers": null,
-    "explanation_core": "Equating expressions gives 3x^2 - 12x + (c + 9) = 0. Setting the discriminant (-12)^2 - 4(3)(c + 9) = 0 yields 12(c + 9) = 144, so c + 9 = 12 and c = 3.",
-    "explanation_steps": "1. Set 3x^2 - 7x + c = 5x - 9 to obtain 3x^2 - 12x + (c + 9) = 0.\n2. For one real solution, set the discriminant to 0: (-12)^2 - 4(3)(c + 9) = 0.\n3. Solve 144 = 12(c + 9) to get c + 9 = 12, so c = 3.",
+    "explanation_core": "Equating expressions gives 3x^2 - 12x + (c + 9) = 0. Setting $b^2 - 4ac$ (-12)^2 - 4(3)(c + 9) = 0 yields 12(c + 9) = 144, so c + 9 = 12 and c = 3.",
+    "explanation_steps": "1. Set 3x^2 - 7x + c = 5x - 9 to obtain 3x^2 - 12x + (c + 9) = 0.\n2. For one real solution, set the $b^2 - 4ac$ value to 0: (-12)^2 - 4(3)(c + 9) = 0.\n3. Solve 144 = 12(c + 9) to get c + 9 = 12, so c = 3.",
     "desmos_tip": "Graph both equations with a slider for c and adjust until the line is tangent to the parabola.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
