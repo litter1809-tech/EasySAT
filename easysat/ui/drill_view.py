@@ -405,8 +405,12 @@ def _render_post_submit(
         )
 
     meta_cols = st.columns(4)
-    meta_cols[0].metric("Domain", DOMAINS[question.domain].label)
-    meta_cols[1].metric("Sub-skill", SUBSKILLS[question.sub_skill].label)
+    with meta_cols[0]:
+        st.caption("Domain")
+        st.markdown(f"**{DOMAINS[question.domain].label}**")
+    with meta_cols[1]:
+        st.caption("Sub-skill")
+        st.markdown(f"**{SUBSKILLS[question.sub_skill].label}**")
     difficulty_10 = round(1 + (question.band - 1) * 1.5)
     meta_cols[2].metric("Difficulty", f"{difficulty_10}/10")
     meta_cols[3].metric(
