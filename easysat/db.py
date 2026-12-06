@@ -278,6 +278,19 @@ class EasySATDB:
             if "PGRST204" not in str(exc):
                 raise
 
+    def save_sprint_bests(self, user_id: str, sprint_bests: dict[str, Any]) -> None:
+        """Persist 5-Minute Blitz personal bests on profile if column exists."""
+        try:
+            (
+                self.client.table("profiles")
+                .update({"sprint_bests_json": sprint_bests})
+                .eq("user_id", user_id)
+                .execute()
+            )
+        except Exception as exc:
+            if "PGRST204" not in str(exc):
+                raise
+
 
     def list_drill_questions(self, section: str | None = None) -> list[Question]:
         page_size = 1000
@@ -376,6 +389,39 @@ class EasySATDB:
                 break
             offset += page_size
         return latest
+
+    def get_missed_question_ids(self, user_id: str) -> list[str]:
+        """Return unresolved missed question IDs ordered oldest-missed first."""
+        latest_by_qid: dict[str, tuple[bool, datetime]] = {}
+        page_size = 1000
+        offset = 0
+        while True:
+            resp = (
+                self.client.table("attempts")
+                .select("question_id, is_correct, created_at")
+                .eq("user_id", user_id)
+                .order("created_at")
+                .range(offset, offset + page_size - 1)
+                .execute()
+            )
+            rows = resp.data or []
+            for row in rows:
+                qid = str(row["question_id"])
+                ts = parse_utc(row["created_at"])
+                prev = latest_by_qid.get(qid)
+                if prev is None or ts >= prev[1]:
+                    latest_by_qid[qid] = (bool(row["is_correct"]), ts)
+            if len(rows) < page_size:
+                break
+            offset += page_size
+
+        unresolved = [
+            (qid, ts)
+            for qid, (is_correct, ts) in latest_by_qid.items()
+            if not is_correct
+        ]
+        unresolved.sort(key=lambda item: (item[1], item[0]))
+        return [qid for qid, _ in unresolved]
 
     def get_recent_band13_outcomes(
         self,

@@ -9,6 +9,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 _ALLOWED_INLINE_TAG_RE = re.compile(
     r"&lt;(/?)(u|em|strong)&gt;",
@@ -182,6 +183,28 @@ def inject_exam_css() -> None:
             color: #1D4ED8;
             border: 1px solid #BFDBFE;
         }
+        .easysat-badge-muted {
+            display: inline-block;
+            background-color: #F1F5F9;
+            color: #64748B;
+            border: 1px solid #E2E8F0;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 0.08rem 0.55rem;
+            vertical-align: middle;
+        }
+        .easysat-badge-logged {
+            display: inline-block;
+            background-color: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.08rem 0.55rem;
+            vertical-align: middle;
+        }
         .easysat-trap-pill {
             display: inline-block;
             background-color: #F1F5F9;
@@ -199,6 +222,50 @@ def inject_exam_css() -> None:
             color: #64748B;
             margin-top: -0.65rem;
             margin-bottom: 0;
+        }
+        .easysat-helper-tip {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.6rem 0.85rem;
+            margin-top: 0.65rem;
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+        [class*="st-key-desmos_floating_"] {
+            position: fixed !important;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            width: 520px;
+            height: 500px;
+            min-width: 340px !important;
+            min-height: 320px !important;
+            max-width: 92vw !important;
+            max-height: 88vh !important;
+            resize: both !important;
+            overflow: auto !important;
+            z-index: 999 !important;
+            background-color: #FFFFFF !important;
+            border: 1px solid #CBD5E1 !important;
+            border-radius: 14px !important;
+            padding: 0.75rem 0.9rem !important;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.2) !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        [class*="st-key-desmos_floating_"] iframe {
+            width: 100% !important;
+            min-height: 260px !important;
+            flex: 1 1 auto !important;
+        }
+        .easysat-desmos-drag-handle {
+            cursor: move;
+            user-select: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            padding: 0.25rem 0.35rem;
         }
         .easysat-logo-auth {
             display: block;
@@ -231,7 +298,6 @@ def inject_exam_css() -> None:
             border-radius: 8px !important;
         }
         [class*="st-key-question_left_card_"] {
-            min-height: 360px !important;
             background-color: #FFFFFF !important;
             border: 1px solid #E2E8F0 !important;
             border-radius: 12px !important;
@@ -246,9 +312,23 @@ def inject_exam_css() -> None:
             background: transparent;
             border-left: none;
             padding: 0.25rem 0.25rem;
-            line-height: 1.6;
+            line-height: 1.65;
             font-size: 1.1rem;
             color: #0F172A;
+        }
+        .easysat-stimulus p,
+        [class*="st-key-question_left_card_"] p {
+            margin-bottom: 0.75rem !important;
+        }
+        .easysat-stimulus .katex-display,
+        [class*="st-key-question_left_card_"] .katex-display {
+            margin: 0.65rem 0 !important;
+        }
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            max-width: 100%;
+            padding: 0.2rem 0;
         }
         .easysat-stimulus u {
             text-decoration: underline;
@@ -264,14 +344,16 @@ def inject_exam_css() -> None:
             max-width: 100%;
             height: auto;
         }
-        .st-key-back_to_dashboard {
+        .st-key-back_to_dashboard,
+        .st-key-bb_back_to_dashboard {
             width: auto !important;
             overflow: visible !important;
             position: relative;
             z-index: 2;
             pointer-events: auto !important;
         }
-        .st-key-back_to_dashboard button {
+        .st-key-back_to_dashboard button,
+        .st-key-bb_back_to_dashboard button {
             border: none !important;
             background: transparent !important;
             box-shadow: none !important;
@@ -287,17 +369,19 @@ def inject_exam_css() -> None:
             font-weight: 500 !important;
             pointer-events: auto !important;
         }
-        .st-key-back_to_dashboard button:hover {
+        .st-key-back_to_dashboard button:hover,
+        .st-key-bb_back_to_dashboard button:hover {
             background-color: #F1F5F9 !important;
             color: #0F172A !important;
         }
         [class^="st-key-choice_row_"],
         [class*=" st-key-choice_row_"] {
             min-height: 52px;
+            height: auto !important;
             background-color: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
-            padding: 0.25rem 0.75rem !important;
+            padding: 0.35rem 0.75rem !important;
             margin-bottom: 0.5rem;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
@@ -328,9 +412,14 @@ def inject_exam_css() -> None:
             justify-content: flex-start !important;
             align-items: center !important;
             text-align: left !important;
-            padding: 0.5rem 0.5rem !important;
+            padding: 0.65rem 0.5rem !important;
             border-radius: 8px !important;
-            min-height: 2.5rem;
+            min-height: 2.75rem;
+            height: auto !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            line-height: 1.45 !important;
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -352,6 +441,11 @@ def inject_exam_css() -> None:
             justify-content: flex-start !important;
             width: 100% !important;
             margin: 0 !important;
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            overflow-wrap: break-word !important;
+            line-height: 1.45 !important;
             font-family: inherit !important;
             font-size: 1rem !important;
             font-variant: normal !important;
@@ -549,11 +643,46 @@ def _unescape_math_entities(match: re.Match[str]) -> str:
     return re.sub(r"&lt;(?![/!?]|[a-zA-Z][a-zA-Z0-9-]*[\s>/])", "<", text)
 
 
+_INLINE_MATH_PROMOTE_RE = re.compile(r"(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)([.,?:;])?")
+_DISPLAY_TRAIL_PUNCT_RE = re.compile(r"\$\$([^$]+?)\$\$[ \t\r\n]*([.,?:;])")
+_LONG_MATH_OP_RE = re.compile(r"[=<>+\-*/]|\\frac|\\sqrt")
+
+
+def _with_math_punct(inner: str, punct: str) -> str:
+    if not punct:
+        return inner
+    if punct == "?":
+        return f"{inner}\\text{{ ?}}"
+    return f"{inner}{punct}"
+
+
+def format_math_blocks(text: str) -> str:
+    """Promote long multi-term inline math to display blocks while keeping short math inline."""
+    if not text or "$" not in text:
+        return text or ""
+    spaced = re.sub(r"\$\$\s*\n\s*\$\$", "$$\n\n$$", text)
+    spaced = _DISPLAY_TRAIL_PUNCT_RE.sub(
+        lambda m: f"$${_with_math_punct(m.group(1).strip(), m.group(2))}$$",
+        spaced,
+    )
+
+    def _maybe_promote(match: re.Match[str]) -> str:
+        inner = match.group(1).strip()
+        punct = match.group(2) or ""
+        if len(inner) >= 22 and _LONG_MATH_OP_RE.search(inner):
+            return f"\n\n$${_with_math_punct(inner, punct)}$$\n\n"
+        return match.group(0)
+
+    promoted = _INLINE_MATH_PROMOTE_RE.sub(_maybe_promote, spaced)
+    return re.sub(r"\n{3,}", "\n\n", promoted).strip()
+
+
 def sanitize_stimulus_html(text: str) -> str:
     """Escape HTML, then restore strictly plain <u>, <em>, <strong>, and <br> tags."""
     if not text:
         return ""
-    escaped = escape_currency_dollars(html.escape(text, quote=False))
+    spaced = format_math_blocks(text)
+    escaped = escape_currency_dollars(html.escape(spaced, quote=False))
     escaped = _MATH_SPAN_RE.sub(_unescape_math_entities, escaped)
     restored = _ALLOWED_INLINE_TAG_RE.sub(
         lambda m: f"<{m.group(1)}{m.group(2).lower()}>",
@@ -650,9 +779,22 @@ def render_svg(svg_markup: str) -> None:
     st.html(f'<div class="easysat-svg">{clean}</div>')
 
 
+def _sync_float_toggle(float_key: str, float_open_key: str) -> None:
+    st.session_state[float_open_key] = bool(st.session_state.get(float_key, False))
+
+
+def _close_floating_desmos(float_key: str, float_open_key: str) -> None:
+    st.session_state[float_open_key] = False
+    st.session_state[float_key] = False
+
+
 @st.fragment
 def render_desmos_drawer(key_prefix: str = "") -> None:
     """Render a collapsible Desmos Graphing Calculator drawer, lazy-loaded on demand."""
+    float_key = f"{key_prefix}desmos_float"
+    float_open_key = f"{key_prefix}desmos_float_open"
+    fallback_key = f"{key_prefix}desmos_fallback"
+
     with st.expander("Desmos Graphing Calculator", expanded=False):
         show_embed = st.toggle(
             "Load Desmos embed",
@@ -660,14 +802,98 @@ def render_desmos_drawer(key_prefix: str = "") -> None:
             key=f"{key_prefix}desmos_load",
         )
         if show_embed:
-            use_fallback = st.toggle(
-                "Use standard Desmos embed fallback",
-                value=False,
-                key=f"{key_prefix}desmos_fallback",
-            )
+            opt_col1, opt_col2 = st.columns(2)
+            with opt_col1:
+                use_fallback = st.toggle(
+                    "Use standard Desmos embed fallback",
+                    value=False,
+                    key=fallback_key,
+                )
+            with opt_col2:
+                st.toggle(
+                    "Float Desmos panel",
+                    value=False,
+                    key=float_key,
+                    on_change=_sync_float_toggle,
+                    args=(float_key, float_open_key),
+                )
             embed_url = DESMOS_FALLBACK_URL if use_fallback else DESMOS_CB_TESTING_URL
-            st.iframe(embed_url, height=460)
+            if st.session_state.get(float_open_key, False):
+                st.caption("Desmos is open in the floating window.")
+            else:
+                st.iframe(embed_url, height=460)
         st.link_button("Open Desmos in New Tab", DESMOS_FALLBACK_URL)
+        st.caption(
+            "Toggle 'Load Desmos embed' above when you need the calculator, or open Desmos in a new tab."
+        )
+
+    if st.session_state.get(float_open_key, False):
+        use_fallback = bool(st.session_state.get(fallback_key, False))
+        embed_url = DESMOS_FALLBACK_URL if use_fallback else DESMOS_CB_TESTING_URL
+        with st.container(key=f"desmos_floating_{key_prefix}"):
+            hdr_col, btn_col = st.columns([0.82, 0.18], vertical_alignment="center")
+            with hdr_col:
+                st.markdown(
+                    '<div class="easysat-desmos-drag-handle">⋮⋮ Desmos Calculator</div>',
+                    unsafe_allow_html=True,
+                )
+            with btn_col:
+                st.button(
+                    "✕",
+                    key=f"{key_prefix}desmos_dock_btn",
+                    help="Close floating Desmos",
+                    use_container_width=True,
+                    on_click=_close_floating_desmos,
+                    args=(float_key, float_open_key),
+                )
+            st.iframe(embed_url, height=420)
+            components.html(
+                """
+                <script>
+                (function() {
+                  try {
+                    const doc = window.parent.document;
+                    const panel = doc.querySelector('[class*="st-key-desmos_floating_"]');
+                    const handle = doc.querySelector('.easysat-desmos-drag-handle');
+                    if (!panel || !handle || handle.dataset.dragBound === '1') return;
+                    handle.dataset.dragBound = '1';
+                    let startX = 0, startY = 0, startLeft = 0, startTop = 0, dragging = false;
+                    handle.addEventListener('pointerdown', function(e) {
+                      dragging = true;
+                      const rect = panel.getBoundingClientRect();
+                      startX = e.clientX;
+                      startY = e.clientY;
+                      startLeft = rect.left;
+                      startTop = rect.top;
+                      panel.style.right = 'auto';
+                      panel.style.bottom = 'auto';
+                      panel.style.left = startLeft + 'px';
+                      panel.style.top = startTop + 'px';
+                      panel.querySelectorAll('iframe').forEach(f => f.style.pointerEvents = 'none');
+                      handle.setPointerCapture(e.pointerId);
+                    });
+                    handle.addEventListener('pointermove', function(e) {
+                      if (!dragging) return;
+                      const maxLeft = Math.max(8, window.parent.innerWidth - panel.offsetWidth - 8);
+                      const maxTop = Math.max(8, window.parent.innerHeight - 60);
+                      const nextLeft = Math.min(maxLeft, Math.max(8, startLeft + (e.clientX - startX)));
+                      const nextTop = Math.min(maxTop, Math.max(8, startTop + (e.clientY - startY)));
+                      panel.style.left = nextLeft + 'px';
+                      panel.style.top = nextTop + 'px';
+                    });
+                    function stopDrag() {
+                      if (!dragging) return;
+                      dragging = false;
+                      panel.querySelectorAll('iframe').forEach(f => f.style.pointerEvents = 'auto');
+                    }
+                    handle.addEventListener('pointerup', stopDrag);
+                    handle.addEventListener('pointercancel', stopDrag);
+                  } catch (err) {}
+                })();
+                </script>
+                """,
+                height=0,
+            )
         st.caption(
             "Toggle 'Load Desmos embed' above when you need the calculator, or open Desmos in a new tab."
         )

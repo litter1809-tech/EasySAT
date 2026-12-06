@@ -281,6 +281,69 @@ def _pick_weakness(
     return SelectionResult(question=candidates[0], reason="weakness")
 
 
+def _question_has_trap(question: Question, trap_type: str) -> bool:
+    return bool(
+        question.choices and any(choice.trap_type == trap_type for choice in question.choices)
+    )
+
+
+def _pick_for_trap(
+    eligible: list[Question],
+    skills: dict[str, SkillState],
+    recent_attempts: dict[str, datetime],
+    trap_filter: str,
+) -> SelectionResult | None:
+    min_dt = datetime.min.replace(tzinfo=timezone.utc)
+    trap_eligible = [q for q in eligible if _question_has_trap(q, trap_filter)]
+    trap_unseen = [q for q in trap_eligible if q.id not in recent_attempts]
+    if trap_unseen:
+        trap_unseen.sort(
+            key=lambda q: (
+                abs(q.band_elo - (_skill_rating(skills, q.sub_skill) + 50.0)),
+                q.id,
+            )
+        )
+        return SelectionResult(question=trap_unseen[0], reason="trap_target")
+
+    # No unseen questions remain for this trap: fall back to unseen in matching sub-skill/domain.
+    matching_subskills = {q.sub_skill for q in trap_eligible}
+    if matching_subskills:
+        sub_unseen = [
+            q for q in eligible if q.sub_skill in matching_subskills and q.id not in recent_attempts
+        ]
+        if sub_unseen:
+            sub_unseen.sort(
+                key=lambda q: (
+                    abs(q.band_elo - (_skill_rating(skills, q.sub_skill) + 50.0)),
+                    q.id,
+                )
+            )
+            return SelectionResult(question=sub_unseen[0], reason="trap_subskill_fallback")
+
+    matching_domains = {q.domain for q in trap_eligible}
+    if matching_domains:
+        dom_unseen = [
+            q for q in eligible if q.domain in matching_domains and q.id not in recent_attempts
+        ]
+        if dom_unseen:
+            dom_unseen.sort(
+                key=lambda q: (
+                    abs(q.band_elo - (_skill_rating(skills, q.sub_skill) + 50.0)),
+                    q.id,
+                )
+            )
+            return SelectionResult(question=dom_unseen[0], reason="trap_domain_fallback")
+
+    if trap_eligible:
+        oldest = min(
+            trap_eligible,
+            key=lambda q: (ensure_utc(recent_attempts.get(q.id, min_dt)), q.id),
+        )
+        return SelectionResult(question=oldest, reason="trap_pool_exhausted", exhausted_pool=True)
+
+    return None
+
+
 def select_next_drill(
     questions: list[Question],
     skills: dict[str, SkillState],
@@ -292,18 +355,26 @@ def select_next_drill(
     section_filter: str | None = None,
     subskill_filter: str | None = None,
     band13_capped_sections: set[str] | None = None,
+    trap_filter: str | None = None,
+    elo_matched: bool = False,
 ) -> SelectionResult:
     """Select the next adaptive drill question using a 20-slot bucket schedule."""
+    effective_section = "rw" if trap_filter else section_filter
     eligible = [
         q
         for q in questions
         if q.pool == "drill"
         and q.status == "active"
-        and (section_filter is None or q.section == section_filter)
+        and (effective_section is None or q.section == effective_section)
         and (subskill_filter is None or q.sub_skill == subskill_filter)
     ]
     if not eligible:
         return SelectionResult(question=None, reason="empty_pool")
+
+    if trap_filter:
+        trap_res = _pick_for_trap(eligible, skills, recent_attempts, trap_filter)
+        if trap_res is not None:
+            return trap_res
 
     now_utc = ensure_utc(now)
     fresh = [
@@ -312,6 +383,27 @@ def select_next_drill(
         if q.id not in recent_attempts
         or (now_utc - ensure_utc(recent_attempts[q.id])) >= timedelta(days=14)
     ]
+
+    if elo_matched:
+        section_elo = (
+            _section_mean_rating(skills, effective_section)
+            if effective_section
+            else _DEFAULT_RATING
+        )
+        pool = fresh if fresh else eligible
+        candidates = sorted(
+            pool,
+            key=lambda q: (
+                q.id in recent_attempts,
+                abs(q.band_elo - section_elo),
+                q.id,
+            ),
+        )
+        return SelectionResult(
+            question=candidates[0],
+            reason="elo_matched",
+            exhausted_pool=not fresh,
+        )
 
     slot = session_index % 20
     if slot in _REVIEW_SLOTS:

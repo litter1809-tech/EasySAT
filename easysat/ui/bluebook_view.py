@@ -26,6 +26,9 @@ _BLUEBOOK_MILESTONES: tuple[tuple[str, str], ...] = (
 
 def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
     """Render the Official College Board Bluebook Companion Tracker."""
+    if st.button("← Back to Dashboard", key="bb_back_to_dashboard"):
+        st.session_state["current_page"] = "Dashboard"
+        st.rerun()
     st.header("Bluebook Tracker")
     st.subheader("Official College Board Bluebook Companion")
     st.write(
@@ -47,8 +50,13 @@ def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
     with st.container(border=True):
         st.markdown("**Official Bluebook Milestones (Practice Tests 4–10)**")
         for test_name, guidance in _BLUEBOOK_MILESTONES:
-            badge = "Logged" if test_name in logged_names else "Not logged"
-            st.markdown(f"- **{test_name}** (`{badge}`): {guidance}")
+            is_logged = test_name in logged_names
+            badge_cls = "easysat-badge-logged" if is_logged else "easysat-badge-muted"
+            badge = "Logged" if is_logged else "Not logged"
+            st.markdown(
+                f'- **{test_name}** <span class="{badge_cls}">{badge}</span>: {guidance}',
+                unsafe_allow_html=True,
+            )
 
     with st.form("bluebook_log_form", border=True):
         st.markdown("**Log an Official Bluebook Score**")

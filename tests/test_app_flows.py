@@ -156,6 +156,12 @@ class FakeAppDB:
         )
         profile["diagnostic_state_json"] = state_json
 
+    def save_sprint_bests(self, user_id: str, sprint_bests: dict) -> None:
+        profile = self.profiles.setdefault(
+            user_id, {"user_id": user_id, "target_score": 1500}
+        )
+        profile["sprint_bests_json"] = dict(sprint_bests)
+
     def list_drill_questions(self, section: str | None = None) -> list[Question]:
         return [
             q
@@ -198,6 +204,24 @@ class FakeAppDB:
             if qid not in latest or ts > latest[qid]:
                 latest[qid] = ts
         return latest
+
+    def get_missed_question_ids(self, user_id: str) -> list[str]:
+        latest_by_qid: dict[str, tuple[bool, datetime]] = {}
+        for att in self.attempts:
+            if att["user_id"] != user_id:
+                continue
+            qid = str(att["question_id"])
+            ts = att["created_at"]
+            prev = latest_by_qid.get(qid)
+            if prev is None or ts >= prev[1]:
+                latest_by_qid[qid] = (bool(att["is_correct"]), ts)
+        unresolved = [
+            (qid, ts)
+            for qid, (is_correct, ts) in latest_by_qid.items()
+            if not is_correct
+        ]
+        unresolved.sort(key=lambda item: (item[1], item[0]))
+        return [qid for qid, _ in unresolved]
 
     def get_recent_band13_outcomes(
         self, user_id: str, limit: int = 15, *, retake_ids: set[str] | None = None
@@ -902,6 +926,14 @@ render_math_reference_sheet()
     assert len(at.toggle) == 1
     assert "load desmos" in at.toggle[0].label.lower()
 
+    at.toggle(key="t_desmos_load").set_value(True).run()
+    assert not at.exception
+    at.toggle(key="t_desmos_float").set_value(True).run()
+    assert not at.exception
+    at.button(key="t_desmos_dock_btn").click().run()
+    assert not at.exception
+    assert at.toggle(key="t_desmos_float").value is False
+
 
 def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
     # Malformed HTML5 / XML bypass vectors must be rejected completely
@@ -1141,7 +1173,7 @@ def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashbo
     assert "±" in dash_text
     assert "1500" in dash_text
     assert len(at.progress) >= 1
-    assert "foundational reliability cap" in dash_text.lower()
+    assert "foundational reliability cap" not in dash_text.lower()
 
 
 def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanation_and_flag():
@@ -1686,6 +1718,154 @@ def test_auth_gate_guest_preview_sample_question():
     assert not at.exception
     assert "Correct!" in _all_rendered_text(at)
     assert "Core Takeaway" in _all_rendered_text(at)
+
+
+def test_format_math_blocks_promotes_long_expressions_only():
+    from easysat.ui.styles import format_math_blocks
+
+    long_prompt = "Which expression is equivalent to $(3x^2 - 4x + 7) - (x^2 + 5x - 2)$?"
+    formatted = format_math_blocks(long_prompt)
+    assert r"$$(3x^2 - 4x + 7) - (x^2 + 5x - 2)\text{ ?}$$" in formatted
+    assert not formatted.endswith("?")
+
+    short_prompt = "If $x$ and $y$ satisfy $x + y = 5$, find $x$."
+    assert format_math_blocks(short_prompt) == short_prompt
+
+
+def test_dashboard_try_similar_trap_launches_and_clears_adaptive_drill():
+    from easysat.taxonomy import format_label
+
+    fake_db = FakeAppDB()
+    rw_q = next(q for q in fake_db.questions if q.section == "rw" and q.choices)
+    wrong_choice = next(c for c in rw_q.choices if c.key != rw_q.correct_answer and c.trap_type)
+    target_trap = wrong_choice.trap_type
+    fake_db.record_drill_attempt("u-1", rw_q, wrong_choice.key, is_correct=False, elapsed_seconds=30)
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+
+    try_btn = at.button(key=f"dash_try_trap_{target_trap}")
+    try_btn.click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert f"Practicing trap: **{format_label(target_trap)}**" in _all_rendered_text(at)
+
+    selected_q = at.session_state["drill_state"]["current_question"]
+    assert selected_q is not None
+    assert selected_q.section == "rw"
+    assert any(c.trap_type == target_trap for c in (selected_q.choices or []))
+
+    at.button(key="drill_clear_trap_filter").click().run()
+    assert not at.exception
+    assert at.session_state["drill_state"]["trap_filter"] is None
+    assert "Practicing trap:" not in _all_rendered_text(at)
+
+
+def test_math_explanation_shows_desmos_speed_trick():
+    fake_db = FakeAppDB()
+    math_q = next(
+        q for q in fake_db.questions
+        if q.section == "math" and q.sub_skill == "systems_linear_eq"
+    )
+    math_q = math_q.model_copy(update={"desmos_tip": None})
+    fake_db.questions = [math_q]
+
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    if _has_mcq_choices(at):
+        _choice_button(at, math_q.correct_answer).click().run()
+    else:
+        at.text_input[0].set_value(math_q.correct_answer)
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    text = _all_rendered_text(at)
+    assert "Desmos Speed Trick" in text
+    assert "Desmos" in text
+
+
+def test_five_minute_blitz_flow_summary_and_personal_best():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    at.selectbox(key="drill_focus_filter").select("5-Minute Blitz").run()
+    assert not at.exception
+    assert at.selectbox(key="drill_sprint_section").value == "Reading & Writing (5:00)"
+
+    for idx in range(6):
+        assert f"Blitz #{idx + 1}" in _all_rendered_text(at)
+        assert at.session_state["drill_state"]["selection_reason"] == "elo_matched"
+        cur_q = at.session_state["drill_state"]["current_question"]
+        if idx == 0 and _has_mcq_choices(at):
+            wrong_key = next(c.key for c in cur_q.choices if c.key != cur_q.correct_answer)
+            _choice_button(at, wrong_key).click().run()
+        elif _has_mcq_choices(at):
+            _choice_button(at, cur_q.correct_answer).click().run()
+        else:
+            at.text_input[0].set_value(cur_q.correct_answer)
+        _button_by_label(at.button, "Submit Answer").click().run()
+        assert not at.exception
+        _button_by_label(at.button, "Next Question").click().run()
+        assert not at.exception
+
+    _button_by_label(at.button, "End Sprint").click().run()
+    assert not at.exception
+    summary_text = _all_rendered_text(at)
+    assert "5-Minute Blitz Summary" in summary_text
+    assert "New Personal Best!" in summary_text
+    assert "5 correct" in summary_text
+    assert "blitz pts" in summary_text
+    rw_best = fake_db.profiles["u-1"]["sprint_bests_json"]["rw"]
+    assert rw_best["correct"] == 5
+    assert rw_best["weighted_score"] > 0
+    assert rw_best["avg_difficulty"] >= 1.0
+
+    _button_by_label(at.button, "Play Again")
+    _button_by_label(at.button, "Review Missed Questions")
+
+    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    assert not at.exception
+    dash_text = _all_rendered_text(at)
+    assert "5-Minute Sprint Bests" in dash_text
+    assert "R&W Best: 5 correct" in dash_text
+    assert f"avg {rw_best['avg_difficulty']:.1f}/10" in dash_text
+
+
+def test_review_missed_questions_spaced_order_and_empty_state():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Adaptive Drills"
+    at.run()
+    assert not at.exception
+
+    at.selectbox(key="drill_focus_filter").select("Review Missed Questions").run()
+    assert not at.exception
+    assert "no missed questions waiting" in _all_rendered_text(at).lower()
+
+    rw_qs = [q for q in fake_db.questions if q.section == "rw" and q.choices][:2]
+    q_older, q_newer = rw_qs[0], rw_qs[1]
+    fake_db.record_drill_attempt("u-1", q_older, "A" if q_older.correct_answer != "A" else "B", is_correct=False, elapsed_seconds=20)
+    fake_db.attempts[-1]["created_at"] = datetime.now(timezone.utc) - timedelta(days=3)
+    fake_db.record_drill_attempt("u-1", q_newer, "A" if q_newer.correct_answer != "A" else "B", is_correct=False, elapsed_seconds=20)
+    fake_db.attempts[-1]["created_at"] = datetime.now(timezone.utc) - timedelta(days=1)
+
+    at.session_state["drill_state"]["current_question"] = None
+    at.run()
+    assert not at.exception
+    assert "Spaced Review" in _all_rendered_text(at)
+    assert at.session_state["drill_state"]["current_question"].id == q_older.id
+
+    _choice_button(at, q_older.correct_answer).click().run()
+    _button_by_label(at.button, "Submit Answer").click().run()
+    _button_by_label(at.button, "Next Question").click().run()
+    assert not at.exception
+    assert at.session_state["drill_state"]["current_question"].id == q_newer.id
 
 
 

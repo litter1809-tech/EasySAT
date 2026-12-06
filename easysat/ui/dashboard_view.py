@@ -105,23 +105,12 @@ def _render_score_section(
         return
 
     with st.container(border=True):
-        st.subheader("Estimated Digital SAT Score")
-        cols = st.columns(3)
-        cols[0].metric(
-            "Total Score",
+        st.caption("Predicted Score")
+        st.metric(
+            "Estimated Digital SAT Score",
             f"{estimate.total_score} ± {estimate.total_uncertainty}",
-            delta=f"Target: {target_score}",
-            delta_color="off",
         )
-        cols[1].metric(
-            "Reading & Writing",
-            f"{estimate.rw_score} ± {estimate.rw_uncertainty}",
-        )
-        cols[2].metric(
-            "Math",
-            f"{estimate.math_score} ± {estimate.math_uncertainty}",
-        )
-
+        st.caption(f"Target: {target_score}")
         total_score = int(estimate.total_score or 400)
         ratio = (
             1.0
@@ -133,20 +122,16 @@ def _render_score_section(
             text=f"Progress toward Target Score ({target_score}): {total_score} / {target_score}",
         )
 
-        capped_sections = [
-            label
-            for flag, label in (
-                (estimate.rw_capped, "Reading & Writing"),
-                (estimate.math_capped, "Math"),
-            )
-            if flag
-        ]
-        if capped_sections:
-            st.warning(
-                f"Foundational Reliability Cap active in {', '.join(capped_sections)}: "
-                "accuracy below 75% on recent foundational (1–4/10 difficulty) items caps this "
-                "section's estimate near 650 until foundational mastery recovers."
-            )
+    with st.container(border=True):
+        st.metric(
+            "Reading & Writing",
+            f"{estimate.rw_score} ± {estimate.rw_uncertainty}",
+        )
+    with st.container(border=True):
+        st.metric(
+            "Math",
+            f"{estimate.math_score} ± {estimate.math_uncertainty}",
+        )
 
 
 def _render_domain_breakdown(
@@ -156,10 +141,11 @@ def _render_domain_breakdown(
     domain_accuracy: dict[str, tuple[int, int]] = (perf or {}).get("domain_accuracy") or {}
     subskill_accuracy: dict[str, tuple[int, int]] = (perf or {}).get("subskill_accuracy") or {}
     rw_trap_counts: dict[str, int] = (perf or {}).get("rw_trap_counts") or {}
-    rw_col, math_col = st.columns(2)
+    sec_rw = st.expander("Reading & Writing", expanded=False)
+    sec_math = st.expander("Math", expanded=False)
 
     for spec in DOMAINS.values():
-        target_col = rw_col if spec.section == "rw" else math_col
+        target_section = sec_rw if spec.section == "rw" else sec_math
         domain_subs = [s for s in SUBSKILLS.values() if s.domain == spec.slug]
         sub_states = [skills[s.slug] for s in domain_subs if s.slug in skills]
         attempted_states = [st_obj for st_obj in sub_states if st_obj.attempts_count > 0]
@@ -199,7 +185,7 @@ def _render_domain_breakdown(
         speed_text = f"{avg_speed:.2f}x target" if avg_speed is not None else "—"
         diff_text = f"Difficulty {est_diff:.1f}/10" if attempted_states else "Baseline (4.5/10)"
 
-        with target_col:
+        with target_section:
             with st.container(border=True):
                 st.markdown(f"**{spec.label}**")
                 st.caption(
@@ -242,12 +228,69 @@ def _render_domain_breakdown(
                             st.rerun()
 
     if rw_trap_counts:
-        with st.container(border=True):
-            st.markdown("**Top R&W Trap Types Missed**")
-            for trap, count in list(rw_trap_counts.items())[:5]:
-                label = format_label(trap)
-                noun = "miss" if count == 1 else "misses"
-                st.markdown(f"- **{label}**: {count} {noun}")
+        with sec_rw:
+            with st.container(border=True):
+                st.markdown("**Top R&W Trap Types Missed**")
+                for trap, count in list(rw_trap_counts.items())[:5]:
+                    label = format_label(trap)
+                    noun = "miss" if count == 1 else "misses"
+                    col_trap, col_btn = st.columns(
+                        [0.75, 0.25], vertical_alignment="center", gap="small"
+                    )
+                    with col_trap:
+                        st.markdown(f"**{label}** · {count} {noun}")
+                    with col_btn:
+                        if st.button(
+                            "Try Similar",
+                            key=f"dash_try_trap_{trap}",
+                            type="secondary",
+                            use_container_width=True,
+                        ):
+                            st.session_state["drill_preset_trap"] = trap
+                            st.session_state["current_page"] = "Adaptive Drills"
+                            st.rerun()
+
+
+def _render_bluebook_card(bluebook_logs: list[BluebookLog]) -> None:
+    with st.container(border=True):
+        st.markdown("**Official Bluebook Companion**")
+        if bluebook_logs:
+            latest = bluebook_logs[0]
+            latest_total = int(latest.rw_score) + int(latest.math_score)
+            st.caption(
+                f"Logged {len(bluebook_logs)} official Bluebook test(s). Latest: {latest.test_name} ({latest_total})."
+            )
+        else:
+            st.caption(
+                "Take official practice tests in College Board's Bluebook app and log your scores here."
+            )
+        if st.button("Open Bluebook Tracker", key="dash_open_bluebook"):
+            st.session_state["current_page"] = "Bluebook Tracker"
+            st.rerun()
+
+
+def _format_sprint_best(entry: dict | None) -> str:
+    if not isinstance(entry, dict) or entry.get("correct") is None:
+        return "—"
+    correct = int(entry["correct"])
+    weighted = entry.get("weighted_score")
+    avg_diff = entry.get("avg_difficulty")
+    details: list[str] = []
+    if weighted is not None:
+        details.append(f"{float(weighted):g} pts")
+    if avg_diff is not None:
+        details.append(f"avg {float(avg_diff):.1f}/10")
+    suffix = f" ({', '.join(details)})" if details else ""
+    return f"{correct} correct{suffix}"
+
+
+def _render_sprint_bests_card(profile: dict) -> None:
+    bests = st.session_state.get("sprint_bests") or profile.get("sprint_bests_json") or {}
+    math_text = _format_sprint_best(bests.get("math"))
+    rw_text = _format_sprint_best(bests.get("rw"))
+    with st.container(border=True):
+        st.markdown("**5-Minute Sprint Bests**")
+        st.caption(f"Math Best: {math_text} · R&W Best: {rw_text}")
 
 
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
@@ -299,59 +342,67 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
     target_score = int(profile.get("target_score", 1500) or 1500)
     diagnostic_completed = bool(profile.get("diagnostic_completed", False))
+    trend_df = _build_trend_dataframe(snapshots, bluebook_logs)
+    series_cols = [
+        col
+        for col in ("EasySAT Estimate", "Official Bluebook")
+        if not trend_df.empty and trend_df[col].notna().any()
+    ]
 
-    _render_score_section(
-        estimate=estimate,
-        target_score=target_score,
-        rw_count=rw_count,
-        math_count=math_count,
-        diagnostic_completed=diagnostic_completed,
-    )
+    if estimate.unlocked or series_cols:
+        col_scores, col_chart = st.columns([1, 1.5], gap="large")
+        with col_scores:
+            _render_score_section(
+                estimate=estimate,
+                target_score=target_score,
+                rw_count=rw_count,
+                math_count=math_count,
+                diagnostic_completed=diagnostic_completed,
+            )
+        with col_chart:
+            with st.container(border=True):
+                st.subheader("Score Trend")
+                if series_cols:
+                    melted = trend_df.melt(
+                        id_vars=["Date"],
+                        value_vars=series_cols,
+                        var_name="Series",
+                        value_name="Score",
+                    ).dropna(subset=["Score"])
+                    chart = (
+                        alt.Chart(melted)
+                        .mark_line(point=True)
+                        .encode(
+                            x=alt.X("Date:N", sort=None, title="Date"),
+                            y=alt.Y(
+                                "Score:Q",
+                                scale=alt.Scale(domain=[400, 1600], clamp=True),
+                                title="Score (400–1600)",
+                            ),
+                            color=alt.Color("Series:N", title=""),
+                        )
+                        .properties(height=300)
+                    )
+                    st.altair_chart(chart, use_container_width=True)
+                else:
+                    st.caption(
+                        "Your score progression graph will appear here after your first diagnostic snapshot or Bluebook log."
+                    )
+            _render_bluebook_card(bluebook_logs)
+            _render_sprint_bests_card(profile)
+    else:
+        _render_score_section(
+            estimate=estimate,
+            target_score=target_score,
+            rw_count=rw_count,
+            math_count=math_count,
+            diagnostic_completed=diagnostic_completed,
+        )
+        _render_bluebook_card(bluebook_logs)
+        _render_sprint_bests_card(profile)
 
     if st.button("Start Targeted Practice", type="primary", key="dash_start_practice"):
         st.session_state["current_page"] = "Adaptive Drills"
         st.rerun()
 
-    trend_df = _build_trend_dataframe(snapshots, bluebook_logs)
-    if not trend_df.empty:
-        st.subheader("Score Trend")
-        series_cols = [
-            col
-            for col in ("EasySAT Estimate", "Official Bluebook")
-            if trend_df[col].notna().any()
-        ]
-        if series_cols:
-            melted = trend_df.melt(
-                id_vars=["Date"],
-                value_vars=series_cols,
-                var_name="Series",
-                value_name="Score",
-            ).dropna(subset=["Score"])
-            chart = (
-                alt.Chart(melted)
-                .mark_line(point=True)
-                .encode(
-                    x=alt.X("Date:N", sort=None, title="Date"),
-                    y=alt.Y(
-                        "Score:Q",
-                        scale=alt.Scale(domain=[400, 1600], clamp=True),
-                        title="Score (400–1600)",
-                    ),
-                    color=alt.Color("Series:N", title=""),
-                )
-            )
-            st.altair_chart(chart, use_container_width=True)
-
     _render_domain_breakdown(skills, perf)
-
-    with st.container(border=True):
-        st.subheader("Official Bluebook Companion")
-        if bluebook_logs:
-            latest = bluebook_logs[0]
-            latest_total = int(latest.rw_score) + int(latest.math_score)
-            st.write(f"Logged {len(bluebook_logs)} official Bluebook test(s). Latest: {latest.test_name} ({latest_total}).")
-        else:
-            st.write("Take official practice tests in College Board's Bluebook app and log your scores here.")
-        if st.button("Open Bluebook Tracker", key="dash_open_bluebook"):
-            st.session_state["current_page"] = "Bluebook Tracker"
-            st.rerun()

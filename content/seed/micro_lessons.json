@@ -121,8 +121,8 @@
   {
     "sub_skill": "nonlinear_eq_systems",
     "title": "Use Factoring, Discriminant, and Vieta Shortcuts",
-    "rule_summary_md": "For $ax^2 + bx + c = 0$, the discriminant $\\Delta = b^2 - 4ac$ determines real solution counts ($\\Delta > 0$: two; $\\Delta = 0$: one; $\\Delta < 0$: zero), and the sum of roots is $-b/a$ while the product is $c/a$.",
-    "worked_example_md": "**Problem:** Find the sum of all solutions to $2x^2 - 10x + 7 = 0$.  \n**Step:** By Vieta's formula, sum $= -b/a = -(-10)/2 = 5$.",
+    "rule_summary_md": "For $ax^2 + bx + c = 0$, the discriminant is $b^2 - 4ac$ (the part under the square root in the quadratic formula). It tells you how many real solutions exist: if $b^2 - 4ac > 0$ (positive), there are two real solutions; if $b^2 - 4ac = 0$, there is one real solution; and if $b^2 - 4ac < 0$ (negative), there are zero real solutions. For the solutions (roots) themselves, the sum of the roots is $-b/a$ and the product of the roots is $c/a$.",
+    "worked_example_md": "**Problem:** Find the sum of all solutions to $2x^2 - 10x + 7 = 0$.  \n**Step:** Using the sum-of-roots shortcut $-b/a$, the sum is $-(-10)/2 = 5$.",
     "common_trap_md": "Squaring an equation with radicals (like $\\sqrt{x+2} = x - 4$) and forgetting to plug solutions back in to drop extraneous roots."
   },
   {
