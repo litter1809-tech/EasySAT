@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 import streamlit as st
 
@@ -10,12 +11,19 @@ from easysat.db import EasySATDB
 from easysat.legal import TOS_VERSION
 from easysat.models import Choice, Question
 from easysat.ui.drill_view import (
-    render_question_workspace,
+    _render_answer_input,
     render_three_block_explanation,
     validate_and_grade_answer,
 )
+from easysat.ui.styles import escape_currency_dollars, get_logo_data_uri
 
 _LOG = logging.getLogger(__name__)
+_ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
+_SCORE_PROGRESSION_PATH = (
+    _ASSETS_DIR / "score_progression.jpg"
+    if (_ASSETS_DIR / "score_progression.jpg").is_file()
+    else _ASSETS_DIR / "score_progression.png"
+)
 
 _SAMPLE_QUESTION = Question(
     id="00000000-0000-4000-8000-000000000000",
@@ -28,15 +36,15 @@ _SAMPLE_QUESTION = Question(
     stimulus_md="A linear model for a tutoring plan is given by $3(x - 4) + 7 = 2x + 9$.",
     prompt_md="What is the value of $x + 2$?",
     choices=[
-        Choice(key="A", text="14", trap_type="solved_wrong_target", why_wrong="14 is the value of x, not x + 2."),
+        Choice(key="A", text="14", trap_type="solved_wrong_target", why_wrong="14 is the value of $x$, not $x + 2$."),
         Choice(key="B", text="16", trap_type=None, why_wrong=None),
-        Choice(key="C", text="12", trap_type="sign_error", why_wrong="Results from dropping the sign when distributing 3(x - 4)."),
-        Choice(key="D", text="4", trap_type="arithmetic", why_wrong="Combines constants before isolating x."),
+        Choice(key="C", text="12", trap_type="sign_error", why_wrong="Results from dropping the sign when distributing $3(x - 4)$."),
+        Choice(key="D", text="4", trap_type="arithmetic", why_wrong="Combines constants before isolating $x$."),
     ],
     correct_answer="B",
-    explanation_core="Solve for x first, then check what the question asks for (x + 2) before picking a choice.",
+    explanation_core="Solve for $x$ first, then check what the question asks for ($x + 2$) before picking a choice.",
     explanation_steps="Expand $3(x - 4) + 7 = 2x + 9$ to $3x - 5 = 2x + 9$, so $x = 14$. Therefore, $x + 2 = 16$.",
-    desmos_tip="Type `3(x - 4) + 7 = 2x + 9` into Desmos to read $x = 14$ directly from the vertical line.",
+    desmos_tip="Type $3(x - 4) + 7 = 2x + 9$ into Desmos to read $x = 14$ directly from the vertical line.",
     target_seconds=60,
     blueprint_tag="algebra_sample",
     status="active",
@@ -157,10 +165,18 @@ def _handle_login(db: EasySATDB | None) -> None:
 
 def _render_guest_preview() -> None:
     submitted = bool(st.session_state.get("guest_preview_submitted", False))
-    submit_clicked = False
+    with st.container(border=True):
+        st.caption(f"Sample Question · Target {_SAMPLE_QUESTION.target_seconds}s")
+        if _SAMPLE_QUESTION.stimulus_md.strip():
+            st.markdown(escape_currency_dollars(_SAMPLE_QUESTION.stimulus_md))
+        st.markdown(escape_currency_dollars(_SAMPLE_QUESTION.prompt_md))
+        selected_mcq, raw_spr = _render_answer_input(
+            _SAMPLE_QUESTION,
+            key_prefix="guest_sample",
+            disabled=submitted,
+            allow_strikethrough=True,
+        )
 
-    def _render_guest_footer() -> None:
-        nonlocal submit_clicked
         if not submitted:
             if st.button(
                 "Submit Answer",
@@ -168,49 +184,40 @@ def _render_guest_preview() -> None:
                 key="guest_preview_submit",
                 use_container_width=True,
             ):
-                submit_clicked = True
+                valid, answer, is_correct, err = validate_and_grade_answer(
+                    _SAMPLE_QUESTION, selected_mcq, raw_spr
+                )
+                if not valid or answer is None:
+                    st.error(err or "Please select an answer choice before submitting.")
+                    return
+                st.session_state["guest_preview_submitted"] = True
+                st.session_state["guest_preview_answer"] = answer
+                st.session_state["guest_preview_correct"] = is_correct
+                st.rerun()
         else:
             is_correct = bool(st.session_state.get("guest_preview_correct", False))
             chosen = st.session_state.get("guest_preview_answer", "")
             if is_correct:
-                st.success(f"Correct! Your answer: **{chosen}** — Create a free account above to save your progress.")
+                st.success(f"Correct! Your answer: **{chosen}** — Create a free account on the left to save your progress.")
             else:
                 st.error(
                     f"Incorrect — you answered **{chosen}**. Correct answer: **{_SAMPLE_QUESTION.correct_answer}**."
                 )
-
-    selected_mcq, raw_spr = render_question_workspace(
-        _SAMPLE_QUESTION,
-        key_prefix="guest_sample",
-        disabled=submitted,
-        allow_strikethrough=True,
-        hud_progress="Sample Question",
-        hud_timer=f"Target {_SAMPLE_QUESTION.target_seconds}s",
-        right_footer=_render_guest_footer,
-    )
-
-    if not submitted and submit_clicked:
-        valid, answer, is_correct, err = validate_and_grade_answer(
-            _SAMPLE_QUESTION, selected_mcq, raw_spr
-        )
-        if not valid or answer is None:
-            st.error(err or "Please select an answer choice before submitting.")
-            return
-        st.session_state["guest_preview_submitted"] = True
-        st.session_state["guest_preview_answer"] = answer
-        st.session_state["guest_preview_correct"] = is_correct
-        st.rerun()
-
-    if submitted:
-        with st.expander("Explanation & Strategy", expanded=True):
-            render_three_block_explanation(_SAMPLE_QUESTION)
+            with st.expander("Explanation & Strategy", expanded=True):
+                render_three_block_explanation(_SAMPLE_QUESTION)
 
 
 def render_auth_gate(db: EasySATDB | None) -> None:
     """Render required upfront Sign Up / Log In / Reset Password gate."""
-    _, col_center, _ = st.columns([1, 1.3, 1])
-    with col_center:
+    col_left, col_right = st.columns([1.15, 0.85], gap="large")
+    with col_left:
         with st.container(border=True):
+            logo_uri = get_logo_data_uri()
+            if logo_uri:
+                st.markdown(
+                    f'<img class="easysat-logo-auth" src="{logo_uri}" alt="EasySAT logo" />',
+                    unsafe_allow_html=True,
+                )
             st.title("EasySAT")
             st.markdown(
                 "**Go from 1000 to 1500+** on the Digital SAT with targeted adaptive drills, "
@@ -219,6 +226,9 @@ def render_auth_gate(db: EasySATDB | None) -> None:
             st.markdown(
                 "Sign up with your email and password to **save your progress**, "
                 "track weak topics, and build your estimated score."
+            )
+            st.markdown(
+                "EasySAT is **completely free and always will be** — our goal isn't profit, just helping students succeed."
             )
 
             if db is None:
@@ -312,6 +322,16 @@ def render_auth_gate(db: EasySATDB | None) -> None:
                                 "If an account exists for that email, a password reset link has been sent."
                             )
 
+    with col_right:
+        if _SCORE_PROGRESSION_PATH.is_file():
+            with st.container(key="auth_score_showcase", border=True):
+                st.markdown("**1190 PSAT → 1550 SAT (+360 Points)**")
+                st.caption("770 RW · 780 Math")
+                st.image(str(_SCORE_PROGRESSION_PATH), use_container_width=True)
+                st.caption(
+                    "Built by a 1550 scorer (1190 PSAT to 1550 SAT) using the study system behind this app."
+                )
+
         if st.button(
             "Try a Sample Question (No Sign-Up Required)",
             key="auth_guest_preview_btn",
@@ -323,6 +343,5 @@ def render_auth_gate(db: EasySATDB | None) -> None:
             )
             st.rerun()
 
-    if st.session_state.get("guest_preview_active"):
-        st.divider()
-        _render_guest_preview()
+        if st.session_state.get("guest_preview_active"):
+            _render_guest_preview()

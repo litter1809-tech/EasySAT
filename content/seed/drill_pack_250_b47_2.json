@@ -6341,7 +6341,7 @@
     ],
     "explanation_core": "The residuals at $x = 2, 4, 6, 8$ are $-1, +2, -1,$ and $+1$, summing to $+1$. For all five residuals to sum to $0$, the residual at $x = 10$ must be $-1$, giving $y = 29 - 1 = 28$.",
     "explanation_steps": "1. Compute predicted $\\hat{y}$ at $x = 2,4,6,8,10$: $9, 14, 19, 24, 29$.\n2. Residuals for first four points: $(8-9) + (16-14) + (18-19) + (25-24) = -1 + 2 - 1 + 1 = 1$.\n3. Total sum is $0$, so fifth residual is $-1$: $y = 29 + (-1) = 28$.",
-    "desmos_tip": "Compute `(9+14+19+24+29) - (8+16+18+25)` in Desmos since sum of $y$ equals sum of $\\hat{y}$.",
+    "desmos_tip": "Compute $(9+14+19+24+29) - (8+16+18+25)$ in Desmos since sum of $y$ equals sum of $\\hat{y}$.",
     "target_seconds": 80,
     "blueprint_tag": "problem_solving_data_analysis-two_var_data-b6",
     "status": "active",

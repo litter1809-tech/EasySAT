@@ -745,31 +745,34 @@ def test_legal_footer_accessible_pre_and_post_login():
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Pre-login footer -> Terms of Service sets ?page=terms
-    at.button(key="footer_tos_btn").click().run()
+    # Pre-login footer links to hosted GitHub Pages Privacy Policy and Terms of Service
+    pre_md = "\n".join(m.value for m in at.markdown)
+    assert "https://litter1809-tech.github.io/privacy.html" in pre_md
+    assert "https://litter1809-tech.github.io/terms.html" in pre_md
+
+    # Direct ?page=terms and ?page=privacy query_params routing without logging in
+    at.query_params["page"] = "terms"
+    at.run()
     assert not at.exception
-    assert at.query_params["page"] == "terms"
     assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
 
-    # Pre-login footer -> Privacy Policy sets ?page=privacy, and Back clears query_params
-    at.button(key="footer_privacy_btn").click().run()
+    at.query_params["page"] = "privacy"
+    at.run()
     assert not at.exception
-    assert at.query_params["page"] == "privacy"
     assert "never sold" in "\n".join(m.value for m in at.markdown).lower()
     at.button(key="legal_qp_back_btn").click().run()
     assert not at.exception
     assert "page" not in at.query_params
 
-    # Post-login footer -> Terms of Service sets ?page=terms while preserving session
+    # Post-login footer also renders hosted GitHub Pages links
     fake_db.profiles["u-1"] = {"user_id": "u-1", "target_score": 1500, "diagnostic_completed": False}
     at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
     at.session_state["access_token"] = "jwt-1"
     at.session_state["current_page"] = "Dashboard"
     at.run()
-    at.button(key="footer_tos_btn").click().run()
-    assert not at.exception
-    assert at.query_params["page"] == "terms"
-    assert TRADEMARK_DISCLAIMER in "\n".join(m.value for m in at.markdown)
+    post_md = "\n".join(m.value for m in at.markdown)
+    assert "https://litter1809-tech.github.io/privacy.html" in post_md
+    assert "https://litter1809-tech.github.io/terms.html" in post_md
 
 
 def test_settings_export_delete_guard_and_logout_wipe():

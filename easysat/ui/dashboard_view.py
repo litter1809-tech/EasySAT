@@ -13,6 +13,7 @@ from easysat.db import EasySATDB
 from easysat.models import BluebookLog, ScoreEstimate, SkillState, parse_utc
 from easysat.rating import estimate_scores
 from easysat.taxonomy import DOMAINS, SUBSKILLS, format_label
+from easysat.ui.styles import get_logo_data_uri
 
 
 def _rating_to_difficulty(rating: float) -> float:
@@ -251,7 +252,17 @@ def _render_domain_breakdown(
 
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render the Home Dashboard with score estimates, trends, mastery, and readiness."""
-    st.header("Dashboard")
+    logo_uri = get_logo_data_uri()
+    if logo_uri:
+        st.markdown(
+            f'<div class="easysat-brand-row">'
+            f'<img class="easysat-logo-inline" src="{logo_uri}" alt="EasySAT logo" />'
+            f'<h2 style="margin: 0; font-size: 1.85rem; font-weight: 700; color: #0F172A;">Dashboard</h2>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.header("Dashboard")
 
     data_version = st.session_state.get("_data_version", 0)
     use_cache = st.session_state.get("_test_db") is None

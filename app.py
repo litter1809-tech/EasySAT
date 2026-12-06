@@ -17,7 +17,7 @@ from easysat.ui.diagnostic_view import render_diagnostic
 from easysat.ui.drill_view import render_drill
 from easysat.ui.bluebook_view import render_bluebook_tracker
 from easysat.ui.settings_view import render_settings
-from easysat.ui.styles import inject_exam_css
+from easysat.ui.styles import get_logo_data_uri, inject_exam_css
 
 NAV_PAGES: tuple[str, ...] = (
     "Dashboard",
@@ -135,18 +135,14 @@ def render_legal_footer() -> None:
     """Render persistent Terms of Service and Privacy Policy navigation footer."""
     st.divider()
     st.markdown(
-        f'<p class="easysat-footer-disclaimer">{TRADEMARK_DISCLAIMER}</p>',
+        f'<p class="easysat-footer-disclaimer">{TRADEMARK_DISCLAIMER}</p>'
+        '<p class="easysat-footer-links">'
+        '<a href="https://litter1809-tech.github.io/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>'
+        ' · '
+        '<a href="https://litter1809-tech.github.io/terms.html" target="_blank" rel="noopener">Terms of Service</a>'
+        '</p>',
         unsafe_allow_html=True,
     )
-    _, col_tos, col_priv, _ = st.columns([3, 1.2, 1.2, 3])
-    with col_tos:
-        if st.button("Terms of Service", key="footer_tos_btn"):
-            st.query_params["page"] = "terms"
-            st.rerun()
-    with col_priv:
-        if st.button("Privacy Policy", key="footer_privacy_btn"):
-            st.query_params["page"] = "privacy"
-            st.rerun()
 
 
 def _render_legal_page(body_md: str, *, authenticated: bool) -> None:
@@ -160,7 +156,7 @@ def main() -> None:
     """Run the EasySAT application shell."""
     st.set_page_config(
         page_title="EasySAT — Digital SAT Prep",
-        page_icon="📘",
+        page_icon="assets/favicon_mark.png",
         layout="wide",
     )
     inject_exam_css()
@@ -234,7 +230,17 @@ def main() -> None:
         st.session_state["_last_page"] = current_page
 
     with st.sidebar:
-        st.title("EasySAT")
+        logo_uri = get_logo_data_uri()
+        if logo_uri:
+            st.markdown(
+                f'<div class="easysat-brand-row">'
+                f'<img class="easysat-logo-inline" src="{logo_uri}" alt="EasySAT logo" />'
+                f'<span style="font-size: 1.55rem; font-weight: 700; color: #0F172A;">EasySAT</span>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
+        else:
+            st.title("EasySAT")
         st.caption(user.get("email", ""))
         for page_name in NAV_PAGES:
             btn_type = "primary" if current_page == page_name else "secondary"

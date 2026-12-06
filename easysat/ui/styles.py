@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import html
+from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
@@ -105,6 +107,21 @@ DESMOS_CB_TESTING_URL = "https://www.desmos.com/testing/cb-sat-ap/graphing"
 DESMOS_FALLBACK_URL = "https://www.desmos.com/calculator"
 
 
+_LOGO_PATH = Path(__file__).resolve().parents[2] / "assets" / "favicon_mark.png"
+_FALLBACK_LOGO_PATH = Path(__file__).resolve().parents[2] / "assets" / "logo.jpg"
+
+
+@st.cache_data(show_spinner=False)
+def get_logo_data_uri() -> str:
+    """Return base64 data URI for the EasySAT logo, or empty string if missing."""
+    path = _LOGO_PATH if _LOGO_PATH.is_file() else _FALLBACK_LOGO_PATH
+    if not path.is_file():
+        return ""
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
 def inject_exam_css() -> None:
     """Inject Bluebook-inspired high-contrast exam CSS into the Streamlit page."""
     st.markdown(
@@ -182,6 +199,36 @@ def inject_exam_css() -> None:
             color: #64748B;
             margin-top: -0.65rem;
             margin-bottom: 0;
+        }
+        .easysat-logo-auth {
+            display: block;
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+        .easysat-brand-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.35rem;
+        }
+        .easysat-logo-inline {
+            height: 34px;
+            width: 34px;
+            object-fit: contain;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .st-key-auth_score_showcase {
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 12px !important;
+            background-color: #FFFFFF !important;
+            padding: 1.25rem !important;
+        }
+        .st-key-auth_score_showcase img {
+            border-radius: 8px !important;
         }
         [class*="st-key-question_left_card_"] {
             min-height: 360px !important;
@@ -402,27 +449,21 @@ def inject_exam_css() -> None:
             color: #64748B;
             margin-bottom: 0.25rem;
         }
-        .st-key-footer_tos_btn button,
-        .st-key-footer_privacy_btn button {
-            border: none !important;
-            background: transparent !important;
-            box-shadow: none !important;
-            padding: 0.1rem 0.5rem !important;
-            min-height: 0 !important;
-            color: #64748B !important;
-            font-size: 12px !important;
-            font-weight: 400 !important;
+        .easysat-footer-links {
+            text-align: center;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 0.25rem;
+            margin-bottom: 0;
         }
-        .st-key-footer_tos_btn button p,
-        .st-key-footer_privacy_btn button p {
-            font-size: 12px !important;
-            color: #64748B !important;
+        .easysat-footer-links a {
+            color: #64748B;
+            text-decoration: none;
+            margin: 0 0.45rem;
         }
-        .st-key-footer_tos_btn button:hover,
-        .st-key-footer_privacy_btn button:hover {
-            color: #0F172A !important;
-            text-decoration: underline !important;
-            background: transparent !important;
+        .easysat-footer-links a:hover {
+            color: #0F172A;
+            text-decoration: underline;
         }
         </style>
         """,
