@@ -34,7 +34,7 @@ from easysat.rating import (
     update_skill_state,
 )
 from easysat.selector import update_review_item
-from easysat.taxonomy import DOMAINS, ERROR_REASONS, SUBSKILLS
+from easysat.taxonomy import DOMAINS, SUBSKILLS
 from easysat.ui.styles import (
     sanitize_stimulus_html,
     sanitize_svg,
@@ -346,6 +346,19 @@ class FakeAppDB:
             and (since_utc is None or att["created_at"] > since_utc)
         )
 
+    def save_study_prefs(self, user_id: str, study_prefs: dict) -> None:
+        self.profiles[user_id]["study_prefs_json"] = study_prefs
+
+    def count_attempts_today(self, user_id: str) -> int:
+        today_start = datetime.now(timezone.utc).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
+        return sum(
+            1
+            for att in self.attempts
+            if att["user_id"] == user_id and att["created_at"] >= today_start
+        )
+
     def record_drill_attempt(
         self,
         user_id: str,
@@ -444,14 +457,6 @@ class FakeAppDB:
                     }
                 )
         return attempt_id, updated_state
-
-    def update_attempt_error_reason(
-        self, attempt_id: str, user_id: str, reason: str
-    ) -> None:
-        for att in self.attempts:
-            if att["id"] == attempt_id and att["user_id"] == user_id:
-                att["error_reason"] = reason
-                break
 
     def flag_question(self, user_id: str, question_id: str, reason: str) -> None:
         self.question_flags[(user_id, question_id)] = {
@@ -647,7 +652,6 @@ def test_stimulus_and_svg_sanitizers_strip_xss_vectors():
     assert "<u onclick" not in safe
     assert "<iframe" not in safe
 
-    # Malformed XML/HTML SVG payloads are rejected outright
     malformed_svg = (
         '<svg viewBox="0 0 100 100" onload="alert(1)">'
         "<script>alert(2)</script>"
@@ -657,7 +661,6 @@ def test_stimulus_and_svg_sanitizers_strip_xss_vectors():
     )
     assert sanitize_svg(malformed_svg) == ""
 
-    # Valid XML containing <script> and on*= strips unsafe tags/attrs while keeping geometry
     valid_xml_dirty_svg = (
         '<svg viewBox="0 0 100 100" onload="alert(1)">'
         "<script>alert(2)</script>"
@@ -688,7 +691,6 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     at.run()
     assert not at.exception
 
-    # Attempt signup with unchecked 13+ / ToS box -> blocked and clears password keys
     at.text_input(key="signup_email").set_value("student@example.com")
     at.text_input(key="signup_password").set_value("strongpass1")
     at.text_input(key="signup_confirm_password").set_value("strongpass1")
@@ -699,7 +701,6 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert at.session_state["signup_password"] == ""
     assert at.session_state["signup_confirm_password"] == ""
 
-    # Check ToS box but provide < 8 char password -> blocked and clears password keys
     at.checkbox(key="signup_tos_accepted").check()
     at.text_input(key="signup_password").set_value("short7")
     at.text_input(key="signup_confirm_password").set_value("short7")
@@ -710,7 +711,6 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert at.session_state["signup_password"] == ""
     assert at.session_state["signup_confirm_password"] == ""
 
-    # Mismatched confirm password -> blocked and clears password keys
     at.text_input(key="signup_password").set_value("strongpass1")
     at.text_input(key="signup_confirm_password").set_value("different1")
     at.button(key="signup_submit").click().run()
@@ -720,7 +720,6 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert at.session_state["signup_password"] == ""
     assert at.session_state["signup_confirm_password"] == ""
 
-    # Valid signup -> calls db.sign_up and shows verification message
     at.text_input(key="signup_password").set_value("strongpass1")
     at.text_input(key="signup_confirm_password").set_value("strongpass1")
     at.button(key="signup_submit").click().run()
@@ -729,7 +728,6 @@ def test_signup_validation_requires_tos_and_8_char_password_and_never_stores_pas
     assert fake_db.sign_up_calls[0]["tos_version"] == TOS_VERSION
     assert any("confirm" in s.value.lower() or "email" in s.value.lower() for s in at.success)
 
-    # Verify password is never retained in session_state after submission
     for k in ("signup_password", "signup_confirm_password"):
         assert not at.session_state[k] if k in at.session_state else True
 
@@ -740,7 +738,6 @@ def test_login_generic_error_and_successful_login_without_password_in_session_st
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Failed login shows generic error and clears login_password
     at.text_input(key="login_email").set_value("student@example.com")
     at.text_input(key="login_password").set_value("wrongpass1")
     at.button(key="login_submit").click().run()
@@ -749,7 +746,6 @@ def test_login_generic_error_and_successful_login_without_password_in_session_st
     assert "user" not in at.session_state
     assert at.session_state["login_password"] == ""
 
-    # Successful login sets user + tokens and clears password from session_state
     fake_db.profiles["u-1"] = {
         "user_id": "u-1",
         "target_score": 1520,
@@ -779,12 +775,10 @@ def test_legal_footer_accessible_pre_and_post_login():
     at.session_state["_test_db"] = fake_db
     at.run()
 
-    # Pre-login footer links to hosted GitHub Pages Privacy Policy and Terms of Service
     pre_md = "\n".join(m.value for m in at.markdown)
     assert "https://litter1809-tech.github.io/privacy.html" in pre_md
     assert "https://litter1809-tech.github.io/terms.html" in pre_md
 
-    # Direct ?page=terms and ?page=privacy query_params routing without logging in
     at.query_params["page"] = "terms"
     at.run()
     assert not at.exception
@@ -798,7 +792,6 @@ def test_legal_footer_accessible_pre_and_post_login():
     assert not at.exception
     assert "page" not in at.query_params
 
-    # Post-login footer also renders hosted GitHub Pages links
     fake_db.profiles["u-1"] = {"user_id": "u-1", "target_score": 1500, "diagnostic_completed": False}
     at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
     at.session_state["access_token"] = "jwt-1"
@@ -829,7 +822,6 @@ def test_settings_export_delete_guard_and_logout_wipe():
     _button_by_label(at.sidebar.button, "Account Settings").click().run()
     assert not at.exception
 
-    # Export button is on-demand behind "Prepare Export" and returns valid JSON
     assert len(at.download_button) == 0
     _button_by_label(at.button, "Prepare Export").click().run()
     assert not at.exception
@@ -839,7 +831,6 @@ def test_settings_export_delete_guard_and_logout_wipe():
     assert dl.proto.url
     assert fake_db.export_user_data("u-1")["profile"]["user_id"] == "u-1"
 
-    # Update target score (supports 400..1600, including < 1000)
     at.number_input(key="settings_target_score").set_value(850)
     _button_by_label(at.button, "Save Target Score").click().run()
     assert not at.exception
@@ -849,7 +840,6 @@ def test_settings_export_delete_guard_and_logout_wipe():
     assert not at.exception
     assert fake_db.profiles["u-1"]["target_score"] == 1560
 
-    # Update password validates length and clears password keys
     at.text_input(key="settings_new_password").set_value("newstrongpass9")
     at.text_input(key="settings_confirm_password").set_value("newstrongpass9")
     _button_by_label(at.button, "Update Password").click().run()
@@ -858,14 +848,12 @@ def test_settings_export_delete_guard_and_logout_wipe():
     assert at.session_state["settings_new_password"] == ""
     assert at.session_state["settings_confirm_password"] == ""
 
-    # Delete My Account requires exact "DELETE"
     at.text_input(key="settings_delete_confirm").set_value("delete")
     _button_by_label(at.button, "Delete My Account").click().run()
     assert not at.exception
     assert fake_db.delete_account_tokens == []
     assert any("DELETE" in e.value for e in at.error)
 
-    # Typing "DELETE" deletes account and wipes session state
     at.text_input(key="settings_delete_confirm").set_value("DELETE")
     _button_by_label(at.button, "Delete My Account").click().run()
     assert not at.exception
@@ -874,7 +862,6 @@ def test_settings_export_delete_guard_and_logout_wipe():
     assert "access_token" not in at.session_state
     assert "refresh_token" not in at.session_state
 
-    # Log back in, open Settings, and verify Log Out wipes session state
     at.session_state["user"] = {"id": "u-1", "email": "student@example.com"}
     at.session_state["access_token"] = "jwt-secret-2"
     at.session_state["refresh_token"] = "ref-secret-2"
@@ -946,7 +933,6 @@ render_math_reference_sheet()
 
 
 def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
-    # Malformed HTML5 / XML bypass vectors must be rejected completely
     rejected_vectors = [
         '<svg><a/href="&#106;avascript:alert(1)"><circle/></a></svg>',
         '<svg><a id="x"href="&#106;avascript:alert(1)"><circle/></a></svg>',
@@ -958,7 +944,6 @@ def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
     for payload in rejected_vectors:
         assert sanitize_svg(payload) == ""
 
-    # Valid XML wrapping disallowed SMIL/style/HTML elements drops disallowed elements & attrs
     smil_payload = (
         '<svg viewBox="0 0 100 100">'
         '<animate attributeName="href" to="javascript:alert(1)"/>'
@@ -975,11 +960,9 @@ def test_svg_xml_allowlist_blocks_bypass_vectors_and_preserves_seed_and_text():
     for forbidden in ("animate", "set", "style", "foreignobject", "img", "onerror", "javascript:"):
         assert forbidden not in lower
 
-    # Valid text labels containing "Data:" must survive intact
     labeled = '<svg viewBox="0 0 100 40"><text x="5" y="20">Data: Trial 1</text></svg>'
     assert "Data: Trial 1" in sanitize_svg(labeled)
 
-    # All seed SVGs pass sanitize_svg cleanly with geometry intact
     seed_root = Path(__file__).resolve().parent.parent / "content" / "seed"
     drills = json.loads((seed_root / "starter_drills.json").read_text(encoding="utf-8"))
     seed_svgs = [q["svg_markup"] for q in drills if q.get("svg_markup")]
@@ -1014,7 +997,6 @@ def test_get_db_syncs_rotated_tokens_and_handles_expired_session():
         assert state_rotated["access_token"] == "new-acc"
         assert state_rotated["refresh_token"] == "new-ref"
 
-    # Expired session during set_session clears auth state and falls back to anon client
     anon_client = SimpleNamespace(auth=SimpleNamespace(get_session=lambda: None))
     state_expired = {
         "user": {"id": "u-1", "email": "s@example.com"},
@@ -1059,9 +1041,6 @@ def test_expired_profile_fetch_clears_session_and_returns_to_auth_gate():
     assert "save your progress" in "\n".join(m.value for m in at.markdown).lower()
 
 
-# ---------------------------------------------------------------------------
-# Part 2: Dashboard, Baseline Diagnostic, and Targeted Adaptive Drill UI
-# ---------------------------------------------------------------------------
 
 
 def _all_rendered_text(at: AppTest) -> str:
@@ -1115,7 +1094,6 @@ def test_new_user_dashboard_shows_locked_score_and_baseline_diagnostic_cta():
     for spec in DOMAINS.values():
         assert spec.label in text
 
-    # Clicking the Baseline Diagnostic CTA routes straight to Baseline Diagnostic
     diag_cta.click().run()
     assert not at.exception
     assert at.session_state["current_page"] == "Baseline Diagnostic"
@@ -1128,12 +1106,10 @@ def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashbo
     at.run()
     assert not at.exception
 
-    # Unlock explanation & Pause/Skip to Drills option must be visible upfront
     intro_text = _all_rendered_text(at).lower()
     assert "12" in intro_text and "6" in intro_text
     _button_by_label(at.button, "Pause & Go to Drills")
 
-    # Complete all 16 adaptive diagnostic items (8 R&W then 8 Math)
     for step_idx in range(16):
         page_text = _all_rendered_text(at)
         assert "Core Takeaway" not in page_text
@@ -1158,7 +1134,6 @@ def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashbo
     assert "Diagnostic Complete" in summary_text
     assert "±" in summary_text
 
-    # Add a Bluebook log and >=5 Band 1-3 misses to verify trend chart + Band 1-3 cap warning on Dashboard
     fake_db.bluebook_logs.append(
         BluebookLog(
             id="bb-1",
@@ -1188,7 +1163,6 @@ def test_baseline_diagnostic_adaptive_flow_hides_explanations_and_unlocks_dashbo
 
 def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanation_and_flag():
     fake_db = FakeAppDB()
-    # Keep 1 Math SPR item (percentages, Band 2) and 1 R&W MCQ item (words_in_context, Band 2)
     spr_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000039")
     rw_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000001")
     fake_db.questions = [spr_q, rw_q]
@@ -1198,7 +1172,6 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     at.run()
     assert not at.exception
 
-    # Switch filter to Math -> picks spr_q without exposing domain/sub-skill/band in filter or card
     at.selectbox(key="drill_focus_filter").select("Math").run()
     assert not at.exception
 
@@ -1209,14 +1182,12 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert any("desmos" in exp.label.lower() for exp in at.expander)
     assert any("reference sheet" in exp.label.lower() for exp in at.expander)
 
-    # Malformed SPR ("1/0") shows inline validation error WITHOUT recording an attempt
     at.text_input[0].set_value("1/0")
     _button_by_label(at.button, "Submit Answer").click().run()
     assert not at.exception
     assert len(fake_db.attempts) == 0
     assert any("zero" in err.value.lower() for err in at.error)
 
-    # Valid SPR ("64") records attempt and reveals Band, Domain, Sub-skill, and all 3 explanation blocks
     at.text_input[0].set_value("64")
     _button_by_label(at.button, "Submit Answer").click().run()
     assert not at.exception
@@ -1232,7 +1203,6 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert "Clean Solution" in after_spr_text
     assert "Why Wrong Choices Fail" not in after_spr_text
 
-    # Switch to Reading & Writing -> test strikethrough, wrong MCQ submit, distractor traps, error reason, and flag
     at.selectbox(key="drill_focus_filter").select("Reading & Writing").run()
     assert not at.exception
     before_rw = _all_rendered_text(at)
@@ -1240,7 +1210,6 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert DOMAINS[rw_q.domain].label not in before_rw
     assert "Nadia Okafor" in before_rw
 
-    # Inline crossout pill icon toggles strikethrough without selecting; persists across reruns
     assert not any("crossout" in c.label.lower() or "strike " in c.label.lower() for c in at.checkbox)
     crossout_a = [b for b in at.button if b.key and b.key.endswith("_crossout_A")][0]
     crossout_a.click().run()
@@ -1249,19 +1218,16 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert _choice_button(at, "A").proto.type == "secondary"
     assert len(fake_db.attempts) == 1
 
-    # Select choice A, then click again to unpick it (crossout remains until undone)
     _choice_button(at, "A").click().run()
     assert _choice_button(at, "A").proto.type == "primary"
     _choice_button(at, "A").click().run()
     assert _choice_button(at, "A").proto.type == "secondary"
     assert _choice_button(at, "A").label.startswith("~~")
 
-    # Click crossout icon again to un-cross choice A
     [b for b in at.button if b.key and b.key.endswith("_crossout_A")][0].click().run()
     assert not at.exception
     assert not _choice_button(at, "A").label.startswith("~~")
 
-    # Pick wrong answer "A" and submit
     _choice_button(at, "A").click().run()
     _button_by_label(at.button, "Submit Answer").click().run()
     assert not at.exception
@@ -1277,7 +1243,6 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
     assert "Contradicts the goal" in after_rw_text
     assert "Why I missed this" not in after_rw_text
 
-    # Flag confusing question safely (XSS payload does not break or render raw script)
     assert any("flag confusing question" in exp.label.lower() for exp in at.expander)
     flag_inputs = [ti for ti in at.text_input if "confusing" in ti.label.lower()]
     assert flag_inputs
@@ -1290,7 +1255,6 @@ def test_drill_view_hides_band_validates_spr_inline_and_renders_3_block_explanat
 
 def test_drill_two_consecutive_misses_triggers_inline_quick_concept_card():
     fake_db = FakeAppDB()
-    # Keep 2 questions on words_in_context so consecutive misses hit the same sub-skill
     wic_questions = [q for q in fake_db.questions if q.sub_skill == "words_in_context"]
     assert len(wic_questions) == 2
     fake_db.questions = wic_questions
@@ -1302,7 +1266,6 @@ def test_drill_two_consecutive_misses_triggers_inline_quick_concept_card():
     at.run()
     assert not at.exception
 
-    # Miss #1: streak becomes 1 -> no Quick Concept Card yet
     first_prompt = _all_rendered_text(at)
     q1 = next(q for q in wic_questions if q.stimulus_md[:25] in first_prompt)
     wrong_1 = next(c.key for c in q1.choices if c.key != q1.correct_answer)
@@ -1312,7 +1275,6 @@ def test_drill_two_consecutive_misses_triggers_inline_quick_concept_card():
     assert fake_db.skill_states[("u-1", "words_in_context")].recent_misses_streak == 1
     assert "Quick Concept Card" not in _all_rendered_text(at)
 
-    # Advance to Question #2 and miss again: streak becomes 2 -> inline Quick Concept Card appears
     _button_by_label(at.button, "Next Question").click().run()
     assert not at.exception
     second_prompt = _all_rendered_text(at)
@@ -1332,7 +1294,6 @@ def test_drill_two_consecutive_misses_triggers_inline_quick_concept_card():
 
 def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     fake_db = FakeAppDB()
-    # Question 27 (linear_functions) includes both inline SVG and a Desmos Shortcut tip
     svg_q = next(q for q in fake_db.questions if q.id == "10000000-0000-4000-8000-000000000027")
     assert svg_q.svg_markup and svg_q.desmos_tip
 
@@ -1341,7 +1302,6 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     at.run()
     assert not at.exception
 
-    # Answer 1 diagnostic item, pause to Drills, then return and verify progress persisted (2 of 16)
     _choice_button(at, "A").click().run()
     _button_by_label(at.button, "Submit Answer").click().run()
     assert "Question 2 of 16" in at.progress[0].proto.text
@@ -1353,7 +1313,6 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     assert not at.exception
     assert len(at.session_state["diag_state"]["rw_results"]) == 1
 
-    # Jump from Dashboard sub-skill practice button into Specific Sub-skill drill (circles -> 1 question -> pool exhausted on next)
     _button_by_label(at.sidebar.button, "Dashboard").click().run()
     assert not at.exception
     _button_by_label(at.button, "Practice Linear Functions").click().run()
@@ -1362,7 +1321,6 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     assert at.selectbox(key="drill_focus_filter").value == "Specific Sub-skill"
     assert at.selectbox(key="drill_subskill_filter").value == "linear_functions"
 
-    # Restrict questions to just svg_q so SVG + Desmos Shortcut + pool exhaustion are deterministic
     fake_db.questions = [svg_q]
     at.session_state["drill_state"]["current_question"] = None
     at.run()
@@ -1376,7 +1334,6 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     assert "Desmos Shortcut" not in _all_rendered_text(at)
     assert svg_q.desmos_tip in _all_rendered_text(at)
 
-    # Advancing with only 1 question in the pool surfaces the polite 14-day pool_exhausted notice
     _button_by_label(at.button, "Next Question").click().run()
     assert not at.exception
     assert "14 days" in _all_rendered_text(at)
@@ -1448,9 +1405,6 @@ def test_bluebook_tracker_cleared_date_shows_validation_error_without_crashing()
     assert any("valid test date" in err.value.lower() for err in at.error)
 
 
-# ---------------------------------------------------------------------------
-# Final Review Fix Wave UI regressions (Findings 1, 2, 3, 5)
-# ---------------------------------------------------------------------------
 
 
 def test_drill_isomorphic_spaced_review_advances_original_review_item():
@@ -1498,12 +1452,10 @@ def test_drill_isomorphic_spaced_review_advances_original_review_item():
     at.run()
     assert not at.exception
 
-    # Selector should surface q_iso for spaced_review and store review_item_id in drill_state
     assert "Isomorphic passage" in _all_rendered_text(at)
     assert at.session_state["drill_state"]["current_question"].id == q_iso.id
     assert at.session_state["drill_state"].get("review_item_id") == due_item.id
 
-    # Passing q_iso advances the original due_item (id=rev-iso-1, question_id=q_orig.id)
     _choice_button(at, q_iso.correct_answer).click().run()
     _button_by_label(at.button, "Submit Answer").click().run()
     assert not at.exception
@@ -1519,7 +1471,6 @@ def test_drill_isomorphic_spaced_review_advances_original_review_item():
 
 def test_diagnostic_retake_preserves_existing_skill_states_and_shows_note():
     fake_db = FakeAppDB()
-    # Exclude circles so it remains untested during retake, while words_in_context is tested
     fake_db.questions = [q for q in fake_db.questions if q.sub_skill != "circles"]
 
     prior_time = datetime.now(timezone.utc) - timedelta(days=3)
@@ -1533,7 +1484,6 @@ def test_diagnostic_retake_preserves_existing_skill_states_and_shows_note():
         avg_time_ratio=1.12,
         updated_at=prior_time,
     )
-    # Also seed the very first R&W band-4 question so diagnostic definitely tests it
     first_rw = min(
         (q for q in fake_db.questions if q.section == "rw"),
         key=lambda q: (abs(q.band - 4), q.id),
@@ -1587,12 +1537,10 @@ def test_dashboard_renders_domain_subskill_accuracy_and_top_rw_traps():
     fake_db.questions = [q_wic_custom, q_math]
 
     now_utc = datetime.now(timezone.utc)
-    # 2 R&W misses on reverse_logic, 1 miss on out_of_scope, 1 correct (25% accuracy on words_in_context)
     fake_db.record_drill_attempt("u-1", q_wic_custom, "A", True, 30, now=now_utc - timedelta(minutes=10))
     fake_db.record_drill_attempt("u-1", q_wic_custom, "B", False, 35, now=now_utc - timedelta(minutes=9))
     fake_db.record_drill_attempt("u-1", q_wic_custom, "B", False, 35, now=now_utc - timedelta(minutes=8))
     fake_db.record_drill_attempt("u-1", q_wic_custom, "D", False, 35, now=now_utc - timedelta(minutes=7))
-    # 2 Math correct (100% accuracy on linear_eq_one_var)
     fake_db.record_drill_attempt("u-1", q_math, q_math.correct_answer, True, 30, now=now_utc - timedelta(minutes=6))
     fake_db.record_drill_attempt("u-1", q_math, q_math.correct_answer, True, 30, now=now_utc - timedelta(minutes=5))
 
@@ -1640,7 +1588,6 @@ def test_get_db_reuses_cached_client_and_refreshes_expiring_jwt():
         assert db1 is db2
         assert mock_factory.call_count == 1
 
-        # Expiring token triggers refresh on next get_db()
         fake_state["access_token"] = expiring_jwt
         db3 = easysat_app.get_db()
         assert db3.client is c2
@@ -1659,7 +1606,6 @@ def test_diagnostic_progress_persists_across_session_reload():
     assert not at1.exception
     assert fake_db.profiles["u-1"].get("diagnostic_state_json") is not None
 
-    # Simulate fresh browser tab / session reload with no diag_state in session_state
     saved_diag = fake_db.profiles["u-1"]["diagnostic_state_json"]
     at2 = _setup_authenticated_app(fake_db, diagnostic_completed=False)
     fake_db.profiles["u-1"]["diagnostic_state_json"] = saved_diag
@@ -1682,6 +1628,65 @@ def test_escape_currency_dollars_handles_latex_and_prose_currency():
     assert escape_currency_dollars("($400 < $750) and ($ millions)") == "(&#36;400 < &#36;750) and (&#36; millions)"
     assert escape_currency_dollars("$2ab$ and $3x$ and $11$") == "$2ab$ and $3x$ and $11$"
     assert escape_currency_dollars(r"Costs $\$54$", html_entity=False) == r"Costs \$54"
+    assert (
+        escape_currency_dollars("Price Spikes (> $200/MWh) and ($46.2/MWh)")
+        == "Price Spikes (> &#36;200/MWh) and (&#36;46.2/MWh)"
+    )
+
+
+def test_sanitize_stimulus_html_currency_math_and_seed_guard():
+    import re
+    from easysat.ui.styles import sanitize_stimulus_html
+
+    tutor_raw = (
+        r"A tutor charges $\$35$ per hour plus a one-time $\$20$ materials fee. "
+        r"A student has a budget of at most $\$300$ for tutoring."
+    )
+    tutor_out = sanitize_stimulus_html(tutor_raw)
+    assert tutor_out == (
+        "A tutor charges &#36;35 per hour plus a one-time &#36;20 materials fee. "
+        "A student has a budget of at most &#36;300 for tutoring."
+    )
+    assert "\\textdollar" not in tutor_out
+    assert "$$" not in tutor_out
+
+    ineq_out = sanitize_stimulus_html("1. Add $4$ to both sides: $3x > 15$.\n2. Of the choices, only $6 > 5$.")
+    assert "$6 > 5$" in ineq_out
+    assert "$6 < k < 12$" in sanitize_stimulus_html("$6 < k < 12$")
+    assert r"\frac{40 - 28}{16 - 10} = \textdollar 2" in sanitize_stimulus_html(
+        r"adds $\frac{40 - 28}{16 - 10} = \$2$."
+    )
+
+    seed_dir = Path(__file__).resolve().parents[1] / "content" / "seed"
+    for path in sorted(seed_dir.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        strings: list[tuple[str, str]] = []
+        if isinstance(data, list):
+            for idx, item in enumerate(data):
+                if isinstance(item, dict):
+                    qid = str(item.get("id") or item.get("slug") or f"idx-{idx}")
+                    for k, v in item.items():
+                        if isinstance(v, str) and "$" in v:
+                            strings.append((f"{qid}.{k}", v))
+                        elif isinstance(v, list):
+                            for sub in v:
+                                if isinstance(sub, dict):
+                                    for sk, sv in sub.items():
+                                        if isinstance(sv, str) and "$" in sv:
+                                            strings.append((f"{qid}.{k}.{sk}", sv))
+        for label, raw in strings:
+            out = sanitize_stimulus_html(raw)
+            stripped = re.sub(r"\$\$[\s\S]*?\$\$", "", out).replace("\\$", "")
+            assert stripped.count("$") % 2 == 0, f"Unbalanced $ in {path.name}:{label}: {out}"
+            if "\\textdollar" in out:
+                assert re.search(r"\$[^$\n]*\\textdollar[^$\n]*\$", out), (
+                    f"Unclosed \\textdollar in {path.name}:{label}: {out}"
+                )
+            for m in re.finditer(r"\$\$([^$]+)\$\$", out):
+                inner = re.sub(r"\\text\{[^}]*\}|\\[a-zA-Z]+", "", m.group(1))
+                assert len(re.findall(r"\b[a-zA-Z]{3,}\b", inner)) < 3, (
+                    f"Prose promoted to display math in {path.name}:{label}: {m.group(0)}"
+                )
 
 
 def test_sanitize_stimulus_html_blocks_xss_inside_math():
@@ -1989,6 +1994,109 @@ def test_suggestions_view_submits_and_enforces_cooldown():
     assert not at.exception
     assert "please wait" in _all_rendered_text(at).lower()
     assert len(fake_db.suggestions) == 1
+
+
+def test_study_loop_dashboard_courses_desmos_and_topic_blitz():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+    assert "Recommended Next Step" in _all_rendered_text(at)
+
+    at.button(key="dash_rec_desmos").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Courses"
+    assert at.selectbox(key="courses_section").value == "Desmos Mastery"
+    assert any(exp.label == "Desmos Keyboard Shortcuts" for exp in at.expander)
+    assert "x1 = [1...10]" in _all_rendered_text(at)
+
+    at.button(key="courses_desmos_blitz_equations_systems").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert at.selectbox(key="drill_focus_filter").value == "5-Minute Blitz"
+    assert at.selectbox(key="drill_sprint_section").value == "Math (5:00)"
+    assert "Systems of Two Linear Equations" in _all_rendered_text(at)
+
+    cur_q = at.session_state["drill_state"]["current_question"]
+    if _has_mcq_choices(at):
+        wrong_key = next(c.key for c in cur_q.choices if c.key != cur_q.correct_answer)
+        _choice_button(at, wrong_key).click().run()
+    else:
+        at.text_input[0].set_value("9999")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    _button_by_label(at.button, "End Sprint").click().run()
+    assert not at.exception
+
+    summary_text = _all_rendered_text(at)
+    assert "Missed topics:" in summary_text
+    assert fake_db.profiles["u-1"].get("sprint_bests_json", {}).get("math") is None
+    _button_by_label(at.button, "Open Course Lesson")
+    at.button(key="sprint_open_desmos").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Courses"
+    assert at.selectbox(key="courses_section").value == "Desmos Mastery"
+
+    now_utc = datetime.now(timezone.utc)
+    fake_db.skill_states[("u-1", "boundaries")] = SkillState(
+        user_id="u-1",
+        sub_skill="boundaries",
+        rating=1020.0,
+        rd=120.0,
+        attempts_count=3,
+        updated_at=now_utc,
+    )
+    fake_db.skill_states[("u-1", "linear_equations_1")] = SkillState(
+        user_id="u-1",
+        sub_skill="linear_equations_1",
+        rating=1280.0,
+        rd=120.0,
+        attempts_count=3,
+        updated_at=now_utc,
+    )
+    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    assert "Boundaries" in _all_rendered_text(at)
+    at.button(key="dash_rec_course").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Courses"
+    assert at.selectbox(key="courses_section").value == "Reading & Writing"
+    assert at.selectbox(key="courses_topic_rw").value == "boundaries"
+
+
+def test_study_goal_settings_and_dashboard_countdown():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+
+    _button_by_label(at.sidebar.button, "Account Settings").click().run()
+    target_day = datetime.now(timezone.utc).date() + timedelta(days=30)
+    at.date_input(key="settings_test_date").set_value(target_day)
+    at.number_input(key="settings_daily_goal").set_value(25)
+    at.button(key="settings_save_prefs").click().run()
+    assert not at.exception
+    saved_prefs = fake_db.profiles["u-1"]["study_prefs_json"]
+    assert saved_prefs["test_date"] == target_day.isoformat()
+    assert saved_prefs["daily_goal"] == 25
+
+    _button_by_label(at.sidebar.button, "Adaptive Drills").click().run()
+    cur_q = at.session_state["drill_state"]["current_question"]
+    if _has_mcq_choices(at):
+        wrong_key = next(c.key for c in cur_q.choices if c.key != cur_q.correct_answer)
+        _choice_button(at, wrong_key).click().run()
+    else:
+        at.text_input[0].set_value("9999")
+    _button_by_label(at.button, "Submit Answer").click().run()
+    assert not at.exception
+    assert "Why did you miss this?" not in _all_rendered_text(at)
+
+    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    dash_text = _all_rendered_text(at)
+    assert "Daily Goal & Countdown" in dash_text
+    assert "30 days until SAT" in dash_text
+    assert any(
+        "Today: 1 / 25 questions" in getattr(getattr(p, "proto", None), "text", "")
+        for p in at.get("progress")
+    )
 
 
 

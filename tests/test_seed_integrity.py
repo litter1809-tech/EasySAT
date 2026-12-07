@@ -76,7 +76,6 @@ def test_micro_lessons_contain_no_jargon():
         for field in ("title", "rule_summary_md", "worked_example_md", "common_trap_md"):
             assert not jargon_re.search(item[field]), f"Jargon in {item['sub_skill']}.{field}"
 
-    # Render-time sanitizer strips legacy DB strings as well
     for sample in (
         "Use Factoring, Discriminant, and Vieta Shortcuts",
         r"The discriminant $\Delta = b^2 - 4ac$ is positive. By Vieta's formula, sum is $-b/a$.",

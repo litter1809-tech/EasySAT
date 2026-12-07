@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import concurrent.futures
-from datetime import datetime
+from datetime import date, datetime, timezone
 from typing import Any
 
 import altair as alt
@@ -294,6 +294,68 @@ def _render_sprint_bests_card(profile: dict) -> None:
         st.caption(f"Math Best: {math_text} · R&W Best: {rw_text}")
 
 
+def _render_study_goal_card(
+    profile: dict,
+    today_count: int,
+) -> None:
+    prefs = profile.get("study_prefs_json") or {}
+    daily_goal = max(5, min(100, int(prefs.get("daily_goal", 15) or 15)))
+    ratio = min(1.0, max(0.0, today_count / max(1, daily_goal)))
+    raw_date = prefs.get("test_date")
+    countdown_text = "No test date set (configure in Account Settings)."
+    if isinstance(raw_date, str) and raw_date.strip():
+        try:
+            target_date = date.fromisoformat(raw_date.strip()[:10])
+            days_left = (target_date - datetime.now(timezone.utc).date()).days
+            if days_left > 0:
+                countdown_text = f"{days_left} days until SAT ({target_date.isoformat()})"
+            elif days_left == 0:
+                countdown_text = "SAT test day is today!"
+            else:
+                countdown_text = f"SAT date passed ({target_date.isoformat()})"
+        except ValueError:
+            pass
+    with st.container(border=True):
+        st.markdown("**Daily Goal & Countdown**")
+        st.caption(countdown_text)
+        st.progress(ratio, text=f"Today: {today_count} / {daily_goal} questions")
+
+
+def _render_recommended_next_step(skills: dict[str, SkillState]) -> None:
+    attempted = [
+        st_obj
+        for st_obj in skills.values()
+        if st_obj.attempts_count > 0 and st_obj.sub_skill in SUBSKILLS
+    ]
+    with st.container(border=True):
+        st.markdown("**Recommended Next Step**")
+        if attempted:
+            weakest = min(
+                attempted,
+                key=lambda s: (s.rating, -s.recent_misses_streak, s.sub_skill),
+            )
+            sub_slug = weakest.sub_skill
+            sub_label = SUBSKILLS[sub_slug].label
+            st.caption(f"Strengthen **{sub_label}** with a quick lesson or timed blitz.")
+            c1, c2 = st.columns(2, gap="small")
+            with c1:
+                if st.button("Open Course Lesson", key="dash_rec_course", use_container_width=True):
+                    st.session_state["courses_preset_subskill"] = sub_slug
+                    st.session_state["current_page"] = "Courses"
+                    st.rerun()
+            with c2:
+                if st.button("5-Minute Blitz", key="dash_rec_blitz", use_container_width=True):
+                    st.session_state["drill_preset_blitz_subskill"] = sub_slug
+                    st.session_state["current_page"] = "Adaptive Drills"
+                    st.rerun()
+        else:
+            st.caption("Start with **Desmos Mastery: Equations & Systems** to build speed.")
+            if st.button("Open Desmos Mastery", key="dash_rec_desmos", use_container_width=True):
+                st.session_state["courses_preset_desmos"] = "equations_systems"
+                st.session_state["current_page"] = "Courses"
+                st.rerun()
+
+
 def _render_start_practice_button() -> None:
     if st.button(
         "Start Targeted Practice",
@@ -333,21 +395,31 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
         snapshots = cache["snapshots"]
         bluebook_logs = cache["bluebook_logs"]
         perf = cache["perf"]
+        today_count = cache.get("today_count", 0)
     else:
         if use_cache:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
                 f_skills = pool.submit(db.get_skill_states, user_id)
                 f_b13 = pool.submit(db.get_recent_band13_outcomes, user_id)
-                f_counts = pool.submit(db.get_attempt_counts, user_id)
                 f_snaps = pool.submit(db.list_score_snapshots, user_id)
                 f_bb = pool.submit(db.list_bluebook_logs, user_id)
                 f_perf = pool.submit(db.get_performance_diagnostics, user_id)
-            skills = f_skills.result()
-            recent_b13 = f_b13.result()
-            rw_count, math_count = f_counts.result()
-            snapshots = f_snaps.result()
-            bluebook_logs = f_bb.result()
-            perf = f_perf.result()
+                perf = f_perf.result()
+                if "rw_count" in perf and "math_count" in perf:
+                    rw_count = int(perf["rw_count"])
+                    math_count = int(perf["math_count"])
+                else:
+                    rw_count, math_count = pool.submit(db.get_attempt_counts, user_id).result()
+                if "today_count" in perf:
+                    today_count = int(perf["today_count"])
+                elif callable(getattr(db, "count_attempts_today", None)):
+                    today_count = pool.submit(db.count_attempts_today, user_id).result()
+                else:
+                    today_count = 0
+                skills = f_skills.result()
+                recent_b13 = f_b13.result()
+                snapshots = f_snaps.result()
+                bluebook_logs = f_bb.result()
             st.session_state["_dashboard_cache"] = {
                 "key": (user_id, data_version),
                 "skills": skills,
@@ -356,6 +428,7 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
                 "snapshots": snapshots,
                 "bluebook_logs": bluebook_logs,
                 "perf": perf,
+                "today_count": today_count,
             }
         else:
             skills = db.get_skill_states(user_id)
@@ -364,6 +437,11 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
             snapshots = db.list_score_snapshots(user_id)
             bluebook_logs = db.list_bluebook_logs(user_id)
             perf = db.get_performance_diagnostics(user_id)
+            today_count = (
+                db.count_attempts_today(user_id)
+                if callable(getattr(db, "count_attempts_today", None))
+                else 0
+            )
 
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
     target_score = int(profile.get("target_score", 1500) or 1500)
@@ -386,6 +464,7 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
                 diagnostic_completed=diagnostic_completed,
             )
             _render_start_practice_button()
+            _render_study_goal_card(profile, today_count)
         with col_chart:
             with st.container(border=True):
                 st.subheader("Score Trend")
@@ -417,6 +496,7 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
                     )
             _render_bluebook_card(bluebook_logs)
             _render_sprint_bests_card(profile)
+            _render_recommended_next_step(skills)
     else:
         _render_score_section(
             estimate=estimate,
@@ -426,7 +506,9 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
             diagnostic_completed=diagnostic_completed,
         )
         _render_start_practice_button()
+        _render_study_goal_card(profile, today_count)
         _render_bluebook_card(bluebook_logs)
         _render_sprint_bests_card(profile)
+        _render_recommended_next_step(skills)
 
     _render_domain_breakdown(skills, perf)

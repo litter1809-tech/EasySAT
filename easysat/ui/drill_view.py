@@ -6,6 +6,7 @@ from collections.abc import Callable
 import concurrent.futures
 from datetime import datetime, timezone
 import html
+import logging
 import re
 import time
 
@@ -16,16 +17,23 @@ from easysat.db import EasySATDB
 from easysat.models import MicroLesson, Question, SkillState
 from easysat.rating import clamp_elapsed_seconds, estimate_scores
 from easysat.selector import select_next_drill, update_review_item
-from easysat.spr import is_spr_correct, parse_spr
 from easysat.taxonomy import DOMAINS, SUBSKILLS, band_to_difficulty, format_label
+from easysat.ui.courses_view import desmos_slug_for_subskill
+from easysat.ui.question_workspace import (
+    _handle_mcq_choice_click,
+    _handle_mcq_crossout_click,
+    _render_answer_input,
+    _render_mcq_fragment,
+    _render_spr_fragment,
+    render_question_workspace,
+    validate_and_grade_answer,
+)
 from easysat.ui.styles import (
     escape_currency_dollars,
     format_math_blocks,
-    render_desmos_drawer,
-    render_math_reference_sheet,
-    render_stimulus,
-    render_svg,
 )
+
+_LOG = logging.getLogger(__name__)
 
 _FOCUS_OPTIONS: tuple[str, ...] = (
     "Smart Mix (Recommended)",
@@ -44,13 +52,13 @@ _SPRINT_TARGETS: dict[str, tuple[str, int]] = {
 _MATH_EXPR_RE = re.compile(r"\${1,2}([^$]+?(?:=|<=|>=|\\le|\\ge|<|>)[^$]+?)\${1,2}")
 
 
-@st.cache_resource(ttl=3600, show_spinner=False)
+@st.cache_resource(ttl=86400, show_spinner=False)
 def _fetch_drill_questions_cached(_db: EasySATDB) -> list[Question]:
     return _db.list_drill_questions()
 
 
 def get_cached_drill_questions(db: EasySATDB) -> list[Question]:
-    """Return active drill questions, using a 1-hour shared cache in production."""
+    """Return active drill questions, using a 24-hour shared cache in production."""
     if st.session_state.get("_test_db") is not None:
         return db.list_drill_questions()
     questions = _fetch_drill_questions_cached(db)
@@ -59,7 +67,7 @@ def get_cached_drill_questions(db: EasySATDB) -> list[Question]:
     return questions
 
 
-@st.cache_resource(ttl=3600, show_spinner=False)
+@st.cache_resource(ttl=86400, show_spinner=False)
 def _fetch_micro_lesson_cached(_db: EasySATDB, sub_skill: str) -> MicroLesson | None:
     return _db.get_micro_lesson(sub_skill)
 
@@ -68,214 +76,6 @@ def get_cached_micro_lesson(db: EasySATDB, sub_skill: str) -> MicroLesson | None
     if st.session_state.get("_test_db") is not None:
         return db.get_micro_lesson(sub_skill)
     return _fetch_micro_lesson_cached(db, sub_skill)
-
-
-def _handle_mcq_choice_click(mcq_key: str, choice_key: str) -> None:
-    current = st.session_state.get(mcq_key)
-    st.session_state[mcq_key] = None if current == choice_key else choice_key
-
-
-def _handle_mcq_crossout_click(struck_key: str, choice_key: str) -> None:
-    struck = set(st.session_state.get(struck_key, set()))
-    if choice_key in struck:
-        struck.remove(choice_key)
-    else:
-        struck.add(choice_key)
-    st.session_state[struck_key] = struck
-
-
-@st.fragment
-def _render_mcq_fragment(
-    choices: list,
-    *,
-    key_prefix: str,
-    disabled: bool,
-    allow_strikethrough: bool,
-) -> None:
-    mcq_key = f"{key_prefix}_mcq"
-    struck_key = f"{key_prefix}_struck"
-
-    selected: str | None = st.session_state.get(mcq_key)
-    struck: set[str] = st.session_state.get(struck_key, set())
-
-    for choice in choices:
-        choice_text = escape_currency_dollars(choice.text, html_entity=False)
-        if "\\" in choice_text and "$" not in choice_text and not choice_text.startswith("\\$"):
-            choice_text = f"${choice_text}$"
-        is_struck = choice.key in struck
-        label = (
-            f"~~**{choice.key}.** {choice_text}~~"
-            if is_struck
-            else f"**{choice.key}.** {choice_text}"
-        )
-        row_key = (
-            f"choice_row_{choice.key}_struck"
-            if is_struck
-            else f"choice_row_{choice.key}"
-        )
-        with st.container(key=row_key):
-            if allow_strikethrough:
-                col_choice, col_crossout = st.columns(
-                    [0.9, 0.1],
-                    vertical_alignment="center",
-                    gap="small",
-                )
-                with col_choice:
-                    st.button(
-                        label,
-                        key=f"{key_prefix}_choice_{choice.key}",
-                        type="primary" if selected == choice.key else "secondary",
-                        use_container_width=True,
-                        disabled=disabled,
-                        on_click=_handle_mcq_choice_click,
-                        args=(mcq_key, choice.key),
-                    )
-                with col_crossout:
-                    st.button(
-                        "⊘",
-                        key=f"{key_prefix}_crossout_{choice.key}",
-                        type="secondary",
-                        use_container_width=True,
-                        disabled=disabled,
-                        help="Undo elimination" if is_struck else "Eliminate choice",
-                        on_click=_handle_mcq_crossout_click,
-                        args=(struck_key, choice.key),
-                    )
-            else:
-                st.button(
-                    label,
-                    key=f"{key_prefix}_choice_{choice.key}",
-                    type="primary" if selected == choice.key else "secondary",
-                    use_container_width=True,
-                    disabled=disabled,
-                    on_click=_handle_mcq_choice_click,
-                    args=(mcq_key, choice.key),
-                )
-
-
-@st.fragment
-def _render_spr_fragment(*, key_prefix: str, disabled: bool) -> None:
-    st.text_input(
-        "Your Answer",
-        key=f"{key_prefix}_spr",
-        max_chars=6,
-        placeholder="e.g., 4, 3/2, or -1.5",
-        help=(
-            "Enter integers, fractions, or decimals up to 5 characters "
-            "(6 with a leading minus sign), matching Bluebook format."
-        ),
-        disabled=disabled,
-    )
-    st.caption("Accepts integers, fractions, or decimals up to 5 digits")
-
-
-def _render_answer_input(
-    question: Question,
-    *,
-    key_prefix: str,
-    disabled: bool,
-    allow_strikethrough: bool,
-) -> tuple[str | None, str]:
-    if question.format == "mcq" and question.choices is not None:
-        _render_mcq_fragment(
-            question.choices,
-            key_prefix=key_prefix,
-            disabled=disabled,
-            allow_strikethrough=allow_strikethrough,
-        )
-        return st.session_state.get(f"{key_prefix}_mcq"), ""
-
-    _render_spr_fragment(key_prefix=key_prefix, disabled=disabled)
-    return None, str(st.session_state.get(f"{key_prefix}_spr") or "")
-
-
-def render_question_workspace(
-    question: Question,
-    *,
-    key_prefix: str,
-    disabled: bool = False,
-    allow_strikethrough: bool = True,
-    hud_progress: str | None = None,
-    hud_timer: str | None = None,
-    hud_badge: str | None = None,
-    right_footer: Callable[[], None] | None = None,
-) -> tuple[str | None, str]:
-    """Render Bluebook-style split-pane layout without exposing domain, sub-skill, or band."""
-    section_label = "Reading & Writing" if question.section == "rw" else "Math"
-    left_badges = [f'<span class="easysat-badge">{html.escape(section_label)}</span>']
-    if hud_progress:
-        left_badges.append(f'<span class="easysat-badge">{html.escape(hud_progress)}</span>')
-    right_badges: list[str] = []
-    if hud_timer:
-        right_badges.append(f'<span class="easysat-badge">{html.escape(hud_timer)}</span>')
-    if hud_badge:
-        right_badges.append(
-            f'<span class="easysat-badge easysat-badge-accent">{html.escape(hud_badge)}</span>'
-        )
-    st.markdown(
-        f'<div class="easysat-hud">'
-        f'<div class="easysat-hud-group">{"".join(left_badges)}</div>'
-        f'<div class="easysat-hud-group">{"".join(right_badges)}</div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-
-    if question.section == "math":
-        col_desmos, col_ref = st.columns(2)
-        with col_desmos:
-            render_desmos_drawer(key_prefix=f"{key_prefix}_")
-        with col_ref:
-            render_math_reference_sheet()
-
-    has_left_stimulus = bool(question.stimulus_md.strip() or question.svg_markup)
-    col_left, col_right = st.columns([1.1, 1], gap="large")
-    with col_left:
-        with st.container(key=f"question_left_card_{key_prefix}", border=True):
-            if has_left_stimulus:
-                if question.stimulus_md.strip():
-                    render_stimulus(question.stimulus_md)
-                if question.svg_markup:
-                    render_svg(question.svg_markup)
-            else:
-                prompt_text = format_math_blocks(question.prompt_md)
-                st.markdown(escape_currency_dollars(prompt_text))
-
-    with col_right:
-        if has_left_stimulus:
-            prompt_text = format_math_blocks(question.prompt_md)
-            st.markdown(escape_currency_dollars(prompt_text))
-        elif question.format == "mcq":
-            st.markdown("**Your Answer**")
-        selection = _render_answer_input(
-            question,
-            key_prefix=key_prefix,
-            disabled=disabled,
-            allow_strikethrough=allow_strikethrough,
-        )
-        if right_footer is not None:
-            right_footer()
-
-    return selection
-
-
-def validate_and_grade_answer(
-    question: Question,
-    selected_mcq: str | None,
-    raw_spr: str,
-) -> tuple[bool, str | None, bool, str | None]:
-    """Validate user input without side effects; return (valid, answer, is_correct, error)."""
-    if question.format == "mcq":
-        if selected_mcq is None:
-            return False, None, False, "Please select an answer choice before submitting."
-        return True, selected_mcq, selected_mcq == question.correct_answer, None
-
-    parsed = parse_spr(raw_spr)
-    if not parsed.valid:
-        return False, None, False, parsed.error or "Please enter a valid SPR answer."
-
-    normalized = parsed.normalized or raw_spr.strip()
-    accepted = question.accepted_spr_answers or [question.correct_answer]
-    return True, normalized, is_spr_correct(normalized, accepted), None
 
 
 def _concise_takeaway(core: str, steps: str) -> str:
@@ -496,8 +296,8 @@ def render_three_block_explanation(question: Question) -> None:
 def _render_explanation_left(question: Question) -> None:
     st.markdown("### Core Takeaway")
     st.markdown(
-        escape_currency_dollars(
-            format_math_blocks(
+        format_math_blocks(
+            escape_currency_dollars(
                 _plain_language_math(
                     _concise_takeaway(question.explanation_core, question.explanation_steps)
                 )
@@ -507,8 +307,8 @@ def _render_explanation_left(question: Question) -> None:
 
     st.markdown("### Clean Solution")
     st.markdown(
-        escape_currency_dollars(
-            format_math_blocks(_plain_language_math(question.explanation_steps))
+        format_math_blocks(
+            escape_currency_dollars(_plain_language_math(question.explanation_steps))
         )
     )
     _render_desmos_callout(question)
@@ -545,6 +345,7 @@ def _new_drill_state(user_id: str) -> dict:
         "item_nonce": 0,
         "active_filter": ("Smart Mix (Recommended)", None),
         "trap_filter": None,
+        "blitz_subskill": None,
         "sprint": None,
         "current_question": None,
         "exhausted_pool": False,
@@ -677,11 +478,24 @@ def _pick_question(
 
     if exclude_ids:
         filtered = [
-            q for q in questions
-            if q.id not in exclude_ids and (section_filter is None or q.section == section_filter)
+            q
+            for q in questions
+            if q.id not in exclude_ids
+            and (section_filter is None or q.section == section_filter)
+            and (subskill_filter is None or q.sub_skill == subskill_filter)
         ]
         if filtered:
             questions = filtered
+        elif subskill_filter is not None:
+            sec_filtered = [
+                q
+                for q in questions
+                if q.id not in exclude_ids
+                and (section_filter is None or q.section == section_filter)
+            ]
+            if sec_filtered:
+                questions = sec_filtered
+                subskill_filter = None
 
     rw_count, math_count = cache["rw_count"], cache["math_count"]
     estimate = estimate_scores(skills, recent_b13, rw_count, math_count)
@@ -836,36 +650,56 @@ def _finalize_sprint(
     answered, correct, accuracy, weighted_score, avg_difficulty = _compute_blitz_metrics(results)
     section = str(sprint.get("section") or "rw")
 
-    existing_bests = dict(
-        st.session_state.get("sprint_bests")
-        or profile.get("sprint_bests_json")
-        or {}
-    )
-    prev = existing_bests.get(section) or {}
-    prev_correct = int(prev.get("correct", -1))
-    prev_weighted = float(prev.get("weighted_score", float("-inf")))
-    is_new_best = answered > 0 and (
-        correct > prev_correct
-        or (correct == prev_correct and weighted_score > prev_weighted)
-    )
-    if is_new_best:
-        existing_bests[section] = {
-            "correct": correct,
-            "answered": answered,
-            "accuracy": accuracy,
-            "weighted_score": weighted_score,
-            "avg_difficulty": avg_difficulty,
-        }
-        st.session_state["sprint_bests"] = existing_bests
-        profile["sprint_bests_json"] = existing_bests
-        save_fn = getattr(db, "save_sprint_bests", None)
-        if callable(save_fn):
-            try:
-                save_fn(user_id, existing_bests)
-            except Exception:
-                pass
+    is_topic_blitz = bool(sprint.get("is_topic_blitz"))
+    is_new_best = False
+    if not is_topic_blitz:
+        existing_bests = dict(
+            st.session_state.get("sprint_bests")
+            or profile.get("sprint_bests_json")
+            or {}
+        )
+        prev = existing_bests.get(section) or {}
+        prev_correct = int(prev.get("correct", -1))
+        prev_weighted = float(prev.get("weighted_score", float("-inf")))
+        is_new_best = answered > 0 and (
+            correct > prev_correct
+            or (correct == prev_correct and weighted_score > prev_weighted)
+        )
+        if is_new_best:
+            existing_bests[section] = {
+                "correct": correct,
+                "answered": answered,
+                "accuracy": accuracy,
+                "weighted_score": weighted_score,
+                "avg_difficulty": avg_difficulty,
+            }
+            st.session_state["sprint_bests"] = existing_bests
+            profile["sprint_bests_json"] = existing_bests
+            save_fn = getattr(db, "save_sprint_bests", None)
+            if callable(save_fn):
+                try:
+                    save_fn(user_id, existing_bests)
+                except Exception as exc:
+                    _LOG.warning("save_sprint_bests failed: %s", exc)
+                    sprint["save_error"] = True
     sprint["is_new_best"] = is_new_best
     sprint["saved"] = True
+
+
+def _go_dashboard() -> None:
+    st.session_state["current_page"] = "Dashboard"
+
+
+def _advance_next_question(drill_state: dict) -> None:
+    drill_state["session_index"] += 1
+    _reset_active_item(drill_state)
+
+
+def _open_sprint_summary(sprint: dict, drill_state: dict, *, finish: bool = False) -> None:
+    if finish and sprint.get("finished_at") is None:
+        sprint["finished_at"] = datetime.now(timezone.utc)
+    sprint["show_summary"] = True
+    _reset_active_item(drill_state)
 
 
 def _render_sprint_summary(
@@ -889,6 +723,8 @@ def _render_sprint_summary(
         st.subheader("5-Minute Blitz Summary")
         if sprint.get("is_new_best"):
             st.success("New Personal Best!")
+        if sprint.get("save_error"):
+            st.caption("Personal best updated for this session (could not sync to server).")
         m1, m2, m3 = st.columns(3)
         m1.metric("Score", f"{correct} correct", delta=f"{weighted_score:g} blitz pts", delta_color="off")
         m2.metric("Accuracy", f"{pct}%", delta=f"{correct}/{answered} answered", delta_color="off")
@@ -931,6 +767,40 @@ def _render_sprint_summary(
                 st.session_state["drill_reset_mixed"] = True
                 st.rerun()
 
+        missed_subs = list(
+            dict.fromkeys(
+                r["sub_skill"]
+                for r in results
+                if not r.get("is_correct") and r.get("sub_skill") in SUBSKILLS
+            )
+        )
+        if missed_subs:
+            st.caption(
+                "Missed topics: " + ", ".join(SUBSKILLS[s].label for s in missed_subs)
+            )
+            top_missed = missed_subs[0]
+            desmos_slug = desmos_slug_for_subskill(top_missed)
+            lesson_cols = st.columns(2 if desmos_slug else 1, gap="small")
+            with lesson_cols[0]:
+                if st.button(
+                    "Open Course Lesson",
+                    key="sprint_open_course",
+                    use_container_width=True,
+                ):
+                    st.session_state["courses_preset_subskill"] = top_missed
+                    st.session_state["current_page"] = "Courses"
+                    st.rerun()
+            if desmos_slug:
+                with lesson_cols[1]:
+                    if st.button(
+                        "Open Desmos Mastery",
+                        key="sprint_open_desmos",
+                        use_container_width=True,
+                    ):
+                        st.session_state["courses_preset_desmos"] = desmos_slug
+                        st.session_state["current_page"] = "Courses"
+                        st.rerun()
+
 
 def _render_post_submit_actions(question: Question, drill_state: dict) -> None:
     is_correct = bool(drill_state["is_correct"])
@@ -947,21 +817,24 @@ def _render_post_submit_actions(question: Question, drill_state: dict) -> None:
     if isinstance(sprint, dict):
         elapsed = (datetime.now(timezone.utc) - sprint["started_at"]).total_seconds()
         if sprint.get("finished_at") is not None or elapsed >= sprint["target_seconds"]:
-            if st.button(
+            st.button(
                 "View Sprint Summary",
                 type="primary",
                 key=f"drill_sprint_summary_{nonce}",
                 use_container_width=True,
-            ):
-                sprint["show_summary"] = True
-                _reset_active_item(drill_state)
-                st.rerun()
+                on_click=_open_sprint_summary,
+                args=(sprint, drill_state),
+            )
             return
 
-    if st.button("Next Question", type="primary", key=f"drill_next_{nonce}", use_container_width=True):
-        drill_state["session_index"] += 1
-        _reset_active_item(drill_state)
-        st.rerun()
+    st.button(
+        "Next Question",
+        type="primary",
+        key=f"drill_next_{nonce}",
+        use_container_width=True,
+        on_click=_advance_next_question,
+        args=(drill_state,),
+    )
 
 
 def _render_post_submit(
@@ -1010,9 +883,11 @@ def _render_post_submit(
 
 def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render Targeted Adaptive Drills with Bluebook layout and post-submit coaching."""
-    if st.button("← Dashboard", key="back_to_dashboard"):
-        st.session_state["current_page"] = "Dashboard"
-        st.rerun()
+    st.button(
+        "← Dashboard",
+        key="back_to_dashboard",
+        on_click=_go_dashboard,
+    )
     st.header("Adaptive Drills")
 
     drill_state = st.session_state.get("drill_state")
@@ -1022,6 +897,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
 
     if st.session_state.pop("drill_reset_mixed", False):
         drill_state["trap_filter"] = None
+        drill_state["blitz_subskill"] = None
         drill_state["sprint"] = None
         st.session_state["drill_focus_filter"] = "Smart Mix (Recommended)"
         drill_state["active_filter"] = ("Smart Mix (Recommended)", None)
@@ -1029,6 +905,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
 
     if st.session_state.pop("drill_start_missed_review", False):
         drill_state["trap_filter"] = None
+        drill_state["blitz_subskill"] = None
         drill_state["sprint"] = None
         st.session_state["drill_focus_filter"] = "Review Missed Questions"
         drill_state["active_filter"] = ("Review Missed Questions", None)
@@ -1037,6 +914,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     preset_subskill = st.session_state.pop("drill_preset_subskill", None)
     if isinstance(preset_subskill, str) and preset_subskill in SUBSKILLS:
         drill_state["trap_filter"] = None
+        drill_state["blitz_subskill"] = None
         drill_state["sprint"] = None
         st.session_state["drill_focus_filter"] = "Specific Sub-skill"
         st.session_state["drill_subskill_filter"] = preset_subskill
@@ -1045,9 +923,25 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     preset_trap = st.session_state.pop("drill_preset_trap", None)
     if isinstance(preset_trap, str) and preset_trap.strip():
         drill_state["trap_filter"] = preset_trap.strip()
+        drill_state["blitz_subskill"] = None
         drill_state["sprint"] = None
         st.session_state["drill_focus_filter"] = "Reading & Writing"
         drill_state["active_filter"] = ("Reading & Writing", None)
+        _reset_active_item(drill_state)
+
+    preset_blitz_sub = st.session_state.pop("drill_preset_blitz_subskill", None)
+    if isinstance(preset_blitz_sub, str) and preset_blitz_sub in SUBSKILLS:
+        sec_label = (
+            "Reading & Writing (5:00)"
+            if SUBSKILLS[preset_blitz_sub].section == "rw"
+            else "Math (5:00)"
+        )
+        drill_state["trap_filter"] = None
+        drill_state["sprint"] = None
+        drill_state["blitz_subskill"] = preset_blitz_sub
+        st.session_state["drill_focus_filter"] = "5-Minute Blitz"
+        st.session_state["drill_sprint_section"] = sec_label
+        drill_state["active_filter"] = ("5-Minute Blitz", sec_label)
         _reset_active_item(drill_state)
 
     filter_col1, filter_col2 = st.columns(2)
@@ -1094,6 +988,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     if current_filter != drill_state["active_filter"]:
         drill_state["active_filter"] = current_filter
         drill_state["trap_filter"] = None
+        drill_state["blitz_subskill"] = None
         drill_state["sprint"] = None
         _reset_active_item(drill_state)
 
@@ -1110,6 +1005,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
                 "show_summary": False,
                 "saved": False,
                 "is_new_best": False,
+                "is_topic_blitz": bool(drill_state.get("blitz_subskill")),
             }
             drill_state["sprint"] = sprint
         now_utc = datetime.now(timezone.utc)
@@ -1133,13 +1029,19 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
                 sprint.get("finished_at"),
             )
         with end_col:
-            if st.button("End Sprint", key="sprint_end_btn", use_container_width=True):
-                sprint["finished_at"] = datetime.now(timezone.utc)
-                sprint["show_summary"] = True
-                _reset_active_item(drill_state)
-                st.rerun()
+            st.button(
+                "End Sprint",
+                key="sprint_end_btn",
+                use_container_width=True,
+                on_click=_open_sprint_summary,
+                kwargs={"sprint": sprint, "drill_state": drill_state, "finish": True},
+            )
+        blitz_sub = drill_state.get("blitz_subskill")
+        if blitz_sub in SUBSKILLS:
+            st.caption(f"Blitz Topic: **{SUBSKILLS[blitz_sub].label}**")
     else:
         drill_state["sprint"] = None
+        drill_state["blitz_subskill"] = None
 
     active_trap = drill_state.get("trap_filter")
     if active_trap:
@@ -1163,6 +1065,11 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
         if isinstance(sprint_state, dict)
         else None
     )
+    effective_subskill = (
+        drill_state.get("blitz_subskill")
+        if isinstance(sprint_state, dict) and drill_state.get("blitz_subskill") in SUBSKILLS
+        else subskill_filter
+    )
     missed_only = focus == "Review Missed Questions"
     if drill_state["current_question"] is None:
         _pick_question(
@@ -1171,7 +1078,7 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
             profile,
             drill_state,
             section_filter,
-            subskill_filter,
+            effective_subskill,
             trap_filter=active_trap,
             missed_only=missed_only,
             exclude_ids=exclude_ids,

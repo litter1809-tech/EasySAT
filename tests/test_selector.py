@@ -76,10 +76,8 @@ def _skill(
 def test_leitner_progression_and_reset():
     q = _make_question("q1", sub_skill="linear_eq_one_var", band=3)
 
-    # First-time correct creates no review item
     assert update_review_item(None, "u1", q, is_correct=True, now=NOW) is None
 
-    # Miss creates due review item at interval=1, rep=0
     item0 = update_review_item(None, "u1", q, is_correct=False, now=NOW)
     assert item0 is not None
     UUID(item0.id)
@@ -92,7 +90,6 @@ def test_leitner_progression_and_reset():
     assert item0.due_at == NOW + timedelta(days=1)
     assert item0.status == "due"
 
-    # Rep 0 -> 1 (interval 4)
     t1 = NOW + timedelta(days=1)
     item1 = update_review_item(item0, "u1", q, is_correct=True, now=t1)
     assert item1 is not None
@@ -102,7 +99,6 @@ def test_leitner_progression_and_reset():
     assert item1.due_at == t1 + timedelta(days=4)
     assert item1.status == "due"
 
-    # Rep 1 -> 2 (interval 10)
     t2 = t1 + timedelta(days=4)
     item2 = update_review_item(item1, "u1", q, is_correct=True, now=t2)
     assert item2 is not None
@@ -111,14 +107,12 @@ def test_leitner_progression_and_reset():
     assert item2.due_at == t2 + timedelta(days=10)
     assert item2.status == "due"
 
-    # Rep 2 -> 3 (graduated)
     t3 = t2 + timedelta(days=10)
     item3 = update_review_item(item2, "u1", q, is_correct=True, now=t3)
     assert item3 is not None
     assert item3.repetitions == 3
     assert item3.status == "graduated"
 
-    # Miss resets from graduated back to rep=0, interval=1, status="due"
     t4 = t3 + timedelta(days=1)
     reset = update_review_item(item3, "u1", q, is_correct=False, now=t4)
     assert reset is not None
@@ -161,7 +155,6 @@ def test_14_day_exclusion_and_exhausted_pool_fallback():
     q_old_seen = _make_question("q-old-seen", band=3)
     q_mock = _make_question("q-mock", pool="mock", band=3)
 
-    # q_recent was seen 3 days ago; q_old_seen was seen 15 days ago -> q_old_seen is fresh
     res_fresh = select_next_drill(
         questions=[q_recent, q_old_seen, q_mock],
         skills={"linear_eq_one_var": _skill("linear_eq_one_var", rating=1150.0)},
@@ -179,7 +172,6 @@ def test_14_day_exclusion_and_exhausted_pool_fallback():
     assert res_fresh.exhausted_pool is False
     assert res_fresh.reason == "weakness"
 
-    # Both seen within 14 days -> exhausted_pool=True picks oldest seen drill item (never mock)
     res_exhausted = select_next_drill(
         questions=[q_recent, q_old_seen, q_mock],
         skills={"linear_eq_one_var": _skill("linear_eq_one_var", rating=1150.0)},
@@ -249,7 +241,6 @@ def test_spaced_review_prefers_isomorphic_fresh_and_resurfaces_after_48h():
         status="due",
     )
 
-    # Slot 0 is a review slot: picks most overdue (rev-old) and prefers unseen isomorphic drill item
     res_iso = select_next_drill(
         questions=[missed, iso_fresh, iso_mock, other],
         skills={},
@@ -264,7 +255,6 @@ def test_spaced_review_prefers_isomorphic_fresh_and_resurfaces_after_48h():
     assert res_iso.reason == "spaced_review"
     assert res_iso.review_item_id == "rev-old"
 
-    # Without isomorphic fresh item, resurfaces missed item itself when >= 48h ago
     res_resurface = select_next_drill(
         questions=[missed, iso_mock],
         skills={},
@@ -279,7 +269,6 @@ def test_spaced_review_prefers_isomorphic_fresh_and_resurfaces_after_48h():
     assert res_resurface.reason == "spaced_review"
     assert res_resurface.review_item_id == "rev-old"
 
-    # If missed item was attempted < 48h ago and no isomorphic item exists, falls back (e.g. weakness)
     fallback_q = _make_question("q-fallback", sub_skill="percentages", band=3)
     res_too_soon = select_next_drill(
         questions=[missed, fallback_q],
@@ -296,11 +285,9 @@ def test_spaced_review_prefers_isomorphic_fresh_and_resurfaces_after_48h():
 
 
 def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
-    # Three math subskills with different weights/ratings; linear_eq_one_var (algebra) has higher
-    # weight than percentages (PSDA). Pick Band closest to user_rating + 50.
-    q_b2 = _make_question("q-b2", sub_skill="linear_eq_one_var", band=2)  # 1050
-    q_b4 = _make_question("q-b4", sub_skill="linear_eq_one_var", band=4)  # 1350 -> closest to 1300+50=1350
-    q_b6 = _make_question("q-b6", sub_skill="linear_eq_one_var", band=6)  # 1650
+    q_b2 = _make_question("q-b2", sub_skill="linear_eq_one_var", band=2)
+    q_b4 = _make_question("q-b4", sub_skill="linear_eq_one_var", band=4)
+    q_b6 = _make_question("q-b6", sub_skill="linear_eq_one_var", band=6)
     q_low_weight = _make_question("q-lw", sub_skill="percentages", band=3)
     q_strong = _make_question("q-strong", sub_skill="circles", band=5)
 
@@ -310,7 +297,6 @@ def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
         "circles": _skill("circles", rating=1700.0, rd=60.0),
     }
 
-    # session_index=1 is the first weakness slot (weakness_turn=0) -> top[0] (linear_eq_one_var)
     res_top0 = select_next_drill(
         questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
         skills=skills,
@@ -324,7 +310,6 @@ def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
     assert res_top0.question.id == "q-b4"
     assert res_top0.reason == "weakness"
 
-    # session_index=2 is the second weakness slot (weakness_turn=1) -> rank #2 subskill (percentages)
     res_top1 = select_next_drill(
         questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
         skills=skills,
@@ -338,7 +323,6 @@ def test_weakness_targeting_blueprint_weight_rotation_and_rating_plus_50():
     assert res_top1.question.id == "q-lw"
     assert res_top1.reason == "weakness"
 
-    # session_index=7 wraps back to top[0] (non-review/non-stretch slots 1,2,5 -> weakness_turn=3 -> 3 % 3 == 0)
     res_wrap = select_next_drill(
         questions=[q_b2, q_b4, q_b6, q_low_weight, q_strong],
         skills=skills,
@@ -358,7 +342,6 @@ def test_band13_recovery_at_slot_5_and_stretch_breadth():
     q_b6 = _make_question("q-b6", sub_skill="linear_eq_one_var", band=6)
     q_rw = _make_question("q-rw-b5", sub_skill="words_in_context", band=5)
 
-    # Band 1-3 capped in math -> slot 5 selects fresh Band 2-3 item in capped section
     res_recovery = select_next_drill(
         questions=[q_b6, q_b2, q_rw],
         skills={},
@@ -373,7 +356,6 @@ def test_band13_recovery_at_slot_5_and_stretch_breadth():
     assert res_recovery.question.id == "q-b2"
     assert res_recovery.reason == "band13_recovery"
 
-    # No cap + section mean < 1400 -> stretch_breadth picks highest RD subskill
     q_low_rd = _make_question("q-low-rd", sub_skill="linear_eq_one_var", band=3)
     q_high_rd = _make_question("q-high-rd", sub_skill="circles", band=3)
     res_rd = select_next_drill(
@@ -392,7 +374,6 @@ def test_band13_recovery_at_slot_5_and_stretch_breadth():
     assert res_rd.question.id == "q-high-rd"
     assert res_rd.reason == "stretch_breadth"
 
-    # Section mean >= 1400 -> stretch_breadth prefers Band 5-7 stretch item
     high_skills = {
         sub: _skill(sub, rating=1450.0, rd=100.0)
         for sub in subskills_for_section("math")
@@ -426,7 +407,6 @@ def test_section_and_subskill_filters_apply_to_questions_and_reviews():
         status="due",
     )
 
-    # Filtering to math ignores overdue RW review and picks math drill item
     res = select_next_drill(
         questions=[q_rw, q_math],
         skills={},
@@ -453,7 +433,6 @@ def test_diagnostic_selector_prefers_uncovered_then_least_covered_domains_and_ta
 
     pool = [q_alg_b3, q_alg_b5, q_geo_b2, q_geo_b4, q_geo_b4_tie, q_rw, q_mock]
 
-    # Algebra covered once, geometry_trigonometry uncovered -> picks geometry closest to band 4, tie-broken by q.id
     picked = select_next_diagnostic(
         questions=pool,
         completed_ids={"m-alg-b3"},
@@ -464,7 +443,6 @@ def test_diagnostic_selector_prefers_uncovered_then_least_covered_domains_and_ta
     assert picked is not None
     assert picked.id == "m-geo-a4"
 
-    # Algebra covered twice, geometry covered once -> picks least covered (geometry)
     picked2 = select_next_diagnostic(
         questions=pool,
         completed_ids={"m-alg-b3", "m-geo-a4"},

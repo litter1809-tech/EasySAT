@@ -185,7 +185,7 @@ class _FakeQuery:
                         return False
                 elif str(cur) > str(val):
                     return False
-            if op == "in" and cur not in val:  # type: ignore[operator]
+            if op == "in" and cur not in val:
                 return False
         return True
 
@@ -210,7 +210,7 @@ class _FakeQuery:
             items = self._payload if isinstance(self._payload, list) else [self._payload]
             inserted = []
             for item in items:
-                copy_row = dict(item)  # type: ignore[arg-type]
+                copy_row = dict(item)
                 copy_row.setdefault("id", str(uuid.uuid4()))
                 rows.append(copy_row)
                 inserted.append(dict(copy_row))
@@ -220,7 +220,7 @@ class _FakeQuery:
             updated = []
             for r in rows:
                 if self._matches(r):
-                    r.update(dict(self._payload))  # type: ignore[arg-type]
+                    r.update(dict(self._payload))
                     updated.append(dict(r))
             return SimpleNamespace(data=updated, count=None)
 
@@ -229,7 +229,7 @@ class _FakeQuery:
             conflict_cols = [c.strip() for c in self._on_conflict.split(",") if c.strip()]
             out = []
             for item in items:
-                copy_row = dict(item)  # type: ignore[arg-type]
+                copy_row = dict(item)
                 match_idx = None
                 if conflict_cols:
                     for idx, existing in enumerate(rows):
@@ -271,9 +271,6 @@ class _FakeSupabaseClient:
         return _FakeQuery(self, table_name)
 
 
-# ---------------------------------------------------------------------------
-# SQL migration & Edge Function structural security invariants
-# ---------------------------------------------------------------------------
 
 
 def test_migration_contains_all_tables_rls_cascades_and_triggers():
@@ -299,12 +296,10 @@ def test_migration_contains_all_tables_rls_cascades_and_triggers():
         assert f"create table if not exists public.{table}" in lower
         assert f"alter table public.{table} enable row level security" in lower
 
-    # mock_attempts must be created before attempts so attempts.mock_attempt_id FK resolves
     assert lower.index("create table if not exists public.mock_attempts") < lower.index(
         "create table if not exists public.attempts"
     )
 
-    # All 8 user tables must reference auth.users(id) ON DELETE CASCADE and enforce auth.uid() = user_id
     user_tables = [
         "profiles",
         "attempts",
@@ -326,14 +321,12 @@ def test_migration_contains_all_tables_rls_cascades_and_triggers():
         assert f"on public.{ut}" in lower
     assert "auth.uid() = user_id" in lower
 
-    # questions schema uses choices_json and preserves historical attempt/mock review read access
     assert "choices_json" in lower
     assert "status = 'active'" in lower
     assert "from public.attempts" in lower
     assert "from public.mock_exam_items" in lower
     assert "join public.mock_attempts" in lower
 
-    # SECURITY DEFINER triggers + search_path hardening
     assert "handle_new_user" in sql
     assert "after insert on auth.users" in lower
     assert "auto_flag_question" in sql
@@ -356,9 +349,6 @@ def test_delete_account_edge_function_verifies_jwt_and_deletes_caller():
     assert '"deleted": true' in ts or "deleted: true" in ts
 
 
-# ---------------------------------------------------------------------------
-# Client factory & Auth invariants
-# ---------------------------------------------------------------------------
 
 
 def test_create_supabase_client_configures_anon_and_session():
@@ -454,9 +444,6 @@ def test_reset_update_password_and_sign_out():
     client.auth.sign_out.assert_called_once_with()
 
 
-# ---------------------------------------------------------------------------
-# Drills, Pool Isolation, Diagnostic, Micro-Lessons, and Snapshots
-# ---------------------------------------------------------------------------
 
 
 def test_list_drill_questions_isolates_pool_and_maps_choices_json():
@@ -511,8 +498,6 @@ def test_record_drill_attempt_updates_skill_review_and_snapshot_milestone():
     with pytest.raises(ValueError):
         db.record_drill_attempt(uid, q_mock, "A", True, 45, now=NOW)
 
-    # Seed 5 RW and 4 Math prior drill attempts: 10th drill is still locked (< 12 attempts total),
-    # so no snapshot is written yet.
     for i in range(5):
         client.tables["attempts"].append(
             {
@@ -544,7 +529,6 @@ def test_record_drill_attempt_updates_skill_review_and_snapshot_milestone():
             }
         )
 
-    # 10th drill (Math miss, AFK 9000s -> clamped to 600s) -> creates review item; still locked so 0 snapshots
     attempt_id, updated = db.record_drill_attempt(uid, q_drill, "B", False, 9000, now=NOW - timedelta(minutes=10))
     assert attempt_id
     assert updated.attempts_count == 1
@@ -554,7 +538,6 @@ def test_record_drill_attempt_updates_skill_review_and_snapshot_milestone():
     assert client.tables["review_queue"][0]["status"] == "due"
     assert len(client.tables["score_snapshots"]) == 0
 
-    # Complete 10 more drills (now 20 drills total, >= 6 RW & >= 6 Math) -> 20th drill emits snapshot
     for i in range(5):
         db.record_drill_attempt(uid, q_rw, "A", True, 45, now=NOW - timedelta(minutes=9 - i))
     for i in range(5):
@@ -562,17 +545,9 @@ def test_record_drill_attempt_updates_skill_review_and_snapshot_milestone():
     assert len(client.tables["score_snapshots"]) == 1
     assert client.tables["score_snapshots"][0]["source"] == "drill_milestone"
 
-    # Update error reason and flag question
-    db.update_attempt_error_reason(attempt_id, uid, "trap_choice")
-    assert any(
-        a["id"] == attempt_id and a["error_reason"] == "trap_choice"
-        for a in client.tables["attempts"]
-    )
-
     db.flag_question(uid, q_drill.id, "Ambiguous wording")
     assert len(client.tables["question_flags"]) == 1
 
-    # Helper reads
     assert db.get_attempt_counts(uid) == (10, 10)
     recent_ts = db.get_recent_attempt_timestamps(uid, days=14)
     assert set(recent_ts.keys()) == {_uuid(20), _uuid(21)}
@@ -617,9 +592,6 @@ def test_save_diagnostic_completion_seeds_all_subskills_and_creates_snapshot():
     assert db.list_score_snapshots(uid)[0]["source"] == "diagnostic"
 
 
-# ---------------------------------------------------------------------------
-# Bluebook Logs, Export, and Account Deletion
-# ---------------------------------------------------------------------------
 
 
 def test_bluebook_logs_export_excludes_secrets_and_delete_account():
@@ -685,9 +657,6 @@ def test_bluebook_logs_export_excludes_secrets_and_delete_account():
     assert invoke_opts["headers"]["Authorization"] == "Bearer user-jwt-abc"
 
 
-# ---------------------------------------------------------------------------
-# Fix Round 1 regressions: access_token-only auth, retake pagination, idempotency
-# ---------------------------------------------------------------------------
 
 
 def test_create_supabase_client_access_token_only_preserves_headers_and_authenticates_postgrest():
@@ -727,9 +696,6 @@ def test_count_drill_attempts_filters_mode():
     assert db.count_drill_attempts(other_uid) == 1
 
 
-# ---------------------------------------------------------------------------
-# Final Review Fix Wave regressions (Findings 1, 2, 3, 6)
-# ---------------------------------------------------------------------------
 
 
 def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_item():
@@ -748,7 +714,6 @@ def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_
 
     db = EasySATDB(client)
 
-    # Miss q_orig at t0 -> creates ReviewItem(rep=0, interval=1, due_at=t0+1d)
     db.record_drill_attempt(uid, q_orig, "B", is_correct=False, elapsed_seconds=45, now=NOW)
     queue = db.get_review_queue(uid)
     assert len(queue) == 1
@@ -757,7 +722,6 @@ def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_
     assert queue[0].repetitions == 0
     assert queue[0].status == "due"
 
-    # At t1 = NOW + 2d, selector serves isomorphic q_iso1 with review_item_id=rev_id
     t1 = NOW + timedelta(days=2)
     sel1 = select_next_drill(
         questions=all_qs,
@@ -772,7 +736,6 @@ def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_
     assert sel1.question is not None and sel1.question.id == q_iso1.id
     assert sel1.review_item_id == rev_id
 
-    # Passing q_iso1 advances original ReviewItem (id=rev_id, question_id=q_orig.id) to rep=1, interval=4
     db.record_drill_attempt(
         uid,
         sel1.question,
@@ -791,7 +754,6 @@ def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_
     assert queue[0].due_at == t1 + timedelta(days=4)
     assert queue[0].status == "due"
 
-    # Missing an isomorphic question (q_iso4) at t_miss resets original ReviewItem without duplicating due rows
     t_miss = t1 + timedelta(days=4)
     db.record_drill_attempt(
         uid,
@@ -811,7 +773,6 @@ def test_isomorphic_spaced_review_advances_graduates_and_resets_original_review_
     assert queue[0].due_at == t_miss + timedelta(days=1)
     assert queue[0].status == "due"
 
-    # Pass 3 consecutive isomorphic reviews (rep 0 -> 1 -> 2 -> graduated)
     t_p1 = t_miss + timedelta(days=1)
     db.record_drill_attempt(uid, q_iso1, "A", True, 30, now=t_p1, review_item_id=rev_id)
     assert db.get_review_queue(uid)[0].repetitions == 1
@@ -923,7 +884,6 @@ def test_save_diagnostic_completion_preserves_and_incrementally_updates_prior_sk
     states = db.get_skill_states(uid)
     assert len(states) == 30
 
-    # Tested sub-skill with prior attempts_count > 0 was incrementally updated, NOT clobbered
     expected_wic = update_skill_state(
         prior_wic, band=4, is_correct=True, elapsed_seconds=45, target_seconds=60, now=NOW
     )
@@ -932,14 +892,12 @@ def test_save_diagnostic_completion_preserves_and_incrementally_updates_prior_sk
     assert states["words_in_context"].rd == pytest.approx(expected_wic.rd)
     assert states["words_in_context"].avg_time_ratio == pytest.approx(expected_wic.avg_time_ratio)
 
-    # Untested sub-skill with prior attempts_count > 0 remained completely untouched
     assert states["circles"].rating == pytest.approx(1525.0)
     assert states["circles"].rd == pytest.approx(85.0)
     assert states["circles"].attempts_count == 6
     assert states["circles"].recent_misses_streak == 1
     assert states["circles"].avg_time_ratio == pytest.approx(1.15)
 
-    # Zero-attempt sub-skill was freshly seeded from diagnostic
     assert states["transitions"].attempts_count == 1
     assert states["transitions"].rd == pytest.approx(175.0)
 

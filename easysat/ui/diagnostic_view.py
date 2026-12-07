@@ -347,6 +347,9 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
             len(diag_state["rw_results"]) >= _SECTION_TARGET_ITEMS
             and len(diag_state["math_results"]) >= _SECTION_TARGET_ITEMS
         ):
+            prior_thread = diag_state.pop("_save_thread", None)
+            if isinstance(prior_thread, threading.Thread) and prior_thread.is_alive():
+                prior_thread.join(timeout=2.0)
             if _complete_diagnostic(db, user_id, diag_state):
                 st.rerun()
         else:
@@ -361,7 +364,9 @@ def render_diagnostic(db: EasySATDB, user_id: str, profile: dict | None = None) 
                         except Exception:
                             pass
 
-                    threading.Thread(target=_bg_save, daemon=True).start()
+                    t = threading.Thread(target=_bg_save, daemon=True)
+                    t.start()
+                    diag_state["_save_thread"] = t
                 else:
                     try:
                         db.save_diagnostic_progress(user_id, saved_payload)

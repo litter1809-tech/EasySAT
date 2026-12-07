@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Convert to fractional exponents: p = 2/3 + 5/2 = 19/6 and q = -4/3 - 1/2 = -11/6, so 6p + 6q = 19 - 11 = 8.",
     "explanation_steps": "1. Rewrite as $x^{2/3} y^{-4/3} \\cdot x^{5/2} y^{-1/2}$.\n2. Add exponents: $p = \\frac{2}{3} + \\frac{5}{2} = \\frac{19}{6}$ and $q = -\\frac{4}{3} - \\frac{1}{2} = -\\frac{11}{6}$.\n3. Compute $6p + 6q = 19 - 11 = 8$.",
-    "desmos_tip": "Create lists $x_1 = [2, 3, 5]$ and $y_1 = [3, 5, 7]$, run $regression (x_1^2y_1^-4)^${$1/3$} \\$cdot (x_1^5/y_1)^${$1/2$} \\sim $x_1^py_1^q$, then compute 6p + 6q.",
+    "desmos_tip": "Create lists $x_1 = [2, 3, 5]$ and $y_1 = [3, 5, 7]$, run regression $(x_1^2 y_1^{-4})^{1/3} \\cdot (x_1^5 / y_1)^{1/2} \\sim x_1^p y_1^q$, then compute $6p + 6q$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"

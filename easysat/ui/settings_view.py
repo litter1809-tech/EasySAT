@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 import json
 
 import streamlit as st
@@ -38,6 +39,43 @@ def render_settings(db: EasySATDB, user: dict, profile: dict) -> None:
                 st.success("Target score updated.")
             except Exception:
                 st.error("Unable to update target score. Please try again.")
+
+    st.subheader("Study Schedule & Daily Goal")
+    prefs = dict(profile.get("study_prefs_json") or {})
+    raw_date = prefs.get("test_date")
+    parsed_date: date | None = None
+    if isinstance(raw_date, str) and raw_date.strip():
+        try:
+            parsed_date = date.fromisoformat(raw_date.strip()[:10])
+        except ValueError:
+            parsed_date = None
+    current_daily_goal = max(5, min(100, int(prefs.get("daily_goal", 15) or 15)))
+    with st.form("settings_prefs_form", border=False):
+        test_date_val = st.date_input(
+            "SAT Test Date (optional)",
+            value=parsed_date,
+            key="settings_test_date",
+        )
+        daily_goal_val = st.number_input(
+            "Daily Question Goal",
+            min_value=5,
+            max_value=100,
+            value=current_daily_goal,
+            step=5,
+            key="settings_daily_goal",
+        )
+        if st.form_submit_button("Save Study Preferences", key="settings_save_prefs"):
+            new_prefs = {
+                "test_date": test_date_val.isoformat() if test_date_val else None,
+                "daily_goal": int(daily_goal_val),
+            }
+            try:
+                if callable(getattr(db, "save_study_prefs", None)):
+                    db.save_study_prefs(user["id"], new_prefs)
+                profile["study_prefs_json"] = new_prefs
+                st.success("Study preferences updated.")
+            except Exception:
+                st.error("Unable to update study preferences. Please try again.")
 
     st.divider()
 

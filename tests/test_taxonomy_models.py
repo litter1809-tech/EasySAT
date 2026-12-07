@@ -15,7 +15,6 @@ from easysat.models import (
 from easysat.taxonomy import (
     BAND_ELO,
     DOMAINS,
-    ERROR_REASONS,
     SECTIONS,
     SUBSKILLS,
     TRAP_TYPES,
@@ -72,13 +71,6 @@ def test_canonical_taxonomy_counts_weights_and_constants():
     assert domain_for_subskill("words_in_context") == "craft_and_structure"
     assert subskill_blueprint_weight("words_in_context") == pytest.approx(0.28 / 3)
     assert BAND_ELO == {1: 900, 2: 1050, 3: 1200, 4: 1350, 5: 1500, 6: 1650, 7: 1800}
-    assert ERROR_REASONS == (
-        "misread",
-        "trap_choice",
-        "time_pressure",
-        "concept_gap",
-        "missed_desmos",
-    )
     assert TRAP_TYPES == (
         "out_of_scope",
         "too_extreme",
@@ -123,15 +115,12 @@ def test_question_validates_mcq_and_rejects_mismatched_taxonomy():
     assert q.band_elo == 1200
     assert q.status == "active"
 
-    # Domain belongs to R&W, not Math
     with pytest.raises(ValidationError):
         Question(**{**_base_mcq_kwargs(), "domain": "craft_and_structure"})
 
-    # Sub-skill belongs to different Math domain
     with pytest.raises(ValidationError):
         Question(**{**_base_mcq_kwargs(), "sub_skill": "circles"})
 
-    # Unknown sub-skill
     with pytest.raises(ValidationError):
         Question(**{**_base_mcq_kwargs(), "sub_skill": "nonexistent"})
 
@@ -196,19 +185,15 @@ def test_question_validates_spr_rules():
     )
     assert spr_valid.band_elo == 1350
 
-    # Missing accepted_spr_answers
     with pytest.raises(ValidationError):
         Question(**{**spr_valid.model_dump(), "accepted_spr_answers": None})
 
-    # Empty accepted_spr_answers
     with pytest.raises(ValidationError):
         Question(**{**spr_valid.model_dump(), "accepted_spr_answers": []})
 
-    # Blank entry inside accepted_spr_answers
     with pytest.raises(ValidationError):
         Question(**{**spr_valid.model_dump(), "accepted_spr_answers": ["  "]})
 
-    # SPR cannot be R&W
     with pytest.raises(ValidationError):
         Question(
             **{
@@ -219,7 +204,6 @@ def test_question_validates_spr_rules():
             }
         )
 
-    # SPR cannot carry choices
     with pytest.raises(ValidationError):
         Question(**{**spr_valid.model_dump(), "choices": _valid_choices()})
 

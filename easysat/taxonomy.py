@@ -131,14 +131,6 @@ BAND_ELO: dict[int, int] = {
     7: 1800,
 }
 
-ERROR_REASONS: tuple[str, ...] = (
-    "misread",
-    "trap_choice",
-    "time_pressure",
-    "concept_gap",
-    "missed_desmos",
-)
-
 TRAP_TYPES: tuple[str, ...] = (
     "out_of_scope",
     "too_extreme",

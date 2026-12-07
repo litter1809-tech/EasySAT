@@ -133,7 +133,7 @@ class _FakeAdminClient:
             self.calls.append((name, on_conflict, count))
             return res
 
-        query.upsert = tracked_upsert  # type: ignore[method-assign]
+        query.upsert = tracked_upsert
         return query
 
 
@@ -250,7 +250,6 @@ def test_validate_draft_batch_passes_and_rejects_blind_ambiguity_and_duplicates(
     assert len(rep_ambig.passed) == 0
     assert len(rep_ambig.rejected) == 1
 
-    # Duplicate within batch (even with different ID and whitespace variance)
     dup_item = {
         **SAMPLE_MCQ,
         "id": "33333333-3333-4333-8333-333333333333",
@@ -260,7 +259,6 @@ def test_validate_draft_batch_passes_and_rejects_blind_ambiguity_and_duplicates(
     assert len(rep_dup.passed) == 1
     assert len(rep_dup.rejected) == 1
 
-    # Duplicate against existing_prompts
     existing = {normalize_question_text(SAMPLE_MCQ["stimulus_md"], SAMPLE_MCQ["prompt_md"])}
     rep_existing_dup = validate_draft_batch([SAMPLE_MCQ], existing_prompts=existing)
     assert len(rep_existing_dup.passed) == 0
@@ -339,7 +337,6 @@ def test_publisher_maps_choices_json_and_upserts_idempotently(tmp_path: Path):
     assert publish_micro_lessons(client, lessons_path) == 1
     assert len(client.store["micro_lessons"]) == 1
 
-    # Seed directory publishes both idempotently
     client2 = _FakeAdminClient()
     summary = publish_seed_directory(client2, tmp_path)
     assert summary["micro_lessons"] == 1
@@ -363,7 +360,6 @@ def test_create_admin_client_reads_env_vars(monkeypatch: pytest.MonkeyPatch):
 
 
 def test_cli_subcommands_end_to_end(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
-    # prompt-author
     rc = cli.main(
         [
             "prompt-author",
@@ -389,14 +385,12 @@ def test_cli_subcommands_end_to_end(tmp_path: Path, capsys: pytest.CaptureFixtur
     draft_path = tmp_path / "draft.json"
     draft_path.write_text(json.dumps([SAMPLE_MCQ]), encoding="utf-8")
 
-    # prompt-verify
     rc = cli.main(["prompt-verify", str(draft_path)])
     assert rc == 0
     verify_out = capsys.readouterr().out
     assert "correct_answer" not in verify_out
     assert SAMPLE_MCQ["prompt_md"] in verify_out
 
-    # validate pass & reject
     blind_ok = tmp_path / "blind_ok.json"
     blind_ok.write_text(
         json.dumps({SAMPLE_MCQ["id"]: {"answer": "B", "ambiguous": False}}),
@@ -426,7 +420,6 @@ def test_cli_subcommands_end_to_end(tmp_path: Path, capsys: pytest.CaptureFixtur
     assert rc == 1
     capsys.readouterr()
 
-    # publish & seed via mocked admin client
     seed_dir = tmp_path / "seed"
     seed_dir.mkdir()
     (seed_dir / "starter_drills.json").write_text(json.dumps([SAMPLE_MCQ]), encoding="utf-8")

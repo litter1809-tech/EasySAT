@@ -143,14 +143,15 @@ def _pick_due_review(
 
     due_items.sort(key=lambda item: (item.due_at, item.id))
     eligible_by_id = {q.id: q for q in eligible}
+    fresh_by_subskill: dict[str, list[Question]] = {}
+    for q in fresh:
+        fresh_by_subskill.setdefault(q.sub_skill, []).append(q)
 
     for item in due_items:
         isomorphic = [
             q
-            for q in fresh
-            if q.sub_skill == item.sub_skill
-            and abs(q.band - item.band) <= 1
-            and q.id != item.question_id
+            for q in fresh_by_subskill.get(item.sub_skill, ())
+            if abs(q.band - item.band) <= 1 and q.id != item.question_id
         ]
         if isomorphic:
             isomorphic.sort(
@@ -305,7 +306,6 @@ def _pick_for_trap(
         )
         return SelectionResult(question=trap_unseen[0], reason="trap_target")
 
-    # No unseen questions remain for this trap: fall back to unseen in matching sub-skill/domain.
     matching_subskills = {q.sub_skill for q in trap_eligible}
     if matching_subskills:
         sub_unseen = [

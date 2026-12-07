@@ -135,6 +135,10 @@ def navigate_to(page_name: str) -> None:
     st.rerun()
 
 
+def _set_page(page_name: str) -> None:
+    st.session_state["current_page"] = page_name
+
+
 def render_legal_footer() -> None:
     """Render persistent Terms of Service and Privacy Policy navigation footer."""
     st.divider()
@@ -251,13 +255,14 @@ def main() -> None:
             if diagnostic_completed and page_name == "Baseline Diagnostic":
                 continue
             btn_type = "primary" if current_page == page_name else "secondary"
-            if st.button(
+            st.button(
                 page_name,
                 key=f"nav_{page_name}",
                 type=btn_type,
                 use_container_width=True,
-            ):
-                navigate_to(page_name)
+                on_click=_set_page,
+                args=(page_name,),
+            )
 
     if current_page == "Dashboard":
         render_dashboard(db, user_id, profile)

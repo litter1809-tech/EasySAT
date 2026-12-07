@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Factor 4x^2 - 9 = (2x - 3)(2x + 3), so canceling (2x - 3) requires denominator (2x - 3)(x + 5) = 2x^2 + 7x - 15, giving a = 7 and 2a + 1 = 15.",
     "explanation_steps": "1. Factor numerator: $(2x - 3)(2x + 3)$.\n2. For the fraction to reduce to $\\frac{2x + 3}{x + 5}$, the denominator must be $(2x - 3)(x + 5) = 2x^2 + 7x - 15$.\n3. Thus $a = 7$ and $2a + 1 = 15$.",
-    "desmos_tip": "Create list $x_1 = [4, 5, 6]$ and $run (4x1^2 - 9)/(2x1^2 + ax_1 - 15)$ \\$sim (2x1 + 3)/(x_1 + 5)$ to find a, then compute 2a + 1.",
+    "desmos_tip": "Create list $x_1 = [4, 5, 6]$ and run $(4x_1^2 - 9)/(2x_1^2 + ax_1 - 15) \\sim (2x_1 + 3)/(x_1 + 5)$ to find $a$, then compute $2a + 1$.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -226,7 +226,7 @@
     "correct_answer": "B",
     "accepted_spr_answers": null,
     "explanation_core": "Find unit rate c = (1140 - 540)/300 = 2 and setup fee F = 140, then solve 140 + 2n <= 799 to get n <= 329.5, so max integer n = 329.",
-    "explanation_steps": "1. Unit cost $c = \\frac{1140 - 540}{500 - 200} = 2$ dollars/booklet.\n2. Setup fee $F = 540 - 2(200) = 140$ dollars.\n3. Budget inequality: \\$140 + 2n \\le 799 \\implies 2n \\le 659 \\implies n \\le 329.5$, so $329$ booklets.",
+    "explanation_steps": "1. Unit cost $c = \\frac{1140 - 540}{500 - 200} = 2$ dollars/booklet.\n2. Setup fee $F = 540 - 2(200) = 140$ dollars.\n3. Budget inequality: $\\$140 + 2n \\le 799 \\implies 2n \\le 659 \\implies n \\le 329.5$, so $329$ booklets.",
     "desmos_tip": "Enter (200, 540) and (500, 1140) in a table, run y_1 \\sim mx_1 + b, then intersect $y = mx + b$ with $y = 799$ and round down.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_functions-b7",

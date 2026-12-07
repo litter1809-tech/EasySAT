@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+import concurrent.futures
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import json
@@ -272,6 +273,7 @@ class EasySATDB:
                 self.client.table("profiles")
                 .update({"diagnostic_state_json": state_json})
                 .eq("user_id", user_id)
+                .eq("diagnostic_completed", False)
                 .execute()
             )
         except Exception as exc:
@@ -289,6 +291,19 @@ class EasySATDB:
             )
         except Exception as exc:
             if "PGRST204" not in str(exc):
+                raise
+
+    def save_study_prefs(self, user_id: str, study_prefs: dict[str, Any]) -> None:
+        """Persist study preferences (test date, daily goal) on profile if column exists."""
+        try:
+            (
+                self.client.table("profiles")
+                .update({"study_prefs_json": study_prefs})
+                .eq("user_id", user_id)
+                .execute()
+            )
+        except Exception as exc:
+            if "PGRST204" not in str(exc) and "study_prefs_json" not in str(exc):
                 raise
 
 
@@ -392,6 +407,17 @@ class EasySATDB:
 
     def get_missed_question_ids(self, user_id: str) -> list[str]:
         """Return unresolved missed question IDs ordered oldest-missed first."""
+        if hasattr(self.client, "rpc"):
+            try:
+                rpc_resp = self.client.rpc("get_missed_question_ids", {}).execute()
+                data = getattr(rpc_resp, "data", None)
+                if isinstance(data, list):
+                    return [str(r["question_id"]) for r in data if isinstance(r, dict) and r.get("question_id")]
+            except Exception as exc:
+                msg = str(exc)
+                if "PGRST202" not in msg and "get_missed_question_ids" not in msg:
+                    _LOG.warning("get_missed_question_ids RPC fallback: %s", exc)
+
         latest_by_qid: dict[str, tuple[bool, datetime]] = {}
         page_size = 1000
         offset = 0
@@ -493,6 +519,23 @@ class EasySATDB:
             return raw_count
         return len(resp.data or [])
 
+    def count_attempts_today(self, user_id: str) -> int:
+        """Count attempts submitted today (UTC) across all modes."""
+        today_start = datetime.now(timezone.utc).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        ).isoformat()
+        resp = (
+            self.client.table("attempts")
+            .select("id", count="exact", head=True)
+            .eq("user_id", user_id)
+            .gte("created_at", today_start)
+            .execute()
+        )
+        raw_count = getattr(resp, "count", None)
+        if type(raw_count) is int:
+            return raw_count
+        return len(resp.data or [])
+
     def get_performance_diagnostics(self, user_id: str) -> dict[str, Any]:
         if hasattr(self.client, "rpc"):
             try:
@@ -506,7 +549,7 @@ class EasySATDB:
                             key=lambda kv: (-kv[1], kv[0]),
                         )
                     )
-                    return {
+                    result: dict[str, Any] = {
                         "subskill_accuracy": {
                             str(k): (int(v[0]), int(v[1]))
                             for k, v in (data.get("subskill_accuracy") or {}).items()
@@ -517,6 +560,12 @@ class EasySATDB:
                         },
                         "rw_trap_counts": ordered_traps,
                     }
+                    if "rw_count" in data and "math_count" in data:
+                        result["rw_count"] = int(data["rw_count"] or 0)
+                        result["math_count"] = int(data["math_count"] or 0)
+                    if "today_count" in data:
+                        result["today_count"] = int(data["today_count"] or 0)
+                    return result
             except Exception as exc:
                 _LOG.warning("get_performance_diagnostics RPC fallback: %s", exc)
 
@@ -752,27 +801,64 @@ class EasySATDB:
         clamped_elapsed = clamp_elapsed_seconds(elapsed_seconds)
         attempt_id = str(uuid.uuid4())
 
-        ins_resp = (
-            self.client.table("attempts")
-            .insert(
-                {
-                    "id": attempt_id,
-                    "user_id": user_id,
-                    "question_id": question.id,
-                    "mode": "drill",
-                    "mock_attempt_id": None,
-                    "selected_answer": selected_answer,
-                    "is_correct": bool(is_correct),
-                    "elapsed_seconds": clamped_elapsed,
-                    "created_at": now_dt.isoformat(),
-                }
-            )
-            .execute()
-        )
-        if ins_resp and ins_resp.data:
-            attempt_id = ins_resp.data[0].get("id", attempt_id)
+        attempt_row = {
+            "id": attempt_id,
+            "user_id": user_id,
+            "question_id": question.id,
+            "mode": "drill",
+            "mock_attempt_id": None,
+            "selected_answer": selected_answer,
+            "is_correct": bool(is_correct),
+            "elapsed_seconds": clamped_elapsed,
+            "created_at": now_dt.isoformat(),
+        }
 
-        if current_state is None:
+        if current_state is not None:
+            updated_state = update_skill_state(
+                current_state,
+                band=question.band,
+                is_correct=is_correct,
+                elapsed_seconds=clamped_elapsed,
+                target_seconds=question.target_seconds,
+                now=now_dt,
+            )
+
+            def _insert_attempt() -> Any:
+                return self.client.table("attempts").insert(attempt_row).execute()
+
+            def _upsert_skill() -> Any:
+                return (
+                    self.client.table("user_skill_state")
+                    .upsert(_skill_state_row(updated_state), on_conflict="user_id,sub_skill")
+                    .execute()
+                )
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                f_ins = pool.submit(_insert_attempt)
+                f_skill = pool.submit(_upsert_skill)
+                f_rev = (
+                    pool.submit(
+                        self._sync_review_item,
+                        user_id,
+                        question,
+                        is_correct,
+                        now_dt,
+                        review_item_id=review_item_id,
+                    )
+                    if not skip_review_sync
+                    else None
+                )
+            ins_resp = f_ins.result()
+            f_skill.result()
+            if f_rev is not None:
+                f_rev.result()
+            if ins_resp and ins_resp.data:
+                attempt_id = ins_resp.data[0].get("id", attempt_id)
+        else:
+            ins_resp = self.client.table("attempts").insert(attempt_row).execute()
+            if ins_resp and ins_resp.data:
+                attempt_id = ins_resp.data[0].get("id", attempt_id)
+
             skill_resp = (
                 self.client.table("user_skill_state")
                 .select("*")
@@ -782,7 +868,7 @@ class EasySATDB:
                 .execute()
             )
             skill_rows = skill_resp.data or []
-            current_state = (
+            fetched_state = (
                 SkillState.model_validate(skill_rows[0])
                 if skill_rows
                 else SkillState(
@@ -791,24 +877,24 @@ class EasySATDB:
                     updated_at=now_dt,
                 )
             )
-        updated_state = update_skill_state(
-            current_state,
-            band=question.band,
-            is_correct=is_correct,
-            elapsed_seconds=clamped_elapsed,
-            target_seconds=question.target_seconds,
-            now=now_dt,
-        )
-        (
-            self.client.table("user_skill_state")
-            .upsert(_skill_state_row(updated_state), on_conflict="user_id,sub_skill")
-            .execute()
-        )
-
-        if not skip_review_sync:
-            self._sync_review_item(
-                user_id, question, is_correct, now_dt, review_item_id=review_item_id
+            updated_state = update_skill_state(
+                fetched_state,
+                band=question.band,
+                is_correct=is_correct,
+                elapsed_seconds=clamped_elapsed,
+                target_seconds=question.target_seconds,
+                now=now_dt,
             )
+            (
+                self.client.table("user_skill_state")
+                .upsert(_skill_state_row(updated_state), on_conflict="user_id,sub_skill")
+                .execute()
+            )
+
+            if not skip_review_sync:
+                self._sync_review_item(
+                    user_id, question, is_correct, now_dt, review_item_id=review_item_id
+                )
 
         drill_count = (
             drill_count_after
@@ -828,17 +914,6 @@ class EasySATDB:
             )
 
         return attempt_id, updated_state
-
-    def update_attempt_error_reason(
-        self, attempt_id: str, user_id: str, reason: str
-    ) -> None:
-        (
-            self.client.table("attempts")
-            .update({"error_reason": reason})
-            .eq("id", attempt_id)
-            .eq("user_id", user_id)
-            .execute()
-        )
 
     def flag_question(self, user_id: str, question_id: str, reason: str) -> None:
         (

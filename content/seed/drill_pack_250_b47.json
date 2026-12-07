@@ -6012,7 +6012,7 @@
       },
       {
         "key": "B",
-        "text": "\\$87.50$",
+        "text": "$\\$87.50$",
         "trap_type": "formula_misuse",
         "why_wrong": "This subtracts the percentages directly ($60\\% - 25\\% = 35\\%$) and takes $35\\%$ of $\\$250$."
       },
@@ -6032,7 +6032,7 @@
     "correct_answer": "A",
     "accepted_spr_answers": null,
     "explanation_core": "Marking up \\$250 by 60% yields \\$400; discounting \\$400 by 25% gives a clearance price of \\$300. Subtracting the \\$250 cost gives a \\$50 profit.",
-    "explanation_steps": "1. Marked-up price: \\$250 \\times 1.60 = \\$400$.\n2. Clearance price: \\$400 \\times (1 - 0.25) = \\$300$.\n3. Profit: \\$300 - 250 = \\$50$.",
+    "explanation_steps": "1. Marked-up price: $\\$250 \\times 1.60 = \\$400$.\n2. Clearance price: $\\$400 \\times (1 - 0.25) = \\$300$.\n3. Profit: $\\$300 - 250 = \\$50$.",
     "desmos_tip": null,
     "target_seconds": 55,
     "blueprint_tag": "problem_solving_data_analysis-percentages-b5",
@@ -11014,7 +11014,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Completing the square gives $(x - 5)^2 + (y + 3)^2 = 15 + 25 + 9 = 49$. Thus $r^2 = 49$, and the area is $\\pi r^2 = 49\\pi$.",
     "explanation_steps": "1. Group $x$ and $y$ terms and complete the square: $(x^2 - 10x + 25) + (y^2 + 6y + 9) = 15 + 25 + 9$.\n2. Simplify to $(x - 5)^2 + (y + 3)^2 = 49$, so $r^2 = 49$.\n3. Compute area: $A = \\pi r^2 = 49\\pi$.",
-    "desmos_tip": "Graph $x^2 - 10x + y^2 + 6y = 15$ to find the diameter from the topmost to bottommost points (14), then compute \\$pi(7)^2$.",
+    "desmos_tip": "Graph $x^2 - 10x + y^2 + 6y = 15$ to find the diameter from the topmost to bottommost points (14), then compute $\\pi(7)^2$.",
     "target_seconds": 70,
     "blueprint_tag": "geometry_trigonometry-circles-b5",
     "status": "active",

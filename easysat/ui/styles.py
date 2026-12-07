@@ -134,10 +134,7 @@ def get_logo_data_uri() -> str:
     return f"data:image/svg+xml;base64,{encoded_svg}"
 
 
-def inject_exam_css() -> None:
-    """Inject Bluebook-inspired high-contrast exam CSS into the Streamlit page."""
-    st.markdown(
-        """
+_RAW_EXAM_CSS = """
         <style>
         #MainMenu,
         footer,
@@ -597,9 +594,13 @@ def inject_exam_css() -> None:
             padding: 0 !important;
         }
         </style>
-        """,
-        unsafe_allow_html=True,
-    )
+        """
+_MINIFIED_EXAM_CSS = re.sub(r"\s+", " ", _RAW_EXAM_CSS).strip()
+
+
+def inject_exam_css() -> None:
+    """Inject Bluebook-inspired high-contrast exam CSS into the Streamlit page."""
+    st.markdown(_MINIFIED_EXAM_CSS, unsafe_allow_html=True)
 
 
 _PROSE_WORD_RE = re.compile(r"\b[a-zA-Z]{2,}\b")
@@ -637,6 +638,10 @@ def escape_currency_dollars(text: str, *, html_entity: bool = True) -> str:
                 if m:
                     end_num = i + 1 + m.end()
                     after_num = text[end_num : end_num + 1]
+                    if re.match(r"/[a-zA-Z]{2,}(?![a-zA-Z(])", text[end_num:]):
+                        out.append(replacement_dollar)
+                        i += 1
+                        continue
                     if not after_num or after_num in " .,;:?!)]\\%":
                         rest_line = text[end_num:].split("\n", 1)[0]
                         next_dollar = rest_line.find("$")
@@ -680,9 +685,10 @@ def _unescape_math_entities(match: re.Match[str]) -> str:
     return re.sub(r"&lt;(?![/!?]|[a-zA-Z][a-zA-Z0-9-]*[\s>/])", "<", text)
 
 
-_INLINE_MATH_PROMOTE_RE = re.compile(r"(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)([.,?:;])?")
+_INLINE_MATH_PROMOTE_RE = re.compile(r"(?<![\\$])\$(?!\$)((?:\\.|[^$\\\n])+?)(?<!\\)\$(?!\$)([.,?:;])?")
 _DISPLAY_TRAIL_PUNCT_RE = re.compile(r"\$\$([^$]+?)\$\$[ \t\r\n]*([.,?:;])")
 _LONG_MATH_OP_RE = re.compile(r"[=<>+\-*/]|\\frac|\\sqrt")
+_LATEX_TEXT_CMD_RE = re.compile(r"\\text\{[^}]*\}|\\[a-zA-Z]+")
 
 
 def _with_math_punct(inner: str, punct: str) -> str:
@@ -706,6 +712,9 @@ def format_math_blocks(text: str) -> str:
     def _maybe_promote(match: re.Match[str]) -> str:
         inner = match.group(1).strip()
         punct = match.group(2) or ""
+        prose_check = _LATEX_TEXT_CMD_RE.sub("", inner)
+        if len(_PROSE_WORD_RE.findall(prose_check)) >= 3 and len(re.findall(r"\b[a-zA-Z]{3,}\b", prose_check)) >= 3:
+            return match.group(0)
         if len(inner) >= 22 and _LONG_MATH_OP_RE.search(inner):
             return f"\n\n$${_with_math_punct(inner, punct)}$$\n\n"
         return match.group(0)
@@ -718,12 +727,13 @@ def sanitize_stimulus_html(text: str) -> str:
     """Escape HTML, then restore strictly plain <u>, <em>, <strong>, and <br> tags."""
     if not text:
         return ""
-    spaced = format_math_blocks(text)
-    escaped = escape_currency_dollars(html.escape(spaced, quote=False))
-    escaped = _MATH_SPAN_RE.sub(_unescape_math_entities, escaped)
+    escaped = escape_currency_dollars(text)
+    spaced = format_math_blocks(escaped)
+    safe = html.escape(spaced, quote=False).replace("&amp;#36;", "&#36;")
+    safe = _MATH_SPAN_RE.sub(_unescape_math_entities, safe)
     restored = _ALLOWED_INLINE_TAG_RE.sub(
         lambda m: f"<{m.group(1)}{m.group(2).lower()}>",
-        escaped,
+        safe,
     )
     return _ALLOWED_BR_TAG_RE.sub(
         lambda m: "<br/>" if m.group(1) else "<br>",

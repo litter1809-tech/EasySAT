@@ -336,6 +336,58 @@ _DESMOS_BY_SLUG: dict[str, dict[str, Any]] = {
     lesson["slug"]: lesson for lesson in _DESMOS_LESSONS
 }
 
+_SUBSKILL_TO_DESMOS_SLUG: dict[str, str] = {
+    "linear_eq_one_var": "equations_systems",
+    "systems_linear_eq": "equations_systems",
+    "linear_inequalities": "equations_systems",
+    "one_var_data": "functions_stats",
+    "nonlinear_functions": "functions_stats",
+    "two_var_data": "tables_regressions",
+    "nonlinear_eq_systems": "unknown_constants",
+    "linear_functions": "unknown_constants",
+    "linear_eq_two_var": "matched_list_regressions",
+    "percentages": "matched_list_regressions",
+    "ratios_rates_proportions": "matched_list_regressions",
+    "circles": "circles_equiv_trig",
+    "equivalent_expressions": "circles_equiv_trig",
+    "right_triangles_trig": "circles_equiv_trig",
+}
+
+
+def desmos_slug_for_subskill(sub_skill: str) -> str | None:
+    """Return the matching Desmos Mastery module slug for a sub-skill, if any."""
+    return _SUBSKILL_TO_DESMOS_SLUG.get(sub_skill)
+
+
+def _render_lesson_action_buttons(
+    sub_skill: str,
+    *,
+    practice_label: str,
+    practice_key: str,
+    blitz_key: str,
+) -> None:
+    btn_col1, btn_col2 = st.columns(2, gap="small")
+    with btn_col1:
+        if st.button(
+            practice_label,
+            type="primary",
+            key=practice_key,
+            use_container_width=True,
+        ):
+            st.session_state["drill_preset_subskill"] = sub_skill
+            st.session_state["current_page"] = "Adaptive Drills"
+            st.rerun()
+    with btn_col2:
+        if st.button(
+            "5-Minute Speed Blitz on This Topic",
+            type="secondary",
+            key=blitz_key,
+            use_container_width=True,
+        ):
+            st.session_state["drill_preset_blitz_subskill"] = sub_skill
+            st.session_state["current_page"] = "Adaptive Drills"
+            st.rerun()
+
 
 @st.fragment
 def _render_course_mastery_check(sub_skill: str, checks: list[dict[str, Any]]) -> None:
@@ -343,8 +395,8 @@ def _render_course_mastery_check(sub_skill: str, checks: list[dict[str, Any]]) -
         diff = chk.get("difficulty", f"Item {idx + 1}")
         st.markdown(f"**{diff} Check:**")
         if chk.get("stimulus_md"):
-            st.markdown(escape_currency_dollars(format_math_blocks(chk["stimulus_md"])))
-        st.markdown(escape_currency_dollars(format_math_blocks(chk["prompt_md"])))
+            st.markdown(format_math_blocks(escape_currency_dollars(chk["stimulus_md"])))
+        st.markdown(format_math_blocks(escape_currency_dollars(chk["prompt_md"])))
         choice_labels = [
             f"{c['key']}. {escape_currency_dollars(c['text'], html_entity=False)}"
             for c in chk["choices"]
@@ -425,18 +477,25 @@ def _render_desmos_track(selected_slug: str) -> None:
 
         st.markdown("### Live Desmos Sandbox")
         render_desmos_drawer(key_prefix=f"course_desmos_{selected_slug}_")
+        with st.expander("Desmos Keyboard Shortcuts", expanded=False):
+            st.markdown(
+                "- `sqrt` -> $\\sqrt{\\phantom{x}}$ (square root)\n"
+                "- `~` -> regression / solve symbol (e.g., $y_1 \\sim mx_1 + b$)\n"
+                "- `x1 = [1...10]` -> creates a 10-point test list for identity checks\n"
+                "- `abs(...)` -> $|\\dots|$ (absolute value)\n"
+                "- `mean(L)`, `median(L)`, `stdev(L)` -> instant list statistics\n"
+                "- `distance((x1, y1), (x2, y2))`, `midpoint((x1, y1), (x2, y2))` -> coordinate geometry"
+            )
 
         st.markdown("### Quick Practice Check")
         _render_desmos_quick_check(lesson)
 
-        if st.button(
-            "Practice This Sub-skill",
-            type="primary",
-            key=f"courses_desmos_practice_{selected_slug}",
-        ):
-            st.session_state["drill_preset_subskill"] = lesson["sub_skill"]
-            st.session_state["current_page"] = "Adaptive Drills"
-            st.rerun()
+        _render_lesson_action_buttons(
+            lesson["sub_skill"],
+            practice_label="Practice This Sub-skill",
+            practice_key=f"courses_desmos_practice_{selected_slug}",
+            blitz_key=f"courses_desmos_blitz_{selected_slug}",
+        )
 
 
 def render_courses() -> None:
@@ -446,6 +505,19 @@ def render_courses() -> None:
         "Learn every Digital SAT Reading & Writing, Math, and Desmos workflow from scratch, "
         "then jump straight into practice."
     )
+
+    preset_sub = st.session_state.pop("courses_preset_subskill", None)
+    if isinstance(preset_sub, str) and preset_sub in SUBSKILLS:
+        sec_code = SUBSKILLS[preset_sub].section
+        st.session_state["courses_section"] = (
+            "Reading & Writing" if sec_code == "rw" else "Math"
+        )
+        st.session_state[f"courses_topic_{sec_code}"] = preset_sub
+
+    preset_desmos = st.session_state.pop("courses_preset_desmos", None)
+    if isinstance(preset_desmos, str) and preset_desmos in _DESMOS_BY_SLUG:
+        st.session_state["courses_section"] = "Desmos Mastery"
+        st.session_state["courses_topic_desmos"] = preset_desmos
 
     col_sec, col_topic = st.columns([0.38, 0.62], gap="medium")
     with col_sec:
@@ -504,9 +576,9 @@ def render_courses() -> None:
         if isinstance(hard_ex, dict):
             st.markdown("**Example 2 (Hard 750+ Twist):**")
             if hard_ex.get("stimulus_md"):
-                st.markdown(escape_currency_dollars(format_math_blocks(hard_ex["stimulus_md"])))
-            st.markdown(escape_currency_dollars(format_math_blocks(hard_ex["prompt_md"])))
-            st.markdown(escape_currency_dollars(format_math_blocks(hard_ex["explanation_steps"])))
+                st.markdown(format_math_blocks(escape_currency_dollars(hard_ex["stimulus_md"])))
+            st.markdown(format_math_blocks(escape_currency_dollars(hard_ex["prompt_md"])))
+            st.markdown(format_math_blocks(escape_currency_dollars(hard_ex["explanation_steps"])))
             if hard_ex.get("desmos_tip"):
                 st.info(f"**Desmos Speed Trick**\n\n{escape_currency_dollars(hard_ex['desmos_tip'])}")
 
@@ -521,11 +593,9 @@ def render_courses() -> None:
             st.markdown("### 3-Question Mini Mastery Check")
             _render_course_mastery_check(selected_subskill, checks)
 
-        if st.button(
-            "Practice This Topic",
-            type="primary",
-            key=f"courses_practice_{selected_subskill}",
-        ):
-            st.session_state["drill_preset_subskill"] = selected_subskill
-            st.session_state["current_page"] = "Adaptive Drills"
-            st.rerun()
+        _render_lesson_action_buttons(
+            selected_subskill,
+            practice_label="Practice This Topic",
+            practice_key=f"courses_practice_{selected_subskill}",
+            blitz_key=f"courses_blitz_{selected_subskill}",
+        )
