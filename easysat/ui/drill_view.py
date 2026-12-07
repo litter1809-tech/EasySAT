@@ -292,17 +292,87 @@ def _concise_takeaway(core: str, steps: str) -> str:
 
 _DESMOS_CODE_SPAN_RE = re.compile(r"`([^`]+)`")
 _MATH_CODE_HINT_RE = re.compile(r"[=~^()+*/<>]")
+_MATH_SEGMENT_SPLIT_RE = re.compile(r"(\$\$?[^$]+\$\$?)")
+_MATH_ATOM = (
+    r"(?:"
+    r"(?:abs|sqrt|mean|median|stdev|sin|cos|tan|log|ln)\([^()]*(?:\([^()]*\)[^()]*)*\)"
+    r"|[a-zA-Z](?:_[0-9]+)?\([^()]+\)"
+    r"|-?\([^()]*(?:\([^()]*\)[^()]*)*\)[a-zA-Z0-9_^]*(?:\^(?:\{[^}]+\}|\([^()]+\)|-?[a-zA-Z0-9_]+))?"
+    r"|\[[^\[\]]+\]"
+    r"|-?\d+(?:\.\d+)?[a-zA-Z0-9_]*(?:\^(?:\{[^}]+\}|\([^()]+\)|-?[a-zA-Z0-9_]+))?"
+    r"|-?[a-zA-Z]+(?:_[0-9]+)?(?:\^(?:\{[^}]+\}|\([^()]+\)|-?[a-zA-Z0-9_]+))?"
+    r")"
+)
+_MATH_OP = r"(?:\s*(?:<=|>=|=|~|<|>|\+|-|\*|/|\\cdot|\\sim|\^)\s*|\s*(?=[(\[|]))"
+_RAW_DESMOS_EXPR_RE = re.compile(
+    rf"(?<![a-zA-Z0-9_$])({_MATH_ATOM}(?:{_MATH_OP}{_MATH_ATOM})+)"
+)
+_RAW_EXPR_TRIGGER_RE = re.compile(r"(?:=|~|\^|\*|abs\(|sqrt\(|[a-zA-Z0-9)]\s*/\s*[a-zA-Z0-9(])")
+
+
+def _to_desmos_latex(expr: str) -> str:
+    out = expr.strip()
+    for _ in range(3):
+        next_out = re.sub(r"\babs\(([^()]+)\)", r"|\1|", out)
+        if next_out == out:
+            break
+        out = next_out
+    out = re.sub(r"\bsqrt\(([^()]+)\)", r"\\sqrt{\1}", out)
+    out = out.replace("~", r" \sim ")
+    out = re.sub(r"\b([xy])([12])\b", r"\1_\2", out)
+    out = re.sub(r"\^\(([^()]+)\)", r"^{\1}", out)
+    out = re.sub(r"([0-9a-zA-Z_)])\s*\*\s*(\||[a-zA-Z(])", r"\1\2", out)
+    out = re.sub(r"\s*\*\s*", r" \\cdot ", out)
+    out = re.sub(r"\s*(<=|>=|=|<|>)\s*", r" \1 ", out)
+    out = re.sub(r"\s*\\sim\s*", r" \\sim ", out)
+    out = re.sub(
+        r"(?<=[0-9a-zA-Z_)|\}])\s*([+-])\s*(?=[0-9a-zA-Z_(|\\])",
+        r" \1 ",
+        out,
+    )
+    return re.sub(r"\s{2,}", " ", out).strip()
 
 
 def _format_desmos_math(text: str) -> str:
-    def _repl(match: re.Match[str]) -> str:
+    if not text:
+        return text
+    out = re.sub(
+        r"\bboth x-intercepts of their intersection\b",
+        "the $x$-coordinates of both intersection points",
+        text,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"\bx-intercepts of their intersection\b",
+        "the $x$-coordinates of their intersection points",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"\bx-intercept of their intersection\b",
+        "the $x$-coordinate of their intersection point",
+        out,
+        flags=re.IGNORECASE,
+    )
+
+    def _code_repl(match: re.Match[str]) -> str:
         inner = match.group(1).strip()
         if not _MATH_CODE_HINT_RE.search(inner):
             return match.group(0)
-        latex = inner.replace("~", r"\sim").replace("y1", "y_1").replace("x1", "x_1")
-        return f"${latex}$"
+        return f"${_to_desmos_latex(inner)}$"
 
-    return _DESMOS_CODE_SPAN_RE.sub(_repl, text)
+    out = _DESMOS_CODE_SPAN_RE.sub(_code_repl, out)
+
+    def _prose_repl(match: re.Match[str]) -> str:
+        raw = match.group(1)
+        if not _RAW_EXPR_TRIGGER_RE.search(raw):
+            return raw
+        return f"${_to_desmos_latex(raw)}$"
+
+    parts = _MATH_SEGMENT_SPLIT_RE.split(out)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = _RAW_DESMOS_EXPR_RE.sub(_prose_repl, parts[idx])
+    return "".join(parts)
 
 
 def _plain_language_math(text: str) -> str:
@@ -349,6 +419,8 @@ def _plain_language_math(text: str) -> str:
         flags=re.IGNORECASE,
     )
     out = re.sub(r"\bdiscriminant\b", "$b^2 - 4ac$ value", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bLHS\b", "left side", out)
+    out = re.sub(r"\bRHS\b", "right side", out)
     return out
 
 
@@ -356,7 +428,9 @@ def _get_desmos_speed_trick(question: Question) -> str | None:
     if question.section != "math":
         return None
     if question.desmos_tip and question.desmos_tip.strip():
-        return escape_currency_dollars(_format_desmos_math(question.desmos_tip.strip()))
+        return escape_currency_dollars(
+            _plain_language_math(_format_desmos_math(question.desmos_tip.strip()))
+        )
 
     raw_text = f"{question.stimulus_md or ''}\n{question.prompt_md or ''}"
     exprs = [m.group(1).strip() for m in _MATH_EXPR_RE.finditer(raw_text)]
@@ -372,7 +446,10 @@ def _get_desmos_speed_trick(question: Question) -> str | None:
             return f"Graph $y = {lhs.strip()}$ and $y = {rhs.strip()}$ in Desmos and read the intersection."
         if sub == "linear_functions":
             return "Add a table (**+** -> Table) with two points and run $y_1 \\sim mx_1 + b$ to get slope and intercept."
-        return "Graph both sides ($y = \\text{LHS}$ and $y = \\text{RHS}$) in Desmos and click the intersection."
+        return (
+            "Graph $y = (\\text{left side of the equation})$ and "
+            "$y = (\\text{right side of the equation})$ in Desmos, then click where the two lines cross to read $x$."
+        )
     if sub == "linear_inequalities":
         if exprs:
             return f"Type ${exprs[0]}$ directly into Desmos to inspect the shaded solution region."
@@ -396,14 +473,18 @@ def _get_desmos_speed_trick(question: Question) -> str | None:
 
     eq_exprs = [e for e in exprs if "=" in e]
     if eq_exprs:
-        return f"Enter ${eq_exprs[0]}$ into Desmos (or graph $y = \\text{LHS}$ and $y = \\text{RHS}$) to check values visually."
+        left_side, right_side = eq_exprs[0].split("=", 1)
+        return (
+            f"Enter ${eq_exprs[0]}$ into Desmos (or graph $y = {left_side.strip()}$ "
+            f"and $y = {right_side.strip()}$) to check values visually."
+        )
     return None
 
 
 def _render_desmos_callout(question: Question) -> None:
     trick = _get_desmos_speed_trick(question)
     if trick:
-        st.info(f"**Desmos Speed Trick** *(Desmos Shortcut)*\n\n{trick}")
+        st.info(f"**Desmos Speed Trick**\n\n{trick}")
 
 
 def render_three_block_explanation(question: Question) -> None:

@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Multiply by 15 to get (9k - 10)x - 71 = 11x - 19, or (9k - 21)x = 52; for no solution, 9k - 21 = 0 so k = 7/3.",
     "explanation_steps": "1. Multiply by $15$: $9(kx - 4) - 5(2x + 7) = 11x - 19$.\n2. Collect $x$-terms: $(9k - 10 - 11)x = -19 + 36 + 35 \\implies (9k - 21)x = 52$.\n3. No solution requires $9k - 21 = 0$, so $k = \\frac{21}{9} = \\frac{7}{3}$.",
-    "desmos_tip": "Graph y = 3(kx-4)/5 - (2x+7)/3 and y = (11x-19)/15 with slider k; tune k until the lines are parallel.",
+    "desmos_tip": "Graph $y = 3(kx - 4)/5 - (2x + 7)/3$ and $y = (11x - 19)/15$ with slider k; tune k until the lines are parallel.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -65,7 +65,7 @@
     ],
     "explanation_core": "Multiply by 12 to get 9x - 3a + 30 = 2bx + 34, match 2b = 9 (b = 9/2) and -3a + 30 = 34 (a = -4/3), so a + b = 19/6.",
     "explanation_steps": "1. Multiply through by $12$: $9x - 3a + 30 = 2bx + 34$.\n2. Infinitely many solutions require $2b = 9 \\implies b = \\frac{9}{2}$ and $-3a + 30 = 34 \\implies a = -\\frac{4}{3}$.\n3. Add: $a + b = -\\frac{4}{3} + \\frac{9}{2} = \\frac{19}{6}$.",
-    "desmos_tip": "Graph y = (3x-a)/4 + 5/2 and y = (bx+17)/6 with sliders a, b; tune until both lines overlap, then compute a + b.",
+    "desmos_tip": "Graph $y = (3x - a)/4 + 5/2$ and $y = (bx + 17)/6$ with sliders a, b; tune until both lines overlap, then compute a + b.",
     "target_seconds": 100,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -110,8 +110,8 @@
     "correct_answer": "A",
     "accepted_spr_answers": null,
     "explanation_core": "Match x-coefficients (2a + b = 11) and constants (-3a + 4b = 11) to find a = 3 and b = 5, so 2a - 3b = 6 - 15 = -9.",
-    "explanation_steps": "1. Expand LHS: $(2a + b)x + (-3a + 4b) = 11x + 11$.\n2. Solve $2a + b = 11$ and $-3a + 4b = 11$: substituting $b = 11 - 2a$ gives $-11a = -33 \\implies a = 3$, $b = 5$.\n3. Compute $2(3) - 3(5) = -9$.",
-    "desmos_tip": "Set x1 = [1,2,3] and run a(2x1 - 3) + b(x1 + 4) ~ 11x1 + 11 to find a and b, then compute 2a - 3b.",
+    "explanation_steps": "1. Expand left side: $(2a + b)x + (-3a + 4b) = 11x + 11$.\n2. Solve $2a + b = 11$ and $-3a + 4b = 11$: substituting $b = 11 - 2a$ gives $-11a = -33 \\implies a = 3$, $b = 5$.\n3. Compute $2(3) - 3(5) = -9$.",
+    "desmos_tip": "Set $x_1 = [1,2,3]$ and run a(2x1 - 3) + b(x_1 + 4) \\sim 11x1 + 11 to find a and b, then compute 2a - 3b.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -134,8 +134,8 @@
       "-1.25"
     ],
     "explanation_core": "Simplify to 2x - 19 = 7x - 14 + k, so k = -5x - 5; substituting x = -3/4 gives k = 15/4 - 5 = -5/4 = -1.25.",
-    "explanation_steps": "1. Simplify LHS: $6x - 15 - 4x - 4 = 2x - 19$.\n2. Isolate $k$: $k = (2x - 19) - (7x - 14) = -5x - 5$.\n3. Plug in $x = -\\frac{3}{4}$: $k = -5\\left(-\\frac{3}{4}\\right) - 5 = \\frac{15}{4} - \\frac{20}{4} = -\\frac{5}{4} = -1.25$.",
-    "desmos_tip": "Enter x = -3/4, then evaluate 3(2x - 5) - 4(x + 1) - 7(x - 2) to get k directly.",
+    "explanation_steps": "1. Simplify left side: $6x - 15 - 4x - 4 = 2x - 19$.\n2. Isolate $k$: $k = (2x - 19) - (7x - 14) = -5x - 5$.\n3. Plug in $x = -\\frac{3}{4}$: $k = -5\\left(-\\frac{3}{4}\\right) - 5 = \\frac{15}{4} - \\frac{20}{4} = -\\frac{5}{4} = -1.25$.",
+    "desmos_tip": "Enter $x = -3/4$, then evaluate 3(2x - 5) - 4(x + 1) - 7(x - 2) to get k directly.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -181,7 +181,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Rewrite as |4x - 9| = c - 5; a single solution requires c - 5 = 0 (c = 5) and 4x_0 - 9 = 0 (x_0 = 9/4), so c + x_0 = 29/4.",
     "explanation_steps": "1. Isolate the absolute value: $|4x - 9| = c - 5$.\n2. Exactly one solution occurs only when the right side is $0$, so $c = 5$ and $x_0 = \\frac{9}{4}$.\n3. Sum: $c + x_0 = 5 + \\frac{9}{4} = \\frac{29}{4}$.",
-    "desmos_tip": "Graph y = |4x - 9| + c and y = 2c - 5 with slider c; tune c until the line touches the V-vertex once, then add c + x.",
+    "desmos_tip": "Graph y = |4x - 9| + c and $y = 2c - 5$ with slider c; tune c until the line touches the V-vertex once, then add c + x.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -227,7 +227,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Plug (6, 3) into ax + 4y = 24 to get a = 2 (slope -1/2), so perpendicular line m has slope 2 through (3, -2): y = 2x - 8, x-intercept 4.",
     "explanation_steps": "1. Plug $(6, 3)$ into $ax + 4y = 24$: $6a + 12 = 24 \\implies a = 2$.\n2. Line $\\ell$ has slope $-\\frac{2}{4} = -\\frac{1}{2}$, so perpendicular line $m$ has slope $2$.\n3. Line $m$: $y + 2 = 2(x - 3) \\implies y = 2x - 8$; setting $y = 0$ gives $x = 4$.",
-    "desmos_tip": "Graph ax+4y=24 with slider a and point (6,3) to find a=2, then graph y+2=2(x-3) and click its x-intercept.",
+    "desmos_tip": "Graph $ax + 4y = 24$ with slider a and point (6,3) to find $a = 2$, then graph $y + 2 = 2(x - 3)$ and click its x-intercept.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -252,7 +252,7 @@
     ],
     "explanation_core": "Find y-intercept B(0, 5), apply distance AB = 13 to get x-intercept A(12, 0) since 5^2 + 12^2 = 13^2 and k > 0, then 12k = 40 gives k = 10/3.",
     "explanation_steps": "1. Set $x = 0$: $B = (0, 5)$. Set $y = 0$: $A = \\left(\\frac{40}{k}, 0\\right)$ with $\\frac{40}{k} > 0$.\n2. Distance $AB = 13$ gives $\\left(\\frac{40}{k}\\right)^2 + 5^2 = 13^2 \\implies \\frac{40}{k} = 12$.\n3. Solve $k = \\frac{40}{12} = \\frac{10}{3}$.",
-    "desmos_tip": "Graph y = (40/x)^2 + 5^2 and y = 13^2; click the positive intersection to read k.",
+    "desmos_tip": "Graph $y = (40/x)^2 + 5^2$ and $y = 13^2$; click the positive intersection to read k.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -298,7 +298,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find line p: y = -(1/2)x + 6; translating 3 right and 4 down gives y = -(1/2)(x - 3) + 6 - 4 = -(1/2)x + 7/2, so y-intercept is 7/2.",
     "explanation_steps": "1. Slope of $p$ is $\\frac{2 - 5}{8 - 2} = -\\frac{1}{2}$, so $p$ is $y = -\\frac{1}{2}x + 6$.\n2. Translate $3$ right and $4$ down: $y = -\\frac{1}{2}(x - 3) + 6 - 4 = -\\frac{1}{2}x + \\frac{7}{2}$.\n3. The $y$-intercept of $q$ is $\\frac{7}{2}$.",
-    "desmos_tip": "Put (2,5) and (8,2) in a table, run y1 ~ m*x1 + b, then graph y = m(x - 3) + b - 4 and click its y-intercept.",
+    "desmos_tip": "Put (2,5) and (8,2) in a table, run y_1 \\sim mx_1 + b, then graph $y = m(x - 3) + b - 4$ and click its y-intercept.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -343,8 +343,8 @@
     "correct_answer": "C",
     "accepted_spr_answers": null,
     "explanation_core": "Perpendicular line s has form 3x + 5y = C; plugging (5, 2) gives C = 25, and scaling by 20/25 = 4/5 gives (12/5)x + 4y = 20, so A + B = 2.4 + 4 = 6.4.",
-    "explanation_steps": "1. Slope of $r$ is $\\frac{5}{3}$, so perpendicular line $s$ has slope $-\\frac{3}{5}$, i.e. $3x + 5y = C$.\n2. Plug $(5, 2)$: $3(5) + 5(2) = 25$.\n3. Multiply by $\\frac{20}{25} = \\frac{4}{5}$ to match RHS $20$: $2.4x + 4y = 20$, so $A + B = 6.4$.",
-    "desmos_tip": "Graph 5x + 2y = 20 and 5x = 3y (from perpendicular slope -3/5); click the intersection (A, B) and add A + B.",
+    "explanation_steps": "1. Slope of $r$ is $\\frac{5}{3}$, so perpendicular line $s$ has slope $-\\frac{3}{5}$, i.e. $3x + 5y = C$.\n2. Plug $(5, 2)$: $3(5) + 5(2) = 25$.\n3. Multiply by $\\frac{20}{25} = \\frac{4}{5}$ to match right side $20$: $2.4x + 4y = 20$, so $A + B = 6.4$.",
+    "desmos_tip": "Graph $5x + 2y = 20$ and $5x = 3y (from perpendicular slope - 3/5)$; click the intersection (A, B) and add A + B.",
     "target_seconds": 100,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -390,7 +390,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Substitute x = y + 16 into 3.5x + 5y = 277 to get 8.5y + 56 = 277 (y = 26, x = 42), so x + y = 68.",
     "explanation_steps": "1. Equations: $x = y + 16$ and $3.50x + 5.00y = 277$.\n2. Substitute: $3.5(y + 16) + 5y = 277 \\implies 8.5y + 56 = 277 \\implies 8.5y = 221 \\implies y = 26$.\n3. Then $x = 26 + 16 = 42$, and $x + y = 68$.",
-    "desmos_tip": "Graph x = y + 16 and 3.5x + 5y = 277, click the intersection (x, y), and add x + y.",
+    "desmos_tip": "Graph $x = y + 16$ and $3.5x + 5y = 277$, click the intersection (x, y), and add x + y.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"

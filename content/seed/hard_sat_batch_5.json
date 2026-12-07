@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Use (x - y)^2 = 50 - 14 = 36 (x - y = 6) and (x + y)^2 = 50 + 14 = 64 (x + y = 8), then multiply: x^2 - y^2 = (x + y)(x - y) = 48.",
     "explanation_steps": "1. Since $x > y > 0$, $(x - y)^2 = (x^2 + y^2) - 2xy = 50 - 14 = 36$, so $x - y = 6$.\n2. Similarly, $(x + y)^2 = 50 + 14 = 64$, so $x + y = 8$.\n3. Multiply: $x^2 - y^2 = (x + y)(x - y) = 8 \\cdot 6 = 48$.",
-    "desmos_tip": "Graph x^2+y^2=50 and xy=7, click the first-quadrant intersection where x>y, then compute x^2-y^2 using those coordinates.",
+    "desmos_tip": "Graph $x^2 + y^2 = 50$ and $xy = 7$, click the first-quadrant intersection where x>y, then compute $x^2 - y^2$ using those coordinates.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "At vertex x = -3/a, f(-3/a) = -9/a + 5 = 7/3, giving 9/a = 8/3 and a = 27/8 = 3.375.",
     "explanation_steps": "1. Vertex occurs at $x = -\\frac{6}{2a} = -\\frac{3}{a}$.\n2. Substitute into $f$: $a\\left(\\frac{9}{a^2}\\right) + 6\\left(-\\frac{3}{a}\\right) + 5 = -\\frac{9}{a} + 5 = \\frac{7}{3}$.\n3. Solve $\\frac{9}{a} = \\frac{8}{3} \\implies a = \\frac{27}{8} = 3.375$.",
-    "desmos_tip": "Graph y=ax^2+6x+5 and y=7/3 with slider a>0; adjust a until the vertex touches y=7/3 (or solve -9/x+5=7/3 by graphing both sides).",
+    "desmos_tip": "Graph $y = ax^2 + 6x + 5$ and $y = 7/3$ with slider a>0; adjust a until the vertex touches $y = 7/3 (or solve - 9/x + 5 = 7/3 by graphing both sides)$.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Combine over (x - 2)(x + 4): (3x^2 + 23x + 44) - (x^2 - 9x + 14) = 2x^2 + 32x + 30, so p + q = 32 + 30 = 62.",
     "explanation_steps": "1. Cross-multiply numerators: $(3x + 11)(x + 4) - (x - 7)(x - 2)$.\n2. Expand both: $(3x^2 + 23x + 44) - (x^2 - 9x + 14) = 2x^2 + 32x + 30$.\n3. Thus $p = 32$, $q = 30$, and $p + q = 62$.",
-    "desmos_tip": "Define f(x)=((3x+11)/(x-2)-(x-7)/(x+4))(x-2)(x+4), then evaluate f(1)-2 to get p+q directly (or match f(x) to 2x^2+px+q with sliders).",
+    "desmos_tip": "Define $f(x) = ((3x + 11)/(x - 2) - (x - 7)/(x + 4))(x - 2)(x + 4)$, then evaluate f(1)-2 to get p+q $directly (or match f(x) to 2x^2 + px + q with sliders)$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Express P(9) - P(3) = ((5/4)^3 - 5/4)P_0 = (45/64)P_0 = 900, then multiply by 64/45 to get P_0 = 1,280.",
     "explanation_steps": "1. Write $P(3) = \\frac{5}{4}P_0$ and $P(9) = \\left(\\frac{5}{4}\\right)^3 P_0 = \\frac{125}{64}P_0$.\n2. Subtract: $\\left(\\frac{125}{64} - \\frac{80}{64}\\right)P_0 = \\frac{45}{64}P_0 = 900$.\n3. Solve $P_0 = 900 \\cdot \\frac{64}{45} = 1,280$.",
-    "desmos_tip": "Type 900/(1.25^(9/3)-1.25^(3/3)) directly, or graph y=x(1.25^3-1.25) and y=900 and click their intersection.",
+    "desmos_tip": "Type $900/(1.25^{9/3} - 1.25^{3/3})$ directly, or graph $y = x(1.25^3 - 1.25)$ and $y = 900$ and click their intersection.",
     "target_seconds": 100,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -179,7 +179,7 @@
     ],
     "explanation_core": "Substitute (m, m) into 3x - 2y = 14 to get m = 14, then plug (14, 14) into 5x + ay = 34 to get 70 + 14a = 34 and a = -18/7.",
     "explanation_steps": "1. Plug $(m, m)$ into $3x - 2y = 14$: $3m - 2m = 14 \\implies m = 14$.\n2. Plug $(14, 14)$ into $5x + ay = 34$: $5(14) + 14a = 34 \\implies 14a = -36$.\n3. Simplify: $a = -\\frac{36}{14} = -\\frac{18}{7}$.",
-    "desmos_tip": "Graph 3x-2y=14 and y=x to find the intersection (14,14), then graph 5x+ay=34 with slider a until it passes through (14,14).",
+    "desmos_tip": "Graph $3x - 2y = 14$ and $y = x$ to find the intersection (14,14), then graph $5x + ay = 34$ with slider a until it passes through (14,14).",
     "target_seconds": 85,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -225,7 +225,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find midpoint (2, 3) and slope of AB = -1/2, so perpendicular bisector has slope 2: y = 2x - 1, giving x-intercept 1/2.",
     "explanation_steps": "1. Midpoint $M = \\left(\\frac{-2 + 6}{2}, \\frac{5 + 1}{2}\\right) = (2, 3)$.\n2. Slope of $AB$ is $\\frac{1 - 5}{6 - (-2)} = -\\frac{1}{2}$, so line $\\ell$ has slope $2$.\n3. Equation $y - 3 = 2(x - 2) \\implies y = 2x - 1$; setting $y = 0$ gives $x = \\frac{1}{2}$.",
-    "desmos_tip": "Graph (x+2)^2+(y-5)^2=(x-6)^2+(y-1)^2 (all points equidistant from A and B) and click its x-intercept.",
+    "desmos_tip": "Graph $(x + 2)^2 + (y - 5)^2 = (x - 6)^2 + (y - 1)^2 (all points equidistant from A and B)$ and click its x-intercept.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -271,7 +271,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Intersect s + l = 30 and 15s + 40l = 800 to get (s, l) = (16, 14), then evaluate profit 12(16) + 25(14) = 542 (beating (22, 8) at 464 and (0, 20) at 500).",
     "explanation_steps": "1. Constraints: $s + l \\le 30$, $15s + 40l \\le 800$, $l \\ge 8$.\n2. Intersecting $s + l = 30$ and $3s + 8l = 160$: $3(30 - l) + 8l = 160 \\implies l = 14, s = 16$.\n3. Check vertices: $(22, 8) \\to 464$, $(0, 20) \\to 500$, $(16, 14) \\to 12(16) + 25(14) = 542$.",
-    "desmos_tip": "Graph x+y<=30, 15x+40y<=800, y>=8, and x>=0; click the corner vertices of the shaded region and test 12x+25y at each.",
+    "desmos_tip": "Graph $x + y <= 30$, $15x + 40y <= 800$, $y >= 8$, and $x >= 0$; click the corner vertices of the shaded region and test 12x+25y at each.",
     "target_seconds": 115,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"

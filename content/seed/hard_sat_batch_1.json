@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Set the equations equal, apply $b^2 - 4ac$ value = 0 with k < 0 to find k = -16, then solve for y_0 = -15.",
     "explanation_steps": "1. Equate expressions: $2x^2 - (k + 4)x + 18 = 0$.\n2. For one real solution, $b^2 - 4ac = (k + 4)^2 - 4(2)(18) = 0$, so $(k + 4)^2 = 144$ and $k + 4 = \\pm 12$.\n3. Since $k < 0$, $k = -16$. Substituting gives $2(x + 3)^2 = 0$, so $x_0 = -3$.\n4. Then $y_0 = 4(-3) - 3 = -15$, and $k + y_0 = -16 + (-15) = -31$.",
-    "desmos_tip": "Graph both equations with slider k < 0 to confirm tangency at (-3, -15) when k = -16.",
+    "desmos_tip": "Graph both equations with slider k < 0 to confirm tangency at (-3, -15) when $k = -16$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Write y = a(x - 5/2)^2 + k, substitute (0, 7) and (1, 1) to solve for a = 3/2, then compute k = -19/8.",
     "explanation_steps": "1. Use vertex form $y = a\\left(x - \\frac{5}{2}\\right)^2 + k$.\n2. At $(0, 7)$: $\\frac{25}{4}a + k = 7$. At $(1, 1)$: $\\frac{9}{4}a + k = 1$.\n3. Subtracting yields $4a = 6$, so $a = \\frac{3}{2}$.\n4. Substitute back: $k = 1 - \\frac{9}{4}\\left(\\frac{3}{2}\\right) = 1 - \\frac{27}{8} = -\\frac{19}{8}$.",
-    "desmos_tip": "Put (0,7) and (1,1) in a table, then run y1 ~ a(x1 - 2.5)^2 + k to read the minimum y-value k directly.",
+    "desmos_tip": "Put (0,7) and (1,1) in a table, then run $y_1 \\sim a(x_1 - 2.5)^2 + k$ to read the minimum y-value k directly.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Multiply by (x + 3) and match polynomial coefficients: a = 5, 3b + 2 = 14 gives b = 4, and m = 3a + b = 19.",
     "explanation_steps": "1. Multiply both sides by $x + 3$: $5x^2 + mx + 14 = ax^2 + (3a + b)x + (3b + 2)$.\n2. Equate coefficients: $a = 5$ and $3b + 2 = 14$, giving $b = 4$.\n3. Then $m = 3(5) + 4 = 19$, so $m + b = 19 + 4 = 23$.",
-    "desmos_tip": "Set x1 = [1,2,3] and run 5x1^2 + m*x1 + 14 ~ (a*x1 + b)(x1 + 3) + 2; Desmos solves a, b, and m directly.",
+    "desmos_tip": "Set $x_1 = [1,2,3]$ and run $5x1^2 + mx_1 + 14$ \\sim (ax_1 + b)(x_1 + 3) + 2; Desmos solves a, b, and m directly.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Divide C(6) by C(2) to get r = 0.64, use C(2) = P(0.64)^(1/2) to find P = 60, then compute 60 + 64 = 124.",
     "explanation_steps": "1. Divide $C(6)$ by $C(2)$: $\\frac{C(6)}{C(2)} = r^{(6-2)/4} = r = \\frac{30.72}{48} = 0.64$.\n2. Substitute into $C(2)$: $48 = P(0.64)^{1/2} = 0.8P$, so $P = 60$.\n3. Compute $P + 100r = 60 + 100(0.64) = 124$.",
-    "desmos_tip": "Put (2,48) and (6,30.72) in a table, run y1 ~ P*r^(x1/4) to find P and r, then evaluate P + 100r.",
+    "desmos_tip": "Put (2,48) and (6,30.72) in a table, run $y_1 \\sim Pr^{x_1/4}$ to find P and r, then evaluate P + 100r.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -181,7 +181,7 @@
     ],
     "explanation_core": "Match coefficient ratios to 15/10 = 3/2: (a - 2)/4 = 3/2 gives a = 8, and 6/(b + 1) = 3/2 gives b = 3, so a/b = 8/3.",
     "explanation_steps": "1. Infinitely many solutions require proportional equations with ratio $\\frac{15}{10} = \\frac{3}{2}$.\n2. Set $\\frac{a - 2}{4} = \\frac{3}{2}$, giving $a - 2 = 6$ and $a = 8$.\n3. Set $\\frac{6}{b + 1} = \\frac{3}{2}$, giving $3(b + 1) = 12$ and $b = 3$.\n4. Therefore, $\\frac{a}{b} = \\frac{8}{3}$.",
-    "desmos_tip": "Graph (a-2)x+6y=15 and 4x+(b+1)y=10 with sliders a, b; tune sliders until the lines overlap, then compute a/b.",
+    "desmos_tip": "$Graph (a - 2)x + 6y = 15$ and $4x + (b + 1)y = 10$ with sliders a, b; tune sliders until the lines overlap, then compute $a/b$.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -227,7 +227,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find perpendicular slope 5/2, equate (k - 2)/2 = 5/2 to get k = 7, then plug (3, 7) into y = (5/2)x + b.",
     "explanation_steps": "1. Line $m$ has slope $-\\frac{2}{5}$, so perpendicular line $\\ell$ has slope $\\frac{5}{2}$.\n2. Slope of $\\ell$ from points: $\\frac{(3k - 4) - k}{7 - 3} = \\frac{k - 2}{2} = \\frac{5}{2}$, giving $k = 7$.\n3. Using $(3, 7)$: $7 = \\frac{5}{2}(3) + b \\implies b = 7 - \\frac{15}{2} = -\\frac{1}{2}$.",
-    "desmos_tip": "Graph y = (3x-4-x)/(7-3) and y = 5/2 to find k=7, then plot y - 7 = (5/2)(x - 3) and click its y-intercept.",
+    "desmos_tip": "Graph $y = (3x - 4 - x)/(7 - 3)$ and $y = 5/2$ to find $k = 7$, then plot $y - 7 = (5/2)(x - 3)$ and click its y-intercept.",
     "target_seconds": 100,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -273,7 +273,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Use the intersection at x = 6 (y = 7) to solve k = 10, then substitute x = 4 into the upper inequality to get b <= 8.",
     "explanation_steps": "1. At $x = 6$, the first boundary gives $y = 2(6) - 5 = 7$.\n2. Since the second boundary passes through $(6, 7)$, $7 = -\\frac{1}{2}(6) + k$, so $k = 10$.\n3. At $x = 4$, $2(4) - 5 \\le b \\le -\\frac{1}{2}(4) + 10$, which gives $3 \\le b \\le 8$.\n4. The greatest integer value of $b$ is $8$.",
-    "desmos_tip": "Graph y = 2x - 5 and y = -0.5x + k with slider k until intersection x = 6, then check x = 4.",
+    "desmos_tip": "Graph $y = 2x - 5$ and $y = -0.5x + k$ with slider k until intersection $x = 6$, then check $x = 4$.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"
@@ -319,7 +319,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Complete the square to find center (5, -3) and radius 5, compute CQ = 13, then apply right-triangle tangency: PQ = sqrt(13^2 - 5^2) = 12.",
     "explanation_steps": "1. Complete the square: $(x - 5)^2 + (y + 3)^2 = 25 + 9 - 9 = 25$, so center $C = (5, -3)$ and radius $r = 5$.\n2. Distance $CQ = \\sqrt{(17 - 5)^2 + (2 - (-3))^2} = \\sqrt{12^2 + 5^2} = 13$.\n3. Since radius $CP \\perp PQ$, $PQ = \\sqrt{CQ^2 - r^2} = \\sqrt{169 - 25} = 12$.",
-    "desmos_tip": "Graph x^2-10x+y^2+6y+9=0 to read center (5,-3) and radius 5, then compute sqrt((17-5)^2+(2+3)^2-5^2).",
+    "desmos_tip": "Graph $x^2 - 10x + y^2 + 6y + 9 = 0$ to read center (5,-3) and radius 5, then compute $sqrt((17 - 5)^2 + (2 + 3)^2 - 5^2)$.",
     "target_seconds": 105,
     "blueprint_tag": "geometry_trigonometry-circles-b7",
     "status": "active"

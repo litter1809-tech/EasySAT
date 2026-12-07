@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Equate expressions to get x^2 - 10x + (c + 20) = 0, use x_1^2 + x_2^2 = 100 - 2(c + 20) = 58 to find c = 1 (roots 3 and 7), then |y_1 - y_2| = 6|7 - 3| = 24.",
     "explanation_steps": "1. Equate $y$: $x^2 - 10x + (c + 20) = 0$, so $x_1 + x_2 = 10$ and $x_1 x_2 = c + 20$.\n2. Use $x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 100 - 2(c + 20) = 58 \\implies c + 20 = 21 \\implies c = 1$.\n3. Solve $x^2 - 10x + 21 = 0$ for $x = 3, 7$; then $|y_1 - y_2| = |(42 - 20) - (18 - 20)| = 24$.",
-    "desmos_tip": "Graph y=x^2-4x+c with slider c and y=6x-20; adjust c until the intersection x-values satisfy x1^2+x2^2=58 (at c=1), then find |y1-y2|.",
+    "desmos_tip": "Graph $y = x^2 - 4x + c$ with slider c and $y = 6x - 20$; adjust c until the intersection x-values satisfy $x_1^2 + x_2^2 = 58 (at c = 1)$, then find |y1-y2|.",
     "target_seconds": 110,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Write g(x) = a(x + 3)(x - 4/3) = a(x^2 + (5/3)x - 4), set -4a = 18 to get a = -9/2, then b = a*(5/3) = -15/2 = -7.5.",
     "explanation_steps": "1. Factored form: $g(x) = a(x + 3)\\left(x - \\frac{4}{3}\\right) = a\\left(x^2 + \\frac{5}{3}x - 4\\right)$.\n2. Match constant term: $-4a = 18 \\implies a = -\\frac{9}{2}$.\n3. Match $x$-coefficient: $b = \\left(-\\frac{9}{2}\\right)\\left(\\frac{5}{3}\\right) = -\\frac{15}{2} = -7.5$.",
-    "desmos_tip": "Put (-3,0), (4/3,0), and (0,18) in a table and run y1~a*x1^2+b*x1+18 to read b directly.",
+    "desmos_tip": "Put (-3,0), ($4/3$,0), and (0,18) in a table and run y_1 \\sim $ax_1^2 + bx_1 + 18$ to read b directly.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "By the Remainder Theorem, evaluate at x = 1/2: 4(1/8) - 8(1/4) + k/2 - 6 = -3, giving k/2 - 15/2 = -3 and k = 9.",
     "explanation_steps": "1. Set $2x - 1 = 0 \\implies x = \\frac{1}{2}$.\n2. Evaluate $4\\left(\\frac{1}{8}\\right) - 8\\left(\\frac{1}{4}\\right) + \\frac{k}{2} - 6 = -3$.\n3. Simplify: $\\frac{1}{2} - 2 - 6 + \\frac{k}{2} = -3 \\implies \\frac{k}{2} = \\frac{9}{2} \\implies k = 9$.",
-    "desmos_tip": "Define f(x)=4x^3-8x^2+kx-6 with slider k and adjust k until f(0.5)=-3 (or graph y=4(0.5)^3-8(0.5)^2+0.5x-6 and y=-3).",
+    "desmos_tip": "Define $f(x) = 4x^3 - 8x^2 + kx - 6$ with slider k and adjust k until $f(0.5) = -3 (or graph y = 4(0.5)^3 - 8(0.5)^2 + 0.5x - 6 and y = -3)$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Solve t^2 - 4t + 7 = 19 for t >= 0 to get t = g(5) = 6, then set sqrt(10 + k) = 6 to get k = 26.",
     "explanation_steps": "1. Let $t = g(5) \\ge 0$. Then $t^2 - 4t + 7 = 19 \\implies t^2 - 4t - 12 = 0 \\implies (t - 6)(t + 2) = 0$.\n2. Since $t \\ge 0$, $g(5) = 6$.\n3. Solve $\\sqrt{2(5) + k} = 6 \\implies 10 + k = 36 \\implies k = 26$.",
-    "desmos_tip": "Define f(x)=x^2-4x+7, then graph y=f(sqrt(10+x)) and y=19; click the intersection's x-value to get k.",
+    "desmos_tip": "Define $f(x) = x^2 - 4x + 7$, then graph $y = f(\\sqrt{10 + x})$ and $y = 19$; click the intersection's x-value to get k.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -180,7 +180,7 @@
     ],
     "explanation_core": "Multiply the first equation by 15 to match the x-coefficient 10: 10x + (75/4)y = 105. Setting k = 75/4 = 18.75 makes the lines parallel and distinct.",
     "explanation_steps": "1. Multiply the first equation by $15$: $10x + \\frac{75}{4}y = 105$.\n2. For parallel lines with no solution, match the $y$-coefficients: $k = \\frac{75}{4} = 18.75$.\n3. Since $105 \\neq 12$, the system has no solution.",
-    "desmos_tip": "Graph (2/3)x+(5/4)y=7 and 10x+ky=12 with slider k; adjust k until the two lines are parallel (never intersect).",
+    "desmos_tip": "$Graph (2/3)x + (5/4)y = 7$ and $10x + ky = 12$ with slider k; adjust k until the two lines are parallel (never intersect).",
     "target_seconds": 85,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -226,7 +226,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Set 36/a = 3*(36/b) to get b = 3a, substitute (6, 4) into ax + 3ay = 36 to get 18a = 36 (a = 2, b = 6), so a + b = 8.",
     "explanation_steps": "1. Intercepts are $\\left(\\frac{36}{a}, 0\\right)$ and $\\left(0, \\frac{36}{b}\\right)$, so $\\frac{36}{a} = 3\\left(\\frac{36}{b}\\right) \\implies b = 3a$.\n2. Plug $(6, 4)$ into $ax + 3ay = 36$: $6a + 12a = 36 \\implies a = 2$ and $b = 6$.\n3. Thus $a + b = 8$.",
-    "desmos_tip": "Use b=3a from the intercepts, then graph ax+3ay=36 with slider a and plot (6,4); adjust a until the line hits (6,4), then find 4a.",
+    "desmos_tip": "Use $b = 3a$ from the intercepts, then graph $ax + 3ay = 36$ with slider a and plot (6,4); adjust a until the line hits (6,4), then find 4a.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -272,7 +272,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "For parallel boundaries where y >= mx + 4 and y <= mx - 9 never overlap, equate slopes (2k - 1)/3 = 5, giving 2k = 16 and k = 8.",
     "explanation_steps": "1. If the two boundary lines have different slopes, they intersect and the system has solutions.\n2. Equate slopes: $\\frac{2k - 1}{3} = 5 \\implies 2k - 1 = 15 \\implies k = 8$.\n3. At $k = 8$, $5x + 4 \\le y \\le 5x - 9$, which has no solution.",
-    "desmos_tip": "Graph y>=((2k-1)/3)x+4 and y<=5x-9 with slider k; adjust k until the boundary lines are parallel and the shaded regions never overlap.",
+    "desmos_tip": "Graph $y >= ((2k - 1)/3)x + 4$ and $y <= 5x - 9$ with slider k; adjust k until the boundary lines are parallel and the shaded regions never overlap.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"
@@ -318,7 +318,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Apply sin^2 A + cos^2 A = 1 to get x^2 + (x + 7)^2 = 289, giving x = 8 (an 8-15-17 triangle), so tan B = cos A / sin A = 15/8.",
     "explanation_steps": "1. Use $\\sin^2 A + \\cos^2 A = 1$: $x^2 + (x + 7)^2 = 289 \\implies 2x^2 + 14x - 240 = 0 \\implies (x + 15)(x - 8) = 0$.\n2. Since $x > 0$, $x = 8$, so $\\sin A = \\frac{8}{17}$ and $\\cos A = \\frac{15}{17}$.\n3. Since $B = 90^\\circ - A$, $\\tan B = \\frac{\\sin B}{\\cos B} = \\frac{\\cos A}{\\sin A} = \\frac{15}{8}$.",
-    "desmos_tip": "Graph y=(x/17)^2+((x+7)/17)^2 and y=1, click the positive intersection (x=8), then compute (8+7)/8 for tan B.",
+    "desmos_tip": "Graph $y = (x/17)^2 + ((x + 7)/17)^2$ and $y = 1$, click the positive $intersection (x = 8)$, then $compute (8 + 7)/8$ for tan B.",
     "target_seconds": 100,
     "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
     "status": "active"
@@ -389,7 +389,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Multiply factors 1.60 * 0.75 * 1.08 = 1.296, then solve 1.296w = 194.40 to get w = 150.",
     "explanation_steps": "1. Marked-up price $= 1.60w$; discounted price $= 0.75(1.60w) = 1.20w$.\n2. Taxed total $= 1.08(1.20w) = 1.296w = 194.40$.\n3. Divide: $w = \\frac{194.40}{1.296} = 150$.",
-    "desmos_tip": "Type 194.40/(1.08*0.75*1.60) directly, or graph y=1.08*0.75*1.60x and y=194.40 and click the intersection.",
+    "desmos_tip": "Type $194.40/(1.08 \\cdot 0.75 \\cdot 1.60)$ directly, or graph $y = 1.08$ \\cdot 0.75 \\cdot 1.60x and $y = 194.40$ and click the intersection.",
     "target_seconds": 90,
     "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
     "status": "active"

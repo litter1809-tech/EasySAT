@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Equate expressions to get ax^2 - (8a + 2)x + (16a + 12) = 0, set $b^2 - 4ac$ 4 - 16a = 0 to get a = 1/4, x_0 = 8, y_0 = 7, and 4a + y_0 = 8.",
     "explanation_steps": "1. Equate $y$: $a(x^2 - 8x + 16) + 3 = 2x - 9 \\implies ax^2 - (8a + 2)x + (16a + 12) = 0$.\n2. Set $b^2 - 4ac = (8a + 2)^2 - 4a(16a + 12) = 4 - 16a = 0 \\implies a = \\frac{1}{4}$.\n3. Then $\\frac{1}{4}(x - 8)^2 = 0$, so $x_0 = 8$, $y_0 = 2(8) - 9 = 7$, and $4a + y_0 = 1 + 7 = 8$.",
-    "desmos_tip": "Graph both equations with slider a > 0 to confirm tangency at (8, 7) when a = 0.25.",
+    "desmos_tip": "Graph both equations with slider a > 0 to confirm tangency at (8, 7) when $a = 0.25$.",
     "target_seconds": 110,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Use y = a(x - 3)^2 + 14 with (-1, 2) to get a = -3/4, then note y(1) = a + b + c = -3/4(4) + 14 = 11, so b + c = 11 - (-3/4) = 47/4.",
     "explanation_steps": "1. Vertex form: $y = a(x - 3)^2 + 14$. Plugging in $(-1, 2)$ gives $16a + 14 = 2 \\implies a = -\\frac{3}{4}$.\n2. Evaluate at $x = 1$: $y(1) = a + b + c = -\\frac{3}{4}(1 - 3)^2 + 14 = 11$.\n3. Therefore $b + c = 11 - \\left(-\\frac{3}{4}\\right) = \\frac{47}{4} = 11.75$.",
-    "desmos_tip": "Graph f(x)=a(x-3)^2+14 with slider a until it hits (-1,2) (a=-0.75); then compute f(1)-a since f(1)=a+b+c.",
+    "desmos_tip": "Graph $f(x) = a(x - 3)^2 + 14$ with slider a until it $hits (-1,2) (a = -0.75)$; then compute f(1)-a since $f(1) = a + b + c$.",
     "target_seconds": 100,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Combine over common denominator x - y: 6(sqrt(x) + sqrt(y)) - 6(sqrt(x) - sqrt(y)) = 12*sqrt(y), so k = 12.",
     "explanation_steps": "1. Common denominator is $(\\sqrt{x} - \\sqrt{y})(\\sqrt{x} + \\sqrt{y}) = x - y$.\n2. Numerator is $6(\\sqrt{x} + \\sqrt{y}) - 6(\\sqrt{x} - \\sqrt{y}) = 12\\sqrt{y}$.\n3. Comparing with $\\frac{k\\sqrt{y}}{x - y}$ gives $k = 12$.",
-    "desmos_tip": "Test x=4, y=1 in Desmos: compute (6/(sqrt(4)-sqrt(1))-6/(sqrt(4)+sqrt(1)))*(4-1)/sqrt(1) to get k directly.",
+    "desmos_tip": "Test $x = 4$, $y = 1$ in Desmos: $compute (6/(\\sqrt{4} - \\sqrt{1}) - 6/(\\sqrt{4} + \\sqrt{1}))(4 - 1)$/\\sqrt{1} to get k directly.",
     "target_seconds": 80,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "12 hours is 3 half-lives, leaving (1/2)^3 = 1/8 of M_0 and decaying 7/8 of M_0; setting (7/8)M_0 = 28 gives M_0 = 32.",
     "explanation_steps": "1. Number of half-lives in $12$ hours is $\\frac{12}{4} = 3$.\n2. Remaining fraction is $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$, so decayed fraction is $1 - \\frac{1}{8} = \\frac{7}{8}$.\n3. Solve $\\frac{7}{8}M_0 = 28 \\implies M_0 = 32$.",
-    "desmos_tip": "Graph y=x(1-0.5^(12/4)) and y=28 and click their intersection (or compute 28/(1-0.5^3) directly).",
+    "desmos_tip": "Graph $y = x(1 - 0.5^{12/4})$ and $y = 28$ and click their $intersection (or compute 28/(1 - 0.5^3) directly)$.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -179,7 +179,7 @@
     ],
     "explanation_core": "Substitute x = 2y into 2x + 5y = 21 to get 9y = 21 (y = 7/3, x = 14/3), then plug into cx - 3y = 11 to find c = 27/7.",
     "explanation_steps": "1. Plug $x = 2y$ into $2x + 5y = 21$: $9y = 21 \\implies y = \\frac{7}{3}$ and $x = \\frac{14}{3}$.\n2. Plug into $cx - 3y = 11$: $c\\left(\\frac{14}{3}\\right) - 7 = 11 \\implies \\frac{14c}{3} = 18 \\implies c = \\frac{54}{14} = \\frac{27}{7}$.",
-    "desmos_tip": "Graph 2x+5y=21 and x=2y, click their intersection, then graph cx-3y=11 with slider c until it passes through that point.",
+    "desmos_tip": "Graph $2x + 5y = 21$ and $x = 2y$, click their intersection, then graph $cx - 3y = 11$ with slider c until it passes through that point.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -225,7 +225,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find slope 18/(4 - (-2)) = 3 so f(x) = 3x + 2, then compute f(7) - 2f(0) = 23 - 2(2) = 19.",
     "explanation_steps": "1. Slope $m = \\frac{f(4) - f(-2)}{4 - (-2)} = \\frac{18}{6} = 3$.\n2. With $f(1) = 5$, $f(x) = 3(x - 1) + 5 = 3x + 2$.\n3. Compute $f(7) - 2f(0) = 23 - 2(2) = 19$.",
-    "desmos_tip": "Define f(x)=m(x-1)+5 with slider m and adjust m until f(4)-f(-2)=18, then evaluate f(7)-2f(0).",
+    "desmos_tip": "Define $f(x) = m(x - 1) + 5$ with slider m and adjust m until $f(4) - f(-2) = 18$, then evaluate f(7)-2f(0).",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -271,7 +271,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Solve 1 < x <= 6, so -14 <= y < 1; least integer y is -14 and greatest integer y is 0, giving sum -14.",
     "explanation_steps": "1. Add $5$ and divide by $2$: $1 < x \\le 6$.\n2. Since $y = 4 - 3x$, multiplying by $-3$ and adding $4$ reverses signs: $-14 \\le y < 1$.\n3. Least integer is $-14$ and greatest integer is $0$, so sum $= -14 + 0 = -14$.",
-    "desmos_tip": "Graph -3<2x-5<=7 and y=4-3x; click where the line meets the shaded strip edges to read the y-bounds (-14<=y<1).",
+    "desmos_tip": "$Graph - 3 < 2x - 5 <= 7$ and $y = 4 - 3x$; click where the line meets the shaded strip edges to read the $y - bounds (-14 <= y < 1)$.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"
@@ -387,7 +387,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find 1-unit growth factor sqrt(360/160) = 1.5, so P(1) = 240 and P(5) = 1,215, giving average rate (1,215 - 240)/4 = 243.75.",
     "explanation_steps": "1. Over $2$ units, growth factor is $\\frac{360}{160} = \\frac{9}{4}$, so $1$-unit factor is $\\frac{3}{2} = 1.5$.\n2. Thus $P(1) = 160(1.5) = 240$ and $P(5) = 810(1.5) = 1,215$.\n3. Average rate of change $= \\frac{1,215 - 240}{5 - 1} = \\frac{975}{4} = 243.75$.",
-    "desmos_tip": "Enter (0,160), (2,360), (4,810) in a table and run y1~a*b^x1; then compute (a*b^5-a*b^1)/(5-1).",
+    "desmos_tip": "Enter (0,160), (2,360), (4,810) in a table and run y_1 \\sim $ab^x_1$; then $compute (ab^5 - ab^1)/(5 - 1)$.",
     "target_seconds": 100,
     "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
     "status": "active"

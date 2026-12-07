@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Set the equations equal to get x^2 + (k - 3)x + 9 = 0, use $b^2 - 4ac$ value = 0 with k < 0 to find k = -3 and x0 = 3, then y0 = 16 and y0 - k = 19.",
     "explanation_steps": "1. Equate $y$: $x^2 + (k - 3)x + 9 = 0$.\n2. $b^2 - 4ac$ $b^2 - 4ac = (k - 3)^2 - 36 = 0 \\implies k - 3 = \\pm 6$.\n3. Since $k < 0$, $k = -3$, giving $(x - 3)^2 = 0$, $x_0 = 3$, and $y_0 = 3^2 + 3(3) - 2 = 16$.\n4. Thus $y_0 - k = 16 - (-3) = 19$.",
-    "desmos_tip": "Graph both parabolas with slider k < 0 to locate tangency at (3, 16) when k = -3.",
+    "desmos_tip": "Graph both parabolas with slider k < 0 to locate tangency at (3, 16) when $k = -3$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Clear denominators to obtain 2x^2 - 5x - 6 = 0, verify neither x = 1 nor x = -2 is a root and $b^2 - 4ac$ value > 0, then sum = 5/2.",
     "explanation_steps": "1. Multiply by $(x - 1)(x + 2)$: $3(x + 2) + 4(x - 1) = 2(x^2 + x - 2)$.\n2. Simplify: $7x + 2 = 2x^2 + 2x - 4 \\implies 2x^2 - 5x - 6 = 0$.\n3. Since $b^2 - 4ac = 25 + 48 = 73 > 0$ and neither $1$ nor $-2$ is a root, the sum of real solutions is $\\frac{5}{2} = 2.5$.",
-    "desmos_tip": "Graph y = 3/(x - 1) + 4/(x + 2) and y = 2, click both intersection points, and sum their x-coordinates.",
+    "desmos_tip": "Graph $y = 3/(x - 1) + 4/(x + 2)$ and $y = 2$, click both intersection points, and sum their x-coordinates.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Factor 4x^2 - 9 = (2x - 3)(2x + 3), so canceling (2x - 3) requires denominator (2x - 3)(x + 5) = 2x^2 + 7x - 15, giving a = 7 and 2a + 1 = 15.",
     "explanation_steps": "1. Factor numerator: $(2x - 3)(2x + 3)$.\n2. For the fraction to reduce to $\\frac{2x + 3}{x + 5}$, the denominator must be $(2x - 3)(x + 5) = 2x^2 + 7x - 15$.\n3. Thus $a = 7$ and $2a + 1 = 15$.",
-    "desmos_tip": "Create list x1 = [4, 5, 6] and run (4x1^2 - 9)/(2x1^2 + a*x1 - 15) ~ (2x1 + 3)/(x1 + 5) to find a, then compute 2a + 1.",
+    "desmos_tip": "Create list $x_1 = [4, 5, 6]$ and $run (4x1^2 - 9)/(2x1^2 + ax_1 - 15)$ \\$sim (2x1 + 3)/(x_1 + 5)$ to find a, then compute 2a + 1.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Use symmetry h = 5 and y = a(x - 2)(x - 8), plug in (5, -18) to get a = 2, then evaluate k = 2(10 - 2)(10 - 8) = 32.",
     "explanation_steps": "1. Vertex $x$-coordinate is $h = \\frac{2 + 8}{2} = 5$.\n2. Write $y = a(x - 2)(x - 8)$ and plug in $(5, -18)$: $-18 = a(3)(-3) \\implies a = 2$.\n3. At $x = 10$: $k = 2(10 - 2)(10 - 8) = 32$.",
-    "desmos_tip": "Graph y = a(x - 2)(x - 8) with slider a, adjust a so the vertex has y = -18, then evaluate y at x = 10.",
+    "desmos_tip": "Graph $y = a(x - 2)(x - 8)$ with slider a, adjust a so the vertex has $y = -18$, then evaluate y at $x = 10$.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -181,7 +181,7 @@
     ],
     "explanation_core": "Equate salt mass 0.12x + 0.30y = 0.22(x + y) to get 0.10x = 0.08y, so x/y = 8/10 = 4/5.",
     "explanation_steps": "1. Total salt equation: $0.12x + 0.30y = 0.22(x + y)$.\n2. Rearrange: $0.30y - 0.22y = 0.22x - 0.12x \\implies 0.08y = 0.10x$.\n3. Divide: $\\frac{x}{y} = \\frac{0.08}{0.10} = \\frac{4}{5} = 0.8$.",
-    "desmos_tip": "Graph x + y = 150 and 0.12x + 0.30y = 0.22(150), click the intersection (x, y), and compute x/y.",
+    "desmos_tip": "Graph $x + y = 150$ and $0.12x + 0.30y = 0.22(150)$, click the intersection (x, y), and compute $x/y$.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -227,7 +227,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find unit rate c = (1140 - 540)/300 = 2 and setup fee F = 140, then solve 140 + 2n <= 799 to get n <= 329.5, so max integer n = 329.",
     "explanation_steps": "1. Unit cost $c = \\frac{1140 - 540}{500 - 200} = 2$ dollars/booklet.\n2. Setup fee $F = 540 - 2(200) = 140$ dollars.\n3. Budget inequality: \\$140 + 2n \\le 799 \\implies 2n \\le 659 \\implies n \\le 329.5$, so $329$ booklets.",
-    "desmos_tip": "Enter (200, 540) and (500, 1140) in a table, run y1 ~ m*x1 + b, then intersect y = m*x + b with y = 799 and round down.",
+    "desmos_tip": "Enter (200, 540) and (500, 1140) in a table, run y_1 \\sim mx_1 + b, then intersect $y = mx + b$ with $y = 799$ and round down.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -273,7 +273,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "To include -1..5, k >= max(|-10|, |8|) = 10; to exclude -2 and 6, k < min(|-13|, |11|) = 11, giving 10 <= k < 11.",
     "explanation_steps": "1. Evaluate $|3x - 7|$ at the included endpoints: $|-10| = 10$ at $x = -1$ and $|8| = 8$ at $x = 5$, requiring $k \\ge 10$.\n2. Evaluate at the nearest excluded integers: $|-13| = 13$ at $x = -2$ and $|11| = 11$ at $x = 6$, requiring $k < 11$.\n3. Combine: $10 \\le k < 11$.",
-    "desmos_tip": "Graph y = |3x - 7| and y = k with slider k; find the k range where y <= k includes x = -1..5 but excludes x = -2 and x = 6.",
+    "desmos_tip": "Graph y = |3x - 7| and $y = k$ with slider k; find the k range where $y <= k$ includes $x = -1$..5 but excludes $x = -2$ and $x = 6$.",
     "target_seconds": 105,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"
@@ -343,7 +343,7 @@
     ],
     "explanation_core": "Use a 7-24-25 right triangle (a = 7, b = 24, c = 25) to get tan B = 24/7 and cos B = 7/25, so (7/25)(24/7) + 7/25 = 31/25.",
     "explanation_steps": "1. With opposite $a = 7$ and hypotenuse $c = 25$, adjacent side $b = \\sqrt{25^2 - 7^2} = 24$.\n2. Then $\\tan B = \\frac{24}{7}$ and $\\cos B = \\frac{7}{25}$.\n3. Compute $\\frac{7}{25} \\cdot \\frac{24}{7} + \\frac{7}{25} = \\frac{24}{25} + \\frac{7}{25} = \\frac{31}{25} = 1.24$.",
-    "desmos_tip": "In Radians, define A = arcsin(7/25) and B = pi/2 - A, then evaluate sin(A)*tan(B) + cos(B) directly.",
+    "desmos_tip": "In Radians, define $A = arcsin(7/25)$ and $B = pi/2 - A$, then evaluate sin(A)tan(B) + cos(B) directly.",
     "target_seconds": 90,
     "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
     "status": "active"

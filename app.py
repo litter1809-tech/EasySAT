@@ -12,18 +12,22 @@ from streamlit.runtime.scriptrunner_utils.script_run_context import get_script_r
 from easysat.db import EasySATDB, create_supabase_client
 from easysat.legal import PRIVACY_POLICY_MD, TERMS_OF_SERVICE_MD, TRADEMARK_DISCLAIMER
 from easysat.ui.auth_view import clear_auth_session_state, render_auth_gate
+from easysat.ui.courses_view import render_courses
 from easysat.ui.dashboard_view import render_dashboard
 from easysat.ui.diagnostic_view import render_diagnostic
 from easysat.ui.drill_view import render_drill
 from easysat.ui.bluebook_view import render_bluebook_tracker
 from easysat.ui.settings_view import render_settings
 from easysat.ui.styles import get_logo_data_uri, inject_exam_css
+from easysat.ui.suggestions_view import render_suggestions
 
 NAV_PAGES: tuple[str, ...] = (
     "Dashboard",
     "Baseline Diagnostic",
     "Adaptive Drills",
+    "Courses",
     "Bluebook Tracker",
+    "Suggestions",
     "Account Settings",
 )
 
@@ -158,6 +162,7 @@ def main() -> None:
         page_title="EasySAT — Digital SAT Prep",
         page_icon="assets/favicon_mark.png",
         layout="wide",
+        initial_sidebar_state="expanded",
     )
     inject_exam_css()
 
@@ -260,8 +265,12 @@ def main() -> None:
         render_diagnostic(db, user_id, profile)
     elif current_page == "Adaptive Drills":
         render_drill(db, user_id, profile)
+    elif current_page == "Courses":
+        render_courses()
     elif current_page == "Bluebook Tracker":
         render_bluebook_tracker(db, user_id)
+    elif current_page == "Suggestions":
+        render_suggestions(db, user_id)
     elif current_page == "Account Settings":
         render_settings(db, user, profile)
     elif current_page == "Terms of Service":

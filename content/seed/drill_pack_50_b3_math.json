@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Distribute $4$ to get $8x - 12 + 5 = 3x + 18$, which simplifies to $5x = 25$, so $x = 5$.",
     "explanation_steps": "1. Distribute $4$: $8x - 12 + 5 = 3x + 18$.\n2. Combine like terms: $8x - 7 = 3x + 18$.\n3. Subtract $3x$ and add $7$: $5x = 25$, so $x = 5$.",
-    "desmos_tip": "Graph $y = 4(2x - 3) + 5$ and $y = 3x + 18$ in Desmos; the $x$-coordinate of the intersection is $5$.",
+    "desmos_tip": "Graph $y = 4(2x - 3) + 5$ and $y = 3x + 18$ in Desmos; the x-coordinate of the intersection is 5.",
     "target_seconds": 55,
     "blueprint_tag": "algebra-linear_eq_one_var-b3",
     "status": "active"
@@ -86,7 +86,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Combining the $n$ terms gives $\\frac{1}{6}n = 8$, so $n = 48$ and $3n = 144$.",
     "explanation_steps": "1. Subtract $\\frac{1}{2}n$ and add $7$ to both sides: $\\left(\\frac{2}{3} - \\frac{1}{2}\\right)n = 8$.\n2. Simplify $\\frac{1}{6}n = 8$, so $n = 48$.\n3. Multiply by $3$: $3n = 3(48) = 144$.",
-    "desmos_tip": "Type the equation in Desmos to find $x = 48$, then multiply $48$ by $3$.",
+    "desmos_tip": "Type the equation in Desmos to find $x = 48$, then multiply 48 by 3.",
     "target_seconds": 65,
     "blueprint_tag": "algebra-linear_eq_one_var-b3",
     "status": "active"
@@ -155,7 +155,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "The slope is $\\frac{23 - 11}{6 - 2} = 3$. Increasing $x$ by $4$ from $6$ to $10$ adds $3(4) = 12$, giving $23 + 12 = 35$.",
     "explanation_steps": "1. Find the slope: $m = \\frac{23 - 11}{6 - 2} = \\frac{12}{4} = 3$.\n2. Use point-slope form: $f(x) = 3(x - 2) + 11 = 3x + 5$.\n3. Evaluate at $x = 10$: $f(10) = 3(10) + 5 = 35$.",
-    "desmos_tip": "Enter the points $(2, 11)$ and $(6, 23)$ in a Desmos table and run $y_1 \\sim mx_1 + b$.",
+    "desmos_tip": "Enter the points (2, 11) and (6, 23) in a Desmos table and run y_1 \\sim mx_1 + b.",
     "target_seconds": 55,
     "blueprint_tag": "algebra-linear_functions-b3",
     "status": "active"
@@ -224,7 +224,7 @@
     ],
     "explanation_core": "Setting $\\frac{3}{4}x - 9 = 12$ gives $\\frac{3}{4}x = 21$, so $x = 21 \\cdot \\frac{4}{3} = 28$.",
     "explanation_steps": "1. Set $g(x) = 12$: $\\frac{3}{4}x - 9 = 12$.\n2. Add $9$ to both sides: $\\frac{3}{4}x = 21$.\n3. Multiply both sides by $\\frac{4}{3}$: $x = 28$.",
-    "desmos_tip": "Graph $y = \\frac{3}{4}x - 9$ and $y = 12$ in Desmos and click their intersection.",
+    "desmos_tip": "Graph y = \\frac{3}{4}x - 9 and $y = 12$ in Desmos and click their intersection.",
     "target_seconds": 50,
     "blueprint_tag": "algebra-linear_functions-b3",
     "status": "active"
@@ -339,7 +339,7 @@
     ],
     "explanation_core": "Setting $y = 0$ gives $3x = 24$, so $a = 8$. Setting $x = 0$ gives $-4y = 24$, so $b = -6$. Thus $a - b = 8 - (-6) = 14$.",
     "explanation_steps": "1. Find the $x$-intercept by setting $y = 0$: $3a = 24 \\implies a = 8$.\n2. Find the $y$-intercept by setting $x = 0$: $-4b = 24 \\implies b = -6$.\n3. Compute $a - b = 8 - (-6) = 14$.",
-    "desmos_tip": "Graph $3x - 4y = 24$ in Desmos and click the $x$- and $y$-intercepts.",
+    "desmos_tip": "Graph $3x - 4y = 24$ in Desmos and click the x- and y-intercepts.",
     "target_seconds": 60,
     "blueprint_tag": "algebra-linear_eq_two_var-b3",
     "status": "active"
@@ -385,7 +385,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Adding the two equations eliminates $y$ to give $8x = 40$, so $x = 5$. Substituting $x = 5$ gives $15 + 2y = 19$, so $y = 2$ and $x + y = 7$.",
     "explanation_steps": "1. Add the two equations: $(3x + 5x) + (2y - 2y) = 19 + 21 \\implies 8x = 40$, so $x = 5$.\n2. Substitute $x = 5$ into $3x + 2y = 19$: $15 + 2y = 19 \\implies y = 2$.\n3. Add $x$ and $y$: $5 + 2 = 7$.",
-    "desmos_tip": "Graph both equations in Desmos to find the intersection $(5, 2)$, then add $5 + 2$.",
+    "desmos_tip": "Graph both equations in Desmos to find the intersection (5, 2), then add 5 + 2.",
     "target_seconds": 55,
     "blueprint_tag": "algebra-systems_linear_eq-b3",
     "status": "active"
@@ -454,7 +454,7 @@
     ],
     "explanation_core": "Let $a$ be adult tickets and $s$ be student tickets: $a + s = 140$ and $15a + 9s = 1770$. Substituting $s = 140 - a$ gives $6a = 510$, so $a = 85$.",
     "explanation_steps": "1. Set up the system: $a + s = 140$ and $15a + 9s = 1770$.\n2. Multiply the first equation by $9$: $9a + 9s = 1260$.\n3. Subtract from the second equation: $6a = 510$, so $a = 85$.",
-    "desmos_tip": "Graph $x + y = 140$ and $15x + 9y = 1770$ in Desmos and read the $x$-coordinate.",
+    "desmos_tip": "Graph $x + y = 140$ and $15x + 9y = 1770$ in Desmos and read the x-coordinate.",
     "target_seconds": 70,
     "blueprint_tag": "algebra-systems_linear_eq-b3",
     "status": "active"
@@ -500,7 +500,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Subtracting $7$ gives $-3x \\ge 15$. Dividing by $-3$ reverses the inequality sign, yielding $x \\le -5$.",
     "explanation_steps": "1. Subtract $7$ from both sides: $-3x \\ge 15$.\n2. Divide by $-3$ and flip the inequality sign: $x \\le -5$.",
-    "desmos_tip": "Graph $y = 7 - 3x$ and $y = 22$ in Desmos; see where the line is at or above $22$.",
+    "desmos_tip": "Graph $y = 7 - 3x$ and $y = 22$ in Desmos; see where the line is at or above 22.",
     "target_seconds": 45,
     "blueprint_tag": "algebra-linear_inequalities-b3",
     "status": "active"
@@ -615,7 +615,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "The quadratic is in vertex form $a(x - h)^2 + k$ with $a = 2 > 0$ and vertex $(3, -8)$, so its minimum value is $-8$.",
     "explanation_steps": "1. Identify vertex form $h(x) = a(x - 3)^2 + (-8)$ with $a = 2 > 0$.\n2. Since $(x - 3)^2 \\ge 0$ for all real $x$, the minimum occurs when $x = 3$.\n3. At $x = 3$, $h(3) = 2(0)^2 - 8 = -8$.",
-    "desmos_tip": "Graph $y = 2(x - 3)^2 - 8$ in Desmos and click the vertex to read its $y$-coordinate.",
+    "desmos_tip": "Graph $y = 2(x - 3)^2 - 8$ in Desmos and click the vertex to read its y-coordinate.",
     "target_seconds": 45,
     "blueprint_tag": "advanced_math-nonlinear_functions-b3",
     "status": "active"
@@ -684,7 +684,7 @@
     ],
     "explanation_core": "Evaluating gives $f(7) = 49 - 35 + 6 = 20$ and $f(2) = 4 - 10 + 6 = 0$, so $f(7) - f(2) = 20 - 0 = 20$.",
     "explanation_steps": "1. Compute $f(7) = 7^2 - 5(7) + 6 = 49 - 35 + 6 = 20$.\n2. Compute $f(2) = 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0$.\n3. Subtract: $20 - 0 = 20$.",
-    "desmos_tip": "Define $f(x) = x^2 - 5x + 6$ in Desmos and evaluate $f(7) - f(2)$ directly.",
+    "desmos_tip": "Define $f(x) = x^2 - 5x + 6$ in Desmos and evaluate f(7) - f(2) directly.",
     "target_seconds": 50,
     "blueprint_tag": "advanced_math-nonlinear_functions-b3",
     "status": "active"
@@ -730,7 +730,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Factoring gives $(x - 9)(x + 2) = 0$, so the solutions are $9$ and $-2$, whose sum is $9 + (-2) = 7$.",
     "explanation_steps": "1. Factor $x^2 - 7x - 18 = 0$ into $(x - 9)(x + 2) = 0$.\n2. Set each factor to zero: $x = 9$ or $x = -2$.\n3. Add the solutions: $9 + (-2) = 7$.",
-    "desmos_tip": "Graph $y = x^2 - 7x - 18$ in Desmos to read the $x$-intercepts $9$ and $-2$.",
+    "desmos_tip": "Graph $y = x^2 - 7x - 18$ in Desmos to read the x-intercepts 9 and -2.",
     "target_seconds": 50,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
     "status": "active"
@@ -776,7 +776,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Setting $x^2 - 4 = 3x$ gives $x^2 - 3x - 4 = (x - 4)(x + 1) = 0$. Since $x > 0$, $x = 4$ and $y = 3(4) = 12$.",
     "explanation_steps": "1. Substitute $y = 3x$ into $y = x^2 - 4$: $3x = x^2 - 4$.\n2. Rearrange and factor: $x^2 - 3x - 4 = (x - 4)(x + 1) = 0$.\n3. Since $x > 0$, take $x = 4$, giving $y = 3(4) = 12$.",
-    "desmos_tip": "Graph $y = x^2 - 4$ and $y = 3x$ in Desmos and click the intersection with $x > 0$.",
+    "desmos_tip": "Graph $y = x^2 - 4$ and $y = 3x$ in Desmos and click the intersection with x > 0.",
     "target_seconds": 65,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
     "status": "active"
@@ -799,7 +799,7 @@
     ],
     "explanation_core": "Squaring both sides gives $3x + 10 = x^2$, or $(x - 5)(x + 2) = 0$. Checking $x = 5$ gives $\\sqrt{25} = 5$, so $x = 5$.",
     "explanation_steps": "1. Square both sides: $3x + 10 = x^2$.\n2. Rearrange and factor: $x^2 - 3x - 10 = (x - 5)(x + 2) = 0$.\n3. Since $x$ must be non-negative, check $x = 5$: $\\sqrt{3(5) + 10} = 5$.",
-    "desmos_tip": "Graph $y = \\sqrt{3x + 10}$ and $y = x$ in Desmos; their intersection is $(5, 5)$.",
+    "desmos_tip": "Graph y = \\sqrt{3x + 10} and $y = x$ in Desmos; their intersection is (5, 5).",
     "target_seconds": 65,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b3",
     "status": "active"

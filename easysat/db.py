@@ -854,6 +854,27 @@ class EasySATDB:
             .execute()
         )
 
+    def submit_suggestion(self, user_id: str | None, category: str, message: str) -> None:
+        clean_cat = category.strip()
+        clean_msg = message.strip()
+        if not clean_cat:
+            raise ValueError("Category is required.")
+        if not clean_msg or len(clean_msg) > 600:
+            raise ValueError("Suggestion must be between 1 and 600 characters.")
+        (
+            self.client.table("suggestions")
+            .insert(
+                {
+                    "id": str(uuid.uuid4()),
+                    "user_id": user_id,
+                    "category": clean_cat,
+                    "message": clean_msg,
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+            .execute()
+        )
+
     def save_diagnostic_completion(
         self,
         user_id: str,

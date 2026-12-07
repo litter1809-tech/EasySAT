@@ -130,7 +130,9 @@ def inject_exam_css() -> None:
         <style>
         #MainMenu,
         footer,
-        [data-testid="stToolbar"],
+        [data-testid="stToolbarActions"],
+        [data-testid="stAppDeployButton"],
+        [data-testid="stMainMenu"],
         [data-testid="stDecoration"],
         [data-testid="stStatusWidget"],
         [data-testid="stHeaderActionElements"],
@@ -142,7 +144,8 @@ def inject_exam_css() -> None:
             pointer-events: none !important;
         }
         header[data-testid="stHeader"] button,
-        [data-testid="stSidebarCollapsedControl"] {
+        [data-testid="stSidebarCollapsedControl"],
+        [data-testid="stExpandSidebarButton"] {
             pointer-events: auto !important;
         }
         .block-container {

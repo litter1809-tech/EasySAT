@@ -1,0 +1,3032 @@
+{
+  "words_in_context": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Words in Context** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Even though several sixteenth-century European maps depicted California as an island, Jesuit missionary Eusebio Kino's 1701 overland expedition along the Colorado River delta offered ______ proof that Baja California connects to the mainland.",
+      "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+      "explanation_steps": "1. 'Even though' contrasts false island maps with Kino's overland trek.\n2. Walking across the land bridge yields undeniable proof.\n3. 'Incontrovertible' means impossible to dispute.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "Because wild blueberries grow best in thin, rocky soils where few other crops survive, Maine farmers do not need to ______ the plants with synthetic fertilizers to obtain a steady harvest.",
+        "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "supplement",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "uproot",
+            "why_wrong": "Means pull out by the roots, which contradicts wanting a steady harvest."
+          },
+          {
+            "key": "C",
+            "text": "conceal",
+            "why_wrong": "Means hide from view, which does not fit applying fertilizer."
+          },
+          {
+            "key": "D",
+            "text": "imitate",
+            "why_wrong": "Means copy, which makes no sense in a farming context."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "\"Supplement\" means add to in order to boost or complete, fitting the idea that farmers do not need to add synthetic fertilizers.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "To prevent invasive sea lampreys from reaching upper Great Lakes spawning streams without blocking native trout, engineers installed seasonal barriers that ______ lampreys' weak jumping ability while letting stronger swimmers leap over.",
+        "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "exploit",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "compensate",
+            "why_wrong": "Means make up for a weakness, whereas the barriers take advantage of it."
+          },
+          {
+            "key": "C",
+            "text": "overlook",
+            "why_wrong": "Means ignore, which contradicts designing barriers specifically around it."
+          },
+          {
+            "key": "D",
+            "text": "conceal",
+            "why_wrong": "Means hide, which does not fit using a biological limit to filter fish."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Engineers design the barriers to take strategic advantage of—or \"exploit\"—the lampreys' poor jumping ability.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "While historians once portrayed medieval guilds as rigid monopolies that stifled all workshop experimentation, guild court records reveal a surprisingly ______ attitude toward new tools: masters routinely fined members for shoddy materials yet quietly tolerated labor-saving looms.",
+        "prompt_md": "Which choice completes the text with the most logical and precise word or phrase?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "intransigent",
+            "why_wrong": "Means uncompromising, echoing 'rigid monopolies' instead of contrasting with it."
+          },
+          {
+            "key": "B",
+            "text": "pragmatic",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "doctrinaire",
+            "why_wrong": "Means rigidly attached to rules regardless of practice, opposite of quiet tolerance."
+          },
+          {
+            "key": "D",
+            "text": "capricious",
+            "why_wrong": "Means unpredictable or whimsical, whereas guilds followed clear practical priorities."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Fining poor quality while quietly allowing efficient looms shows practical flexibility rather than rigid dogma, matching \"pragmatic.\"",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "text_structure_purpose": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Text Structure and Purpose** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Biographers of composer Florence Price often emphasize the historic 1933 premiere of her Symphony in E Minor by the Chicago Symphony Orchestra, the first symphony by a Black woman performed by a major American orchestra. <u>While that milestone rightly anchors Price's public legacy, focusing on a single premiere risks obscuring the steady stream of chamber works, art songs, and radio arrangements she wrote over the next two decades to sustain her household.</u> Only by examining those working manuscripts can listeners grasp the breadth of her harmonic experimentation.",
+      "prompt_md": "Which choice best describes the function of the underlined sentence in the text as a whole?",
+      "explanation_steps": "1. Sentence 1 introduces the famous 1933 premiere.\n2. The underlined sentence balances praise with a warning: one milestone can eclipse 20 years of varied output.\n3. Sentence 3 reinforces studying those manuscripts.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "Every spring, volunteers along the Delaware Bay count horseshoe crabs by flashlight during nighttime high tides. These annual tallies help wildlife managers track whether crab populations remain large enough to supply eggs for migrating shorebirds that stop along the coast to refuel.",
+        "prompt_md": "Which choice best states the main purpose of the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "To argue that nighttime counting should be banned to protect birds",
+            "why_wrong": "The text presents counting as helpful for shorebird conservation."
+          },
+          {
+            "key": "B",
+            "text": "To describe the anatomy of horseshoe crab shells",
+            "why_wrong": "Shell anatomy is never discussed."
+          },
+          {
+            "key": "C",
+            "text": "To explain why volunteers conduct yearly counts of horseshoe crabs",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "To compare shorebird diets across different oceans",
+            "why_wrong": "Only Delaware Bay shorebirds eating crab eggs are mentioned."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "The first sentence introduces the annual spring counts, and the second explains how managers use those tallies to protect shorebird food.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "For years, marine biologists wondered how humpback whales locate patches of krill across thousands of kilometers of open ocean. Recent satellite tagging paired with acoustic sensors indicates that migrating whales listen for distant feeding choruses of fellow whales—low-frequency calls that travel tens of kilometers underwater—effectively turning a scattered population into a shared sensory network.",
+        "prompt_md": "Which choice best states the main purpose of the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "To warn that ocean noise prevents humpback whales from migrating south",
+            "why_wrong": "Human ocean noise is never mentioned."
+          },
+          {
+            "key": "B",
+            "text": "To explain why krill gather in dense swarms near coastal islands",
+            "why_wrong": "Krill behavior is not explained."
+          },
+          {
+            "key": "C",
+            "text": "To describe research that helps answer a long-standing question about whale foraging",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "To compare the accuracy of satellite tags with that of underwater microphones",
+            "why_wrong": "The sensors are used together, not compared for accuracy."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "The text opens with a mystery about how humpbacks find krill and presents recent tagging/acoustic findings that explain it.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Economists measuring remote-work productivity frequently compare call-center operators' daily ticket counts before and after shifting home. Such narrow metrics yield crisp percentages, yet organizational psychologist Tomás Herrera warns that ticket volume captures only solitary routine tasks. In collaborative engineering teams, Herrera observes, informal hallway troubleshooting often prevents costly design errors weeks later—an uncounted benefit that short-term output tallies systematically miss.",
+        "prompt_md": "Which choice best describes the overall structure of the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "It defends short-term output tallies by showing how they reduced costly engineering errors.",
+            "why_wrong": "The text says short-term tallies miss the prevention of design errors."
+          },
+          {
+            "key": "B",
+            "text": "It summarizes a debate between call-center managers and engineers, then proposes a hybrid work schedule.",
+            "why_wrong": "No manager-engineer debate or hybrid schedule proposal appears."
+          },
+          {
+            "key": "C",
+            "text": "It introduces a common measurement practice, acknowledges its appeal, and then presents a specialist's critique of its blind spots.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "It traces how remote-work policies evolved from call centers to software firms.",
+            "why_wrong": "No historical evolution of remote policies is traced."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "The text introduces ticket-count comparisons, grants they yield \"crisp percentages,\" and then pivots via Herrera to explain what those metrics miss.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "cross_text_connections": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Cross-Text Connections** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "**Text 1**\nPhilosopher of science Ingrid Solberg defends double-blind peer review—in which neither authors nor referees know each other's identities—contending that stripping names from manuscripts shields early-career scholars and researchers at lesser-known institutions from unconscious status bias.\n\n**Text 2**\nInformation scientist Arun Verma analyzed 8,000 submissions in physics and computer science journals using double-blind review. Because authors routinely post preliminary drafts on open preprint servers before journal submission, Verma found that referees could accurately guess the senior author's laboratory in nearly 60 percent of cases from distinctive dataset names and citation patterns alone.",
+      "prompt_md": "Based on the texts, what limitation of the reform advocated by Solberg (Text 1) is highlighted by Verma's findings (Text 2)?",
+      "explanation_steps": "1. Text 1 promotes double-blind review to hide author identity and prevent bias.\n2. Text 2 finds referees still identify authors ~60% of the time via preprints and datasets.\n3. Choice C pinpoints this breakdown of anonymity.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "**Text 1**\nGardener Maya Lin advises beginner vegetable growers to start with raised wooden beds filled with bagged compost. In her community workshops, novices who begin with raised beds experience far fewer weed problems and harvest healthy tomatoes in their very first summer.\n\n**Text 2**\nHorticulturist Daniel Cho notes that raised beds warm quickly in spring, yet he warns that lumber and bulk soil can cost hundreds of dollars up front. For new gardeners on tight budgets, Cho recommends planting directly in existing lawn turf covered with free cardboard and wood chips.",
+        "prompt_md": "Based on the texts, how would Cho (Text 2) most likely respond to Lin's advice (Text 1)?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "By insisting that community workshops should stop teaching vegetable gardening",
+            "why_wrong": "Cho offers a budget-friendly alternative rather than opposing workshops."
+          },
+          {
+            "key": "B",
+            "text": "By claiming that tomatoes cannot grow inside wooden boxes",
+            "why_wrong": "Cho grants that raised beds warm quickly; he objects to cost, not tomato growth."
+          },
+          {
+            "key": "C",
+            "text": "By arguing that bagged compost causes more weeds than bare lawn turf",
+            "why_wrong": "Cho never claims compost creates more weeds."
+          },
+          {
+            "key": "D",
+            "text": "By pointing out that raised beds can be expensive for beginners with limited funds",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Cho acknowledges a benefit of raised beds but stresses their high upfront cost, suggesting a cheaper cardboard-and-mulch method instead.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "**Text 1**\nLiterary critic Rosa Alvarez interprets Mary Shelley's 1818 novel *Frankenstein* primarily as a warning against unchecked scientific ambition, noting that Victor Frankenstein's obsessive quest to conquer death leaves him isolated and ruins everyone he loves.\n\n**Text 2**\nCultural historian David Okafor argues that reading *Frankenstein* solely as an anti-science parable overlooks its sharp critique of parental neglect: the creature turns violent not upon waking to life, Okafor emphasizes, but only after Victor abandons him in horror and society refuses him basic companionship.",
+        "prompt_md": "Based on the texts, how does Okafor's view (Text 2) differ from Alvarez's interpretation (Text 1)?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Okafor denies that Victor Frankenstein suffers isolation after creating life.",
+            "why_wrong": "Okafor never disputes Victor's eventual isolation."
+          },
+          {
+            "key": "B",
+            "text": "Okafor contends that the creature behaves benevolently throughout the entire novel.",
+            "why_wrong": "Okafor acknowledges that the creature eventually turns violent."
+          },
+          {
+            "key": "C",
+            "text": "Okafor claims Mary Shelley intended *Frankenstein* as an optimistic celebration of laboratory chemistry.",
+            "why_wrong": "Okafor sees the novel as a sharp critique, not an optimistic celebration."
+          },
+          {
+            "key": "D",
+            "text": "Okafor focuses on Victor's failure of care and social rejection rather than his pursuit of forbidden knowledge.",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Alvarez centers the warning on scientific ambition, whereas Okafor highlights Victor's abandonment of the creature and society's rejection.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "**Text 1**\nGeologist Owen Vance argues that the abrupt cooling event 12,900 years ago, known as the Younger Dryas, was triggered when a crumbling North American ice dam released a colossal flood of glacial meltwater into the North Atlantic, diluting ocean salinity and halting warm surface currents.\n\n**Text 2**\nPaleoclimatologist Priya Subramanian notes that precise radiocarbon dating of ancient shoreline terraces places the main meltwater overflow slightly *after* Younger Dryas temperatures had already begun plunging. Instead, Subramanian points to heightened volcanic sulfate layers in Greenland ice cores, proposing that a cluster of high-latitude eruptions initiated the cold snap, which meltwater runoff later amplified.",
+        "prompt_md": "Based on the texts, both Vance and Subramanian would most likely agree with which claim about North Atlantic meltwater?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "It was the sole initial cause of the Younger Dryas cooling.",
+            "why_wrong": "Only Vance argues meltwater triggered the event; Subramanian treats it as an amplifier."
+          },
+          {
+            "key": "B",
+            "text": "It arrived centuries before any volcanic eruptions occurred in the Northern Hemisphere.",
+            "why_wrong": "Subramanian places eruptions before the cold snap and meltwater slightly after cooling began."
+          },
+          {
+            "key": "C",
+            "text": "It increased surface salinity across the North Atlantic Ocean.",
+            "why_wrong": "Text 1 states meltwater diluted ocean salinity."
+          },
+          {
+            "key": "D",
+            "text": "It contributed to the cooling conditions associated with the Younger Dryas.",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Vance treats meltwater as the trigger and Subramanian says it \"later amplified\" the cold snap, so both agree it contributed to Younger Dryas cooling.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "central_ideas": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Central Ideas and Details** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "In 1975, Iceland passed the Equal Status Act, yet wage disparities persisted because pay practices remained largely confidential. Beginning in 2018, however, a new statute required every firm with at least twenty-five employees to undergo independent audits proving equal pay for jobs of comparable value. Rather than waiting for individual workers to file costly lawsuits after discovering disparities, the policy shifted the burden of compliance onto employers before discrepancies could accumulate.",
+      "prompt_md": "According to the text, how did Iceland's 2018 policy differ from its 1975 approach to equal pay?",
+      "explanation_steps": "1. 1975: pay stayed confidential; workers had to discover gaps and sue.\n2. 2018: firms of 25+ must pass independent audits proactively.\n3. Choice B accurately summarizes this shift.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "In 1961, chemist Stephanie Kwolek set out to create a lightweight fiber strong enough to reinforce automobile tires without weighing down fuel tanks. While dissolving rigid polymer chains in the laboratory, she produced an unusually cloudy, watery solution that technicians normally discarded. Testing it anyway, Kwolek spun a golden thread five times stronger than steel by weight—the material later named Kevlar.",
+        "prompt_md": "Which choice best states the main idea of the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "By testing an unexpected polymer solution, Kwolek discovered an extraordinarily strong fiber.",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Automobile tires made in 1961 required steel belts to avoid bursting.",
+            "why_wrong": "Steel belts in 1961 tires are not mentioned."
+          },
+          {
+            "key": "C",
+            "text": "Laboratory technicians refused to spin cloudy solutions into usable threads.",
+            "why_wrong": "Kwolek tested the cloudy solution anyway rather than discarding it."
+          },
+          {
+            "key": "D",
+            "text": "Kevlar proved too expensive for widespread use in passenger vehicles.",
+            "why_wrong": "Cost is never discussed."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "The passage recounts how Kwolek's decision to test an unusual cloudy solution led to the discovery of Kevlar, a fiber five times stronger than steel by weight.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "During the 1930s, the Federal Theatre Project staged affordable plays across the United States, employing thousands of actors, carpenters, and stagehands during the Great Depression. Rather than limiting performances to Broadway houses, touring troupes set up portable stages in rural schoolhouses, union halls, and public parks, bringing live drama to millions of citizens who had never before seen a professional production.",
+        "prompt_md": "According to the text, what was a key achievement of the Federal Theatre Project?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "It trained Broadway playwrights to build permanent stone amphitheaters.",
+            "why_wrong": "Stone amphitheaters are not mentioned."
+          },
+          {
+            "key": "B",
+            "text": "It doubled ticket prices in major cities to fund rural school construction.",
+            "why_wrong": "The project staged affordable plays and did not fund school construction."
+          },
+          {
+            "key": "C",
+            "text": "It created theater jobs while expanding live performances to underserved audiences nationwide.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "It replaced union hall meetings with silent film screenings.",
+            "why_wrong": "Silent films are never mentioned."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "The text highlights both employment for theater workers during the Depression and touring shows reaching millions outside traditional Broadway venues.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "While economists commonly measure a nation's infrastructure wealth by counting paved highways and bridges, urban geographer Ananya Rao contends that subterranean clay aqueducts in western India represent an equally vital form of civic capital. Maintained by village committees for over four centuries, these gravity-fed *qanat* tunnels tap hillside aquifers without diesel pumps, cushioning smallholder farms against erratic monsoons—yet rarely appear in national asset ledgers because they generate no direct toll revenue.",
+        "prompt_md": "Which choice best states the main idea of the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Subterranean Indian aqueducts outperform modern paved highways in transporting farm goods.",
+            "why_wrong": "Highways and aqueducts are compared as wealth metrics, not transport speeds."
+          },
+          {
+            "key": "B",
+            "text": "Village committees in western India plan to replace gravity-fed tunnels with diesel pumps.",
+            "why_wrong": "The tunnels' advantage is operating without diesel pumps."
+          },
+          {
+            "key": "C",
+            "text": "Centuries-old community aqueducts provide crucial drought resilience but go uncounted in standard economic tallies.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "National asset ledgers accurately value rural water systems that charge user tolls.",
+            "why_wrong": "The text focuses on why un-tolled *qanat* tunnels are omitted, not on tolled systems."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Rao argues that ancient village-run tunnels shield farms from erratic monsoons without diesel, yet standard ledgers ignore them because they collect no tolls.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "inferences": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Inferences** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Economists studying online marketplaces often assume that lowering search costs—making it effortless to compare dozens of sellers on one screen—always pushes prices down toward the lowest offer. Yet when platform designer Kenji Sato added a feature displaying detailed customer-service response times alongside prices, average transaction prices rose slightly even though the cheapest listings remained visible at the top of the page. This outcome suggests that ______.",
+      "prompt_md": "Which choice most logically completes the text?",
+      "explanation_steps": "1. Cheapest listings stayed at the top of the page.\n2. Adding service response times raised average prices paid.\n3. Buyers traded off slightly higher prices for reliable service.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "Monarch butterflies migrating south to central Mexico each autumn cannot survive freezing temperatures on bare ground. Instead, millions cluster densely on the branches of high-altitude oyamel fir trees, whose broad canopies trap rising ground warmth and block cold winds like a blanket. Consequently, when loggers clear large openings in oyamel groves, surviving monarchs are much more likely to ______.",
+        "prompt_md": "Which choice most logically completes the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "remain in northern Canada throughout the winter",
+            "why_wrong": "Logging in Mexican groves does not keep monarchs in Canada."
+          },
+          {
+            "key": "B",
+            "text": "lay eggs exclusively on treeless mountain peaks",
+            "why_wrong": "Egg-laying on treeless peaks is not supported."
+          },
+          {
+            "key": "C",
+            "text": "switch to nesting underground during autumn storms",
+            "why_wrong": "The text notes monarchs cannot survive freezing temperatures on bare ground."
+          },
+          {
+            "key": "D",
+            "text": "perish from exposure to freezing night temperatures",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Because dense oyamel canopies shield monarchs from freezing cold, clearing openings removes that insulation and leaves butterflies vulnerable to freezing.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "In a 2022 laboratory study, marine chemist Nina Alvarez placed juvenile oysters in tanks containing water from an urban estuary that had higher acidity than open ocean water. Oysters raised in untreated estuary water formed unusually thin shells. However, when Alvarez added crushed oyster shells to the tank bottoms without changing the surrounding water temperature or food supply, the young oysters grew shells nearly as thick as those in normal seawater, suggesting that ______.",
+        "prompt_md": "Which choice most logically completes the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "crushed shells warmed the estuary water enough to speed oyster growth",
+            "why_wrong": "The text explicitly states water temperature did not change."
+          },
+          {
+            "key": "B",
+            "text": "dissolving calcium carbonate from the crushed shells buffered the acidic water and aided shell formation",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "juvenile oysters eat crushed adult shells to obtain extra protein",
+            "why_wrong": "Food supply was unchanged; dissolved carbonate buffers acidity."
+          },
+          {
+            "key": "D",
+            "text": "urban estuaries contain too much plankton for juvenile oysters to survive",
+            "why_wrong": "Excess plankton is never mentioned."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "With temperature and food held constant, adding calcium-rich crushed shells countered the acidic water's effect on shell thickness.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Botanists studying alpine meadows in Colorado tracked flowering dates across thirty years of warming springs. Early-blooming wildflowers opened their petals nearly two weeks sooner than in the 1990s, whereas high-altitude bumblebee queens emerged from underground hibernation only three days earlier—because queen emergence depends on deep soil thaw rather than surface air warmth. Because those early wildflowers require insect pollination to set viable seeds, continued spring warming without matching soil thaw will likely ______.",
+        "prompt_md": "Which choice most logically completes the text?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "force bumblebee queens to remain active underground all summer",
+            "why_wrong": "Queens emerge later relative to flowers, not all summer."
+          },
+          {
+            "key": "B",
+            "text": "cause early-blooming wildflowers to produce fewer seeds due to a timing mismatch with pollinators",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "shift early-blooming wildflowers toward wind pollination within a single decade",
+            "why_wrong": "Rapid evolutionary shift to wind pollination in a decade is unsupported."
+          },
+          {
+            "key": "D",
+            "text": "accelerate deep soil thaw faster than surface air temperatures rise",
+            "why_wrong": "Surface air warmed earlier while deep soil thaw lagged behind."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Flowers blooming two weeks early while pollinators emerge only three days early creates a phenological mismatch that reduces pollination and seed set.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "command_evidence_textual": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Command of Evidence (Textual)** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Historian Maya Deshmukh argues that nineteenth-century mail-order seed catalogs did more than sell garden packets: by printing customer letters praising drought-hardy varieties from other regions, catalogs built an informal nationwide network of citizen plant breeders.",
+      "prompt_md": "Which quotation from an 1889 seed catalog best illustrates Deshmukh's argument?",
+      "explanation_steps": "1. Claim: catalogs printed customer results to build a nationwide breeding network.\n2. Choice A quotes a Kansas grower's corn cross and solicits readers' trial notes.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "In a 1908 memoir of pioneer farm life in Nebraska, narrator Ellen Brooks recalls that winter blizzards felt less frightening when neighbors worked together to prepare supplies.",
+        "prompt_md": "Which quotation from Brooks's memoir best illustrates this claim?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "\"The January winds rattled every loose shingle along the barn roof until dawn.\"",
+            "why_wrong": "Describes a scary storm without mentioning neighbors preparing together."
+          },
+          {
+            "key": "B",
+            "text": "\"By October our cellar held forty sacks of flour milled from the autumn wheat.\"",
+            "why_wrong": "Shows supply preparation, but omits neighbors working together."
+          },
+          {
+            "key": "C",
+            "text": "\"Knowing three families had stacked firewood and salted pork in every shed took half the sting out of the first snow.\"",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "\"Spring rains turned the wagon ruts into ribbons of mud stretching past the creek.\"",
+            "why_wrong": "Describes spring mud rather than winter blizzards or neighborly preparation."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Choice C directly links neighbors jointly stocking firewood and pork to reducing the fear (\"half the sting\") of winter snowstorms.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "Marine ecologist Dr. Samir Patel hypothesized that kelp forests along rocky coastlines protect nearby seagrass meadows from wave erosion by absorbing storm energy before swells reach shallow sandy bays.",
+        "prompt_md": "Which finding, if true, would most directly support Patel's hypothesis?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Sea urchins eat both giant kelp fronds and shallow seagrass blades when predator populations decline.",
+            "why_wrong": "Urchin grazing does not test wave-erosion protection."
+          },
+          {
+            "key": "B",
+            "text": "Seagrass meadows located directly behind dense kelp beds retain far more root sediment after winter storms than identical meadows fronting kelp-free waters.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Kelp grows fastest in cold, nutrient-rich upwelling currents far from sandy beaches.",
+            "why_wrong": "Kelp growth conditions do not show seagrass erosion protection."
+          },
+          {
+            "key": "D",
+            "text": "Storm waves carry more floating driftwood into bays during autumn high tides than during calm summer weeks.",
+            "why_wrong": "Driftwood movement is unrelated to kelp shielding seagrass."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Comparing seagrass meadows behind dense kelp versus kelp-free water directly tests—and confirms—that kelp shields seagrass from winter storm erosion.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Cognitive scientists investigating bilingual reading comprehension hypothesized that when bilingual adults read a passage in their second language, mental translation slows initial word recognition, yet overall story inference remains unaffected because deeper narrative reasoning draws on shared conceptual knowledge rather than single-language vocabulary.",
+        "prompt_md": "Which finding from a controlled experiment would most directly support the researchers' hypothesis?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Monolingual readers remember fewer vocabulary definitions when tested in noisy rooms than in quiet libraries.",
+            "why_wrong": "Monolingual noise effects do not test bilingual translation vs. narrative reasoning."
+          },
+          {
+            "key": "B",
+            "text": "Bilingual readers take slightly longer to recognize isolated words in their second language than in their first, yet score equally high when answering implicit plot questions about passages in either language.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Bilingual adults read second-language newspaper headlines faster after memorizing five hundred common idioms.",
+            "why_wrong": "Idiom training tests speed improvement, not intact narrative inference."
+          },
+          {
+            "key": "D",
+            "text": "Bilingual readers skip unfamiliar adjectives in both their first and second languages when skimming essays under a strict two-minute timer.",
+            "why_wrong": "Skimming under time pressure does not compare word speed with deep comprehension."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Choice B matches both halves of the hypothesis: slower isolated word recognition in the second language paired with equal performance on implicit narrative inference.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "command_evidence_quantitative": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Command of Evidence (Quantitative)** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "**Performance of Four Battery Chemistries in Cold-Weather Microgrid Trials**\n\n| Battery Chemistry | Rated Capacity (kWh) | Energy Delivered at 25 °C (kWh) | Energy Delivered at -10 °C (kWh) | Cost per Cycle ($) |\n| :--- | :---: | :---: | :---: | :---: |\n| Lithium Iron Phosphate (LFP) | 100 | 94.0 | 68.0 | 0.42 |\n| Nickel Manganese Cobalt (NMC) | 100 | 95.5 | 79.0 | 0.61 |\n| Sodium-Ion (Na-ion) | 80 | 73.6 | 66.4 | 0.35 |\n| Vanadium Redox Flow (VRF) | 120 | 92.4 | 88.8 | 0.50 |\n\nEngineers selecting batteries for an Arctic microgrid noted that comparing raw energy delivered at -10 °C can obscure how severely cold weather reduces each battery's warm-weather output. One engineer argued that although the Na-ion battery delivered the least total energy at -10 °C, it experienced a smaller percentage drop from its 25 °C output than either LFP or NMC did.",
+      "prompt_md": "Which choice best describes data from the table that support the engineer's argument?",
+      "explanation_steps": "1. Confirm Na-ion had the lowest -10 °C output (66.4 kWh).\n2. Compute percentage drops from 25 °C to -10 °C: Na-ion = 7.2 / 73.6 ≈ 9.8%; LFP = 26.0 / 94.0 ≈ 27.7%; NMC = 16.5 / 95.5 ≈ 17.3%.\n3. Choice D accurately states both the raw minimum and the three percentage drops.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "**Curbside Composting Participation by City District**\n\n| District | Households Enrolled (2021) | Households Enrolled (2023) | Annual Compost Collected (tons, 2023) |\n| :--- | :---: | :---: | :---: |\n| Northside | 1,200 | 1,700 | 410 |\n| Oakridge | 950 | 1,650 | 345 |\n| Harborview | 1,400 | 1,550 | 380 |\n| Meadowbrook | 800 | 1,150 | 240 |\n\nTo evaluate the success of a municipal food-waste initiative, a city planner claims that enrollment in the curbside composting program increased in all four districts between 2021 and 2023, with Oakridge experiencing the largest numerical gain in enrolled households.",
+        "prompt_md": "Which choice best describes data from the table that support the city planner's claim?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Harborview had the highest number of enrolled households in 2021, yet it added more households by 2023 than Meadowbrook did.",
+            "why_wrong": "Harborview added 150 households (1,400 to 1,550), which is fewer than the 350 added by Meadowbrook (800 to 1,150)."
+          },
+          {
+            "key": "B",
+            "text": "All four districts had more enrolled households in 2023 than in 2021, and Oakridge added 700 enrolled households—more than any other district.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Northside had the most enrolled households in 2023 at 1,700, even though it started with fewer households than Oakridge in 2021.",
+            "why_wrong": "Northside started with 1,200 households in 2021, which is more than Oakridge's 950 households."
+          },
+          {
+            "key": "D",
+            "text": "Northside collected 410 tons of compost in 2023, compared with 345 tons collected in Oakridge that same year.",
+            "why_wrong": "Although accurate, compost weight in 2023 does not demonstrate enrollment growth between 2021 and 2023."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Every district's 2023 enrollment exceeded its 2021 figure, and Oakridge's gain of 700 households (1,650 minus 950) surpassed Northside (500), Meadowbrook (350), and Harborview (150).",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "**Characteristics of Excavated Cooking Vessels from Four Archaeological Sites**\n\n| Site | Primary Temper | Mean Firing Temp (°C) | Vessel Wall Thickness (mm) | Thermal Shock Resistance (cycles) |\n| :--- | :--- | :---: | :---: | :---: |\n| Tell Arad | Crushed limestone | 740 | 8.2 | 12 |\n| Wadi Faynan | Quartz sand | 860 | 6.4 | 27 |\n| Khirbet Qana | Crushed shell | 710 | 7.8 | 19 |\n| Nahal Zehora | Basalt grit | 890 | 5.9 | 31 |\n\nArchaeologists studying ancient Levantine cooking pots debate whether firing temperature or mineral temper primarily determines thermal shock resistance—the number of heating-and-cooling cycles a vessel survives before cracking. While one model holds that higher firing temperatures consistently yield higher thermal shock resistance, a materials scientist argues that temper choice can override temperature effects, citing crushed-shell vessels that outperform slightly higher-fired limestone vessels.",
+        "prompt_md": "Which choice best describes data from the table that support the materials scientist's argument?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Crushed-shell vessels from Khirbet Qana, fired at a mean temperature of 710 °C, withstood 19 cycles, whereas crushed-limestone vessels from Tell Arad, fired at 740 °C, withstood only 12 cycles.",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Basalt-grit vessels from Nahal Zehora had the highest mean firing temperature (890 °C) and withstood the most thermal shock cycles (31).",
+            "why_wrong": "This observation supports the competing temperature-driven model rather than the materials scientist's argument about shell versus limestone."
+          },
+          {
+            "key": "C",
+            "text": "Quartz-sand vessels from Wadi Faynan had thinner walls than crushed-shell vessels from Khirbet Qana and were fired at a lower mean temperature.",
+            "why_wrong": "Wadi Faynan vessels were fired at 860 °C, which is higher—not lower—than Khirbet Qana's 710 °C."
+          },
+          {
+            "key": "D",
+            "text": "Tell Arad vessels had the thickest walls (8.2 mm) and withstood more thermal shock cycles than vessels from Wadi Faynan.",
+            "why_wrong": "Tell Arad vessels withstood 12 cycles, which is far fewer than Wadi Faynan's 27 cycles."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Khirbet Qana's crushed-shell vessels were fired cooler (710 °C) than Tell Arad's limestone vessels (740 °C) yet survived more cycles (19 vs. 12), showing temper can outweigh firing temperature.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "**Acoustic Measurements of Four Renovated University Lecture Halls**\n\n| Lecture Hall | Room Volume (m³) | Ceiling Absorption Rating | Reverberation Time, RT60 (s) | Speech Intelligibility Index (0–1.00) |\n| --- | --- | --- | --- | --- |\n| Hall A | 620 | Moderate (0.55) | 0.82 | 0.74 |\n| Hall B | 640 | High (0.85) | 0.48 | 0.89 |\n| Hall C | 1,450 | Moderate (0.55) | 0.94 | 0.68 |\n| Hall D | 1,480 | High (0.85) | 0.61 | 0.84 |\n\nAn acoustic engineer notes that within halls of similar volume, raising ceiling absorption lowered reverberation time and improved speech intelligibility; moreover, high ceiling absorption allowed a much larger hall to outperform a smaller hall with moderate absorption. Specifically, ______",
+        "prompt_md": "Which choice most effectively uses data from the table to support the engineer's second claim?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Hall B, with a volume of 640 m³ and high ceiling absorption, achieved a higher Speech Intelligibility Index (0.89) than Hall A (0.74), which has a similar volume.",
+            "why_wrong": "Comparing Hall B and Hall A illustrates the first claim about similar-volume halls, not a larger hall outperforming a smaller one."
+          },
+          {
+            "key": "B",
+            "text": "Hall D, despite having more than twice the volume of Hall A (1,480 m³ versus 620 m³), achieved a shorter reverberation time (0.61 s vs. 0.82 s) and a higher Speech Intelligibility Index (0.84 vs. 0.74).",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Hall C, at 1,450 m³, had a longer reverberation time (0.94 s) and a lower Speech Intelligibility Index (0.68) than Hall D (0.61 s and 0.84).",
+            "why_wrong": "Hall C and Hall D have similar large volumes, so this comparison does not pit a larger hall against a smaller hall."
+          },
+          {
+            "key": "D",
+            "text": "Hall D recorded the shortest reverberation time (0.61 s) and highest Speech Intelligibility Index (0.84) of all four renovated lecture halls.",
+            "why_wrong": "Hall B had a shorter reverberation time (0.48 s) and a higher Speech Intelligibility Index (0.89) than Hall D."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Choice B supports the second claim by comparing large Hall D (1,480 m³, high absorption) with smaller Hall A (620 m³, moderate absorption), showing Hall D achieved better RT60 and SII.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "boundaries": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Boundaries** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "The intricate network of subterranean fungal filaments known as ______ plays a vital role in forest ecosystems by transferring carbon and nitrogen between neighboring trees.",
+      "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "explanation_steps": "1. Identify the main verb 'plays' and trace its subject back to 'The intricate network... known as mycelium'.\n2. Since 'mycelium' is an essential part of 'known as mycelium', use no punctuation after it.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "In 1929, astronomer Edwin Hubble published observations showing that distant galaxies are moving away from Earth. This discovery provided crucial evidence for an expanding ______ it fundamentally reshaped modern cosmology.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "universe, and",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "universe,",
+            "why_wrong": "Joining two independent clauses with only a comma creates a comma splice."
+          },
+          {
+            "key": "C",
+            "text": "universe",
+            "why_wrong": "Omitting punctuation between two independent clauses creates a fused run-on sentence."
+          },
+          {
+            "key": "D",
+            "text": "universe and,",
+            "why_wrong": "Placing the comma after 'and' instead of before it mispunctuates a compound sentence."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Two independent clauses can be joined with a comma followed by the coordinating conjunction 'and'.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "The ancient Silk Road was not a single paved highway but a shifting network of caravan ______ connecting Chang'an in China to ports along the Mediterranean Sea—along which silk, spices, paper, and ideas traveled for centuries.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "routes—",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "routes,",
+            "why_wrong": "A parenthetical interruption closed by an em-dash must also open with an em-dash, not a comma."
+          },
+          {
+            "key": "C",
+            "text": "routes;",
+            "why_wrong": "A semicolon cannot open a participial interruption or pair with an em-dash."
+          },
+          {
+            "key": "D",
+            "text": "routes",
+            "why_wrong": "Omitting punctuation leaves the closing em-dash after 'Sea' unpaired."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "The closing em-dash after 'Mediterranean Sea' requires a matching opening em-dash after 'routes' to set off the parenthetical participial phrase.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Hydrologists monitoring the Colorado River Basin warn that prolonged drought, combined with rising summer ______ could reduce reservoir levels below critical thresholds within the next decade.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "temperatures,",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "temperatures",
+            "why_wrong": "Omitting the comma fails to close the parenthetical phrase that began with ', combined with'."
+          },
+          {
+            "key": "C",
+            "text": "temperatures;",
+            "why_wrong": "A semicolon cannot close an internal parenthetical phrase or divide a subject from its verb."
+          },
+          {
+            "key": "D",
+            "text": "temperatures—",
+            "why_wrong": "An em-dash cannot close a parenthetical phrase that was opened with a comma."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "The parenthetical phrase ', combined with rising summer temperatures,' opens with a comma after 'drought' and must close with a matching comma before 'could reduce'.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "form_structure_sense": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Form, Structure, and Sense** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Beneath the arid surface of Chile's Atacama Desert ______ dormant microbial colonies that remain inactive for decades until rare rainfall triggers brief bursts of metabolic activity.",
+      "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "explanation_steps": "1. Recognize the inverted word order after the location phrase 'Beneath the arid surface...'.\n2. Identify the subject after the blank: 'dormant microbial colonies' (plural).\n3. Match it with the plural verb 'lie'.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "Every spring, thousands of sandhill cranes gather along the Platte River in Nebraska before continuing their migration north. During this stopover, each bird ______ nearly a pound of waste grain daily to fuel the remaining flight.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "consume",
+            "why_wrong": "The plural verb 'consume' does not agree with the singular subject 'each bird'."
+          },
+          {
+            "key": "B",
+            "text": "consumes",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "are consuming",
+            "why_wrong": "The plural progressive verb 'are consuming' does not agree with the singular subject 'each bird'."
+          },
+          {
+            "key": "D",
+            "text": "have consumed",
+            "why_wrong": "The plural verb 'have consumed' does not agree with 'each bird'."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "The singular subject 'each bird' requires the singular present-tense verb 'consumes' to match the passage's habitual present tense.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "Unlike many migratory shorebirds that rely on coastal mudflats, the upland sandpiper nests in tallgrass prairies and raises ______ chicks far from the ocean.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "it's",
+            "why_wrong": "'It's' is a contraction of 'it is' or 'it has', whereas a possessive determiner is needed before 'chicks'."
+          },
+          {
+            "key": "B",
+            "text": "their",
+            "why_wrong": "The plural possessive 'their' does not agree with the singular subject 'the upland sandpiper'."
+          },
+          {
+            "key": "C",
+            "text": "they're",
+            "why_wrong": "'They're' means 'they are', which is neither possessive nor singular."
+          },
+          {
+            "key": "D",
+            "text": "its",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "The singular subject 'the upland sandpiper' requires the singular possessive determiner 'its' (without an apostrophe).",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "The nineteenth-century Japanese woodblock prints that inspired European Impressionists—works celebrated for their flattened perspective and bold asymmetrical compositions—______ now housed in climate-controlled archives around the world.",
+        "prompt_md": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "is",
+            "why_wrong": "The singular verb 'is' does not agree with the plural subject 'woodblock prints'."
+          },
+          {
+            "key": "B",
+            "text": "being",
+            "why_wrong": "The participle 'being' leaves the main clause without a finite verb."
+          },
+          {
+            "key": "C",
+            "text": "are",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "having been",
+            "why_wrong": "The participial phrase 'having been' cannot function as the main verb of the sentence."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Stripping away the 'that'-clause and the dash-delimited appositive leaves the plural subject 'woodblock prints', which requires the finite plural verb 'are'.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "rhetorical_synthesis": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Rhetorical Synthesis** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "While researching a topic, a student has taken the following notes:\n- A widely cited 2004 study by Ellen Bialystok and colleagues found that bilingual adults outperformed monolinguals on a task-switching test.\n- That 2004 study relied on relatively small sample sizes.\n- In 2015, psychologist Kenneth Paap and colleagues reviewed dozens of larger studies on bilingualism and executive control.\n- Paap's team found that over 80 percent of tests in the larger studies showed no statistically significant bilingual advantage.\n- Paap suggested that earlier positive findings may have appeared prominent partly because journals were less likely to publish small studies showing null results.",
+      "prompt_md": "The student wants to emphasize a methodological explanation for why later large-scale reviews questioned earlier claims of a bilingual executive-function advantage. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "explanation_steps": "1. Identify the methodological factors in the notes: small sample sizes and publication bias against null results.\n2. Confirm Choice A pairs Paap's review with both methodological explanations without overstating the conclusion.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "While researching a topic, a student has taken the following notes:\n- *Voyager 1* is a space probe operated by NASA.\n- It was launched on September 5, 1977.\n- Its primary mission was to study the outer planets Jupiter and Saturn.\n- In 2012, *Voyager 1* became the first human-made spacecraft to enter interstellar space.",
+        "prompt_md": "The student wants to introduce *Voyager 1* and state when it was launched. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "In 2012, NASA's *Voyager 1* became the first human-made spacecraft to reach interstellar space.",
+            "why_wrong": "This mentions when the probe entered interstellar space (2012), not when it was launched."
+          },
+          {
+            "key": "B",
+            "text": "The primary mission of the space probe *Voyager 1* focused on studying Jupiter and Saturn.",
+            "why_wrong": "This states the probe's planetary mission rather than its launch date."
+          },
+          {
+            "key": "C",
+            "text": "*Voyager 1*, a NASA space probe, was launched on September 5, 1977.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "Before reaching interstellar space, *Voyager 1* traveled past the outer planets.",
+            "why_wrong": "This introduces the probe's journey but omits both its full identity and its launch date."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Choice C both introduces Voyager 1 as a NASA space probe and specifies its launch date of September 5, 1977.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "While researching a topic, a student has taken the following notes:\n- Biochar is a carbon-rich, porous charcoal produced by heating agricultural waste in a low-oxygen environment.\n- Unlike ordinary ash, biochar resists microbial breakdown and can remain in soil for centuries.\n- Its microscopic pores act like sponges, holding moisture and dissolved nutrients near crop roots.\n- Field trials in acidic tropical soils have shown that mixing biochar with compost can significantly boost maize yields.",
+        "prompt_md": "The student wants to explain how adding biochar benefits agricultural soil. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Because biochar is porous, it retains moisture and dissolved nutrients near plant roots while persisting in soil for centuries, helping improve crop yields when paired with compost.",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Biochar is manufactured by heating leftover agricultural waste in a low-oxygen chamber rather than burning it into ordinary ash.",
+            "why_wrong": "This describes how biochar is produced rather than how it benefits agricultural soil."
+          },
+          {
+            "key": "C",
+            "text": "Unlike ordinary ash, biochar is rich in carbon and resists rapid breakdown by soil microbes.",
+            "why_wrong": "This mentions longevity in soil but omits how biochar actually helps crops grow."
+          },
+          {
+            "key": "D",
+            "text": "Researchers have tested biochar alongside compost in field trials involving maize grown in tropical regions.",
+            "why_wrong": "This notes where trials occurred without explaining the soil mechanism or benefit."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Choice A explains the agricultural benefits directly from the notes: biochar's pores hold water and nutrients near roots and persist long-term to boost yields.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "While researching a topic, a student has taken the following notes:\n- Built in the fourth century BCE, the ancient Greek amphitheater at Epidaurus seats up to 14,000 spectators.\n- Popular travel lore claims that a coin dropped on the stage can be heard clearly even in the highest back rows.\n- In 2007, acousticians Nico Declercq and Cindy Dekeyser measured sound transmission across the theater's stepped limestone seats.\n- They found that the spacing of the stone rows acts as an acoustic trap, damping low-frequency background noise (such as wind and crowd murmur below 500 Hz).\n- Because higher-frequency speech sounds carry past the rows with less background interference, actors' voices remain unusually intelligible—though faint sounds like a coin drop are still too quiet to be heard clearly from the top rows over normal ambient noise.",
+        "prompt_md": "The student wants to correct a popular misconception about the theater at Epidaurus while explaining the physical mechanism behind its real acoustic clarity. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Built in the fourth century BCE for up to 14,000 spectators, the amphitheater at Epidaurus is famous for popular lore claiming that a coin dropped onstage can be heard in the back rows.",
+            "why_wrong": "This repeats the popular lore without correcting it or explaining the physical acoustic mechanism."
+          },
+          {
+            "key": "B",
+            "text": "In 2007, acousticians Nico Declercq and Cindy Dekeyser discovered that the stepped limestone rows at Epidaurus suppress background sounds below 500 Hz.",
+            "why_wrong": "This explains part of the acoustic mechanism but omits the correction to the coin-drop misconception."
+          },
+          {
+            "key": "C",
+            "text": "Although a coin dropped onstage at Epidaurus cannot actually be heard clearly from the highest rows over ambient noise, the theater's stepped limestone rows filter out low-frequency background murmur so that higher-frequency speech carries clearly.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "Because the limestone rows at Epidaurus amplify high-frequency sounds like coin drops and actor voices, spectators in all 14,000 seats can hear faint stage noises.",
+            "why_wrong": "The notes state the rows filter out low-frequency noise rather than amplifying coin drops, and explicitly refute the coin-drop claim."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Choice C refutes the coin-drop myth while accurately explaining how the stepped limestone rows attenuate low-frequency noise so higher-frequency speech stays intelligible.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "transitions": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Transitions** appears as straightforward single-step questions; on Hard Module 2, expect denser passages, multi-step setups, or subtle trap choices.",
+    "hard_example": {
+      "stimulus_md": "Nineteenth-century economists often portrayed medieval craft guilds solely as cartels designed to stifle competition and keep prices artificially high. ______ surviving municipal ledgers show that many guilds primarily standardized product quality, regulated multiyear apprenticeships, and pooled dues to support sick or widowed members.",
+      "prompt_md": "Which choice completes the text with the most logical transition?",
+      "explanation_steps": "1. Notice Sentence 1 presents a misconception ('portrayed... solely as cartels').\n2. Notice Sentence 2 supplies the accurate alternative view ('surviving municipal ledgers show...').\n3. Select 'Rather,' to signal this corrective contrast.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "Many public libraries no longer lend only books and magazines. ______ hundreds of community branches now maintain 'libraries of things,' allowing residents to borrow sewing machines, power tools, and musical instruments free of charge.",
+        "prompt_md": "Which choice completes the text with the most logical transition?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "However,",
+            "why_wrong": "'However' signals contrast, but the second sentence expands on the first sentence's point."
+          },
+          {
+            "key": "B",
+            "text": "Additionally,",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Instead,",
+            "why_wrong": "'Instead' implies an alternative replacing the first action, whereas libraries lend these items in addition to books."
+          },
+          {
+            "key": "D",
+            "text": "Meanwhile,",
+            "why_wrong": "'Meanwhile' indicates simultaneous unrelated action rather than expanding on the same trend."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "The second sentence adds concrete examples expanding on the claim that public libraries now lend more than books, making 'Additionally,' the most logical transition.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "In temperate forests, the width of annual growth rings inside ancient oak trunks provides paleoclimatologists with a year-by-year record of past rainfall. ______ in tropical oceans, the chemical composition of annual density bands within massive coral skeletons preserves a chronological archive of sea-surface temperatures.",
+        "prompt_md": "Which choice completes the text with the most logical transition?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Therefore,",
+            "why_wrong": "Coral skeletons do not record ocean temperatures as a result of oak trees recording rainfall."
+          },
+          {
+            "key": "B",
+            "text": "Similarly,",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "However,",
+            "why_wrong": "Both sentences describe parallel natural climate archives rather than opposing ideas."
+          },
+          {
+            "key": "D",
+            "text": "In other words,",
+            "why_wrong": "Coral banding is a parallel phenomenon in a different ecosystem, not a restatement of tree rings."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Both sentences describe natural organisms whose annual growth layers act as historical climate records, making the comparison transition 'Similarly,' ideal.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Environmental advocates frequently promote bamboo as a rapidly renewable alternative to slow-growing hardwood timber. ______ well-managed bamboo groves require minimal pesticides and regenerate after harvest without replanting. However, clearing biodiverse native forests to establish commercial bamboo plantations can still displace sensitive wildlife.",
+        "prompt_md": "Which choice completes the text with the most logical transition?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Instead,",
+            "why_wrong": "'Instead' indicates a replacement, whereas Sentence 2 supports the advocacy mentioned in Sentence 1."
+          },
+          {
+            "key": "B",
+            "text": "Granted,",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Regardless,",
+            "why_wrong": "'Regardless' signals moving past an objection, which does not match a concession preceding 'However'."
+          },
+          {
+            "key": "D",
+            "text": "In short,",
+            "why_wrong": "Sentence 2 offers specific advantages rather than summarizing the entire passage."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Sentence 2 acknowledges valid ecological benefits of bamboo before Sentence 3 introduces a 'However' caveat, making the concessive transition 'Granted,' the exact logical fit.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "linear_eq_one_var": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Linear Equations in One Variable** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "Consider the equation $\\frac{a}{2}(x - b) = \\frac{b}{3}(x + a)$, where $a$ and $b$ are positive constants and $3a \\neq 2b$. Which expression represents $x$ in terms of $a$ and $b$?",
+      "explanation_steps": "1. Multiply both sides by $6$: $3a(x - b) = 2b(x + a)$.\n2. Expand: $3ax - 3ab = 2bx + 2ab$.\n3. Group $x$-terms on the left and constants on the right: $(3a - 2b)x = 5ab$.\n4. Divide by $(3a - 2b)$: $x = \\frac{5ab}{3a - 2b}$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "If $4x - 7 = 17$, what is the value of $x$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$2.5$",
+            "why_wrong": "Subtracted $7$ from $17$ instead of adding $7$ before dividing by $4$."
+          },
+          {
+            "key": "B",
+            "text": "$6$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$10$",
+            "why_wrong": "Subtracted $7$ from $17$ and forgot to divide by $4$."
+          },
+          {
+            "key": "D",
+            "text": "$24$",
+            "why_wrong": "Found $4x = 24$ but forgot to divide by $4$ to solve for $x$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Add $7$ to both sides to get $4x = 24$, then divide by $4$ to find $x = 6$.",
+        "desmos_tip": "Graph $y = 4x - 7$ and $y = 17$; the x-coordinate of their intersection is 6."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "In the equation $a(2x + 5) - 3(x - 4) = 7x + b$, $a$ and $b$ are constants. If the equation has infinitely many solutions, what is the value of $a + b$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$5$",
+            "why_wrong": "Solved for $a = 5$ only instead of finding $a + b$."
+          },
+          {
+            "key": "B",
+            "text": "$18$",
+            "why_wrong": "Distributed $-3$ to $-4$ as $-12$ instead of $+12$, yielding $b = 13$."
+          },
+          {
+            "key": "C",
+            "text": "$37$",
+            "why_wrong": "Solved for $b = 37$ only instead of adding $a$."
+          },
+          {
+            "key": "D",
+            "text": "$42$",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Combine like terms to get $(2a - 3)x + (5a + 12) = 7x + b$. Matching coefficients gives $a = 5$ and $b = 37$, so $a + b = 42$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "Consider the equation $\\frac{m}{4}(x - 6) = \\frac{n}{5}(x + 4)$, where $m$ and $n$ are constants such that $5m \\neq 4n$. What is the solution for $x$ in terms of $m$ and $n$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\frac{30m + 16n}{5m - 4n}$",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "$\\frac{30m - 16n}{5m - 4n}$",
+            "why_wrong": "Subtracted $16n$ from $30m$ instead of adding $30m$ to both sides."
+          },
+          {
+            "key": "C",
+            "text": "$\\frac{6m + 4n}{m - n}$",
+            "why_wrong": "Dropped the denominators $4$ and $5$ without cross-multiplying by $20$."
+          },
+          {
+            "key": "D",
+            "text": "$\\frac{30m + 16n}{5m + 4n}$",
+            "why_wrong": "Added $4nx$ to $5mx$ instead of subtracting $4nx$ when collecting $x$-terms."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Multiply by $20$ to get $5m(x - 6) = 4n(x + 4)$, collect $x$-terms as $(5m - 4n)x = 30m + 16n$, and divide by $5m - 4n$.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "linear_functions": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Linear Functions** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "For the linear function $f$, $f(x + 4) - f(x) = -12$ for all real numbers $x$, and $f(3) = 5$. What is the value of $f(-5)$?",
+      "explanation_steps": "1. Find the slope: $m = \\frac{f(x + 4) - f(x)}{4} = \\frac{-12}{4} = -3$.\n2. Compute the change from $x = 3$ to $x = -5$: $\\text{change in }x = -5 - 3 = -8$.\n3. $f(-5) = f(3) + m(\\text{change in }x) = 5 + (-3)(-8) = 5 + 24 = 29$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "The function $f$ is defined by $f(x) = 3x + 8$. What is the value of $f(5)$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$-1$",
+            "why_wrong": "Solved $3x + 8 = 5$ instead of evaluating $f$ at $x = 5$."
+          },
+          {
+            "key": "B",
+            "text": "$15$",
+            "why_wrong": "Multiplied $3$ by $5$ but forgot to add $8$."
+          },
+          {
+            "key": "C",
+            "text": "$16$",
+            "why_wrong": "Added $3 + 5 + 8$ instead of multiplying $3$ by $5$."
+          },
+          {
+            "key": "D",
+            "text": "$23$",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Substitute $x = 5$ into the function: $f(5) = 3(5) + 8 = 15 + 8 = 23$.",
+        "desmos_tip": "Define $f(x) = 3x + 8$ in Desmos and evaluate f(5)."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "The table shows three values of $x$ and their corresponding values of $f(x)$ for a linear function $f$.\n\n| $x$ | $f(x)$ |\n|---|---|\n| $-2$ | $19$ |\n| $1$ | $10$ |\n| $4$ | $1$ |",
+        "prompt_md": "Which equation defines $f$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$f(x) = -3x + 13$",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "$f(x) = -3x + 7$",
+            "why_wrong": "Subtracted $3$ instead of adding $3$ when solving $10 = -3(1) + b$."
+          },
+          {
+            "key": "C",
+            "text": "$f(x) = 3x + 25$",
+            "why_wrong": "Used a positive slope of $3$ instead of $-3$."
+          },
+          {
+            "key": "D",
+            "text": "$f(x) = -\\frac{1}{3}x + 13$",
+            "why_wrong": "Inverted the slope formula as $\\frac{\\text{change in }x}{\\text{change in }y}$ instead of $\\frac{\\text{change in }y}{\\text{change in }x}$."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "The slope is $\\frac{10 - 19}{1 - (-2)} = -3$. Substituting $(1, 10)$ into $f(x) = -3x + b$ gives $b = 13$, so $f(x) = -3x + 13$.",
+        "desmos_tip": "Put the table in Desmos and regress y_1 \\sim mx_1 + b to read $m = -3$ and $b = 13$."
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "The linear function $r$ is defined by $r(x) = cx + d$, where $c$ and $d$ are constants. If $r(r(x)) = 16x - 15$ and $c < 0$, what is the value of $d$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$-5$",
+            "why_wrong": "Divided $-15$ by $3$ instead of $-3$ when solving $(c + 1)d = -15$."
+          },
+          {
+            "key": "B",
+            "text": "$-3$",
+            "why_wrong": "Used $c = 4$ instead of $c < 0$, giving $5d = -15$ and $d = -3$."
+          },
+          {
+            "key": "C",
+            "text": "$5$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$15$",
+            "why_wrong": "Treated the constant term of $r(r(x))$ as $-d$ instead of $cd + d$."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Expanding $r(r(x)) = c^2 x + d(c + 1) = 16x - 15$ with $c < 0$ gives $c = -4$, so $(-4 + 1)d = -15$ and $d = 5$.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "linear_eq_two_var": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Linear Equations in Two Variables** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In the $xy$-plane, line $r$ has equation $ax + by = 18$, where $a$ and $b$ are constants. When line $r$ is translated $3$ units right and $4$ units down, the resulting line passes through the origin $(0, 0)$. Which equation must be true?",
+      "explanation_steps": "1. A point $(x_0, y_0)$ on line $r$ that moves $3$ right and $4$ down to $(0, 0)$ satisfies $x_0 + 3 = 0$ and $y_0 - 4 = 0$.\n2. Thus $(-3, 4)$ lies on line $r$.\n3. Substitute $(-3, 4)$ into $ax + by = 18$: $a(-3) + b(4) = 18$, which is $4b - 3a = 18$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "A community theater sells adult tickets for $\\$12$ each and student tickets for $\\$8$ each. For one performance, total ticket sales were $\\$960$.",
+        "prompt_md": "Which equation represents the possible numbers of adult tickets, $a$, and student tickets, $s$, sold for this performance?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$8a + 12s = 960$",
+            "why_wrong": "Swapped the prices of adult tickets ($\\$12$) and student tickets ($\\$8$)."
+          },
+          {
+            "key": "B",
+            "text": "$12a + 8s = 960$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$20(a + s) = 960$",
+            "why_wrong": "Added the two ticket prices together and multiplied by the total number of tickets."
+          },
+          {
+            "key": "D",
+            "text": "$12a - 8s = 960$",
+            "why_wrong": "Subtracted student ticket revenue instead of adding it to adult ticket revenue."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Adult ticket revenue is $12a$ and student ticket revenue is $8s$, so their sum equals $\\$960$: $12a + 8s = 960$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "A nutritionist prepares a trail mix using almonds costing $\\$6$ per pound and walnuts costing $\\$9$ per pound, spending a total of $\\$54$. The relationship is modeled by $6a + 9w = 54$, where $a$ is pounds of almonds and $w$ is pounds of walnuts.",
+        "prompt_md": "What does the $w$-intercept of the graph of this equation in the $aw$-plane represent?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "The maximum pounds of walnuts that can be bought for $\\$54$ when no almonds are purchased",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "The maximum pounds of almonds that can be bought for $\\$54$ when no walnuts are purchased",
+            "why_wrong": "Described the $a$-intercept ($w = 0$) instead of the $w$-intercept ($a = 0$)."
+          },
+          {
+            "key": "C",
+            "text": "The cost per pound of walnuts in dollars",
+            "why_wrong": "Confused the intercept with the coefficient $9$ of $w$."
+          },
+          {
+            "key": "D",
+            "text": "The total weight in pounds when equal amounts of almonds and walnuts are purchased",
+            "why_wrong": "Ignored that an intercept sets the other variable equal to $0$."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "At the $w$-intercept, $a = 0$, meaning $0$ pounds of almonds are bought and $9w = 54$ gives the $6$ pounds of walnuts bought for $\\$54$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "In the $xy$-plane, line $s$ is perpendicular to the line $5x + 2y = 14$ and has the same $x$-intercept as the line $3x - 4y = 18$. What is the $y$-intercept of line $s$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\left(0, -\\frac{12}{5}\\right)$",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "$\\left(0, \\frac{12}{5}\\right)$",
+            "why_wrong": "Dropped the negative sign when expanding $y = \\frac{2}{5}(x - 6)$."
+          },
+          {
+            "key": "C",
+            "text": "$(0, -15)$",
+            "why_wrong": "Used the reciprocal slope $\\frac{5}{2}$ instead of $\\frac{2}{5}$."
+          },
+          {
+            "key": "D",
+            "text": "$(0, 15)$",
+            "why_wrong": "Used the parallel slope $-\\frac{5}{2}$ instead of the perpendicular slope $\\frac{2}{5}$."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Line $s$ has perpendicular slope $\\frac{2}{5}$ and passes through $(6, 0)$, giving $y = \\frac{2}{5}(x - 6) = \\frac{2}{5}x - \\frac{12}{5}$ and $y$-intercept $\\left(0, -\\frac{12}{5}\\right)$.",
+        "desmos_tip": "Graph y = \\frac{2}{5}(x - 6) and click its y-axis intersection at (0, -2.4)."
+      }
+    ]
+  },
+  "systems_linear_eq": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Systems of Two Linear Equations** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "$\\begin{cases} px + 4y = 12 \\\\ 6x + (p + 2)y = 18 \\end{cases}$",
+      "prompt_md": "In the given system of equations, $p$ is a constant. For how many values of $p$ does the system have no solution?",
+      "explanation_steps": "1. For parallel or coincident lines, equate the coefficient ratios: $\\frac{p}{6} = \\frac{4}{p + 2}$.\n2. Cross-multiply: $p^2 + 2p - 24 = 0 \\implies (p + 6)(p - 4) = 0$, so $p = -6$ or $p = 4$.\n3. Check $p = 4$: $4x + 4y = 12$ and $6x + 6y = 18$ both simplify to $x + y = 3$ (infinitely many solutions).\n4. Check $p = -6$: $-6x + 4y = 12$ and $6x - 4y = 18$ add to $0 = 30$ (no solution). Only $1$ value works.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "$\\begin{cases} x + y = 14 \\\\ x - y = 4 \\end{cases}$",
+        "prompt_md": "If $(x, y)$ is the solution to the given system of equations, what is the value of $x$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$5$",
+            "why_wrong": "Solved for $y = 5$ instead of $x$."
+          },
+          {
+            "key": "B",
+            "text": "$9$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$10$",
+            "why_wrong": "Subtracted $14 - 4$ without dividing by $2$."
+          },
+          {
+            "key": "D",
+            "text": "$18$",
+            "why_wrong": "Added the equations to get $2x = 18$ and forgot to divide by $2$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Add the two equations to eliminate $y$: $2x = 18$, so $x = 9$.",
+        "desmos_tip": "Graph both equations in Desmos and click their intersection $(9, 5)$."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "$\\begin{cases} 4x - 6y = 10 \\\\ kx + 9y = -15 \\end{cases}$",
+        "prompt_md": "In the given system of equations, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$-12$",
+            "why_wrong": "Multiplied $4$ by $-3$ instead of $-\\frac{3}{2}$."
+          },
+          {
+            "key": "B",
+            "text": "$-\\frac{8}{3}$",
+            "why_wrong": "Inverted the scaling factor when comparing $y$-coefficients."
+          },
+          {
+            "key": "C",
+            "text": "$-6$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$6$",
+            "why_wrong": "Ignored that the $y$-coefficient and constant changed signs in the second equation."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Multiplying the first equation by $-\\frac{3}{2}$ matches both $9y$ and $-15$, giving $-6x + 9y = -15$, so $k = -6$.",
+        "desmos_tip": "Graph both equations with a slider for k and check when the two lines overlap at $k = -6$."
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "$$\\begin{cases} ax + 6y = 24 \\\\ 4x + (a - 2)y = 16 \\end{cases}$$",
+        "prompt_md": "In the given system of equations, $a$ is a constant. For which value of $a$ does the system have no solution?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$-6$",
+            "why_wrong": "Negated $a = 6$, which satisfies neither equal slopes nor parallel lines."
+          },
+          {
+            "key": "B",
+            "text": "$-4$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$4$",
+            "why_wrong": "Factored $a^2 - 2a - 24$ with reversed signs as $(a + 6)(a - 4) = 0$."
+          },
+          {
+            "key": "D",
+            "text": "$6$",
+            "why_wrong": "Chose $a = 6$, which makes the constant ratio $\\frac{16}{24} = \\frac{2}{3}$ match and gives infinitely many solutions."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Equal slopes require $a(a - 2) = 24$, giving $a = 6$ or $a = -4$. Only $a = -4$ makes the constant ratio $\\frac{16}{24}$ differ from the slope ratio, yielding no solution.",
+        "desmos_tip": "Graph both equations with slider a and verify the lines are parallel and distinct at $a = -4$."
+      }
+    ]
+  },
+  "linear_inequalities": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Linear Inequalities** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In the $xy$-plane, the solution set of the inequality $y \\le ax + b$, where $a$ and $b$ are constants, contains no points in the first quadrant ($x > 0$ and $y > 0$). Which of the following must be true?",
+      "explanation_steps": "1. To avoid the first quadrant, $y \\le ax + b$ cannot allow any $y > 0$ when $x > 0$, meaning $ax + b \\le 0$ for all $x > 0$.\n2. If $a > 0$, then for large $x > -\\frac{b}{a}$, $ax + b > 0$, entering the first quadrant; thus $a \\le 0$.\n3. If $b > 0$, then for small $x > 0$ near $0$, $ax + b > 0$, entering the first quadrant; thus $b \\le 0$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "Which value of $x$ is a solution to the inequality $3x - 4 > 11$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$3$",
+            "why_wrong": "Evaluating $3(3) - 4$ gives $5$, which is not greater than $11$."
+          },
+          {
+            "key": "B",
+            "text": "$4$",
+            "why_wrong": "Evaluating $3(4) - 4$ gives $8$, which is not greater than $11$."
+          },
+          {
+            "key": "C",
+            "text": "$5$",
+            "why_wrong": "Treated the strict inequality $>$ as $\\ge$; $3(5) - 4 = 11$ is not strictly greater than $11$."
+          },
+          {
+            "key": "D",
+            "text": "$6$",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Adding $4$ gives $3x > 15$, so $x > 5$. Among the choices, only $6$ satisfies $x > 5$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "An artist spends $\\$180$ on booth rental and $\\$6$ per print on materials, selling each print for $\\$15$.",
+        "prompt_md": "What is the minimum number of prints the artist must sell to earn a profit of at least $\\$270$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$30$",
+            "why_wrong": "Divided the target profit $\\$270$ by the $\\$9$ net margin per print, ignoring the $\\$180$ booth rental."
+          },
+          {
+            "key": "B",
+            "text": "$45$",
+            "why_wrong": "Divided the target profit $\\$270$ by the $\\$6$ material cost per print."
+          },
+          {
+            "key": "C",
+            "text": "$50$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$75$",
+            "why_wrong": "Divided $450$ by the $\\$6$ cost per print instead of the $\\$9$ profit per print."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Profit for $n$ prints is $15n - 6n - 180 = 9n - 180$. Solving $9n - 180 \\ge 270$ gives $9n \\ge 450$, so $n \\ge 50$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "For the linear inequality $5x - ky < 22$, where $k$ is a constant, the point $(5, 1)$ is a solution, while the point $(6, 2)$ is NOT a solution. Which of the following could be the value of $k$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$2$",
+            "why_wrong": "Satisfies $(6, 2)$ not being a solution, but fails $(5, 1)$ since $25 - 2 = 23 \\not< 22$."
+          },
+          {
+            "key": "B",
+            "text": "$3$",
+            "why_wrong": "Gives $25 - 3 = 22$, which does not satisfy the strict inequality $< 22$."
+          },
+          {
+            "key": "C",
+            "text": "$4$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$5$",
+            "why_wrong": "Makes $(6, 2)$ a solution since $30 - 10 = 20 < 22$, contradicting the prompt."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "From $(5, 1)$ being a solution, $25 - k < 22 \\implies k > 3$. From $(6, 2)$ not being a solution, $30 - 2k \\ge 22 \\implies k \\le 4$. Thus $k = 4$.",
+        "desmos_tip": "Test each choice in 5(5) - k < 22 and 5(6) - 2k \\ge 22."
+      }
+    ]
+  },
+  "nonlinear_functions": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Nonlinear Functions** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "The function $f$ is defined by $f(x) = -2(x - h)^2 + k$, where $h$ and $k$ are constants. For this function, $f(1) = f(9) = -14$, and $f(3) = 10$.",
+      "prompt_md": "What is the value of $k$?",
+      "explanation_steps": "1. Find the vertex $x$-coordinate $h$ as the midpoint of $1$ and $9$: $h = \\frac{1 + 9}{2} = 5$.\n2. Substitute $h = 5$ and $(3, 10)$: $-2(3 - 5)^2 + k = 10$.\n3. Simplify: $-2(4) + k = 10 \\implies -8 + k = 10 \\implies k = 18$.",
+      "desmos_tip": "Enter y_1 \\$sim - 2(x_1 - h)^2 + k$ with points (1, -14), (9, -14), and (3, 10) in a Desmos table."
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "The function $f$ is defined by $f(x) = x^2 - 4x + 7$. What is the value of $f(3)$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$-2$",
+            "why_wrong": "Evaluated $x^2$ as $x$ ($3 - 12 + 7 = -2$) instead of squaring $3$."
+          },
+          {
+            "key": "B",
+            "text": "$1$",
+            "why_wrong": "Multiplied $3$ by $2$ instead of squaring $3$ ($6 - 12 + 7 = 1$)."
+          },
+          {
+            "key": "C",
+            "text": "$4$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$28$",
+            "why_wrong": "Added $4(3)$ instead of subtracting $4(3)$."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Substitute $x = 3$: $f(3) = 3^2 - 4(3) + 7 = 9 - 12 + 7 = 4$.",
+        "desmos_tip": "Define $f(x) = x^2 - 4x + 7$ in Desmos and evaluate f(3)."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "A quadratic function $f$ has zeros at $x = -3$ and $x = 7$, and $f(2) = -50$. Which equation defines $f$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$f(x) = x^2 - 4x - 21$",
+            "why_wrong": "Used the zeros to form $(x + 3)(x - 7)$ but omitted the leading coefficient $a = 2$."
+          },
+          {
+            "key": "B",
+            "text": "$f(x) = 2x^2 - 8x - 42$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$f(x) = 2x^2 + 8x - 42$",
+            "why_wrong": "Used $(x - 3)(x + 7)$ instead of $(x + 3)(x - 7)$ for the zeros."
+          },
+          {
+            "key": "D",
+            "text": "$f(x) = -2x^2 + 8x + 42$",
+            "why_wrong": "Negated the leading coefficient $a = 2$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Write $f(x) = a(x + 3)(x - 7)$. Using $f(2) = -25a = -50$ gives $a = 2$, so $f(x) = 2(x^2 - 4x - 21) = 2x^2 - 8x - 42$.",
+        "desmos_tip": "Graph each choice in Desmos and check which passes through (-3, 0), (7, 0), and (2, -50)."
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "The mass $M(t)$, in grams, of a radioactive isotope $t$ days after a sample is prepared is modeled by $M(t) = 640(0.5)^{\\frac{t}{14}}$. According to the model, how many days does it take for the mass of the sample to decrease from $640$ grams to $80$ grams?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "3",
+            "why_wrong": "Finds the number of $14$-day half-lives instead of the total number of days."
+          },
+          {
+            "key": "B",
+            "text": "14",
+            "why_wrong": "Reports the length of a single half-life rather than the total elapsed time."
+          },
+          {
+            "key": "C",
+            "text": "42",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "112",
+            "why_wrong": "Multiplies $14$ by $\\frac{640}{80} = 8$ instead of the exponent $3$."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Setting $M(t) = 80$ gives $(0.5)^{t/14} = \\frac{1}{8} = (0.5)^3$, so $\\frac{t}{14} = 3$ and $t = 42$.",
+        "desmos_tip": "Graph $y = 640(0.5)^${$x/14$} and $y = 80$, then find the x-coordinate of their intersection."
+      }
+    ]
+  },
+  "nonlinear_eq_systems": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Nonlinear Equations and Systems** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In the equation $4x^2 + bx + 9 = 0$, $b$ is a positive constant. If the equation has exactly one real solution, what is the value of $b$?",
+      "explanation_steps": "1. Set the $b^2 - 4ac$ value equal to zero: $b^2 - 4(4)(9) = 0$.\n2. Simplify: $b^2 - 144 = 0$, so $b^2 = 144$.\n3. Because $b > 0$, $b = 12$.",
+      "desmos_tip": "Graph $y = 4x^2 + bx + 9$ with slider b and adjust b > 0 until the parabola is tangent to the x-axis."
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "What is the positive solution to the equation $(x - 8)(x + 5) = 0$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "3",
+            "why_wrong": "Subtracts $5$ from $8$ instead of applying the zero-product property."
+          },
+          {
+            "key": "B",
+            "text": "5",
+            "why_wrong": "Uses $+5$ instead of $-5$ for the root of $x + 5 = 0$."
+          },
+          {
+            "key": "C",
+            "text": "8",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "40",
+            "why_wrong": "Multiplies $8$ and $5$ rather than setting each factor to zero."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "By the zero-product property, $x = 8$ or $x = -5$, so the positive solution is $8$.",
+        "desmos_tip": "Graph $y = (x - 8)(x + 5)$ and locate the positive x-intercept."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "How many distinct real solutions does the equation $3x^2 - 6x + 5 = 0$ have?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Zero",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Exactly one",
+            "why_wrong": "Miscalculates the $b^2 - 4ac$ value as $0$."
+          },
+          {
+            "key": "C",
+            "text": "Exactly two",
+            "why_wrong": "Computes $b^2 + 4ac$ instead of $b^2 - 4ac$."
+          },
+          {
+            "key": "D",
+            "text": "Infinitely many",
+            "why_wrong": "Treats the quadratic equation as an identity."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "the value $b^2 - 4ac$ = (-6)^2 - 4(3)(5) = -24 < 0$, so there are zero real solutions.",
+        "desmos_tip": "Graph $y = 3x^2 - 6x + 5$ in Desmos and observe that it never crosses the x-axis."
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "In the $xy$-plane, the line $y = 2x + k$, where $k$ is a constant, intersects the parabola $y = x^2 - 4x + 11$ at exactly one point. What is the value of $k$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "-2",
+            "why_wrong": "Reverses the sign when solving $11 - k = 9$."
+          },
+          {
+            "key": "B",
+            "text": "2",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "9",
+            "why_wrong": "Reports the constant term $11 - k$ instead of solving for $k$."
+          },
+          {
+            "key": "D",
+            "text": "20",
+            "why_wrong": "Adds $9$ to $11$ instead of subtracting $9$ from $11$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Setting $x^2 - 4x + 11 = 2x + k$ gives $x^2 - 6x + (11 - k) = 0$. Setting its $b^2 - 4ac$ value to $0$ yields $k = 2$.",
+        "desmos_tip": "Graph $y = x^2 - 4x + 11$ and $y = 2x + k$ with slider `k`, adjusting until the line is tangent."
+      }
+    ]
+  },
+  "equivalent_expressions": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Equivalent Expressions** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "For $x \\neq 2$, the expression $\\frac{3x^2 - 2x + 5}{x - 2}$ can be written in the form $ax + b + \\frac{c}{x - 2}$, where $a$, $b$, and $c$ are constants. What is the value of $a + b + c$?",
+      "explanation_steps": "1. Divide $3x^2 - 2x + 5$ by $x - 2$: $3x(x - 2) = 3x^2 - 6x$, leaving $4x + 5$.\n2. Next term is $+4$: $4(x - 2) = 4x - 8$, leaving remainder $5 - (-8) = 13$.\n3. Thus $a = 3, b = 4, c = 13$, and $a + b + c = 3 + 4 + 13 = 20$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "Which expression is equivalent to $(5x^2 - 3x + 4) - (2x^2 + 6x - 7)$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$3x^2 - 9x - 3$",
+            "why_wrong": "Subtracted $7$ from $4$ instead of distributing the negative sign to $-7$."
+          },
+          {
+            "key": "B",
+            "text": "$3x^2 - 9x + 11$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$3x^2 + 3x - 3$",
+            "why_wrong": "Failed to distribute the negative sign to $+6x$ and $-7$."
+          },
+          {
+            "key": "D",
+            "text": "$7x^2 + 3x - 3$",
+            "why_wrong": "Added the two polynomials instead of subtracting the second from the first."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Distribute the negative sign to get $5x^2 - 3x + 4 - 2x^2 - 6x + 7$, which combines to $3x^2 - 9x + 11$.",
+        "desmos_tip": "Graph the original expression and each answer choice in Desmos to see which curve matches identically."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "Which expression is equivalent to $\\frac{2x}{x - 3} + \\frac{5}{x + 1}$, for $x \\neq 3$ and $x \\neq -1$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\frac{2x + 5}{2x - 2}$",
+            "why_wrong": "Added numerators and denominators directly without finding a common denominator."
+          },
+          {
+            "key": "B",
+            "text": "$\\frac{2x^2 + 7x - 15}{(x - 3)(x + 1)}$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$\\frac{2x^2 + 7x - 3}{(x - 3)(x + 1)}$",
+            "why_wrong": "Forgot to multiply $-3$ by $5$ when forming the numerator."
+          },
+          {
+            "key": "D",
+            "text": "$\\frac{2x^2 - 3x - 15}{(x - 3)(x + 1)}$",
+            "why_wrong": "Subtracted $5x$ from $2x$ instead of adding $5x$ and $2x$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Use the common denominator $(x - 3)(x + 1)$ to combine numerators: $2x(x + 1) + 5(x - 3) = 2x^2 + 7x - 15$.",
+        "desmos_tip": "Test $x = 2$ in the given $expression (-4 + \\frac{5}{3} = -\\frac{7}{3})$ and compare with each option."
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "For $x > 3$, which expression is equivalent to $\\frac{4}{x - 3} + \\frac{2x}{x^2 - 9}$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\frac{2x + 4}{x^2 - 9}$",
+            "why_wrong": "Adds the original numerators without adjusting for the common denominator."
+          },
+          {
+            "key": "B",
+            "text": "$\\frac{6x - 12}{x^2 - 9}$",
+            "why_wrong": "Multiplies $4$ by $x - 3$ instead of $x + 3$."
+          },
+          {
+            "key": "C",
+            "text": "$\\frac{2x + 4}{x^2 + x - 12}$",
+            "why_wrong": "Adds the denominators instead of finding a common denominator."
+          },
+          {
+            "key": "D",
+            "text": "$\\frac{6x + 12}{x^2 - 9}$",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Using common denominator $x^2 - 9 = (x - 3)(x + 3)$ gives $\\frac{4(x + 3) + 2x}{x^2 - 9} = \\frac{6x + 12}{x^2 - 9}$.",
+        "desmos_tip": "Test a value such as $x = 5$ in the original expression and each choice, or graph for x > 3."
+      }
+    ]
+  },
+  "ratios_rates_proportions": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Ratios, Rates, and Proportions** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "On an architectural blueprint, a rectangular courtyard measures $12$ centimeters long and $8$ centimeters wide. The blueprint uses a scale of $1\\text{ centimeter} : 4.5\\text{ meters}$. If a crew lays paving stones at an average rate of $18$ square meters per hour, how many hours will it take the crew to pave the entire courtyard?",
+      "explanation_steps": "1. Actual length: $12 \\times 4.5 = 54$ m.\n2. Actual width: $8 \\times 4.5 = 36$ m.\n3. Actual area: $54 \\times 36 = 1{,}944\\text{ m}^2$.\n4. Paving time: $1{,}944 \\div 18 = 108$ hours.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "A 3D printer uses $45$ grams of filament to print $6$ identical brackets. At this rate, how many grams of filament does the printer use to print $14$ of these brackets?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "53",
+            "why_wrong": "Adds the difference $14 - 6 = 8$ directly to $45$ grams."
+          },
+          {
+            "key": "B",
+            "text": "90",
+            "why_wrong": "Doubles $45$ grams for $12$ brackets and omits the remaining $2$ brackets."
+          },
+          {
+            "key": "C",
+            "text": "105",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "270",
+            "why_wrong": "Multiplies $45$ by $6$ instead of dividing by $6$."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Each bracket uses $\\frac{45}{6} = 7.5$ grams, so $14$ brackets use $7.5 \\times 14 = 105$ grams.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "A rectangular solar panel covers an area of $54$ square feet. What is the area of the solar panel, in square yards? ($1\\text{ yard} = 3\\text{ feet}$)",
+        "choices": [
+          {
+            "key": "A",
+            "text": "6",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "18",
+            "why_wrong": "Divides by the linear factor $3$ instead of the area factor $3^2 = 9$."
+          },
+          {
+            "key": "C",
+            "text": "162",
+            "why_wrong": "Multiplies by $3$ instead of dividing by $9$."
+          },
+          {
+            "key": "D",
+            "text": "486",
+            "why_wrong": "Multiplies by $9$ instead of dividing by $9$."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Since $1\\text{ square yard} = 3^2 = 9\\text{ square feet}$, divide $54$ by $9$ to get $6$ square yards.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "An automated sprayer coats a rectangular warehouse floor at a constant rate of $45$ square centimeters per second. At this rate, how many minutes does it take the sprayer to coat a floor with an area of $16.2$ square meters? ($1\\text{ meter} = 100\\text{ centimeters}$)",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$0.6$",
+            "why_wrong": "Used $1\\text{ m}^2 = 100\\text{ cm}^2$ instead of $1\\text{ m}^2 = 100^2\\text{ cm}^2$."
+          },
+          {
+            "key": "B",
+            "text": "$6$",
+            "why_wrong": "Used $1\\text{ m}^2 = 1{,}000\\text{ cm}^2$ instead of $10{,}000\\text{ cm}^2$."
+          },
+          {
+            "key": "C",
+            "text": "$60$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$3{,}600$",
+            "why_wrong": "Solved correctly in seconds but forgot to divide by $60$ to convert to minutes."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Since $1\\text{ m}^2 = 100^2 = 10{,}000\\text{ cm}^2$, $16.2\\text{ m}^2 = 162{,}000\\text{ cm}^2$. Dividing by $45\\text{ cm}^2/\\text{s}$ gives $3{,}600\\text{ s} = 60\\text{ minutes}$.",
+        "desmos_tip": "Type $(16.2 * 100^2) / (45 * 60)$ in Desmos to handle area and time conversions in one step."
+      }
+    ]
+  },
+  "percentages": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Percentages** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In January, the price of a tablet was $p$ dollars. In February, the price decreased by $20\\%$. In March, the February price increased by $15\\%$. Which expression represents the price, in dollars, of the tablet in March?",
+      "explanation_steps": "1. Write the February price after a $20\\%$ decrease: $(1 - 0.20)p = 0.80p$.\n2. Apply the $15\\%$ increase to the February price: $(1 + 0.15)(0.80p) = 1.15(0.80p)$.\n3. Multiply the decimals: $1.15 \\times 0.80 = 0.92$, giving $0.92p$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "A museum had $400$ visitors on Tuesday. On Wednesday, the number of visitors was $15\\%$ greater than on Tuesday. How many visitors did the museum have on Wednesday?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "60",
+            "why_wrong": "Computes only the $15\\%$ increase rather than the total for Wednesday."
+          },
+          {
+            "key": "B",
+            "text": "340",
+            "why_wrong": "Decreases $400$ by $15\\%$ instead of increasing it."
+          },
+          {
+            "key": "C",
+            "text": "415",
+            "why_wrong": "Adds $15$ visitors instead of $15\\%$ of $400$."
+          },
+          {
+            "key": "D",
+            "text": "460",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Multiply Tuesday's visitors by $1 + 0.15 = 1.15$: $400 \\times 1.15 = 460$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "A regional transit pass cost \\$80 in January. In April, the price increased by 25%. In August, the April price was discounted by 20%.",
+        "prompt_md": "Compared with the January price, what was the net percent change in the price of the pass in August?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "0%",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "5% increase",
+            "why_wrong": "Subtracts 20% from 25% directly without applying the discount to the higher April price."
+          },
+          {
+            "key": "C",
+            "text": "5% decrease",
+            "why_wrong": "Miscomputes the combined multiplier and treats the net change as a 5% decrease."
+          },
+          {
+            "key": "D",
+            "text": "10% decrease",
+            "why_wrong": "Subtracts \\$20 instead of 20% from the April price."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Increasing \\$80 by 25% gives \\$100 in April. Discounting \\$100 by 20% returns the price to \\$80 in August, a net change of 0%.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "In a community survey of $320$ respondents divided into three age groups, the number of respondents aged $18\\text{--}29$ was $40\\%$ less than the number aged $30\\text{--}49$, and the number aged $50$ or older was $60\\%$ greater than the number aged $18\\text{--}29$. How many respondents were aged $50$ or older?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$75$",
+            "why_wrong": "This is the number of respondents aged 18–29 rather than 50 or older."
+          },
+          {
+            "key": "B",
+            "text": "$100$",
+            "why_wrong": "This assumes the 50+ group was 60% larger than the 30–49 group ($1.6m$), giving $m=100$ instead of $120$."
+          },
+          {
+            "key": "C",
+            "text": "$120$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$160$",
+            "why_wrong": "This treats the 50+ group as 60% greater than the 30–49 group ($1.6 \\times 100$) instead of the 18–29 group."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Let m be the 30–49 group. Then 18–29 is 0.6m and 50+ is 1.6(0.6m) = 0.96m. Since 2.56m = 320, m = 125, so 50+ = 0.96(125) = 120.",
+        "desmos_tip": "Solve $x + 0.6x + 1.6(0.6x) = 320$ by graphing $y = 2.56x$ and $y = 320$."
+      }
+    ]
+  },
+  "one_var_data": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **One-Variable Data** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "Data Set $P$ consists of $25$ numbers with a median of $m$ and an interquartile range (IQR) of $r$, where $r > 0$. Data Set $Q$ is formed by multiplying every value in Data Set $P$ by $-2$ and then adding $15$. What are the median and IQR of Data Set $Q$, in terms of $m$ and $r$?",
+      "explanation_steps": "1. Multiplying by $-2$ reverses order and scales values by $-2$; adding $15$ shifts all values by $+15$.\n2. The middle value $m$ therefore transforms to $-2m + 15$.\n3. Since $\\text{IQR} = Q_3 - Q_1$ measures distance, multiplying by $-2$ multiplies IQR by $|-2| = 2$, and adding $15$ leaves distances unchanged: $\\text{IQR}_Q = 2r$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "A bakery recorded the daily number of sourdough loaves sold over 7 days: 18, 22, 24, 24, 27, 31, and 64.",
+        "prompt_md": "If the outlier 64 is removed from the data set, which of the following statements is true?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Both the mean and the median decrease.",
+            "why_wrong": "Assumes removing the largest value always lowers the median as well as the mean."
+          },
+          {
+            "key": "B",
+            "text": "The mean decreases, and the median remains unchanged.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "The mean remains unchanged, and the median decreases.",
+            "why_wrong": "Swaps the sensitivity of the mean and median to an upper outlier."
+          },
+          {
+            "key": "D",
+            "text": "Both the mean and the median remain unchanged.",
+            "why_wrong": "Incorrectly treats the mean as unaffected by removing a large outlier."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Removing 64 lowers the mean from 30 to about 24.33. The median of all 7 values is 24, and the median of the remaining 6 values is (24 + 24)/2 = 24, unchanged.",
+        "desmos_tip": "Use mean([18,22,24,24,27,31,64]) and median(...) in Desmos to verify."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "A biologist recorded the masses, in grams, of $9$ acorns: $4.1, 4.3, 4.5, 4.5, 4.5, 4.5, 4.7, 4.8, 5.1$.",
+        "prompt_md": "If a tenth acorn with a mass of $9.8$ grams is added to the data set, which of the following statements about the data set must be true?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Both the mean and the median increase.",
+            "why_wrong": "The mean increases, but the median stays $4.5$."
+          },
+          {
+            "key": "B",
+            "text": "The mean increases, and the median remains unchanged.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "The median increases, and the mean remains unchanged.",
+            "why_wrong": "Reverses how an outlier affects the mean versus the median."
+          },
+          {
+            "key": "D",
+            "text": "Both the mean and the median remain unchanged.",
+            "why_wrong": "Ignores that adding a value above the original mean raises the mean."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Adding $9.8$ raises the mean from about $4.56$ to $5.08$, while the median remains the average of the 5th and 6th values, $4.5$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "A dataset of $9$ distinct positive integers has a mean of $20$ and a median of $18$. The largest integer in the dataset is replaced by an integer that is $27$ greater, and a new integer equal to $18$ is then added to the dataset.",
+        "prompt_md": "What is the mean of the resulting $10$-integer dataset?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$20.7$",
+            "why_wrong": "Adds 27 to the sum but forgets to add the new value 18 before dividing by 10."
+          },
+          {
+            "key": "B",
+            "text": "$22.5$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$23$",
+            "why_wrong": "Adds 3 instead of 2.5 to the original mean."
+          },
+          {
+            "key": "D",
+            "text": "$25$",
+            "why_wrong": "Divides the new sum 225 by 9 instead of the new count 10."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Original sum is 9*20 = 180; adding 27 (from replacing the max) and 18 (the new element) gives 225 across 10 values, so mean = 225/10 = 22.5.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "two_var_data": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Two-Variable Data** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "A marine biologist models the number of polyps $P(t)$ in a coral colony $t$ years after restoration begins with the equation $P(t) = 420(1.08)^{\\frac{t}{2}}$. Which of the following is the best interpretation of $1.08$ in this context?",
+      "explanation_steps": "1. At $t = 0$, $P(0) = 420(1.08)^0 = 420$.\n2. At $t = 2$, $P(2) = 420(1.08)^1$, which is $1.08 = 1 + 0.08$ times the initial count.\n3. Therefore, the colony increases by $8\\%$ every $2$ years.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "A researcher modeled the relationship between the daily high temperature $x$, in degrees Fahrenheit, and the number of iced teas sold $y$ at a cafe using the line of best fit $\\hat{y} = 3.2x - 145$ for $55 \\le x \\le 95$.",
+        "prompt_md": "According to the model, what is the predicted increase in the number of iced teas sold for each $1^\\circ\\text{F}$ increase in the daily high temperature?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "3.2",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "55",
+            "why_wrong": "Uses the lower bound of the temperature domain instead of the slope."
+          },
+          {
+            "key": "C",
+            "text": "145",
+            "why_wrong": "Uses the magnitude of the $y$-intercept instead of the slope."
+          },
+          {
+            "key": "D",
+            "text": "148.2",
+            "why_wrong": "Adds the slope $3.2$ to $145$ rather than reading the rate of change."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "In $\\hat{y} = 3.2x - 145$, the slope $3.2$ represents the predicted increase in $y$ per $1$-unit increase in $x$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "The table shows the battery capacity $C$ (as a percent of original capacity) of a laptop after $n$ charge cycles.\n\n| Charge cycles ($n$) | Battery capacity ($C$) |\n|---|---|\n| $0$ | $100.0$ |\n| $200$ | $95.2$ |\n| $400$ | $90.4$ |\n| $600$ | $85.6$ |",
+        "prompt_md": "Which linear equation best models the relationship between $n$ and $C$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$C = 100 - 4.8n$",
+            "why_wrong": "Uses the decrease per $200$ cycles as if it were the decrease per $1$ cycle."
+          },
+          {
+            "key": "B",
+            "text": "$C = 100 - 0.24n$",
+            "why_wrong": "Misplaces the decimal point when dividing $4.8$ by $200$."
+          },
+          {
+            "key": "C",
+            "text": "$C = 100 - 0.024n$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$C = 100 + 0.024n$",
+            "why_wrong": "Uses a positive slope even though battery capacity decreases as $n$ increases."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Battery capacity starts at $100$ when $n = 0$ and decreases by $4.8$ every $200$ cycles, giving slope $-\\frac{4.8}{200} = -0.024$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "A marine biologist models the population $P$ of a bacterial culture $h$ hours after inoculation using the exponential equation $P = a(b)^h$, where $a$ and $b$ are positive constants. The model predicts $P = 480$ when $h = 2$ and $P = 3{,}840$ when $h = 5$. What is the predicted population at $h = 0$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$60$",
+            "why_wrong": "Divided $480$ by $8$ instead of $b^2 = 4$."
+          },
+          {
+            "key": "B",
+            "text": "$120$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$160$",
+            "why_wrong": "Divided $480$ by $3$ (the elapsed hours $5 - 2$) instead of $2^2$."
+          },
+          {
+            "key": "D",
+            "text": "$240$",
+            "why_wrong": "Divided $480$ by $b = 2$ once instead of $b^2 = 4$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Dividing the two data points gives $b^3 = \\frac{3{,}840}{480} = 8$, so $b = 2$. Substituting into $a(2)^2 = 480$ yields $a = 120$, the population at $h = 0$.",
+        "desmos_tip": "In Desmos, add a table with (2, 480) and (5, 3840) and regress y_1 \\sim $ab^{x_1} (log mode)$ to read `a`."
+      }
+    ]
+  },
+  "probability": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Probability and Conditional Probability** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "A quality-control inspector tested $250$ ceramic tiles from two kilns. Of the $140$ tiles from Kiln A, $14$ were cracked. Of the tiles from Kiln B, $99$ were not cracked.",
+      "prompt_md": "If one of the $250$ tested tiles is selected at random, what is the probability that it is cracked?",
+      "explanation_steps": "1. Find the number of tiles from Kiln B: $250 - 140 = 110$.\n2. Find the number of cracked tiles from Kiln B: $110 - 99 = 11$.\n3. Add cracked tiles from both kilns: $14 + 11 = 25$.\n4. Divide by total tiles: $\\frac{25}{250} = 0.10$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "The table summarizes the $120$ members of a fitness club by membership tier and preferred workout time.\n\n| | Morning | Evening | Total |\n|---|---|---|---|\n| Standard | 32 | 48 | 80 |\n| Premium | 28 | 12 | 40 |\n| Total | 60 | 60 | 120 |",
+        "prompt_md": "If one member who prefers evening workouts is selected at random, what is the probability that this member has a Premium membership?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\frac{1}{10}$",
+            "why_wrong": "Divides by all $120$ club members instead of the $60$ evening members."
+          },
+          {
+            "key": "B",
+            "text": "$\\frac{1}{5}$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$\\frac{3}{10}$",
+            "why_wrong": "Finds the probability of Evening given Premium ($\\frac{12}{40}$) instead of Premium given Evening."
+          },
+          {
+            "key": "D",
+            "text": "$\\frac{1}{2}$",
+            "why_wrong": "Finds the overall proportion of members who prefer evening workouts."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Restricting to the $60$ members who prefer evening workouts, $12$ have a Premium membership, giving $\\frac{12}{60} = \\frac{1}{5}$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "A jar contains only red, blue, and green marbles. There are 14 red marbles and 10 blue marbles. If a marble is selected at random from the jar, the probability of selecting a green marble is $\\frac{2}{5}$.",
+        "prompt_md": "How many green marbles are in the jar?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "10",
+            "why_wrong": "Approximates 2/5 of the 24 non-green marbles instead of 2/5 of the total marbles."
+          },
+          {
+            "key": "B",
+            "text": "16",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "24",
+            "why_wrong": "Reports the sum of red and blue marbles instead of the number of green marbles."
+          },
+          {
+            "key": "D",
+            "text": "40",
+            "why_wrong": "Finds the total number of marbles in the jar rather than the number of green marbles."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "The 14 + 10 = 24 red and blue marbles make up 1 - 2/5 = 3/5 of the total. Thus total marbles = 24 * 5/3 = 40, so green = 40 - 24 = 16.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "In a quality-control test of $140$ circuit boards, $105$ passed the first inspection and $35$ failed. Of the boards that passed the first inspection, $k$ failed the second inspection. Of the boards that failed the first inspection, $2k$ passed the second inspection. If a board that passed the second inspection is selected at random, the probability that it also passed the first inspection is $\\frac{3}{4}$. What is the value of $k$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$12$",
+            "why_wrong": "Testing $k = 12$ gives $\\frac{93}{117} \\ne \\frac{3}{4}$."
+          },
+          {
+            "key": "B",
+            "text": "$15$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$21$",
+            "why_wrong": "This comes from setting the denominator to $105 - k + 2k$ with an addition error ($5k = 105$)."
+          },
+          {
+            "key": "D",
+            "text": "$30$",
+            "why_wrong": "This is $2k$, the number of boards that failed the first inspection and passed the second."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Boards passing the second inspection total (105 - k) + 2k = 105 + k, with 105 - k passing both. Setting (105 - k)/(105 + k) = 3/4 gives 7k = 105, so k = 15.",
+        "desmos_tip": "Graph $y = (105 - x)/(105 + x)$ and $y = 0.75$ to find $x = 15$."
+      }
+    ]
+  },
+  "inference_margin_error": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Inference and Margin of Error** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "Two independent polling organizations conducted random surveys of likely voters in the same state during the same week regarding a ballot measure. Organization X surveyed $625$ voters and reported $52\\%$ support with a margin of error of $\\pm 4.0\\%$. Organization Y surveyed $2{,}500$ voters and reported $51\\%$ support. Assuming both polls used the same confidence level and standard random sampling, which of the following best describes Organization Y's margin of error?",
+      "explanation_steps": "1. Compare sample sizes: $\\frac{2{,}500}{625} = 4$.\n2. Since margin of error scales as $\\frac{1}{\\sqrt{n}}$, the factor is $\\frac{1}{\\sqrt{4}} = \\frac{1}{2}$.\n3. Half of $\\pm 4.0\\%$ is approximately $\\pm 2.0\\%$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "A random sample of $500$ registered voters in a city found that $62\\%$ support a new park bond, with an associated margin of error of $\\pm 4\\%$ at the $95\\%$ confidence level.",
+        "prompt_md": "Which of the following is the most plausible value for the true percentage of all registered voters in the city who support the park bond?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$54\\%$",
+            "why_wrong": "$54\\%$ lies outside the plausible interval $58\\%$ to $66\\%$."
+          },
+          {
+            "key": "B",
+            "text": "$57\\%$",
+            "why_wrong": "$57\\%$ is below the lower bound $62\\% - 4\\% = 58\\%$."
+          },
+          {
+            "key": "C",
+            "text": "$65\\%$",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "$68\\%$",
+            "why_wrong": "$68\\%$ is above the upper bound $62\\% + 4\\% = 66\\%$."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "The confidence interval is $62\\% \\pm 4\\%$, or $58\\%$ to $66\\%$. Only $65\\%$ falls within this plausible range.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "From a random sample of $1,200$ registered voters in a city, $62\\%$ reported supporting a new transit bond, with an associated margin of error of $2.8\\%$ at the $95\\%$ confidence level.",
+        "prompt_md": "Which of the following is the most appropriate conclusion about all registered voters in the city?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "It is plausible that between $59.2\\%$ and $64.8\\%$ of all registered voters in the city support the transit bond.",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Exactly $62\\%$ of all registered voters in the city support the transit bond.",
+            "why_wrong": "Treats the sample estimate as exact and ignores the margin of error."
+          },
+          {
+            "key": "C",
+            "text": "At least $64.8\\%$ of all registered voters in the city support the transit bond.",
+            "why_wrong": "Misinterprets the upper bound of the plausible interval as a guaranteed minimum."
+          },
+          {
+            "key": "D",
+            "text": "Exactly $2.8\\%$ of the sampled voters changed their opinion during the survey.",
+            "why_wrong": "Confuses the margin of error with voters changing opinions."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "The plausible population proportion lies within $62\\% \\pm 2.8\\%$, which is the interval from $59.2\\%$ to $64.8\\%$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "Two independent polling organizations surveyed residents of the same city of $450{,}000$ adults regarding a proposed parks levy. Group A surveyed a random sample of $400$ adults and reported a margin of error of $4.9$ percentage points. Group B surveyed a random sample of $1{,}600$ adults at the same confidence level and obtained a similar sample proportion. Which statement best compares Group B's margin of error to Group A's?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Group B's margin of error is approximately one-fourth of Group A's because its sample size is four times as large.",
+            "why_wrong": "Assumes margin of error scales inversely with $n$ rather than $\\sqrt{n}$."
+          },
+          {
+            "key": "B",
+            "text": "Group B's margin of error is approximately half of Group A's because its sample size is four times as large.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "Group B's margin of error is virtually identical to Group A's because both groups sampled the same city population.",
+            "why_wrong": "Confuses total population size with sample size; margin of error depends primarily on $n$."
+          },
+          {
+            "key": "D",
+            "text": "Group B's margin of error is approximately twice Group A's because larger samples introduce more response variability.",
+            "why_wrong": "Reverses the effect of larger sample size on margin of error."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Because margin of error is inversely proportional to $\\sqrt{n}$, quadrupling the sample size from $400$ to $1{,}600$ divides the margin of error by $\\sqrt{4} = 2$.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "evaluating_claims": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Evaluating Statistical Claims** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "To estimate the average daily screen time of all $18{,}000$ high school students in a city, a school board member surveys all $120$ students enrolled in the district's three Advanced Placement Computer Science classes and finds a mean of $5.4$ hours per day. Which of the following best explains why this estimate is likely biased when generalizing to all high school students in the city?",
+      "explanation_steps": "1. Target population: all $18{,}000$ high school students in the city.\n2. Sampled group: $120$ AP Computer Science students (not randomly selected from all students).\n3. Course enrollment likely correlates with higher screen time, biasing the estimate.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "To estimate the proportion of all students at a large high school who favor extending lunch by $10$ minutes, a principal surveys the first $80$ students who arrive at the library before school.",
+        "prompt_md": "Why is this sampling method unlikely to produce a valid estimate for all students at the high school?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "The sample size of $80$ is too small to calculate a percentage.",
+            "why_wrong": "A random sample of $80$ can yield a valid estimate; the flaw is how the students were chosen."
+          },
+          {
+            "key": "B",
+            "text": "Students who arrive at the library before school may not represent the entire student body.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "The principal should have surveyed teachers as well as students.",
+            "why_wrong": "The target population is all students, not teachers."
+          },
+          {
+            "key": "D",
+            "text": "A $10$-minute extension is too small to measure accurately.",
+            "why_wrong": "The length of the lunch extension does not affect sampling bias."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Surveying only early library arrivals is a convenience sample that introduces selection bias and may not represent all students.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "To study the relationship between daily screen time and sleep duration among high school students in a large city, a researcher surveyed $200$ students who volunteered after seeing a flyer in a single high school's library. The researcher found that students who reported more screen time tended to report shorter sleep duration.",
+        "prompt_md": "Which statement best describes what can be concluded from this study?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Increased screen time causes shorter sleep duration for all high school students in the city.",
+            "why_wrong": "Claims both causation from an observational study and citywide generalization from a volunteer sample."
+          },
+          {
+            "key": "B",
+            "text": "There is an association between screen time and sleep duration among the surveyed students, though it cannot be generalized to all high school students in the city.",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "There is no relationship between screen time and sleep duration because the sample was not randomly selected.",
+            "why_wrong": "Incorrectly claims that non-random sampling eliminates any observed association in the sample."
+          },
+          {
+            "key": "D",
+            "text": "The study proves that every student in the library sleeps fewer hours than students elsewhere.",
+            "why_wrong": "Makes an unsupported universal claim not tested by the survey."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Because the study is observational and uses volunteers from one library, it shows an association among surveyed students without proving causation or citywide generalization.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "",
+        "prompt_md": "A sleep researcher recruited $300$ adult volunteers who regularly drink coffee. Half were randomly assigned to stop consuming caffeine after noon for four weeks, while the other half maintained their usual habits. Participants assigned to stop afternoon caffeine fell asleep an average of $19$ minutes faster than the control group. Which conclusion is best supported by this study?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Eliminating caffeine after noon causes faster sleep onset for all adults worldwide.",
+            "why_wrong": "Overgeneralizes beyond coffee-drinking adult volunteers."
+          },
+          {
+            "key": "B",
+            "text": "The study shows an association but cannot support a cause-and-effect claim because the participants were volunteers.",
+            "why_wrong": "Random assignment within the study enables causal inference for the sampled group."
+          },
+          {
+            "key": "C",
+            "text": "Stopping caffeine after noon causes faster sleep onset for coffee-drinking adults similar to those in the study, though results may not generalize to all adults.",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "People who drink coffee in the morning naturally sleep $19$ minutes longer than people who avoid coffee altogether.",
+            "why_wrong": "Misstates both the variable measured (sleep onset vs total sleep) and the comparison groups."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Random assignment justifies a causal conclusion for coffee-drinking adults like the study's volunteers, while volunteer recruitment limits broader generalization.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "area_volume": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Area and Volume** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "Right rectangular prism A is similar to right rectangular prism B, where each edge length of prism B is $3$ times the corresponding edge length of prism A. If the volume of prism A is $40$ cubic centimeters, what is the volume, in cubic centimeters, of prism B?",
+      "explanation_steps": "1. Identify the linear scale factor: $k = 3$.\n2. Compute the volume scale factor: $k^3 = 3^3 = 27$.\n3. Multiply the volume of prism A by $27$: $40 \\times 27 = 1,080$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "A rectangle has a length of $14$ centimeters and an area of $112$ square centimeters. What is the perimeter, in centimeters, of the rectangle?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "8",
+            "why_wrong": "Finds the width of the rectangle instead of its perimeter."
+          },
+          {
+            "key": "B",
+            "text": "22",
+            "why_wrong": "Adds one length and one width ($14 + 8$) instead of all four sides."
+          },
+          {
+            "key": "C",
+            "text": "44",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "56",
+            "why_wrong": "Multiplies $14$ by $4$ as if all sides were $14$ centimeters."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Dividing area $112$ by length $14$ gives width $8$, so the perimeter is $2(14 + 8) = 44$ centimeters.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "A right circular cylinder has a base radius of $5$ inches and a volume of $200\\pi$ cubic inches. What is the height, in inches, of the cylinder?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "4",
+            "why_wrong": "Uses $2\\pi r^2 h$ instead of $\\pi r^2 h$ for cylinder volume."
+          },
+          {
+            "key": "B",
+            "text": "8",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "20",
+            "why_wrong": "Uses $2\\pi rh$ instead of $\\pi r^2 h$."
+          },
+          {
+            "key": "D",
+            "text": "40",
+            "why_wrong": "Divides $200$ by $r = 5$ instead of $r^2 = 25$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Using $V = \\pi r^2 h$, substitute $r = 5$ and $V = 200\\pi$ to get $25\\pi h = 200\\pi$, so $h = 8$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "Cube A has a surface area of 96 square meters. Every edge length of Cube B is 2.5 times the edge length of Cube A.",
+        "prompt_md": "What is the volume, in cubic meters, of Cube B?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "160",
+            "why_wrong": "Multiplies Cube A's volume (64) by 2.5 instead of 2.5^3."
+          },
+          {
+            "key": "B",
+            "text": "400",
+            "why_wrong": "Scales Cube A's volume by 2.5^2 instead of 2.5^3."
+          },
+          {
+            "key": "C",
+            "text": "600",
+            "why_wrong": "Computes the surface area of Cube B (6 * 10^2) instead of its volume."
+          },
+          {
+            "key": "D",
+            "text": "1,000",
+            "why_wrong": ""
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_core": "Cube A has 6s^2 = 96, so s = 4 meters. Cube B has edge length 2.5 * 4 = 10 meters, giving a volume of 10^3 = 1,000 cubic meters.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "lines_angles_triangles": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Lines, Angles, and Triangles** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "In triangles $PQR$ and $XYZ$, $\\angle P \\cong \\angle X$ and $\\angle Q \\cong \\angle Y$. Also, $PQ = 12$, $PR = 15$, and $XY = 20$.",
+      "prompt_md": "What is the length of $\\overline{XZ}$?",
+      "explanation_steps": "1. Because two pairs of angles are congruent, $\\triangle PQR \\sim \\triangle XYZ$ by AA similarity.\n2. Set up the proportion of corresponding sides: $\\frac{XZ}{PR} = \\frac{XY}{PQ}$, so $\\frac{XZ}{15} = \\frac{20}{12}$.\n3. Solve for $XZ$: $XZ = 15 \\times \\frac{5}{3} = 25$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "In triangle $ABC$, the measure of $\\angle A$ is $35^\\circ$, the measure of $\\angle B$ is $(2x + 15)^\\circ$, and the measure of $\\angle C$ is $(3x - 10)^\\circ$. What is the value of $x$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "10",
+            "why_wrong": "Sets the sum of the triangle's interior angles equal to $90^\\circ$ instead of $180^\\circ$."
+          },
+          {
+            "key": "B",
+            "text": "28",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "36",
+            "why_wrong": "Divides $180$ by $5$ without subtracting the constant $40$."
+          },
+          {
+            "key": "D",
+            "text": "64",
+            "why_wrong": "Sets the sum of the triangle's interior angles equal to $360^\\circ$ instead of $180^\\circ$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "The sum of interior angles in a triangle is $180^\\circ$, giving $5x + 40 = 180$ and $x = 28$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "Line $\\ell$ is parallel to line $m$, and line $t$ intersects both lines. One of the acute angles formed at the intersection of $\\ell$ and $t$ measures $(4x - 12)^\\circ$, and one of the obtuse angles formed at the intersection of $m$ and $t$ measures $(6x + 32)^\\circ$. What is the measure, in degrees, of the acute angle?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "16",
+            "why_wrong": "Solves for $x$ instead of substituting $x$ back into the acute angle expression."
+          },
+          {
+            "key": "B",
+            "text": "52",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "76",
+            "why_wrong": "Sets the acute angle equal to the obtuse angle instead of making them supplementary."
+          },
+          {
+            "key": "D",
+            "text": "128",
+            "why_wrong": "Finds the measure of the obtuse angle rather than the acute angle."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "With parallel lines, any acute angle and obtuse angle are supplementary: $(4x - 12) + (6x + 32) = 180$, so $x = 16$ and the acute angle is $52^\\circ$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "In $\\triangle ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ such that $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 6$, $DB = 9$, and the area of $\\triangle ADE$ is $16$,",
+        "prompt_md": "what is the area of trapezoid $DBCE$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "24",
+            "why_wrong": "Multiplies the area 16 by the segment ratio 9/6 without squaring or subtracting properly."
+          },
+          {
+            "key": "B",
+            "text": "36",
+            "why_wrong": "Squares 9/6 and multiplies by 16, treating the trapezoid as a similar triangle."
+          },
+          {
+            "key": "C",
+            "text": "84",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "100",
+            "why_wrong": "Gives the total area of triangle ABC instead of trapezoid DBCE."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "Triangles ADE and ABC are similar with side ratio (6 + 9)/6 = 5/2, so Area(ABC) = 16 * (5/2)^2 = 100. Subtracting Area(ADE) = 16 leaves 84 for trapezoid DBCE.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "right_triangles_trig": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Right Triangles and Trigonometry** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In right triangle $KLM$, $\\angle M = 90^\\circ$, $\\angle K = 60^\\circ$, and $KM = 8\\sqrt{3}$. What is the area of triangle $KLM$?",
+      "explanation_steps": "1. Identify the angles: $\\angle M = 90^\\circ$, $\\angle K = 60^\\circ$, so $\\angle L = 30^\\circ$.\n2. Side $KM$ is opposite $30^\\circ$ (short leg), so long leg $LM = KM\\sqrt{3} = (8\\sqrt{3})(\\sqrt{3}) = 24$.\n3. Compute area: $\\frac{1}{2}(8\\sqrt{3})(24) = 96\\sqrt{3}$.",
+      "desmos_tip": null
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "A right triangle has a hypotenuse of length $26$ centimeters and one leg of length $10$ centimeters. What is the perimeter, in centimeters, of the triangle?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "24",
+            "why_wrong": "Reports the length of the missing leg instead of the perimeter."
+          },
+          {
+            "key": "B",
+            "text": "36",
+            "why_wrong": "Adds only the two given sides without including the second leg."
+          },
+          {
+            "key": "C",
+            "text": "60",
+            "why_wrong": ""
+          },
+          {
+            "key": "D",
+            "text": "120",
+            "why_wrong": "Computes the area $\\frac{1}{2}(10)(24)$ instead of the perimeter."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_core": "By the Pythagorean theorem, the other leg is $\\sqrt{26^2 - 10^2} = 24$, giving a perimeter of $10 + 24 + 26 = 60$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "In right triangle $RST$, $\\angle T = 90^\\circ$ and $\\sin R = \\frac{5}{13}$. What is the value of $\\cos S$?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$\\frac{5}{13}$",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "$\\frac{12}{13}$",
+            "why_wrong": "Computes $\\cos R$ instead of $\\cos S$."
+          },
+          {
+            "key": "C",
+            "text": "$\\frac{5}{12}$",
+            "why_wrong": "Computes $\\tan R$ instead of $\\cos S$."
+          },
+          {
+            "key": "D",
+            "text": "$\\frac{13}{5}$",
+            "why_wrong": "Takes the reciprocal of $\\sin R$."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Because $\\angle R$ and $\\angle S$ are complementary acute angles in right triangle $RST$, $\\cos S = \\sin R = \\frac{5}{13}$.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "A 25-foot ladder leans against a vertical wall with its base on level ground 7 feet from the wall. The top of the ladder slips down the wall by 4 feet while the ladder remains straight and in contact with both the wall and the ground.",
+        "prompt_md": "How many feet farther from the wall is the base of the ladder after it slips?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "4",
+            "why_wrong": "Assumes the base slides outward by the same 4 feet that the top slipped downward."
+          },
+          {
+            "key": "B",
+            "text": "8",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "15",
+            "why_wrong": "Gives the new distance from the wall instead of how much farther the base moved."
+          },
+          {
+            "key": "D",
+            "text": "20",
+            "why_wrong": "Reports the new height of the top of the ladder against the wall."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Initially the top is sqrt(25^2 - 7^2) = 24 feet high. After slipping 4 feet to 20 feet, the new base distance is sqrt(25^2 - 20^2) = 15 feet, which is 15 - 7 = 8 feet farther.",
+        "desmos_tip": null
+      }
+    ]
+  },
+  "circles": {
+    "module_guidance": "**Module 1 vs. Module 2:** On Module 1, **Circles** tests direct setups with clean numbers; on Hard Module 2, expect unknown constants ($k, a, c$), combined concepts, or multi-step algebra.",
+    "hard_example": {
+      "stimulus_md": "",
+      "prompt_md": "In the $xy$-plane, the equation $x^2 - 10x + y^2 + 6y = 2$ represents a circle. What is the area of this circle?",
+      "explanation_steps": "1. Complete the square for $x$: $x^2 - 10x + 25 = (x - 5)^2$.\n2. Complete the square for $y$: $y^2 + 6y + 9 = (y + 3)^2$.\n3. Add $25$ and $9$ to the right side: $2 + 25 + 9 = 36$, so $r^2 = 36$.\n4. Compute the area: $A = \\pi r^2 = 36\\pi$.",
+      "desmos_tip": "Graph $x^2 - 10x + y^2 + 6y = 2$ in Desmos to find the diameter from opposite points and deduce $r = 6$."
+    },
+    "checks": [
+      {
+        "difficulty": "Easy",
+        "stimulus_md": "",
+        "prompt_md": "In the $xy$-plane, a circle is defined by the equation $(x + 4)^2 + (y - 7)^2 = 36$. What are the coordinates of the center and the radius of the circle?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Center $(-4, 7)$ and radius $6$",
+            "why_wrong": ""
+          },
+          {
+            "key": "B",
+            "text": "Center $(4, -7)$ and radius $6$",
+            "why_wrong": "Reverses the signs of both $h$ and $k$ in $(x - h)^2 + (y - k)^2 = r^2$."
+          },
+          {
+            "key": "C",
+            "text": "Center $(-4, 7)$ and radius $36$",
+            "why_wrong": "Uses $r^2$ as the radius instead of taking its square root."
+          },
+          {
+            "key": "D",
+            "text": "Center $(4, -7)$ and radius $18$",
+            "why_wrong": "Reverses the center signs and divides $36$ by $2$ instead of taking the square root."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_core": "Comparing $(x + 4)^2 + (y - 7)^2 = 36$ to $(x - h)^2 + (y - k)^2 = r^2$ gives center $(-4, 7)$ and radius $\\sqrt{36} = 6$.",
+        "desmos_tip": "Graph $(x + 4)^2 + (y - 7)^2 = 36$ in Desmos to verify the center and radius visually."
+      },
+      {
+        "difficulty": "Medium",
+        "stimulus_md": "",
+        "prompt_md": "A circle has a radius of $18$ centimeters. An arc on the circle has a central angle of $\\frac{5\\pi}{6}$ radians. What is the length, in centimeters, of this arc?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "$5\\pi$",
+            "why_wrong": "Divides $18$ by $6$ incorrectly or omits the factor of $3$."
+          },
+          {
+            "key": "B",
+            "text": "$15\\pi$",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "$30\\pi$",
+            "why_wrong": "Uses the diameter $36$ instead of the radius $18$ in $s = r\\theta$."
+          },
+          {
+            "key": "D",
+            "text": "$135\\pi$",
+            "why_wrong": "Computes the sector area $\\frac{1}{2}r^2\\theta$ instead of the arc length $r\\theta$."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Using the radian arc length formula $s = r\\theta$, multiply $18 \\times \\frac{5\\pi}{6} = 15\\pi$ centimeters.",
+        "desmos_tip": null
+      },
+      {
+        "difficulty": "Hard",
+        "stimulus_md": "$$x^2 + y^2 - 14x + 8y + 29 = 0$$",
+        "prompt_md": "The equation above defines a circle in the $xy$-plane. If the circle is translated 3 units to the right and 5 units up, what is the equation of the resulting circle?",
+        "choices": [
+          {
+            "key": "A",
+            "text": "(x - 4)^2 + (y + 9)^2 = 36",
+            "why_wrong": "Shifts the center 3 units left and 5 units down instead of right and up."
+          },
+          {
+            "key": "B",
+            "text": "(x - 10)^2 + (y - 1)^2 = 36",
+            "why_wrong": ""
+          },
+          {
+            "key": "C",
+            "text": "(x + 10)^2 + (y + 1)^2 = 36",
+            "why_wrong": "Reverses the signs of the translated center coordinates (10, 1) in the equation."
+          },
+          {
+            "key": "D",
+            "text": "(x - 10)^2 + (y - 1)^2 = 6",
+            "why_wrong": "Uses the radius r = 6 instead of r^2 = 36 on the right side."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_core": "Completing the square gives (x - 7)^2 + (y + 4)^2 = 36, so the center is (7, -4). Translating 3 right and 5 up moves the center to (10, 1), giving (x - 10)^2 + (y - 1)^2 = 36.",
+        "desmos_tip": "Graph $x^2 + y^2 - 14x + 8y + 29 = 0$ to see its center (7, -4), then shift by (+3, +5)."
+      }
+    ]
+  }
+}

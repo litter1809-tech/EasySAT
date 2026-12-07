@@ -19,7 +19,7 @@
     ],
     "explanation_core": "Horizontal shifts do not change a parabola's minimum; the minimum of $f$ at $x=7$ is $-16a$, so $-16a - 5 = -17$ yields $a = 0.75$.",
     "explanation_steps": "1. Find the $x$-coordinate of the vertex of $f$: $x = \\frac{3 + 11}{2} = 7$.\n2. Compute the minimum of $f$: $f(7) = a(7 - 3)(7 - 11) = -16a$.\n3. Since $g(x) = f(x + 2) - 5$ shifts the graph down by $5$, its minimum is $-16a - 5 = -17$, giving $-16a = -12$ and $a = \\frac{3}{4} = 0.75$.",
-    "desmos_tip": "Define $f(x)=a(x-3)(x-11)$ and $g(x)=f(x+2)-5$ with a slider for $a$, then adjust $a$ until the vertex of $g$ has $y = -17$.",
+    "desmos_tip": "Define $f(x) = a(x - 3)(x - 11)$ and $g(x) = f(x + 2) - 5$ with a slider for a, then adjust a until the vertex of g has $y = -17$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -65,7 +65,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Rewrite $(0.6561)^{(t+4)/4}$ as $(0.9^4)^{(t+4)/4} = 0.9^{t+4} = 0.6561 \\cdot 0.9^t$, then multiply $400$ by $0.6561$ to get $262.44(0.9)^t$.",
     "explanation_steps": "1. Note that $0.9^4 = 0.6561$, so $(0.6561)^{\\frac{t+4}{4}} = 0.9^{t+4} = 0.9^4 \\cdot 0.9^t = 0.6561(0.9)^t$.\n2. Multiply by $400$: $400 \\times 0.6561 = 262.44$.\n3. Thus $M(t) = 262.44(0.9)^t$, showing the $t = 0$ mass $262.44$ and hourly decay factor $0.9$.",
-    "desmos_tip": "Graph $M(t)$ and evaluate $M(0)$ to verify the $y$-intercept is $262.44$.",
+    "desmos_tip": "Graph M(t) and evaluate M(0) to verify the y-intercept is 262.44.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -111,7 +111,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "For no asymptote at $x = 3$, $(x - 3)$ must divide $x^2 + bx - 12$, giving $b = 1$, $c = 4$, and $b + c = 5$.",
     "explanation_steps": "1. Since $x = 3$ is not a vertical asymptote, $x - 3$ is a factor of $x^2 + bx - 12$.\n2. Substituting $x = 3$ into the numerator gives $9 + 3b - 12 = 0$, so $b = 1$.\n3. Factoring gives $\\frac{(x - 3)(x + 4)}{(x - 3)(x + 3)} = \\frac{x + 4}{x + 3}$ for $x \\neq 3$, so $c = 4$ and $b + c = 5$.",
-    "desmos_tip": "Graph y = (x^2+bx-12)/(x^2-9) with slider b until x=3 has no asymptote, then match y = (x+c)/(x+3) with slider c.",
+    "desmos_tip": "Graph $y = (x^2 + bx - 12)/(x^2 - 9)$ with slider b until $x = 3$ has no asymptote, then match $y = (x + c)/(x + 3)$ with slider c.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -157,7 +157,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Using $p(0) = 24$ gives $ak = 6$; substituting into $p(2) = -48$ gives $16a(2 - k) = -48$, yielding $a = \\frac{3}{2}$ and $k = 4$.",
     "explanation_steps": "1. Evaluate $p(0) = a(2)^2(-1)(-k) = 4ak = 24$, so $ak = 6$.\n2. Evaluate $p(2) = a(4)^2(1)(2 - k) = 16a(2 - k) = -48$, so $2a - ak = -3$.\n3. Substitute $ak = 6$: $2a - 6 = -3 \\implies a = \\frac{3}{2}$, and therefore $k = \\frac{6}{3/2} = 4$.",
-    "desmos_tip": "Graph y = a(x+2)^2(x-1)(x-k) with sliders a, k (k>2) and points (0,24), (2,-48), or run y1 ~ a(x1+2)^2(x1-1)(x1-k).",
+    "desmos_tip": "Graph $y = a(x + 2)^2(x - 1)(x - k)$ with sliders a, k (k>2) and points (0,24), (2,-48), or run y_1 \\sim $a(x_1 + 2)^2(x_1 - 1)(x_1 - k)$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -180,7 +180,7 @@
     ],
     "explanation_core": "Setting the equations equal gives $2x^2 - (5 + k)x + 18 = 0$; tangency requires $b^2 - 4ac$ $(5 + k)^2 - 144 = 0$, so $k = 7$ since $k > 0$.",
     "explanation_steps": "1. Equate $y$-values: $2x^2 - 5x + 11 = kx - 7$, which rearranges to $2x^2 - (5 + k)x + 18 = 0$.\n2. For a single point of intersection, $b^2 - 4ac$ $b^2 - 4ac = (5 + k)^2 - 4(2)(18) = 0$.\n3. Thus $(5 + k)^2 = 144$. Since $k > 0$, $5 + k = 12$, giving $k = 7$.",
-    "desmos_tip": "Graph $y = 2x^2 - 5x + 11$ and $y = kx - 7$ with a slider for $k > 0$ and adjust until they touch at one point.",
+    "desmos_tip": "Graph $y = 2x^2 - 5x + 11$ and $y = kx - 7$ with a slider for k > 0 and adjust until they touch at one point.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -203,7 +203,7 @@
     ],
     "explanation_core": "Use $(x - y)^2 = x^2 - 2xy + y^2 = 41 - 2(12.5) = 16$; since $x > y$, $x - y = 4$.",
     "explanation_steps": "1. Expand $(x - y)^2 = x^2 - 2xy + y^2$.\n2. Substitute $x^2 + y^2 = 41$ and $xy = 12.5$: $(x - y)^2 = 41 - 2(12.5) = 16$.\n3. Because $x > y > 0$, take the positive square root to get $x - y = 4$.",
-    "desmos_tip": "Graph x^2 + y^2 = 41 and xy = 12.5, click the first-quadrant intersection with x > y, and compute x - y.",
+    "desmos_tip": "Graph $x^2 + y^2 = 41$ and $xy = 12.5$, click the first-quadrant intersection with x > y, and compute x - y.",
     "target_seconds": 80,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -249,7 +249,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Isolating the radical and squaring gives $x^2 - 6x - 7 = 0$, with roots $x = 7$ and $x = -1$; only $x = 7$ satisfies $\\sqrt{2x + 11} = x - 2$.",
     "explanation_steps": "1. Rewrite as $\\sqrt{2x + 11} = x - 2$, which requires $x \\ge 2$.\n2. Square both sides: $2x + 11 = x^2 - 4x + 4 \\implies x^2 - 6x - 7 = 0 \\implies (x - 7)(x + 1) = 0$.\n3. Check: $x = 7$ gives $\\sqrt{25} - 7 = -2$ (valid), while $x = -1$ gives $\\sqrt{9} - (-1) = 4 \\neq -2$ (extraneous). The sum is $7$.",
-    "desmos_tip": "Graph $y = \\sqrt{2x + 11} - x$ and $y = -2$ to see there is only one intersection at $x = 7$.",
+    "desmos_tip": "Graph y = \\sqrt{2x + 11} - x and $y = -2$ to see there is only one intersection at $x = 7$.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -295,7 +295,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Using common denominator $(x+3)(x-3)$, the numerator is $(4x + 5) - 2(x + 3) = 2x - 1$, so $a = 2$, $b = -1$, and $a - b = 3$.",
     "explanation_steps": "1. Factor $x^2 - 9 = (x + 3)(x - 3)$ and rewrite $\\frac{2}{x - 3} = \\frac{2(x + 3)}{(x + 3)(x - 3)}$.\n2. Subtract numerators: $(4x + 5) - 2(x + 3) = 4x + 5 - 2x - 6 = 2x - 1$.\n3. Thus $a = 2$ and $b = -1$, so $a - b = 2 - (-1) = 3$.",
-    "desmos_tip": "Graph both sides with sliders a, b and tune until the curves overlap, or run LHS ~ (ax1+b)/((x1+3)(x1-3)) for x1=[4,5,6].",
+    "desmos_tip": "Graph both sides with sliders a, b and tune until the curves overlap, or run left $side \\sim (ax1 + b)/((x_1 + 3)(x_1 - 3))$ for $x_1 = [4,5,6]$.",
     "target_seconds": 75,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -341,7 +341,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Expanding $2(x - p)^2 + \\frac{7}{8}$ gives $2x^2 - 4px + 2p^2 + \\frac{7}{8}$; matching $-4p = -5$ gives $p = \\frac{5}{4}$ and $c = 2\\left(\\frac{25}{16}\\right) + \\frac{7}{8} = 4$.",
     "explanation_steps": "1. Expand the right side: $2(x^2 - 2px + p^2) + \\frac{7}{8} = 2x^2 - 4px + 2p^2 + \\frac{7}{8}$.\n2. Equate the $x$-coefficients: $-4p = -5 \\implies p = \\frac{5}{4}$.\n3. Equate constants: $c = 2\\left(\\frac{5}{4}\\right)^2 + \\frac{7}{8} = \\frac{25}{8} + \\frac{7}{8} = \\frac{32}{8} = 4$.",
-    "desmos_tip": "Set x1 = [0,1,2] and run 2x1^2 - 5x1 + c ~ 2(x1 - p)^2 + 7/8 to solve c and p directly.",
+    "desmos_tip": "Set $x_1 = [0,1,2]$ and run $2x1^2 - 5x1 + c$ \\sim $2(x_1 - p)^2 + 7/8$ to solve c and p directly.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -387,7 +387,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "The numerator simplifies to $x^9y^{-2}$ and the denominator to $x^{5/2}y^{-2}$; dividing gives $x^{9 - 5/2}y^0 = x^{13/2}$.",
     "explanation_steps": "1. Apply the outer exponent in the numerator: $(x^{3/2})^6(y^{-1/3})^6 = x^9 y^{-2}$.\n2. Rewrite the denominator using rational exponents: $(x^5 y^{-4})^{1/2} = x^{5/2} y^{-2}$.\n3. Subtract exponents: $x^{9 - 5/2} y^{-2 - (-2)} = x^{13/2} y^0 = x^{13/2}$.",
-    "desmos_tip": "Set x = 2 and y = 3, evaluate the expression, and compare its decimal value to each answer choice.",
+    "desmos_tip": "Set $x = 2$ and $y = 3$, evaluate the expression, and compare its decimal value to each answer choice.",
     "target_seconds": 80,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -410,7 +410,7 @@
     ],
     "explanation_core": "For infinitely many solutions, match $x$-coefficients ($3a + 5 = 17 \\implies a = 4$) and constants ($-4a = b - 10 \\implies b = -6$), so $a + b = -2$.",
     "explanation_steps": "1. Expand and group like terms: $(3a + 5)x - 4a = 17x + (b - 10)$.\n2. Equate coefficients of $x$: $3a + 5 = 17 \\implies 3a = 12 \\implies a = 4$.\n3. Equate constant terms: $-4(4) = b - 10 \\implies b = -6$, so $a + b = 4 + (-6) = -2$.",
-    "desmos_tip": "Set x1 = [1,2,3] and run a(3x1 - 4) + 5x1 ~ 17x1 - 10 + b to find a and b, then compute a + b.",
+    "desmos_tip": "Set $x_1 = [1,2,3]$ and run a(3x1 - 4) + 5x1 ~ 17x1 - 10 + b to find a and b, then compute a + b.",
     "target_seconds": 80,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -456,7 +456,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Letting $u = 6x - 5$, note $12x - 8 = 2u + 2$; substituting gives $\\frac{1}{6}u - \\frac{1}{2} = \\frac{5}{6}u + \\frac{11}{2}$, so $-\\frac{2}{3}u = 6$ and $u = -9$.",
     "explanation_steps": "1. Set $u = 6x - 5$, so $12x - 8 = 2(6x - 5) + 2 = 2u + 2$.\n2. Substitute into the equation: $\\frac{2}{3}u - \\frac{1}{2}u - \\frac{1}{2} = \\frac{5}{6}u + \\frac{11}{2}$.\n3. Combine terms: $\\frac{1}{6}u - \\frac{5}{6}u = \\frac{11}{2} + \\frac{1}{2} \\implies -\\frac{2}{3}u = 6 \\implies u = -9$.",
-    "desmos_tip": "Solve for $x$ by graphing both sides, then evaluate $6x - 5$ at the intersection.",
+    "desmos_tip": "Solve for x by graphing both sides, then evaluate 6x - 5 at the intersection.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -502,7 +502,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Solving $|2x - 7| = 11$ yields $x = 9$ and $x = -2$; thus $s = 7$, $p = -18$, and $s + p = -11$.",
     "explanation_steps": "1. Isolate the absolute value: $|2x - 7| = 11$.\n2. Solve $2x - 7 = 11 \\implies x = 9$ and $2x - 7 = -11 \\implies x = -2$.\n3. Compute $s = 9 + (-2) = 7$ and $p = 9(-2) = -18$, so $s + p = -11$.",
-    "desmos_tip": "Graph y = |2x - 7| + 3 and y = 14, click both intersections for the roots, then compute s + p.",
+    "desmos_tip": "Graph y = |2x - 7| + 3 and $y = 14$, click both intersections for the roots, then compute s + p.",
     "target_seconds": 75,
     "blueprint_tag": "algebra-linear_eq_one_var-b7",
     "status": "active"
@@ -525,7 +525,7 @@
     ],
     "explanation_core": "The given line has slope $\\frac{3}{4}$, so line $\\ell$ has slope $-\\frac{4}{3}$; setting $\\frac{5 - (-3)}{k - 4} = -\\frac{4}{3}$ gives $k = -2$.",
     "explanation_steps": "1. Rewrite $3x - 4y = 24$ as $y = \\frac{3}{4}x - 6$, which has slope $\\frac{3}{4}$.\n2. A perpendicular line has slope $-\\frac{4}{3}$.\n3. Set $\\frac{5 - (-3)}{k - 4} = -\\frac{4}{3} \\implies \\frac{8}{k - 4} = -\\frac{4}{3} \\implies k - 4 = -6 \\implies k = -2$.",
-    "desmos_tip": "Graph 3x-4y=24 (slope 3/4), then graph y+3 = (-4/3)(x-4) and y = 5; click the intersection to read k.",
+    "desmos_tip": "Graph $3x - 4y = 24 (slope 3/4)$, then graph $y + 3 = (-4/3)(x - 4)$ and $y = 5$; click the intersection to read k.",
     "target_seconds": 80,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -571,7 +571,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Replacing $x$ with $x - 3$ and $y$ with $y + 4$ gives $5(x - 3) - 2(y + 4) = 14$, or $5x - 2y = 37$, which has $y$-intercept $(0, -18.5)$.",
     "explanation_steps": "1. A translation $3$ units right and $4$ units down replaces $x$ with $x - 3$ and $y$ with $y + 4$.\n2. Substitute into $5x - 2y = 14$: $5(x - 3) - 2(y + 4) = 14 \\implies 5x - 2y = 37$.\n3. Set $x = 0$: $-2y = 37 \\implies y = -18.5$, so the $y$-intercept is $(0, -18.5)$.",
-    "desmos_tip": "Graph 5(x - 3) - 2(y + 4) = 14 directly and click its y-intercept.",
+    "desmos_tip": "Graph $5(x - 3) - 2(y + 4) = 14$ directly and click its y-intercept.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_eq_two_var-b7",
     "status": "active"
@@ -617,7 +617,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Since $f(2) = 5$, $f(f(2)) = f(5) = 14$, giving slope $\\frac{14 - 5}{5 - 2} = 3$ and $f(x) = 3x - 1$, so $f(-1) = -4$.",
     "explanation_steps": "1. Substitute $f(2) = 5$ into $f(f(2)) = 14$ to get $f(5) = 14$.\n2. Compute the slope: $m = \\frac{14 - 5}{5 - 2} = 3$, and find $b$ from $3(2) + b = 5 \\implies b = -1$.\n3. Evaluate $f(-1) = 3(-1) - 1 = -4$.",
-    "desmos_tip": "Enter points (2, 5) and (5, 14) in a table, run y1 ~ m*x1 + b, then evaluate m(-1) + b.",
+    "desmos_tip": "Enter points (2, 5) and (5, 14) in a table, run $y_1 \\sim mx_1 + b$, then evaluate m(-1) + b.",
     "target_seconds": 75,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -663,7 +663,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Matching coefficient ratios gives $k^2 - 14k + 24 = 0$ ($k = 2$ or $12$); $k = 12$ yields identical equations, so only $k = 2$ gives no solution.",
     "explanation_steps": "1. Set the ratio of $x$-coefficients equal to the ratio of $y$-coefficients: $\\frac{k/4}{10} = \\frac{-3/5}{k - 14}$.\n2. Cross-multiply: $k(k - 14) = -24 \\implies k^2 - 14k + 24 = 0 \\implies k = 2$ or $k = 12$.\n3. Check constants: at $k = 12$, $\\frac{3}{10} = \\frac{9}{30}$ (infinitely many solutions); at $k = 2$, $\\frac{1}{20} \\neq \\frac{9}{30}$ (no solution).",
-    "desmos_tip": "Graph (k/4)x - (3/5)y = 9 and 10x + (k - 14)y = 30 with a slider for k; find the k where the lines are parallel and distinct.",
+    "desmos_tip": "$Graph (k/4)x - (3/5)y = 9$ and $10x + (k - 14)y = 30$ with a slider for k; find the k where the lines are parallel and distinct.",
     "target_seconds": 105,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -847,7 +847,7 @@
     ],
     "explanation_core": "Using $\\sin(X) = \\cos(90^\\circ - X)$ gives $X + (3X - 30^\\circ) = 90^\\circ$, so $X = 30^\\circ$ and $XZ = \\frac{12}{\\sin(30^\\circ)} = 24$.",
     "explanation_steps": "1. By the cofunction identity, $X + (3X - 30^\\circ) = 90^\\circ \\implies 4X = 120^\\circ \\implies X = 30^\\circ$.\n2. In right $\\triangle XYZ$, $\\overline{YZ}$ is opposite $\\angle X$ and $\\overline{XZ}$ is the hypotenuse.\n3. Thus $\\sin(30^\\circ) = \\frac{12}{XZ} = \\frac{1}{2}$, which gives $XZ = 24$.",
-    "desmos_tip": "Switch Desmos to Degrees, graph y = sin(x) and y = cos(3x - 30) for 0 < x < 90 to find x = 30, then compute 12/sin(30).",
+    "desmos_tip": "Switch Desmos to Degrees, graph $y = sin(x)$ and $y = cos(3x - 30)$ for 0 < x < 90 to find $x = 30$, then compute $12/sin(30)$.",
     "target_seconds": 80,
     "blueprint_tag": "geometry_trigonometry-right_triangles_trig-b7",
     "status": "active"
@@ -939,7 +939,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Completing the square gives $(x - 5)^2 + (y + 3)^2 = 34 - c$; tangency to $y = 2$ means $r = |2 - (-3)| = 5$, so $34 - c = 25$ and $c = 9$.",
     "explanation_steps": "1. Complete the square: $(x - 5)^2 + (y + 3)^2 = 25 + 9 - c = 34 - c$.\n2. The center is $(5, -3)$. Since $y = 2$ is tangent to the circle, the radius is $r = |2 - (-3)| = 5$.\n3. Set $r^2 = 34 - c$: $25 = 34 - c \\implies c = 9$.",
-    "desmos_tip": "Graph $x^2 + y^2 - 10x + 6y + c = 0$ with a slider for $c$ and $y = 2$ until they touch at one point.",
+    "desmos_tip": "Graph $x^2 + y^2 - 10x + 6y + c = 0$ with a slider for c and $y = 2$ until they touch at one point.",
     "target_seconds": 90,
     "blueprint_tag": "geometry_trigonometry-circles-b7",
     "status": "active"

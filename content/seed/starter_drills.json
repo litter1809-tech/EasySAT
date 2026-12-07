@@ -1144,7 +1144,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Add 7 to both sides to get 4x = 28, then divide by 4 to find x = 7.",
     "explanation_steps": "1. $4x - 7 = 21 \\implies 4x = 28$.\n2. $x = 28 / 4 = 7$.",
-    "desmos_tip": "Graph y = 4x - 7 and y = 21; click their intersection at x = 7.",
+    "desmos_tip": "Graph $y = 4x - 7$ and $y = 21$; click their intersection at $x = 7$.",
     "target_seconds": 45,
     "blueprint_tag": "algebra-linear_eq_one_var-b1",
     "status": "active"
@@ -1167,7 +1167,7 @@
     ],
     "explanation_core": "An equation has infinitely many solutions when both sides simplify to identical x-coefficients and identical constants.",
     "explanation_steps": "1. Expand left side: $10x - 15 + 7 = 10x - 8$.\n2. Expand right side: $2kx - 8$.\n3. Constants match ($-8 = -8$), so set $2k = 10 \\implies k = 5$.",
-    "desmos_tip": "Enter 5(2x-3)+7 = 2(kx-4) with a slider for k and align the two lines until they coincide.",
+    "desmos_tip": "Enter $5(2x - 3) + 7 = 2(kx - 4)$ with a slider for k and align the two lines until they coincide.",
     "target_seconds": 70,
     "blueprint_tag": "algebra-linear_eq_one_var-b5",
     "status": "active"
@@ -1213,7 +1213,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Use y-intercept b = 3 from (0, 3) and compute slope m = (-1 - 3) / (2 - 0) = -2.",
     "explanation_steps": "1. The y-intercept at $(0, 3)$ gives $b = 3$.\n2. Slope from $(0, 3)$ to $(2, -1)$ is $\\frac{-1 - 3}{2 - 0} = -2$.\n3. Thus $f(x) = -2x + 3$.",
-    "desmos_tip": "Plot the table (0, 3) and (2, -1) with y_1 ~ m x_1 + b to read m = -2 and b = 3.",
+    "desmos_tip": "Plot the table (0, 3) and (2, -1) with y_1 \\sim m x_1 + b to read $m = -2$ and $b = 3$.",
     "target_seconds": 60,
     "blueprint_tag": "algebra-linear_functions-b3",
     "status": "active"
@@ -1237,7 +1237,7 @@
     ],
     "explanation_core": "Find the constant rate of change between x = 3 and x = 7, then step 3 more units from x = 7 to x = 10.",
     "explanation_steps": "1. Slope $m = \\frac{29 - 11}{7 - 3} = \\frac{18}{4} = 4.5$.\n2. $g(10) = g(7) + 4.5(10 - 7) = 29 + 13.5 = 42.5$.",
-    "desmos_tip": "Put (3, 11) and (7, 29) into a Desmos table, run y_1 ~ m x_1 + b, and evaluate m*10 + b.",
+    "desmos_tip": "Put (3, 11) and (7, 29) into a Desmos table, run y_1 \\sim m x_1 + b, and evaluate m \\cdot 10 + b.",
     "target_seconds": 75,
     "blueprint_tag": "algebra-linear_functions-b6",
     "status": "active"
@@ -1306,7 +1306,7 @@
     ],
     "explanation_core": "Add the two equations directly to isolate 5(x + y) = 35, then divide by 5.",
     "explanation_steps": "1. Add equations: $(3x + 2y) + (2x + 3y) = 19 + 16 \\implies 5x + 5y = 35$.\n2. Divide by $5$: $x + y = 7$.",
-    "desmos_tip": "Graph 3x+2y=19 and 2x+3y=16, click intersection (5, 2), then add 5 + 2 = 7.",
+    "desmos_tip": "Graph $3x + 2y = 19$ and $2x + 3y = 16$, click intersection (5, 2), then add $5 + 2 = 7$.",
     "target_seconds": 55,
     "blueprint_tag": "algebra-systems_linear_eq-b4",
     "status": "active"
@@ -1398,7 +1398,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Substitute vertex (2, -2) into vertex form and solve for a using point (0, 6).",
     "explanation_steps": "1. Vertex $(2, -2)$ gives $h(x) = a(x - 2)^2 - 2$.\n2. Plug in $(0, 6)$: $6 = a(0 - 2)^2 - 2 \\implies 8 = 4a \\implies a = 2$.\n3. Thus $h(x) = 2(x - 2)^2 - 2$.",
-    "desmos_tip": "Enter y = a(x-2)^2 - 2 with a slider for a until the curve passes through (0, 6).",
+    "desmos_tip": "Enter $y = a(x - 2)^2 - 2$ with a slider for a until the curve passes through (0, 6).",
     "target_seconds": 65,
     "blueprint_tag": "advanced_math-nonlinear_functions-b4",
     "status": "active"
@@ -1421,7 +1421,7 @@
     ],
     "explanation_core": "A base of 16 equals 2^4 (four doublings), and four 3-hour doubling periods take 12 hours.",
     "explanation_steps": "1. Doubling every $3$ hours gives $P(t) = 250(2)^{t/3}$.\n2. Rewrite $16^{t/d} = (2^4)^{t/d} = 2^{4t/d}$.\n3. Set $4/d = 1/3 \\implies d = 12$.",
-    "desmos_tip": "Graph y = 250*2^(x/3) and y = 250*16^(x/d) with a slider for d; the curves overlap at d = 12.",
+    "desmos_tip": "Graph $y = 250 \\cdot 2^{x/3}$ and $y = 250 \\cdot 16^{x/d}$ with a slider for d; the curves overlap at $d = 12$.",
     "target_seconds": 80,
     "blueprint_tag": "advanced_math-nonlinear_functions-b6",
     "status": "active"
@@ -1467,7 +1467,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Equate both expressions and set the quadratic $b^2 - 4ac$ b^2 - 4ac equal to zero for a single tangent point.",
     "explanation_steps": "1. $x^2 - 4x + 7 = 2x + c \\implies x^2 - 6x + (7 - c) = 0$.\n2. One intersection requires $(-6)^2 - 4(1)(7 - c) = 0$.\n3. $36 - 28 + 4c = 0 \\implies 4c = -8 \\implies c = -2$.",
-    "desmos_tip": "Graph y = x^2 - 4x + 7 and y = 2x + c with slider c until the line touches the parabola at one point.",
+    "desmos_tip": "Graph $y = x^2 - 4x + 7$ and $y = 2x + c$ with slider c until the line touches the parabola at one point.",
     "target_seconds": 75,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b5",
     "status": "active"
@@ -1491,7 +1491,7 @@
     ],
     "explanation_core": "Square both sides to get candidate roots, then test each in the original equation to discard any extraneous root.",
     "explanation_steps": "1. Square both sides: $(2x - 7)^2 = 6x - 17 \\implies 4x^2 - 34x + 66 = 0 \\implies 2x^2 - 17x + 33 = 0$.\n2. Factor: $(2x - 11)(x - 3) = 0 \\implies x = 5.5$ or $x = 3$.\n3. Check $x = 3$: $2(3) - 7 = -1 \\neq \\sqrt{1} = 1$ (extraneous). Only $x = 5.5$ works ($4 = 4$), so sum is $5.5$.",
-    "desmos_tip": "Graph y = 2x - 7 and y = sqrt(6x - 17); there is only one intersection at x = 5.5.",
+    "desmos_tip": "Graph $y = 2x - 7$ and y = \\sqrt{6x - 17}; there is only one intersection at $x = 5.5$.",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b6",
     "status": "active"
@@ -1583,7 +1583,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Combine over common denominator (x - 2)(x + 2) = x^2 - 4 and distribute the minus sign onto -2(x - 2).",
     "explanation_steps": "1. $\\frac{4(x + 2) - 2(x - 2)}{(x - 2)(x + 2)} = \\frac{4x + 8 - 2x + 4}{x^2 - 4}$.\n2. Simplify numerator: $2x + 12$, giving $\\frac{2x + 12}{x^2 - 4}$.",
-    "desmos_tip": "Test x = 3: 4/1 - 2/5 = 3.6; only (2*3 + 12)/(9 - 4) = 18/5 = 3.6 matches.",
+    "desmos_tip": "Test $x = 3$: $4/1 - 2/5 = 3.6$; $only (2 \\cdot 3 + 12)/(9 - 4) = 18/5 = 3.6$ matches.",
     "target_seconds": 70,
     "blueprint_tag": "advanced_math-equivalent_expressions-b6",
     "status": "active"
@@ -2023,7 +2023,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Complete the square on x and y by adding 16 and 25 to both sides, giving r^2 = 49 and area = 49*pi.",
     "explanation_steps": "1. $(x^2 + 8x + 16) + (y^2 - 10y + 25) = 8 + 16 + 25$.\n2. $(x + 4)^2 + (y - 5)^2 = 49$, so $r^2 = 49$.\n3. Area $= \\pi r^2 = 49\\pi$.",
-    "desmos_tip": "Graph x^2 + 8x + y^2 - 10y = 8 in Desmos to inspect its top and bottom points (height = 14, so r = 7).",
+    "desmos_tip": "Graph $x^2 + 8x + y^2 - 10y = 8$ in Desmos to inspect its top and bottom $points (height = 14, so r = 7)$.",
     "target_seconds": 85,
     "blueprint_tag": "geometry_trigonometry-circles-b6",
     "status": "active"

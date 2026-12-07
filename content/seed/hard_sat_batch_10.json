@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Equate expressions to get 4x^2 + (b - 2)x + 4 = 0, set $b^2 - 4ac$ value (b - 2)^2 - 64 = 0 with b > 0 to find b = 10, x_0 = -1, y_0 = 5, and 10 - (-1) + 5 = 16.",
     "explanation_steps": "1. Equate $y$: $4x^2 + (b - 2)x + 4 = 0$.\n2. Set $b^2 - 4ac = (b - 2)^2 - 64 = 0 \\implies b - 2 = \\pm 8$.\n3. Since $b > 0$, $b = 10$, giving $4(x + 1)^2 = 0$, $x_0 = -1$, $y_0 = 5$, and $b - x_0 + y_0 = 10 - (-1) + 5 = 16$.",
-    "desmos_tip": "Graph both equations with slider b > 0 to confirm tangency at (-1, 5) when b = 10.",
+    "desmos_tip": "Graph both equations with slider b > 0 to confirm tangency at (-1, 5) when $b = 10$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Write f(x) = a(x + 1)(x - 5) + 8, plug in f(0) = 1 to get -5a + 8 = 1 (a = 7/5), then evaluate at vertex x = 2: (7/5)(3)(-3) + 8 = -23/5 = -4.6.",
     "explanation_steps": "1. Since $f(-1) = f(5) = 8$, write $f(x) = a(x + 1)(x - 5) + 8$.\n2. Use $f(0) = 1$: $a(1)(-5) + 8 = 1 \\implies -5a = -7 \\implies a = \\frac{7}{5}$.\n3. Minimum occurs at midpoint $x = \\frac{-1 + 5}{2} = 2$: $f(2) = \\frac{7}{5}(3)(-3) + 8 = -\\frac{63}{5} + 8 = -\\frac{23}{5} = -4.6$.",
-    "desmos_tip": "Put (-1,8), (5,8), and (0,1) in a table, run y1 ~ a*x1^2 + b*x1 + c, and click the vertex to read the minimum y-value.",
+    "desmos_tip": "Put (-1,8), (5,8), and (0,1) in a table, run $y_1 \\sim ax_1^2 + bx_1 + c$, and click the vertex to read the minimum y-value.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -108,9 +108,9 @@
     ],
     "correct_answer": "D",
     "accepted_spr_answers": null,
-    "explanation_core": "Factor x^3 - 8 = (x - 2)(x^2 + 2x + 4) and x^2 - 9 = (x - 3)(x + 3) to simplify the LHS to (x - 2) + (x - 3) = 2x - 5, so 2^2 + (-5)^2 = 29.",
+    "explanation_core": "Factor x^3 - 8 = (x - 2)(x^2 + 2x + 4) and x^2 - 9 = (x - 3)(x + 3) to simplify the left side to (x - 2) + (x - 3) = 2x - 5, so 2^2 + (-5)^2 = 29.",
     "explanation_steps": "1. Simplify first term: $\\frac{(x - 2)(x^2 + 2x + 4)}{x^2 + 2x + 4} = x - 2$.\n2. Simplify second term: $\\frac{(x - 3)(x + 3)}{x + 3} = x - 3$.\n3. Sum is $2x - 5$, so $a = 2$, $b = -5$, and $a^2 + b^2 = 4 + 25 = 29$.",
-    "desmos_tip": "Graph y = (x^3-8)/(x^2+2x+4) + (x^2-9)/(x+3) for x>0 to see the line y = 2x - 5, giving a=2, b=-5, and a^2+b^2=29.",
+    "desmos_tip": "Graph $y = (x^3 - 8)/(x^2 + 2x + 4) + (x^2 - 9)/(x + 3)$ for x>0 to see the line $y = 2x - 5$, giving $a = 2$, $b = -5$, and $a^2 + b^2 = 29$.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Square both sides to get x^2 - 2x - 4 = 0 (roots 1 +/- sqrt(5)), then enforce 2x - 1 >= 0 (x >= 1/2), which eliminates 1 - sqrt(5) and leaves 1 + sqrt(5).",
     "explanation_steps": "1. Square both sides: $4x + 17 = 4x^2 - 4x + 1 \\implies x^2 - 2x - 4 = 0$, giving $x = 1 \\pm \\sqrt{5}$.\n2. Principal square root requires $2x - 1 \\ge 0$, i.e. $x \\ge \\frac{1}{2}$.\n3. Only $1 + \\sqrt{5} \\approx 3.24$ satisfies $x \\ge \\frac{1}{2}$ (whereas $1 - \\sqrt{5} < 0$ is extraneous).",
-    "desmos_tip": "Graph y = sqrt(4x + 17) and y = 2x - 1 to confirm there is only one intersection near x = 3.24.",
+    "desmos_tip": "Graph y = \\sqrt{4x + 17} and $y = 2x - 1$ to confirm there is only one intersection near $x = 3.24$.",
     "target_seconds": 100,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -179,7 +179,7 @@
     ],
     "explanation_core": "Eliminate x (6x - 8y = 28 minus 6x + 15y = 3) to get y = -25/23, substitute to get x = 74/23, then x - y = 99/23.",
     "explanation_steps": "1. Multiply equations by $2$ and $3$: $6x - 8y = 28$ and $6x + 15y = 3$.\n2. Subtract: $-23y = 25 \\implies y = -\\frac{25}{23}$.\n3. Substitute: $2x = 1 - 5\\left(-\\frac{25}{23}\\right) = \\frac{148}{23} \\implies x = \\frac{74}{23}$, so $x - y = \\frac{99}{23}$.",
-    "desmos_tip": "Graph 3x - 4y = 14 and 2x + 5y = 1, click their intersection (x, y), and subtract x - y.",
+    "desmos_tip": "Graph $3x - 4y = 14$ and $2x + 5y = 1$, click their intersection (x, y), and subtract x - y.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -225,7 +225,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Slope is (19 - 7)/4 = 3; equal y-step +12 to (2k + 1, 31) forces (2k + 1) - (k + 4) = 4 so k = 7, giving point (7, 7) and y = 3x - 14.",
     "explanation_steps": "1. Slope $m = \\frac{19 - 7}{(k + 4) - k} = 3$.\n2. Since $y$ rises by $12$ again from $19$ to $31$, $x$ must rise by $4$: $(2k + 1) - (k + 4) = 4 \\implies k = 7$.\n3. Line passes through $(7, 7)$ with slope $3$: $y - 7 = 3(x - 7) \\implies y = 3x - 14$, so $y$-intercept is $-14$.",
-    "desmos_tip": "Put (k,7), (k+4,19), and (2k+1,31) in a table with slider k; tune k until collinear, then run y1 ~ m*x1 + b to read b.",
+    "desmos_tip": "Put (k,7), (k+4,19), and (2k+1,31) in a table with slider k; tune k until collinear, then run $y_1 \\sim mx_1 + b$ to read b.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -271,7 +271,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "To maximize x in 45x + 80y <= 2,400, minimize y at y = 12: 45x + 960 <= 2,400 gives 45x <= 1,440 and x <= 32 (which satisfies x >= 24).",
     "explanation_steps": "1. Constraints: $y \\ge 12$, $x \\ge 2y$, and $45x + 80y \\le 2,400$.\n2. Set $y = 12$ to maximize $x$: $45x + 80(12) \\le 2,400 \\implies 45x \\le 1,440 \\implies x \\le 32$.\n3. Check $x = 32 \\ge 2(12) = 24$, so $32$ is valid.",
-    "desmos_tip": "Graph y >= 12, x >= 2y, and 45x + 80y <= 2400, then click the rightmost vertex of the shaded region to read max x.",
+    "desmos_tip": "Graph $y >= 12$, $x >= 2y$, and $45x + 80y <= 2400$, then click the rightmost vertex of the shaded region to read max x.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"

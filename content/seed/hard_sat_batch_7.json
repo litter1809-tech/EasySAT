@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Equate expressions to get 3x^2 + (6 - k)x + 3 = 0, set $b^2 - 4ac$ (6 - k)^2 - 36 = 0 with k > 0 to find k = 12, then x_0 = 1, y_0 = 4, and k - y_0 = 8.",
     "explanation_steps": "1. Equate $y$: $3x^2 + (6 - k)x + 3 = 0$.\n2. $b^2 - 4ac$ $b^2 - 4ac = (6 - k)^2 - 36 = 0 \\implies 6 - k = \\pm 6$.\n3. Since $k > 0$, $k = 12$, giving $3(x - 1)^2 = 0$, $x_0 = 1$, $y_0 = 4$, and $k - y_0 = 8$.",
-    "desmos_tip": "Graph both equations with slider k > 0 to confirm tangency at (1, 4) when k = 12.",
+    "desmos_tip": "Graph both equations with slider k > 0 to confirm tangency at (1, 4) when $k = 12$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -64,7 +64,7 @@
     ],
     "explanation_core": "Plug in (2, 7) to get a(5)(1)(-2) = -10a = 7 so a = -7/10, then compute f(0) = (-7/10)(3)(-1)(-4) = -42/5 = -8.4.",
     "explanation_steps": "1. Substitute $(2, 7)$: $a(2 + 3)(2 - 1)(2 - 4) = -10a = 7 \\implies a = -\\frac{7}{10}$.\n2. Evaluate $f(0) = -\\frac{7}{10}(3)(-1)(-4) = -\\frac{84}{10} = -\\frac{42}{5} = -8.4$.",
-    "desmos_tip": "Define f(x)=a(x+3)(x-1)(x-4) with a=7/((2+3)(2-1)(2-4)), then type f(0) (or click the y-intercept on the graph).",
+    "desmos_tip": "Define $f(x) = a(x + 3)(x - 1)(x - 4)$ with $a = 7/((2 + 3)(2 - 1)(2 - 4))$, then type f(0) (or click the y-intercept on the graph).",
     "target_seconds": 90,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -110,7 +110,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Cube both sides: (x + 1/x)^3 = x^3 + 1/x^3 + 3(x + 1/x), so 125 = x^3 + 1/x^3 + 15 and x^3 + 1/x^3 = 110.",
     "explanation_steps": "1. Expand $\\left(x + \\frac{1}{x}\\right)^3 = x^3 + \\frac{1}{x^3} + 3\\left(x + \\frac{1}{x}\\right)$.\n2. Substitute $x + \\frac{1}{x} = 5$: $5^3 = x^3 + \\frac{1}{x^3} + 3(5)$.\n3. Solve $x^3 + \\frac{1}{x^3} = 125 - 15 = 110$.",
-    "desmos_tip": "Graph y=x+1/x and y=5, click an intersection to read x, then compute x^3+1/x^3 directly.",
+    "desmos_tip": "Graph $y = x + 1/x$ and $y = 5$, click an intersection to read x, then compute $x^3 + 1/x^3$ directly.",
     "target_seconds": 95,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -156,7 +156,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Over 4 years V multiplies by 1350/600 = 9/4, so the 2-year factor is sqrt(9/4) = 3/2. Thus V(0) = 600/(3/2) = 400, V(8) = 1350*(3/2) = 2,025, sum = 2,425.",
     "explanation_steps": "1. Over $4$ years ($t = 2$ to $t = 6$), $(1 + r)^2 = \\frac{1,350}{600} = \\frac{9}{4}$, so $1 + r = \\frac{3}{2}$.\n2. Step back $2$ years: $V(0) = \\frac{600}{3/2} = 400$.\n3. Step forward $2$ years: $V(8) = 1,350 \\cdot \\frac{3}{2} = 2,025$, so $V(0) + V(8) = 2,425$.",
-    "desmos_tip": "Put (2,600) and (6,1350) in a table and run y1~a*b^x1 to fit V(t); then evaluate a*b^0+a*b^8.",
+    "desmos_tip": "Put (2,600) and (6,1350) in a table and run y_1 \\sim $ab^x_1$ to fit V(t); then evaluate $ab^0 + ab^8$.",
     "target_seconds": 105,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -179,7 +179,7 @@
     ],
     "explanation_core": "Match coefficient ratios to 12/8 = 3/2: (2a + 1)/5 = 3/2 gives a = 13/4, and -9/(3b - 2) = 3/2 gives b = -4/3, so a + b = 23/12.",
     "explanation_steps": "1. Infinitely many solutions require ratio $\\frac{12}{8} = \\frac{3}{2}$.\n2. Set $\\frac{2a + 1}{5} = \\frac{3}{2} \\implies 4a + 2 = 15 \\implies a = \\frac{13}{4}$.\n3. Set $\\frac{-9}{3b - 2} = \\frac{3}{2} \\implies 3b - 2 = -6 \\implies b = -\\frac{4}{3}$, so $a + b = \\frac{39 - 16}{12} = \\frac{23}{12}$.",
-    "desmos_tip": "Graph (2a+1)x-9y=12 and 5x+(3b-2)y=8 with sliders a and b; adjust both sliders until the two lines coincide.",
+    "desmos_tip": "$Graph (2a + 1)x - 9y = 12$ and $5x + (3b - 2)y = 8$ with sliders a and b; adjust both sliders until the two lines coincide.",
     "target_seconds": 105,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -225,7 +225,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Line l has slope -3/4 so line m has slope 4/3 through (6, 4): y = (4/3)x - 4, with intercepts (3, 0) and (0, -4) and triangle area (1/2)(3)(4) = 6.",
     "explanation_steps": "1. Slope of $\\ell$ is $-\\frac{3}{4}$, so perpendicular line $m$ has slope $\\frac{4}{3}$.\n2. Equation of $m$: $y - 4 = \\frac{4}{3}(x - 6) \\implies y = \\frac{4}{3}x - 4$.\n3. Intercepts are $(3, 0)$ and $(0, -4)$, so area $= \\frac{1}{2}(3)(4) = 6$.",
-    "desmos_tip": "Graph 3x+4y=24 and perpendicular line y-4=(4/3)(x-6), click its x- and y-intercepts (3,0) and (0,-4), then compute 0.5*3*4.",
+    "desmos_tip": "Graph $3x + 4y = 24$ and perpendicular line $y - 4 = (4/3)(x - 6)$, click its x- and y-intercepts (3,0) and (0,-4), then compute 0.5 \\cdot 3 \\cdot 4.",
     "target_seconds": 95,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -271,7 +271,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Test positive integers x: for x = 1, y in {2..7} gives 6 pairs; for x = 2, y in {3..5} gives 3 pairs; x >= 3 yields none, for 9 pairs total.",
     "explanation_steps": "1. For $x = 1$: $1 < y \\le 7$ gives $y \\in \\{2, 3, 4, 5, 6, 7\\}$ ($6$ pairs).\n2. For $x = 2$: $2 < y \\le 5$ gives $y \\in \\{3, 4, 5\\}$ ($3$ pairs).\n3. For $x \\ge 3$: $y > x$ and $2x + y \\le 9$ have no integer solutions, so $6 + 3 = 9$ pairs.",
-    "desmos_tip": "Graph 2x+y<=9, y>x, x>=1, and y>=1, then count the integer points (x,y) inside the shaded region (excluding y=x).",
+    "desmos_tip": "Graph $2x + y <= 9$, y>x, $x >= 1$, and $y >= 1$, then count the integer points (x,y) inside the shaded $region (excluding y = x)$.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"

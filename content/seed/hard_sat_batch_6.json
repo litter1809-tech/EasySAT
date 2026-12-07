@@ -40,7 +40,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Set distance from center (3, -2) to 2x - y + k = 0 equal to sqrt(20) with k > 0 to get k = 2, then substitute into the circle to find x_0 = -1 and k + x_0 = 1.",
     "explanation_steps": "1. Distance from $(3, -2)$ to $2x - y + k = 0$ is $\\frac{|6 + 2 + k|}{\\sqrt{5}} = \\sqrt{20}$, so $|8 + k| = 10$.\n2. Since $k > 0$, $k = 2$.\n3. Substituting $y = 2x + 2$ gives $5(x + 1)^2 = 0$, so $x_0 = -1$ and $k + x_0 = 1$.",
-    "desmos_tip": "Graph the circle and y = 2x + k with slider k > 0 to find tangency at (-1, 0).",
+    "desmos_tip": "Graph the circle and $y = 2x + k$ with slider k > 0 to find tangency at (-1, 0).",
     "target_seconds": 110,
     "blueprint_tag": "advanced_math-nonlinear_eq_systems-b7",
     "status": "active"
@@ -63,7 +63,7 @@
     ],
     "explanation_core": "Use p(2) = 0 (2a + b = -8) and p(-1) = 10 (-a + b = 17), then subtract to get 3a = -25 and a = -25/3.",
     "explanation_steps": "1. By the Factor Theorem, $p(2) = 24 - 16 + 2a + b = 0 \\implies 2a + b = -8$.\n2. Given $p(-1) = -3 - 4 - a + b = 10 \\implies -a + b = 17$.\n3. Subtracting the second equation from the first gives $3a = -25$, so $a = -\\frac{25}{3}$.",
-    "desmos_tip": "Substitute x=2 (y=0) and x=-1 (y=10) to get 2a+b=-8 and -a+b=17; graph 2x+y=-8 and -x+y=17 and click the intersection's x-value.",
+    "desmos_tip": "Substitute $x = 2 (y = 0)$ and $x = -1 (y = 10)$ to get $2a + b = -8$ $and - a + b = 17$; graph $2x + y = -8$ $and - x + y = 17$ and click the intersection's x-value.",
     "target_seconds": 100,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -109,7 +109,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Complete the square: 3(x - 3)^2 - 27 + k = a(x - h)^2 + 11, giving a = 3, h = 3, k = 38, and k - a - h = 32.",
     "explanation_steps": "1. Rewrite $3x^2 - 18x + k = 3(x - 3)^2 - 27 + k$.\n2. Match terms: $a = 3$, $h = 3$, and $-27 + k = 11 \\implies k = 38$.\n3. Compute $k - a - h = 38 - 3 - 3 = 32$.",
-    "desmos_tip": "Graph y=3x^2-18x+k with slider k; adjust k until the vertex y-value is 11 to read h=3 and k=38 (with a=3), then compute k-a-h.",
+    "desmos_tip": "Graph $y = 3x^2 - 18x + k$ with slider k; adjust k until the vertex y-value is 11 to read $h = 3$ and $k = 38 (with a = 3)$, then compute k-a-h.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-equivalent_expressions-b7",
     "status": "active"
@@ -155,7 +155,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Plug in f(7) = 5 to find (14 + c)/3 = 5 so c = 1, then solve (2x + 1)/(x - 4) = 3 for x = 13.",
     "explanation_steps": "1. Evaluate $f(7) = \\frac{14 + c}{7 - 4} = 5 \\implies 14 + c = 15 \\implies c = 1$.\n2. Set $\\frac{2x + 1}{x - 4} = 3 \\implies 2x + 1 = 3x - 12 \\implies x = 13$.",
-    "desmos_tip": "Graph f(x)=(2x+c)/(x-4) with slider c and plot (7,5); adjust c until the curve hits (7,5), then graph y=3 and click the intersection.",
+    "desmos_tip": "Graph $f(x) = (2x + c)/(x - 4)$ with slider c and plot (7,5); adjust c until the curve hits (7,5), then graph $y = 3$ and click the intersection.",
     "target_seconds": 85,
     "blueprint_tag": "advanced_math-nonlinear_functions-b7",
     "status": "active"
@@ -178,7 +178,7 @@
     ],
     "explanation_core": "Eliminate y (10x + 4y = 38 plus 3x - 4y = 7) to get x = 45/13, substitute to get y = 11/13, then add x + y = 56/13.",
     "explanation_steps": "1. Double the first equation: $10x + 4y = 38$.\n2. Add to $3x - 4y = 7$: $13x = 45 \\implies x = \\frac{45}{13}$.\n3. Substitute: $2y = 19 - \\frac{225}{13} = \\frac{22}{13} \\implies y = \\frac{11}{13}$, so $x + y = \\frac{56}{13}$.",
-    "desmos_tip": "Graph 5x+2y=19 and 3x-4y=7, click their intersection to get (x,y), then add the coordinates to find x+y.",
+    "desmos_tip": "Graph $5x + 2y = 19$ and $3x - 4y = 7$, click their intersection to get (x,y), then add the coordinates to find x+y.",
     "target_seconds": 90,
     "blueprint_tag": "algebra-systems_linear_eq-b7",
     "status": "active"
@@ -224,7 +224,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find slope of j: (8 - (-4))/(5 - 1) = 3. Parallel line k passes through (6, 0) with slope 3, so 0 = 3(6) + b gives b = -18.",
     "explanation_steps": "1. Slope of line $j$ is $\\frac{8 - (-4)}{5 - 1} = 3$.\n2. Parallel line $k$ has equation $y = 3x + b$.\n3. Plug in $(6, 0)$: $0 = 3(6) + b \\implies b = -18$.",
-    "desmos_tip": "Enter (1,-4) and (5,8) in a table and run y1~mx1+b to get slope m=3; then graph y=3(x-6) and click its y-intercept.",
+    "desmos_tip": "Enter (1,-4) and (5,8) in a table and run y_1 \\sim mx1+b to get slope $m = 3$; then graph $y = 3(x - 6)$ and click its y-intercept.",
     "target_seconds": 80,
     "blueprint_tag": "algebra-linear_functions-b7",
     "status": "active"
@@ -270,7 +270,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Set net profit (75 - 45)t - 360 >= 250, giving 30t >= 610 and t >= 20.33, so minimum integer t = 21.",
     "explanation_steps": "1. Profit per table above materials is $75 - 45 = 30$ dollars.\n2. Require $30t - 360 \\ge 250 \\implies 30t \\ge 610 \\implies t \\ge 20.33\\dots$\n3. Minimum whole number of tables is $21$.",
-    "desmos_tip": "Graph y=75x-360-45x and y=250, click their intersection (x~20.33), and round up to the next whole number.",
+    "desmos_tip": "Graph $y = 75x - 360 - 45x$ and $y = 250$, click their intersection (x \\sim 20.33), and round up to the next whole number.",
     "target_seconds": 85,
     "blueprint_tag": "algebra-linear_inequalities-b7",
     "status": "active"
@@ -316,7 +316,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Find center (3, 1) and r^2 = 45, expand (x - 3)^2 + (y - 1)^2 - 45 = 0 to get b = -6, c = -2, d = -35, and sum = -43.",
     "explanation_steps": "1. Center $M = \\left(\\frac{-3 + 9}{2}, \\frac{4 - 2}{2}\\right) = (3, 1)$, and $r^2 = (9 - 3)^2 + (-2 - 1)^2 = 45$.\n2. Expand $(x - 3)^2 + (y - 1)^2 = 45$: $x^2 - 6x + y^2 - 2y - 35 = 0$.\n3. Thus $b + c + d = -6 + (-2) + (-35) = -43$.",
-    "desmos_tip": "Graph (x+3)(x-9)+(y-4)(y+2)=0 (diameter form) to read center (3,1) and r^2=45; check x^2+bx+y^2+cy+d=0 overlaps with sliders.",
+    "desmos_tip": "$Graph (x + 3)(x - 9) + (y - 4)(y + 2) = 0 (diameter form)$ to read center (3,1) and $r^2 = 45$; check $x^2 + bx + y^2 + cy + d = 0$ overlaps with sliders.",
     "target_seconds": 100,
     "blueprint_tag": "geometry_trigonometry-circles-b7",
     "status": "active"

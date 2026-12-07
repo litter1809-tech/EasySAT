@@ -109,7 +109,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Increasing x by 5 increases ln y by 0.4(5) = 2, so y_new / y_old = e^2.",
     "explanation_steps": "1. Let $x_2 = x_1 + 5$. Then $\\ln y_2 - \\ln y_1 = 0.4(5) = 2$.\n2. Rewrite: $\\ln\\left(\\frac{y_2}{y_1}\\right) = 2 \\implies \\frac{y_2}{y_1} = e^2$.",
-    "desmos_tip": "Define f(x) = e^(0.4x + 1.2) and compute f(5)/f(0) to match the decimal value of the choices.",
+    "desmos_tip": "Define $f(x) = e$^{0.4x + 1.2} and compute $f(5)/f(0)$ to match the decimal value of the choices.",
     "target_seconds": 85,
     "blueprint_tag": "problem_solving_data_analysis-two_var_data-b7",
     "status": "active"
@@ -271,7 +271,7 @@
     "accepted_spr_answers": null,
     "explanation_core": "Total acid in the final 80 L is 0.40(80) = 32 L; subtracting 0.35(60) = 21 L leaves 11 L in 40 L, so p = 11/40 * 100 = 27.5.",
     "explanation_steps": "1. Pure acid after evaporation $= 0.40(80) = 32\\text{ L}$ (water evaporation removes no acid).\n2. Acid from $60\\text{ L}$ of $35\\%$ $= 0.35(60) = 21\\text{ L}$.\n3. Remaining acid $= 32 - 21 = 11\\text{ L}$ in $40\\text{ L}$, so $p = \\frac{11}{40} \\times 100 = 27.5$.",
-    "desmos_tip": "Graph y = 0.4x + 0.35(60) and y = 0.40(80), then click the intersection to read p = 27.5.",
+    "desmos_tip": "Graph $y = 0.4x + 0.35(60)$ and $y = 0.40(80)$, then click the intersection to read $p = 27.5$.",
     "target_seconds": 90,
     "blueprint_tag": "problem_solving_data_analysis-percentages-b7",
     "status": "active"

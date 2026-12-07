@@ -79,6 +79,16 @@ class FakeAppDB:
         self.next_sign_up_result: AuthResult | None = None
         self.next_sign_in_result: AuthResult | None = None
         self.get_profile_error: Exception | None = None
+        self.suggestions: list[dict] = []
+
+    def submit_suggestion(self, user_id: str | None, category: str, message: str) -> None:
+        self.suggestions.append(
+            {
+                "user_id": user_id,
+                "category": category.strip(),
+                "message": message.strip(),
+            }
+        )
 
     def sign_up(
         self,
@@ -1362,7 +1372,8 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     _choice_button(at, svg_q.correct_answer).click().run()
     _button_by_label(at.button, "Submit Answer").click().run()
     assert not at.exception
-    assert "Desmos Shortcut" in _all_rendered_text(at)
+    assert "Desmos Speed Trick" in _all_rendered_text(at)
+    assert "Desmos Shortcut" not in _all_rendered_text(at)
     assert svg_q.desmos_tip in _all_rendered_text(at)
 
     # Advancing with only 1 question in the pool surfaces the polite 14-day pool_exhausted notice
@@ -1870,8 +1881,114 @@ def test_plain_language_math_and_desmos_formatting():
         "Graph $y = 2x^2 + 5x - 12$ in Desmos."
     )
     assert _format_desmos_math("Run `y1 ~ m*x1 + b` in Desmos.") == (
-        r"Run $y_1 \sim m*x_1 + b$ in Desmos."
+        r"Run $y_1 \sim mx_1 + b$ in Desmos."
     )
+    raw_tip = "Graph y=3*abs(2x-5)-4 and y=23, find both x-intercepts of their intersection, and multiply them."
+    formatted_tip = _format_desmos_math(raw_tip)
+    assert "$y = 3|2x - 5| - 4$" in formatted_tip
+    assert "$y = 23$" in formatted_tip
+    assert "the $x$-coordinates of both intersection points" in formatted_tip
+    assert _format_desmos_math(formatted_tip) == formatted_tip
+
+
+def test_courses_view_renders_lessons_and_hands_off_to_adaptive_drills():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+
+    _button_by_label(at.sidebar.button, "Courses").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Courses"
+
+    rw_text = _all_rendered_text(at)
+    assert "Core Concept Breakdown" in rw_text
+    assert "Step-by-Step Examples" in rw_text
+    assert "Example 1 (Standard Foundation)" in rw_text
+    assert "Example 2 (Hard 750+ Twist)" in rw_text
+    assert "Watch Out For" in rw_text
+    assert "3-Question Mini Mastery Check" in rw_text
+
+    at.selectbox(key="courses_section").select("Math").run()
+    assert not at.exception
+    at.selectbox(key="courses_topic_math").select("systems_linear_eq").run()
+    assert not at.exception
+
+    math_text = _all_rendered_text(at)
+    assert "Desmos Speed Trick" in math_text
+
+    _button_by_label(at.button, "Practice This Topic").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert at.selectbox(key="drill_focus_filter").value == "Specific Sub-skill"
+    assert at.selectbox(key="drill_subskill_filter").value == "systems_linear_eq"
+
+
+def test_courses_desmos_mastery_track_video_sandbox_check_and_handoff():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.session_state["current_page"] = "Courses"
+    at.run()
+    assert not at.exception
+
+    at.selectbox(key="courses_section").select("Desmos Mastery").run()
+    assert not at.exception
+
+    assert any(
+        lb.url == "https://www.youtube.com/watch?v=e-O4nwVHQ-Y"
+        for lb in at.link_button
+    )
+    text = _all_rendered_text(at)
+    assert "The Last SAT Desmos Guide You'll Need" in text
+    assert "When to Use Desmos" in text
+    assert "Exact Desmos Moves" in text
+    assert "Walkthrough 1" in text
+    assert "Walkthrough 2" in text
+    assert "Live Desmos Sandbox" in text
+    assert "Quick Practice Check" in text
+    assert "Check 3 (Hard)" in text
+    assert len(at.selectbox(key="courses_topic_desmos").options) == 6
+
+    at.radio(key="desmos_chk_equations_systems_0").set_value("$(2, 5)$").run()
+    at.button(key="desmos_chk_btn_equations_systems_0").click().run()
+    assert not at.exception
+    assert "Correct!" in _all_rendered_text(at)
+
+    at.button(key="courses_desmos_practice_equations_systems").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Adaptive Drills"
+    assert at.selectbox(key="drill_focus_filter").value == "Specific Sub-skill"
+    assert at.selectbox(key="drill_subskill_filter").value == "systems_linear_eq"
+
+
+def test_suggestions_view_submits_and_enforces_cooldown():
+    fake_db = FakeAppDB()
+    at = _setup_authenticated_app(fake_db, diagnostic_completed=True)
+    at.run()
+    assert not at.exception
+
+    _button_by_label(at.sidebar.button, "Suggestions").click().run()
+    assert not at.exception
+    assert at.session_state["current_page"] == "Suggestions"
+
+    at.button(key="sugg_submit").click().run()
+    assert not at.exception
+    assert "enter a suggestion" in _all_rendered_text(at).lower()
+    assert len(fake_db.suggestions) == 0
+
+    at.selectbox(key="sugg_category").select("Courses & Desmos")
+    at.text_area(key="sugg_message").set_value("Add more Desmos regression drills.")
+    at.button(key="sugg_submit").click().run()
+    assert not at.exception
+    assert "thank you" in _all_rendered_text(at).lower()
+    assert len(fake_db.suggestions) == 1
+    assert fake_db.suggestions[0]["category"] == "Courses & Desmos"
+
+    at.text_area(key="sugg_message").set_value("Second rapid message.")
+    at.button(key="sugg_submit").click().run()
+    assert not at.exception
+    assert "please wait" in _all_rendered_text(at).lower()
+    assert len(fake_db.suggestions) == 1
 
 
 
