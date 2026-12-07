@@ -367,6 +367,35 @@ def _render_start_practice_button() -> None:
         st.rerun()
 
 
+def _set_dashboard_page(page_name: str) -> None:
+    st.session_state["current_page"] = page_name
+
+
+def _render_dashboard_nav(diagnostic_completed: bool) -> None:
+    pages: list[str] = []
+    if not diagnostic_completed:
+        pages.append("Baseline Diagnostic")
+    pages.extend(
+        [
+            "Adaptive Drills",
+            "Courses",
+            "Bluebook Tracker",
+            "Suggestions",
+            "Account Settings",
+        ]
+    )
+    cols = st.columns(len(pages), gap="small")
+    for col, page_name in zip(cols, pages):
+        with col:
+            st.button(
+                page_name,
+                key=f"nav_{page_name}",
+                use_container_width=True,
+                on_click=_set_dashboard_page,
+                args=(page_name,),
+            )
+
+
 def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render the Home Dashboard with score estimates, trends, mastery, and readiness."""
     logo_uri = get_logo_data_uri()
@@ -380,6 +409,9 @@ def render_dashboard(db: EasySATDB, user_id: str, profile: dict) -> None:
         )
     else:
         st.header("Dashboard")
+
+    diagnostic_completed = bool(profile.get("diagnostic_completed", False))
+    _render_dashboard_nav(diagnostic_completed)
 
     data_version = st.session_state.get("_data_version", 0)
     use_cache = st.session_state.get("_test_db") is None

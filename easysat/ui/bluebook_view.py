@@ -24,13 +24,8 @@ _BLUEBOOK_MILESTONES: tuple[tuple[str, str], ...] = (
 )
 
 
-def _go_dashboard() -> None:
-    st.session_state["current_page"] = "Dashboard"
-
-
 def render_bluebook_tracker(db: EasySATDB, user_id: str) -> None:
     """Render the Official College Board Bluebook Companion Tracker."""
-    st.button("← Back to Dashboard", key="bb_back_to_dashboard", on_click=_go_dashboard)
     st.header("Bluebook Tracker")
     st.subheader("Official College Board Bluebook Companion")
     st.write(

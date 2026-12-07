@@ -166,7 +166,7 @@ def main() -> None:
         page_title="EasySAT — Digital SAT Prep",
         page_icon=get_logo_data_uri(),
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
     inject_exam_css()
 
@@ -239,30 +239,13 @@ def main() -> None:
         st.session_state["_last_page"] = current_page
 
     diagnostic_completed = bool(profile.get("diagnostic_completed", False))
-    with st.sidebar:
-        logo_uri = get_logo_data_uri()
-        if logo_uri:
-            st.markdown(
-                f'<div class="easysat-brand-row">'
-                f'<img class="easysat-logo-inline" src="{logo_uri}" alt="EasySAT logo" />'
-                f'<span style="font-size: 1.55rem; font-weight: 700; color: #0F172A;">EasySAT</span>'
-                f'</div>',
-                unsafe_allow_html=True,
-            )
-        else:
-            st.title("EasySAT")
-        for page_name in NAV_PAGES:
-            if diagnostic_completed and page_name == "Baseline Diagnostic":
-                continue
-            btn_type = "primary" if current_page == page_name else "secondary"
-            st.button(
-                page_name,
-                key=f"nav_{page_name}",
-                type=btn_type,
-                use_container_width=True,
-                on_click=_set_page,
-                args=(page_name,),
-            )
+    if current_page != "Dashboard":
+        st.button(
+            "← Back to Dashboard",
+            key="back_to_dashboard",
+            on_click=_set_page,
+            args=("Dashboard",),
+        )
 
     if current_page == "Dashboard":
         render_dashboard(db, user_id, profile)

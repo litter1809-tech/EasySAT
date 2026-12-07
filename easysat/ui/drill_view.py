@@ -686,10 +686,6 @@ def _finalize_sprint(
     sprint["saved"] = True
 
 
-def _go_dashboard() -> None:
-    st.session_state["current_page"] = "Dashboard"
-
-
 def _advance_next_question(drill_state: dict) -> None:
     drill_state["session_index"] += 1
     _reset_active_item(drill_state)
@@ -883,11 +879,6 @@ def _render_post_submit(
 
 def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     """Render Targeted Adaptive Drills with Bluebook layout and post-submit coaching."""
-    st.button(
-        "← Dashboard",
-        key="back_to_dashboard",
-        on_click=_go_dashboard,
-    )
     st.header("Adaptive Drills")
 
     drill_state = st.session_state.get("drill_state")

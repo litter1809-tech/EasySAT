@@ -144,6 +144,9 @@ _RAW_EXAM_CSS = """
         [data-testid="stDecoration"],
         [data-testid="stStatusWidget"],
         [data-testid="stHeaderActionElements"],
+        [data-testid="stSidebar"],
+        [data-testid="stSidebarCollapsedControl"],
+        [data-testid="stExpandSidebarButton"],
         a[href^="#"] {
             display: none !important;
         }
@@ -151,9 +154,7 @@ _RAW_EXAM_CSS = """
             background: transparent !important;
             pointer-events: none !important;
         }
-        header[data-testid="stHeader"] button,
-        [data-testid="stSidebarCollapsedControl"],
-        [data-testid="stExpandSidebarButton"] {
+        header[data-testid="stHeader"] button {
             pointer-events: auto !important;
         }
         .block-container {
@@ -355,16 +356,14 @@ _RAW_EXAM_CSS = """
             max-width: 100%;
             height: auto;
         }
-        .st-key-back_to_dashboard,
-        .st-key-bb_back_to_dashboard {
+        .st-key-back_to_dashboard {
             width: auto !important;
             overflow: visible !important;
             position: relative;
             z-index: 2;
             pointer-events: auto !important;
         }
-        .st-key-back_to_dashboard button,
-        .st-key-bb_back_to_dashboard button {
+        .st-key-back_to_dashboard button {
             border: none !important;
             background: transparent !important;
             box-shadow: none !important;
@@ -380,8 +379,7 @@ _RAW_EXAM_CSS = """
             font-weight: 500 !important;
             pointer-events: auto !important;
         }
-        .st-key-back_to_dashboard button:hover,
-        .st-key-bb_back_to_dashboard button:hover {
+        .st-key-back_to_dashboard button:hover {
             background-color: #F1F5F9 !important;
             color: #0F172A !important;
         }

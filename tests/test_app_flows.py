@@ -819,8 +819,10 @@ def test_settings_export_delete_guard_and_logout_wipe():
     at.run()
     assert not at.exception
 
-    _button_by_label(at.sidebar.button, "Account Settings").click().run()
+    assert len(at.sidebar.button) == 0
+    at.button(key="nav_Account Settings").click().run()
     assert not at.exception
+    assert at.button(key="back_to_dashboard").label == "← Back to Dashboard"
 
     assert len(at.download_button) == 0
     _button_by_label(at.button, "Prepare Export").click().run()
@@ -866,7 +868,7 @@ def test_settings_export_delete_guard_and_logout_wipe():
     at.session_state["access_token"] = "jwt-secret-2"
     at.session_state["refresh_token"] = "ref-secret-2"
     at.run()
-    _button_by_label(at.sidebar.button, "Account Settings").click().run()
+    at.button(key="nav_Account Settings").click().run()
     _button_by_label(at.button, "Log Out").click().run()
     assert not at.exception
     assert fake_db.sign_out_calls == 1
@@ -1309,11 +1311,12 @@ def test_drill_svg_desmos_tip_pool_exhausted_and_diagnostic_pause_resume():
     assert not at.exception
     assert at.session_state["current_page"] == "Adaptive Drills"
 
-    _button_by_label(at.sidebar.button, "Baseline Diagnostic").click().run()
+    at.button(key="back_to_dashboard").click().run()
+    at.button(key="nav_Baseline Diagnostic").click().run()
     assert not at.exception
     assert len(at.session_state["diag_state"]["rw_results"]) == 1
 
-    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    at.button(key="back_to_dashboard").click().run()
     assert not at.exception
     _button_by_label(at.button, "Practice Linear Functions").click().run()
     assert not at.exception
@@ -1506,8 +1509,8 @@ def test_diagnostic_retake_preserves_existing_skill_states_and_shows_note():
     at.run()
     assert not at.exception
 
-    sidebar_labels = [b.label for b in at.sidebar.button]
-    assert "Baseline Diagnostic" not in sidebar_labels
+    assert len(at.sidebar.button) == 0
+    assert at.button(key="back_to_dashboard").label == "← Back to Dashboard"
     assert "student@example.com" not in _all_rendered_text(at)
 
     lock_text = _all_rendered_text(at).lower()
@@ -1830,7 +1833,7 @@ def test_five_minute_blitz_flow_summary_and_personal_best():
     _button_by_label(at.button, "Play Again")
     _button_by_label(at.button, "Review Missed Questions")
 
-    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    at.button(key="back_to_dashboard").click().run()
     assert not at.exception
     dash_text = _all_rendered_text(at)
     assert "5-Minute Sprint Bests" in dash_text
@@ -1902,9 +1905,10 @@ def test_courses_view_renders_lessons_and_hands_off_to_adaptive_drills():
     at.run()
     assert not at.exception
 
-    _button_by_label(at.sidebar.button, "Courses").click().run()
+    at.button(key="nav_Courses").click().run()
     assert not at.exception
     assert at.session_state["current_page"] == "Courses"
+    assert at.button(key="back_to_dashboard").label == "← Back to Dashboard"
 
     rw_text = _all_rendered_text(at)
     assert "Core Concept Breakdown" in rw_text
@@ -1972,9 +1976,10 @@ def test_suggestions_view_submits_and_enforces_cooldown():
     at.run()
     assert not at.exception
 
-    _button_by_label(at.sidebar.button, "Suggestions").click().run()
+    at.button(key="nav_Suggestions").click().run()
     assert not at.exception
     assert at.session_state["current_page"] == "Suggestions"
+    assert at.button(key="back_to_dashboard").label == "← Back to Dashboard"
 
     at.button(key="sugg_submit").click().run()
     assert not at.exception
@@ -2053,7 +2058,7 @@ def test_study_loop_dashboard_courses_desmos_and_topic_blitz():
         attempts_count=3,
         updated_at=now_utc,
     )
-    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    at.button(key="back_to_dashboard").click().run()
     assert "Boundaries" in _all_rendered_text(at)
     at.button(key="dash_rec_course").click().run()
     assert not at.exception
@@ -2068,7 +2073,7 @@ def test_study_goal_settings_and_dashboard_countdown():
     at.run()
     assert not at.exception
 
-    _button_by_label(at.sidebar.button, "Account Settings").click().run()
+    at.button(key="nav_Account Settings").click().run()
     target_day = datetime.now(timezone.utc).date() + timedelta(days=30)
     at.date_input(key="settings_test_date").set_value(target_day)
     at.number_input(key="settings_daily_goal").set_value(25)
@@ -2078,7 +2083,8 @@ def test_study_goal_settings_and_dashboard_countdown():
     assert saved_prefs["test_date"] == target_day.isoformat()
     assert saved_prefs["daily_goal"] == 25
 
-    _button_by_label(at.sidebar.button, "Adaptive Drills").click().run()
+    at.button(key="back_to_dashboard").click().run()
+    at.button(key="nav_Adaptive Drills").click().run()
     cur_q = at.session_state["drill_state"]["current_question"]
     if _has_mcq_choices(at):
         wrong_key = next(c.key for c in cur_q.choices if c.key != cur_q.correct_answer)
@@ -2089,7 +2095,7 @@ def test_study_goal_settings_and_dashboard_countdown():
     assert not at.exception
     assert "Why did you miss this?" not in _all_rendered_text(at)
 
-    _button_by_label(at.sidebar.button, "Dashboard").click().run()
+    at.button(key="back_to_dashboard").click().run()
     dash_text = _all_rendered_text(at)
     assert "Daily Goal & Countdown" in dash_text
     assert "30 days until SAT" in dash_text
