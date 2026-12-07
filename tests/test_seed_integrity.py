@@ -66,6 +66,25 @@ def test_micro_lessons_seed_covers_all_30_subskills_and_validates():
         assert lesson.common_trap_md.strip()
 
 
+def test_micro_lessons_contain_no_jargon():
+    import re
+    from easysat.ui.drill_view import _plain_language_math
+
+    jargon_re = re.compile(r"vieta|discriminant|\\Delta|Δ", re.IGNORECASE)
+    raw = json.loads((SEED_DIR / "micro_lessons.json").read_text(encoding="utf-8"))
+    for item in raw:
+        for field in ("title", "rule_summary_md", "worked_example_md", "common_trap_md"):
+            assert not jargon_re.search(item[field]), f"Jargon in {item['sub_skill']}.{field}"
+
+    # Render-time sanitizer strips legacy DB strings as well
+    for sample in (
+        "Use Factoring, Discriminant, and Vieta Shortcuts",
+        r"The discriminant $\Delta = b^2 - 4ac$ is positive. By Vieta's formula, sum is $-b/a$.",
+    ):
+        cleaned = _plain_language_math(sample)
+        assert not jargon_re.search(cleaned)
+
+
 def test_starter_drills_seed_coverage_format_and_validation():
     path = SEED_DIR / "starter_drills.json"
     assert path.is_file(), f"Missing {path}"

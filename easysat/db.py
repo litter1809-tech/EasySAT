@@ -861,19 +861,18 @@ class EasySATDB:
             raise ValueError("Category is required.")
         if not clean_msg or len(clean_msg) > 600:
             raise ValueError("Suggestion must be between 1 and 600 characters.")
-        (
-            self.client.table("suggestions")
-            .insert(
-                {
-                    "id": str(uuid.uuid4()),
-                    "user_id": user_id,
-                    "category": clean_cat,
-                    "message": clean_msg,
-                    "created_at": datetime.now(timezone.utc).isoformat(),
-                }
-            )
-            .execute()
-        )
+        payload = {
+            "id": str(uuid.uuid4()),
+            "user_id": user_id,
+            "category": clean_cat,
+            "message": clean_msg,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        table = self.client.table("suggestions")
+        try:
+            table.insert(payload, returning="minimal").execute()
+        except TypeError:
+            table.insert(payload).execute()
 
     def save_diagnostic_completion(
         self,

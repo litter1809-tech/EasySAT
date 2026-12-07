@@ -1082,3 +1082,18 @@ def test_record_drill_attempt_skip_review_sync_avoids_review_table():
     assert len(client.tables["review_queue"]) == 0
 
 
+def test_submit_suggestion_uses_minimal_returning_and_logo_data_uri():
+    from unittest.mock import MagicMock
+    from easysat.ui.styles import get_logo_data_uri
+
+    assert get_logo_data_uri().startswith("data:image/")
+
+    mock_client = MagicMock()
+    db = EasySATDB(mock_client)
+    db.submit_suggestion(_uuid(1), "Courses & Desmos", "Great tool!")
+    mock_client.table.assert_called_once_with("suggestions")
+    insert_call = mock_client.table.return_value.insert
+    assert insert_call.call_count == 1
+    assert insert_call.call_args.kwargs.get("returning") == "minimal"
+
+

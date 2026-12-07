@@ -18,16 +18,22 @@ Run this SQL in the Supabase SQL Editor if migration `0005_suggestions.sql` has 
         FOR INSERT
         TO authenticated
         WITH CHECK (user_id IS NULL OR auth.uid() = user_id);
+
+    GRANT INSERT ON public.suggestions TO authenticated;
+    GRANT ALL ON public.suggestions TO service_role;
 """
 
 from __future__ import annotations
 
+import logging
 import math
 import time
 
 import streamlit as st
 
 from easysat.db import EasySATDB
+
+_LOG = logging.getLogger(__name__)
 
 _CATEGORIES: tuple[str, ...] = (
     "Drills & Practice",
@@ -88,7 +94,8 @@ def render_suggestions(db: EasySATDB | None, user_id: str | None) -> None:
 
     try:
         db.submit_suggestion(user_id, str(category), clean_msg)
-    except Exception:
+    except Exception as exc:
+        _LOG.warning("submit_suggestion failed: %s", exc)
         st.error("Unable to save your suggestion right now. Please try again later.")
         return
 

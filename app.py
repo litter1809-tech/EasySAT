@@ -160,7 +160,7 @@ def main() -> None:
     """Run the EasySAT application shell."""
     st.set_page_config(
         page_title="EasySAT — Digital SAT Prep",
-        page_icon="assets/favicon_mark.png",
+        page_icon=get_logo_data_uri(),
         layout="wide",
         initial_sidebar_state="expanded",
     )

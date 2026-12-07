@@ -14,3 +14,6 @@ CREATE POLICY suggestions_insert_authenticated
     FOR INSERT
     TO authenticated
     WITH CHECK (user_id IS NULL OR auth.uid() = user_id);
+
+GRANT INSERT ON public.suggestions TO authenticated;
+GRANT ALL ON public.suggestions TO service_role;

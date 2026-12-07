@@ -108,19 +108,30 @@ DESMOS_CB_TESTING_URL = "https://www.desmos.com/testing/cb-sat-ap/graphing"
 DESMOS_FALLBACK_URL = "https://www.desmos.com/calculator"
 
 
-_LOGO_PATH = Path(__file__).resolve().parents[2] / "assets" / "favicon_mark.png"
-_FALLBACK_LOGO_PATH = Path(__file__).resolve().parents[2] / "assets" / "logo.jpg"
+_ASSETS_DIR = Path(__file__).resolve().parents[2] / "assets"
+_LOGO_CANDIDATES: tuple[Path, ...] = (
+    _ASSETS_DIR / "favicon_mark.png",
+    _ASSETS_DIR / "logo_mark.png",
+    _ASSETS_DIR / "logo.jpg",
+)
+_FALLBACK_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+    '<rect width="64" height="64" rx="14" fill="#2563EB"/>'
+    '<text x="32" y="42" text-anchor="middle" font-family="sans-serif" '
+    'font-size="30" font-weight="700" fill="#FFFFFF">E</text></svg>'
+)
 
 
 @st.cache_data(show_spinner=False)
 def get_logo_data_uri() -> str:
-    """Return base64 data URI for the EasySAT logo, or empty string if missing."""
-    path = _LOGO_PATH if _LOGO_PATH.is_file() else _FALLBACK_LOGO_PATH
-    if not path.is_file():
-        return ""
-    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
+    """Return base64 data URI for the EasySAT logo, or an inline SVG fallback."""
+    for path in _LOGO_CANDIDATES:
+        if path.is_file():
+            mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+            encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+            return f"data:{mime};base64,{encoded}"
+    encoded_svg = base64.b64encode(_FALLBACK_SVG.encode("utf-8")).decode("ascii")
+    return f"data:image/svg+xml;base64,{encoded_svg}"
 
 
 def inject_exam_css() -> None:
