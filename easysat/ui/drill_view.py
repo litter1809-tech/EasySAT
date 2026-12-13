@@ -53,7 +53,7 @@ _MATH_EXPR_RE = re.compile(r"\${1,2}([^$]+?(?:=|<=|>=|\\le|\\ge|<|>)[^$]+?)\${1,
 
 
 @st.cache_resource(ttl=86400, show_spinner=False)
-def _fetch_drill_questions_cached(_db: EasySATDB, _schema_v: int = 2) -> list[Question]:
+def _fetch_drill_questions_cached(_db: EasySATDB, _schema_v: int = 3) -> list[Question]:
     return _db.list_drill_questions()
 
 
@@ -61,7 +61,7 @@ def get_cached_drill_questions(db: EasySATDB) -> list[Question]:
     """Return active drill questions, using a 24-hour shared cache in production."""
     if st.session_state.get("_test_db") is not None:
         return db.list_drill_questions()
-    questions = _fetch_drill_questions_cached(db, 2)
+    questions = _fetch_drill_questions_cached(db, 3)
     if not questions:
         _fetch_drill_questions_cached.clear()
     return questions
