@@ -441,6 +441,10 @@ def _pick_question(
     elo_matched: bool = False,
 ) -> None:
     questions = get_cached_drill_questions(db)
+    if st.session_state.get("drill_diagrams_only"):
+        visual_qs = [q for q in questions if getattr(q, "image_url", None) or q.svg_markup]
+        if visual_qs:
+            questions = visual_qs
     cache = _ensure_drill_cache(db, user_id, drill_state)
     skills = cache["skills"]
     review_queue = cache["review_queue"]
@@ -981,6 +985,10 @@ def render_drill(db: EasySATDB, user_id: str, profile: dict) -> None:
     else:
         sprint_target_secs = 0
 
+    diagrams_only = st.toggle("Diagrams only", key="drill_diagrams_only")
+    if diagrams_only != bool(drill_state.get("diagrams_only", False)):
+        drill_state["diagrams_only"] = diagrams_only
+        _reset_active_item(drill_state)
     current_filter = (focus, subskill_filter or sprint_choice)
     if current_filter != drill_state["active_filter"]:
         drill_state["active_filter"] = current_filter
