@@ -195,7 +195,7 @@ def render_question_workspace(
         with col_ref:
             render_math_reference_sheet()
 
-    image_src = resolve_image_source(question.image_url)
+    image_src = resolve_image_source(getattr(question, "image_url", None))
     has_left_stimulus = bool(question.stimulus_md.strip() or question.svg_markup or image_src)
     col_left, col_right = st.columns([1.1, 1], gap="large")
     with col_left:
