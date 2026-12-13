@@ -62,6 +62,13 @@ def _tie(qid: str, seed: int | None) -> str:
     return hashlib.blake2b(f"{seed}:{qid}".encode(), digest_size=8).hexdigest()
 
 
+def _elo_jitter(qid: str, seed: int | None) -> float:
+    if seed is None:
+        return 0.0
+    digest = hashlib.blake2b(f"j:{seed}:{qid}".encode(), digest_size=4).digest()
+    return float((int.from_bytes(digest, "big") % 151) - 75)
+
+
 def _target_score_to_elo(target_score: int) -> float:
     return max(1200.0, min(1850.0, sat_to_elo(target_score / 2.0)))
 
@@ -283,7 +290,7 @@ def _pick_weakness(
     candidates = sorted(
         fresh_by_sub[chosen_sub],
         key=lambda q: (
-            abs(q.band_elo - (user_rating + 50.0)),
+            abs((q.band_elo + _elo_jitter(q.id, seed)) - (user_rating + 50.0)),
             q.id in recent_attempts,
             _tie(q.id, seed),
         ),
@@ -405,7 +412,7 @@ def select_next_drill(
             pool,
             key=lambda q: (
                 q.id in recent_attempts,
-                abs(q.band_elo - section_elo),
+                abs((q.band_elo + _elo_jitter(q.id, shuffle_seed)) - section_elo),
                 _tie(q.id, shuffle_seed),
             ),
         )
