@@ -7,6 +7,7 @@ import concurrent.futures
 from datetime import datetime, timezone
 import html
 import logging
+import random
 import re
 import time
 
@@ -507,6 +508,10 @@ def _pick_question(
         capped_sections.add("math")
 
     target_score = int(profile.get("target_score", 1500) or 1500)
+    shuffle_seed = st.session_state.setdefault(
+        "_drill_shuffle_seed",
+        random.SystemRandom().randrange(1 << 30),
+    )
     selection = select_next_drill(
         questions=questions,
         skills=skills,
@@ -520,6 +525,7 @@ def _pick_question(
         band13_capped_sections=capped_sections or None,
         trap_filter=trap_filter,
         elo_matched=elo_matched,
+        shuffle_seed=shuffle_seed,
     )
     drill_state["current_question"] = selection.question
     drill_state["exhausted_pool"] = selection.exhausted_pool

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import hashlib
 import uuid
 
 from easysat.models import Question, ReviewItem, SkillState, ensure_utc
@@ -53,6 +54,12 @@ def _section_mean_rating(skills: dict[str, SkillState], section: str) -> float:
     if not present:
         return _DEFAULT_RATING
     return sum(present) / len(present)
+
+
+def _tie(qid: str, seed: int | None) -> str:
+    if seed is None:
+        return qid
+    return hashlib.blake2b(f"{seed}:{qid}".encode(), digest_size=8).hexdigest()
 
 
 def _target_score_to_elo(target_score: int) -> float:
@@ -186,6 +193,7 @@ def _pick_recovery_or_stretch(
     skills: dict[str, SkillState],
     recent_attempts: dict[str, datetime],
     band13_capped_sections: set[str] | None,
+    seed: int | None = None,
 ) -> SelectionResult | None:
     if not fresh:
         return None
@@ -202,7 +210,7 @@ def _pick_recovery_or_stretch(
                     -_skill_rd(skills, q.sub_skill),
                     q.id in recent_attempts,
                     q.band,
-                    q.id,
+                    _tie(q.id, seed),
                 )
             )
             return SelectionResult(question=recovery[0], reason="band13_recovery")
@@ -245,6 +253,7 @@ def _pick_weakness(
     recent_attempts: dict[str, datetime],
     target_score: int,
     session_index: int,
+    seed: int | None = None,
 ) -> SelectionResult | None:
     if not fresh:
         return None
@@ -276,7 +285,7 @@ def _pick_weakness(
         key=lambda q: (
             abs(q.band_elo - (user_rating + 50.0)),
             q.id in recent_attempts,
-            q.id,
+            _tie(q.id, seed),
         ),
     )
     return SelectionResult(question=candidates[0], reason="weakness")
@@ -357,6 +366,7 @@ def select_next_drill(
     band13_capped_sections: set[str] | None = None,
     trap_filter: str | None = None,
     elo_matched: bool = False,
+    shuffle_seed: int | None = None,
 ) -> SelectionResult:
     """Select the next adaptive drill question using a 20-slot bucket schedule."""
     effective_section = "rw" if trap_filter else section_filter
@@ -396,7 +406,7 @@ def select_next_drill(
             key=lambda q: (
                 q.id in recent_attempts,
                 abs(q.band_elo - section_elo),
-                q.id,
+                _tie(q.id, shuffle_seed),
             ),
         )
         return SelectionResult(
@@ -419,15 +429,15 @@ def select_next_drill(
         )
         if primary is not None:
             return primary
-        res = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index)
+        res = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index, seed=shuffle_seed)
         if res is not None:
             return res
     elif slot in _STRETCH_SLOTS:
-        primary = _pick_recovery_or_stretch(fresh, skills, recent_attempts, band13_capped_sections)
+        primary = _pick_recovery_or_stretch(fresh, skills, recent_attempts, band13_capped_sections, seed=shuffle_seed)
         if primary is not None:
             return primary
     else:
-        primary = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index)
+        primary = _pick_weakness(fresh, skills, recent_attempts, target_score, session_index, seed=shuffle_seed)
         if primary is not None:
             return primary
 
@@ -445,7 +455,7 @@ def select_next_drill(
         return res
 
     min_dt = datetime.min.replace(tzinfo=timezone.utc)
-    oldest = min(eligible, key=lambda q: (ensure_utc(recent_attempts.get(q.id, min_dt)), q.id))
+    oldest = min(eligible, key=lambda q: (ensure_utc(recent_attempts.get(q.id, min_dt)), _tie(q.id, shuffle_seed)))
     return SelectionResult(question=oldest, reason="pool_exhausted", exhausted_pool=True)
 
 
