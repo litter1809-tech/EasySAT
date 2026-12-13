@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import html
+from pathlib import Path
 
 import streamlit as st
 
@@ -17,6 +18,24 @@ from easysat.ui.styles import (
     render_stimulus,
     render_svg,
 )
+
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def resolve_image_source(image_url: str | None) -> str | None:
+    """Resolve an HTTPS URL or repo-relative diagram path safely."""
+    if not image_url:
+        return None
+    raw = str(image_url).strip()
+    if not raw:
+        return None
+    if raw.startswith(("http://", "https://")):
+        return raw
+    candidate = (_REPO_ROOT / raw).resolve()
+    if candidate.is_file():
+        return str(candidate)
+    return None
 
 
 def _handle_mcq_choice_click(mcq_key: str, choice_key: str) -> None:
@@ -176,11 +195,14 @@ def render_question_workspace(
         with col_ref:
             render_math_reference_sheet()
 
-    has_left_stimulus = bool(question.stimulus_md.strip() or question.svg_markup)
+    image_src = resolve_image_source(question.image_url)
+    has_left_stimulus = bool(question.stimulus_md.strip() or question.svg_markup or image_src)
     col_left, col_right = st.columns([1.1, 1], gap="large")
     with col_left:
         with st.container(key=f"question_left_card_{key_prefix}", border=True):
             if has_left_stimulus:
+                if image_src:
+                    st.image(image_src, use_container_width=True)
                 if question.stimulus_md.strip():
                     render_stimulus(question.stimulus_md)
                 if question.svg_markup:

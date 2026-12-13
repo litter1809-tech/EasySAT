@@ -126,3 +126,19 @@ def test_starter_drills_seed_coverage_format_and_validation():
         q.sub_skill == "rhetorical_synthesis" and "\n- " in q.stimulus_md
         for q in questions
     )
+
+
+def test_visual_sat_seed_and_image_resolution():
+    from easysat.ui.question_workspace import resolve_image_source
+
+    path = SEED_DIR / "visual_sat_80.json"
+    assert path.is_file(), f"Missing {path}"
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    report = validate_draft_batch(raw)
+    assert report.rejected == [], f"Rejected visual SAT items: {report.rejected}"
+    assert len(report.passed) == 80
+    for q in report.passed:
+        _assert_question_details(q)
+        assert q.image_url and resolve_image_source(q.image_url) is not None
+    assert resolve_image_source("https://example.com/a.png") == "https://example.com/a.png"
+    assert resolve_image_source("assets/diagrams/does-not-exist.png") is None

@@ -50,6 +50,7 @@ class Question(BaseModel):
     format: Literal["mcq", "spr"]
     stimulus_md: str = ""
     svg_markup: str | None = None
+    image_url: str | None = None
     prompt_md: str
     choices: list[Choice] | None = None
     correct_answer: str

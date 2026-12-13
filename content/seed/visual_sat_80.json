@@ -1,0 +1,3762 @@
+[
+  {
+    "id": "7ee42385-3803-430a-b337-f77f35c4536c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-01.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, -3)$ and $(2, 1)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = 2x + 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -2x - 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = -3x + 2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 2x - 3$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, -3)$ and slope $m = (1 - (-3)) / 2 = 2$.",
+    "explanation_steps": "1. Read $b = -3$ from $(0, -3)$.\n2. Compute slope $m = (1 - (-3)) / (2 - 0) = 2$.\n3. Write $f(x) = 2x - 3$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "46a57631-62c4-4081-8c86-ba1524091360",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-02.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, 5)$ and $(2, 1)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = 2x + 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -2x - 5$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = -2x + 5$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 5x - 2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, 5)$ and slope $m = (1 - (5)) / 2 = -2$.",
+    "explanation_steps": "1. Read $b = 5$ from $(0, 5)$.\n2. Compute slope $m = (1 - (5)) / (2 - 0) = -2$.\n3. Write $f(x) = -2x + 5$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "061d9151-a7f6-4638-9612-ea19cef3e332",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-03.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, -4)$ and $(2, 2)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = -4x + 3$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -3x - 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = 3x - 4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 3x + 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, -4)$ and slope $m = (2 - (-4)) / 2 = 3$.",
+    "explanation_steps": "1. Read $b = -4$ from $(0, -4)$.\n2. Compute slope $m = (2 - (-4)) / (2 - 0) = 3$.\n3. Write $f(x) = 3x - 4$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "47be8048-a580-4859-b322-08c6641fbbba",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-04.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, 6)$ and $(2, 0)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = -3x - 6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = 3x + 6$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = -3x + 6$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 6x - 3$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, 6)$ and slope $m = (0 - (6)) / 2 = -3$.",
+    "explanation_steps": "1. Read $b = 6$ from $(0, 6)$.\n2. Compute slope $m = (0 - (6)) / (2 - 0) = -3$.\n3. Write $f(x) = -3x + 6$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "ceedbb30-2a14-4474-b47b-adb32b9d2e43",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-05.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, 2)$ and $(2, 3)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = -0.5x + 2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = 0.5x - 2$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = 2x + 0.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 0.5x + 2$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, 2)$ and slope $m = (3 - (2)) / 2 = 0.5$.",
+    "explanation_steps": "1. Read $b = 2$ from $(0, 2)$.\n2. Compute slope $m = (3 - (2)) / (2 - 0) = 0.5$.\n3. Write $f(x) = 0.5x + 2$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "7bd299e0-ff3c-4a97-9056-ec924403e77f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-06.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, 4)$ and $(2, 3)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = 4x - 0.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -0.5x + 4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = 0.5x + 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = -0.5x - 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, 4)$ and slope $m = (3 - (4)) / 2 = -0.5$.",
+    "explanation_steps": "1. Read $b = 4$ from $(0, 4)$.\n2. Compute slope $m = (3 - (4)) / (2 - 0) = -0.5$.\n3. Write $f(x) = -0.5x + 4$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "9d3370e6-94e0-42ab-9580-4fea5124aad3",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-07.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, -3)$ and $(2, 0)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = 1.5x + 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -1.5x - 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = 1.5x - 3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = -3x + 1.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, -3)$ and slope $m = (0 - (-3)) / 2 = 1.5$.",
+    "explanation_steps": "1. Read $b = -3$ from $(0, -3)$.\n2. Compute slope $m = (0 - (-3)) / (2 - 0) = 1.5$.\n3. Write $f(x) = 1.5x - 3$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "4311c957-477a-43e9-90af-ea4e335da435",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "linear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-lin-08.png",
+    "prompt_md": "The graph of the linear function $f$ passes through $(0, 3)$ and $(2, 0)$ as shown. Which equation defines $f(x)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$f(x) = -1.5x - 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the opposite sign for the y-intercept."
+      },
+      {
+        "key": "B",
+        "text": "$f(x) = -1.5x + 3$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$f(x) = 1.5x + 3$",
+        "trap_type": "sign_error",
+        "why_wrong": "Flips the sign of the slope."
+      },
+      {
+        "key": "D",
+        "text": "$f(x) = 3x - 1.5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Swaps the slope and the y-intercept."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Use the y-intercept $(0, 3)$ and slope $m = (0 - (3)) / 2 = -1.5$.",
+    "explanation_steps": "1. Read $b = 3$ from $(0, 3)$.\n2. Compute slope $m = (0 - (3)) / (2 - 0) = -1.5$.\n3. Write $f(x) = -1.5x + 3$.",
+    "desmos_tip": "Plot the two labeled points in Desmos and test which equation passes through both.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_linear_functions",
+    "status": "active"
+  },
+  {
+    "id": "a708a79f-833b-43c0-85da-9bb09cdfdcbe",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-01.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (2, 3)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-1",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      },
+      {
+        "key": "B",
+        "text": "5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "-5",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "D",
+        "text": "6",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(2, 3)$, so $x + y = 5$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (2, 3)$.\n2. Sum the coordinates: $2 + (3) = 5$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "2f852d24-c9b8-4b3c-ac2e-38517e773338",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-02.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (3, 1)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-4",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "B",
+        "text": "4",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "2",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      },
+      {
+        "key": "D",
+        "text": "3",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(3, 1)$, so $x + y = 4$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (3, 1)$.\n2. Sum the coordinates: $3 + (1) = 4$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "97173b88-53b8-45b0-a843-737b9adc2b53",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-03.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (-1, 4)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "-3",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "C",
+        "text": "-5",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      },
+      {
+        "key": "D",
+        "text": "-4",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(-1, 4)$, so $x + y = 3$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (-1, 4)$.\n2. Sum the coordinates: $-1 + (4) = 3$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "522dd5dc-2b18-48dd-bc5d-79c46e2af27a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-04.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (4, 2)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "2",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      },
+      {
+        "key": "B",
+        "text": "8",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      },
+      {
+        "key": "C",
+        "text": "6",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "-6",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(4, 2)$, so $x + y = 6$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (4, 2)$.\n2. Sum the coordinates: $4 + (2) = 6$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "bb8ddd27-e2bb-4226-8bdd-cb95856b4798",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-05.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (1, 5)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-6",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "B",
+        "text": "6",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "5",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      },
+      {
+        "key": "D",
+        "text": "-4",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(1, 5)$, so $x + y = 6$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (1, 5)$.\n2. Sum the coordinates: $1 + (5) = 6$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "eb57e48d-d677-4631-8acb-7917eed675b2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-06.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (-2, 3)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "1",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "-1",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "C",
+        "text": "-6",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      },
+      {
+        "key": "D",
+        "text": "-5",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(-2, 3)$, so $x + y = 1$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (-2, 3)$.\n2. Sum the coordinates: $-2 + (3) = 1$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "53d811fa-0161-4839-b555-573b3d4fee1c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-07.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (3, -2)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "1",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "5",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      },
+      {
+        "key": "C",
+        "text": "-6",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      },
+      {
+        "key": "D",
+        "text": "-1",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(3, -2)$, so $x + y = 1$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (3, -2)$.\n2. Sum the coordinates: $3 + (-2) = 1$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "a7c81cd2-800a-468c-b3be-59365e7f04be",
+    "pool": "drill",
+    "section": "math",
+    "domain": "algebra",
+    "sub_skill": "systems_linear_eq",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-sys-08.png",
+    "prompt_md": "The graph shows a system of two linear equations intersecting at the labeled point $(x, y) = (2, -4)$. What is the value of $x + y$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-8",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Multiplies or miscombines the coordinates."
+      },
+      {
+        "key": "B",
+        "text": "-2",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "2",
+        "trap_type": "sign_error",
+        "why_wrong": "Negates the sum of the coordinates."
+      },
+      {
+        "key": "D",
+        "text": "6",
+        "trap_type": "sign_error",
+        "why_wrong": "Subtracts or shifts the coordinates instead of adding them."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "The solution to a graphed system is the intersection point $(2, -4)$, so $x + y = -2$.",
+    "explanation_steps": "1. Read intersection $(x, y) = (2, -4)$.\n2. Sum the coordinates: $2 + (-4) = -2$.",
+    "desmos_tip": "Click the intersection dot in Desmos to verify $(x, y)$ directly.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_systems_linear_eq",
+    "status": "active"
+  },
+  {
+    "id": "99015fb6-92fd-43d1-8352-ad6222489c88",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-01.png",
+    "prompt_md": "The parabola shown has vertex $(2, -3)$ and leading coefficient $a = 1$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-1",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "B",
+        "text": "-3",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      },
+      {
+        "key": "C",
+        "text": "1",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "3",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = 1(x - (2))^2 + (-3)$ to get $y = 1$.",
+    "explanation_steps": "1. Write $f(x) = 1(x - (2))^2 + (-3)$.\n2. Evaluate $f(0) = 1(-2)^2 + (-3) = 4 + (-3) = 1$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "262d88e3-01ba-45d1-bf5e-6597512d072f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-02.png",
+    "prompt_md": "The parabola shown has vertex $(-1, -5)$ and leading coefficient $a = 2$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-5",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      },
+      {
+        "key": "B",
+        "text": "-3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "-7",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "D",
+        "text": "3",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = 2(x - (-1))^2 + (-5)$ to get $y = -3$.",
+    "explanation_steps": "1. Write $f(x) = 2(x - (-1))^2 + (-5)$.\n2. Evaluate $f(0) = 2(1)^2 + (-5) = 2 + (-5) = -3$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "a786445b-e5f0-41f3-b989-13ddc93b08f8",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-03.png",
+    "prompt_md": "The parabola shown has vertex $(3, 4)$ and leading coefficient $a = -1$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "5",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "B",
+        "text": "-5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "4",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      },
+      {
+        "key": "D",
+        "text": "1",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = -1(x - (3))^2 + (4)$ to get $y = -5$.",
+    "explanation_steps": "1. Write $f(x) = -1(x - (3))^2 + (4)$.\n2. Evaluate $f(0) = -1(-3)^2 + (4) = -9 + (4) = -5$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "d9c10ad6-56a0-42f7-bf89-190d91200fef",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-04.png",
+    "prompt_md": "The parabola shown has vertex $(-3, 2)$ and leading coefficient $a = 1$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-1",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "B",
+        "text": "11",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "-11",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "D",
+        "text": "2",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = 1(x - (-3))^2 + (2)$ to get $y = 11$.",
+    "explanation_steps": "1. Write $f(x) = 1(x - (-3))^2 + (2)$.\n2. Evaluate $f(0) = 1(3)^2 + (2) = 9 + (2) = 11$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "0a4f22c5-a3a2-41c9-a23d-5d2f18657d59",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-05.png",
+    "prompt_md": "The parabola shown has vertex $(2, -6)$ and leading coefficient $a = 2$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-6",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      },
+      {
+        "key": "B",
+        "text": "4",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "C",
+        "text": "2",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "-2",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = 2(x - (2))^2 + (-6)$ to get $y = 2$.",
+    "explanation_steps": "1. Write $f(x) = 2(x - (2))^2 + (-6)$.\n2. Evaluate $f(0) = 2(-2)^2 + (-6) = 8 + (-6) = 2$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "94b523f2-0ddc-4d90-9629-4bd4745acad6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-06.png",
+    "prompt_md": "The parabola shown has vertex $(1, 5)$ and leading coefficient $a = -2$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "1",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "C",
+        "text": "-3",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "D",
+        "text": "5",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = -2(x - (1))^2 + (5)$ to get $y = 3$.",
+    "explanation_steps": "1. Write $f(x) = -2(x - (1))^2 + (5)$.\n2. Evaluate $f(0) = -2(-1)^2 + (5) = -2 + (5) = 3$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "a7e54e50-85bb-4104-a2b1-b31605dcea77",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-07.png",
+    "prompt_md": "The parabola shown has vertex $(4, -7)$ and leading coefficient $a = 1$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-3",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "B",
+        "text": "-9",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "C",
+        "text": "-7",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      },
+      {
+        "key": "D",
+        "text": "9",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = 1(x - (4))^2 + (-7)$ to get $y = 9$.",
+    "explanation_steps": "1. Write $f(x) = 1(x - (4))^2 + (-7)$.\n2. Evaluate $f(0) = 1(-4)^2 + (-7) = 16 + (-7) = 9$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "df9c7849-12ea-4c58-a5ef-3dbfb820fe06",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-par-08.png",
+    "prompt_md": "The parabola shown has vertex $(-2, 6)$ and leading coefficient $a = -1$. What is the $y$-coordinate of its $y$-intercept?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "8",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the horizontal offset (-h)."
+      },
+      {
+        "key": "B",
+        "text": "2",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "-2",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong sign when combining terms."
+      },
+      {
+        "key": "D",
+        "text": "6",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the vertex y-coordinate instead of evaluating at x = 0."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Substitute $x = 0$ into vertex form $y = -1(x - (-2))^2 + (6)$ to get $y = 2$.",
+    "explanation_steps": "1. Write $f(x) = -1(x - (-2))^2 + (6)$.\n2. Evaluate $f(0) = -1(2)^2 + (6) = -4 + (6) = 2$.",
+    "desmos_tip": "Graph $y = a(x - h)^2 + k$ in Desmos and click the y-axis intersection.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "9b9cbf49-b574-4ab5-a151-626a694eef32",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-01.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 2)$ and $(1, 4)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "8",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      },
+      {
+        "key": "B",
+        "text": "12",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "C",
+        "text": "16",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "32",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 2)$ and $(1, 4)$, $a = 2$ and $b = 2$, so $f(3) = 2(2)^3 = 16$.",
+    "explanation_steps": "1. Identify $a = f(0) = 2$.\n2. Find base $b = f(1)/f(0) = 4/2 = 2$.\n3. Compute $f(3) = 2 \\times 2^3 = 16$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "e762fbf2-298a-4109-9a03-da2259b73faf",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-02.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 3)$ and $(1, 6)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "18",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "B",
+        "text": "12",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      },
+      {
+        "key": "C",
+        "text": "24",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "48",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 3)$ and $(1, 6)$, $a = 3$ and $b = 2$, so $f(3) = 3(2)^3 = 24$.",
+    "explanation_steps": "1. Identify $a = f(0) = 3$.\n2. Find base $b = f(1)/f(0) = 6/3 = 2$.\n3. Compute $f(3) = 3 \\times 2^3 = 24$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "06d63bc5-089a-470b-92c6-c027c37de10d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-03.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 5)$ and $(1, 10)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "80",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "B",
+        "text": "40",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "20",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      },
+      {
+        "key": "D",
+        "text": "30",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 5)$ and $(1, 10)$, $a = 5$ and $b = 2$, so $f(3) = 5(2)^3 = 40$.",
+    "explanation_steps": "1. Identify $a = f(0) = 5$.\n2. Find base $b = f(1)/f(0) = 10/5 = 2$.\n3. Compute $f(3) = 5 \\times 2^3 = 40$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "58f34df6-5ee6-4e40-ab50-7621ad364af9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-04.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 2)$ and $(1, 6)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "14",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "B",
+        "text": "108",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "C",
+        "text": "18",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      },
+      {
+        "key": "D",
+        "text": "54",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 2)$ and $(1, 6)$, $a = 2$ and $b = 3$, so $f(3) = 2(3)^3 = 54$.",
+    "explanation_steps": "1. Identify $a = f(0) = 2$.\n2. Find base $b = f(1)/f(0) = 6/2 = 3$.\n3. Compute $f(3) = 2 \\times 3^3 = 54$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "006b9cb8-9b09-476d-a4e8-8730a83357a2",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-05.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 4)$ and $(1, 8)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "24",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "B",
+        "text": "64",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "C",
+        "text": "32",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "16",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 4)$ and $(1, 8)$, $a = 4$ and $b = 2$, so $f(3) = 4(2)^3 = 32$.",
+    "explanation_steps": "1. Identify $a = f(0) = 4$.\n2. Find base $b = f(1)/f(0) = 8/4 = 2$.\n3. Compute $f(3) = 4 \\times 2^3 = 32$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "d4046e8e-fe5a-4482-89ec-51699b3246f5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-06.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 1)$ and $(1, 3)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "7",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "B",
+        "text": "54",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "C",
+        "text": "27",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "9",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 1)$ and $(1, 3)$, $a = 1$ and $b = 3$, so $f(3) = 1(3)^3 = 27$.",
+    "explanation_steps": "1. Identify $a = f(0) = 1$.\n2. Find base $b = f(1)/f(0) = 3/1 = 3$.\n3. Compute $f(3) = 1 \\times 3^3 = 27$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "7a23b49e-3162-415e-8f1c-ffbed5927c40",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-07.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 3)$ and $(1, 9)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "27",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      },
+      {
+        "key": "B",
+        "text": "162",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "C",
+        "text": "21",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "D",
+        "text": "81",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 3)$ and $(1, 9)$, $a = 3$ and $b = 3$, so $f(3) = 3(3)^3 = 81$.",
+    "explanation_steps": "1. Identify $a = f(0) = 3$.\n2. Find base $b = f(1)/f(0) = 9/3 = 3$.\n3. Compute $f(3) = 3 \\times 3^3 = 81$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "491e29f5-2f69-4154-8444-237411c2c895",
+    "pool": "drill",
+    "section": "math",
+    "domain": "advanced_math",
+    "sub_skill": "nonlinear_functions",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-exp-08.png",
+    "prompt_md": "The exponential function $f(x) = a \\cdot b^x$ graphed above passes through $(0, 80)$ and $(1, 40)$. What is the value of $f(3)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-40",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Treats exponential change as linear repeated addition."
+      },
+      {
+        "key": "B",
+        "text": "10",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "120",
+        "trap_type": "arithmetic",
+        "why_wrong": "Multiplies by 3 instead of raising the base to the 3rd power."
+      },
+      {
+        "key": "D",
+        "text": "20",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Computes f(2) instead of f(3)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "From $(0, 80)$ and $(1, 40)$, $a = 80$ and $b = 0.5$, so $f(3) = 80(0.5)^3 = 10$.",
+    "explanation_steps": "1. Identify $a = f(0) = 80$.\n2. Find base $b = f(1)/f(0) = 40/80 = 0.5$.\n3. Compute $f(3) = 80 \\times 0.5^3 = 10$.",
+    "desmos_tip": "Enter $f(x) = a \\cdot b^x$ in Desmos and evaluate $f(3)$.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_nonlinear_functions",
+    "status": "active"
+  },
+  {
+    "id": "07af31fc-8b50-4352-b897-382e6bb33ad9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-01.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 2x + 10$. For the highlighted data point $(5, 24)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "4",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "24",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      },
+      {
+        "key": "C",
+        "text": "20",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "D",
+        "text": "-4",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 5$ is $2(5) + 10 = 20$, so actual minus predicted is $24 - 20 = 4$.",
+    "explanation_steps": "1. Plug $x = 5$ into the line: $\\hat{y} = 2(5) + 10 = 20$.\n2. Subtract: $24 - 20 = 4$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "d079bfd5-e1a7-4a82-95c7-8e01075ae7df",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-02.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 3x + 5$. For the highlighted data point $(4, 14)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "-3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "3",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      },
+      {
+        "key": "C",
+        "text": "17",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "D",
+        "text": "14",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 4$ is $3(4) + 5 = 17$, so actual minus predicted is $14 - 17 = -3$.",
+    "explanation_steps": "1. Plug $x = 4$ into the line: $\\hat{y} = 3(4) + 5 = 17$.\n2. Subtract: $14 - 17 = -3$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "19c30d34-2d18-4d4f-8f74-6e55f1173835",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-03.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = -2x + 30$. For the highlighted data point $(6, 21)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "18",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "C",
+        "text": "21",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      },
+      {
+        "key": "D",
+        "text": "-3",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 6$ is $-2(6) + 30 = 18$, so actual minus predicted is $21 - 18 = 3$.",
+    "explanation_steps": "1. Plug $x = 6$ into the line: $\\hat{y} = -2(6) + 30 = 18$.\n2. Subtract: $21 - 18 = 3$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "561559f8-79c0-4231-a92a-259354a8bc88",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-04.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 4x + 2$. For the highlighted data point $(3, 18)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "18",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      },
+      {
+        "key": "B",
+        "text": "-4",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      },
+      {
+        "key": "C",
+        "text": "4",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "14",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 3$ is $4(3) + 2 = 14$, so actual minus predicted is $18 - 14 = 4$.",
+    "explanation_steps": "1. Plug $x = 3$ into the line: $\\hat{y} = 4(3) + 2 = 14$.\n2. Subtract: $18 - 14 = 4$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "ad85eb52-3e20-4e44-b45c-0667440d80ac",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-05.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 1.5x + 8$. For the highlighted data point $(4, 11)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "14",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "B",
+        "text": "-3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "11",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      },
+      {
+        "key": "D",
+        "text": "3",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 4$ is $1.5(4) + 8 = 14$, so actual minus predicted is $11 - 14 = -3$.",
+    "explanation_steps": "1. Plug $x = 4$ into the line: $\\hat{y} = 1.5(4) + 8 = 14$.\n2. Subtract: $11 - 14 = -3$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "b5709bdb-871e-4060-8e00-6f894cc9927e",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-06.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = -1.5x + 25$. For the highlighted data point $(6, 19)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "16",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "B",
+        "text": "19",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      },
+      {
+        "key": "C",
+        "text": "3",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "-3",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 6$ is $-1.5(6) + 25 = 16$, so actual minus predicted is $19 - 16 = 3$.",
+    "explanation_steps": "1. Plug $x = 6$ into the line: $\\hat{y} = -1.5(6) + 25 = 16$.\n2. Subtract: $19 - 16 = 3$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "78291f37-162b-4ce0-9d0c-5781db72c8c4",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-07.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 2.5x + 4$. For the highlighted data point $(4, 19)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "-5",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      },
+      {
+        "key": "C",
+        "text": "14",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "D",
+        "text": "19",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 4$ is $2.5(4) + 4 = 14$, so actual minus predicted is $19 - 14 = 5$.",
+    "explanation_steps": "1. Plug $x = 4$ into the line: $\\hat{y} = 2.5(4) + 4 = 14$.\n2. Subtract: $19 - 14 = 5$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "4b2cf371-716a-431c-9b10-2f13b952339b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "two_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-scat-08.png",
+    "prompt_md": "The scatterplot above shows a line of best fit $y = 3x + 10$. For the highlighted data point $(5, 20)$, what is the difference between the actual $y$-value and the predicted $y$-value (actual minus predicted)?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "5",
+        "trap_type": "sign_error",
+        "why_wrong": "Computes predicted minus actual instead of actual minus predicted."
+      },
+      {
+        "key": "B",
+        "text": "25",
+        "trap_type": "solved_wrong_target",
+        "why_wrong": "Gives the predicted y-value rather than the residual."
+      },
+      {
+        "key": "C",
+        "text": "-5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "20",
+        "trap_type": "copied_constant",
+        "why_wrong": "Reads the observed y-value directly from the point."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Predicted value at $x = 5$ is $3(5) + 10 = 25$, so actual minus predicted is $20 - 25 = -5$.",
+    "explanation_steps": "1. Plug $x = 5$ into the line: $\\hat{y} = 3(5) + 10 = 25$.\n2. Subtract: $20 - 25 = -5$.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_two_var_data",
+    "status": "active"
+  },
+  {
+    "id": "2bb679a4-fd94-442a-9268-cf0faa0874d4",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-01.png",
+    "prompt_md": "The boxplots above summarize Dataset 1 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "B",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      },
+      {
+        "key": "C",
+        "text": "Group B has a greater median, and both groups have the same range",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 30, range 40, IQR 20. Group B: median 35, range 40, IQR 20.",
+    "explanation_steps": "1. Read medians from the red vertical lines (30 vs 35).\n2. Compute ranges (max - min: 40 vs 40) and IQRs (Q3 - Q1: 20 vs 20).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "2c8f114b-321b-4dcb-a2dd-bceec7d62073",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-02.png",
+    "prompt_md": "The boxplots above summarize Dataset 2 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Group A has a greater range, while Group B has a greater median",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      },
+      {
+        "key": "C",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "D",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 25, range 50, IQR 20. Group B: median 30, range 20, IQR 10.",
+    "explanation_steps": "1. Read medians from the red vertical lines (25 vs 30).\n2. Compute ranges (max - min: 50 vs 20) and IQRs (Q3 - Q1: 20 vs 10).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "f253ea2f-4ae8-4176-8a4a-ff5654f3ed80",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-03.png",
+    "prompt_md": "The boxplots above summarize Dataset 3 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      },
+      {
+        "key": "B",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      },
+      {
+        "key": "C",
+        "text": "Both groups have the same median, but Group B has a greater range",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 25, range 40, IQR 20. Group B: median 25, range 50, IQR 10.",
+    "explanation_steps": "1. Read medians from the red vertical lines (25 vs 25).\n2. Compute ranges (max - min: 40 vs 50) and IQRs (Q3 - Q1: 20 vs 10).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "a43769d5-567b-4798-b705-023cb3420d9d",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-04.png",
+    "prompt_md": "The boxplots above summarize Dataset 4 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Group A has a greater median, while Group B has a greater range",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      },
+      {
+        "key": "C",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "D",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 28, range 30, IQR 20. Group B: median 24, range 40, IQR 8.",
+    "explanation_steps": "1. Read medians from the red vertical lines (28 vs 24).\n2. Compute ranges (max - min: 30 vs 40) and IQRs (Q3 - Q1: 20 vs 8).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "fb60d04c-e5b2-4026-8d83-a46735b63fe7",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-05.png",
+    "prompt_md": "The boxplots above summarize Dataset 5 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      },
+      {
+        "key": "B",
+        "text": "Group A has both a greater median and a greater range",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "D",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 40, range 50, IQR 20. Group B: median 30, range 40, IQR 20.",
+    "explanation_steps": "1. Read medians from the red vertical lines (40 vs 30).\n2. Compute ranges (max - min: 50 vs 40) and IQRs (Q3 - Q1: 20 vs 20).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "32c9a652-401c-48e2-8594-8512e5ab813b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-06.png",
+    "prompt_md": "The boxplots above summarize Dataset 6 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both groups have the same median, and Group B has twice the IQR",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "C",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      },
+      {
+        "key": "D",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 25, range 20, IQR 10. Group B: median 25, range 40, IQR 20.",
+    "explanation_steps": "1. Read medians from the red vertical lines (25 vs 25).\n2. Compute ranges (max - min: 20 vs 40) and IQRs (Q3 - Q1: 10 vs 20).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "645b05ec-f48e-4ee7-9363-38eb5ef5111b",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-07.png",
+    "prompt_md": "The boxplots above summarize Dataset 7 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Both groups have the same median and range, but Group A has a greater IQR",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "C",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      },
+      {
+        "key": "D",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 40, range 50, IQR 30. Group B: median 40, range 50, IQR 15.",
+    "explanation_steps": "1. Read medians from the red vertical lines (40 vs 40).\n2. Compute ranges (max - min: 50 vs 50) and IQRs (Q3 - Q1: 30 vs 15).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "5694ec95-7917-48f4-bcde-b5a8becca5fb",
+    "pool": "drill",
+    "section": "math",
+    "domain": "problem_solving_data_analysis",
+    "sub_skill": "one_var_data",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-box-08.png",
+    "prompt_md": "The boxplots above summarize Dataset 8 for Group A and Group B. Which statement accurately compares the two distributions?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "The minimum value of Group A is strictly greater than the median of Group B",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Misreads the left whisker relative to Group B's center line."
+      },
+      {
+        "key": "B",
+        "text": "Group A and Group B have identical ranges and identical interquartile ranges",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Contradicts the whisker endpoints or box widths shown."
+      },
+      {
+        "key": "C",
+        "text": "Group B has a greater median and IQR, while Group A has a greater range",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Group A has a larger mean than Group B, which can be read directly from the boxplots",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Boxplots show medians and quartiles, not exact means."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Group A: median 30, range 60, IQR 10. Group B: median 35, range 40, IQR 30.",
+    "explanation_steps": "1. Read medians from the red vertical lines (30 vs 35).\n2. Compute ranges (max - min: 60 vs 40) and IQRs (Q3 - Q1: 10 vs 30).",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_one_var_data",
+    "status": "active"
+  },
+  {
+    "id": "9ca9f4ce-62c7-4697-be39-59c2b773ced6",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-01.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 3, the adjacent leg has length 4, and the hypotenuse has length 5. What is the value of $\\sin(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "3/4",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "B",
+        "text": "3/5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "5/3",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "D",
+        "text": "4/5",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\sin(\\theta) = 3/5$.",
+    "explanation_steps": "1. Opposite = 3, Adjacent = 4, Hypotenuse = 5.\n2. Apply the definition of $\\sin(\\theta)$ to obtain 3/5.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "c2bfc6e4-77f0-4557-a36b-af0b5b0db42a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-02.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 3, the adjacent leg has length 4, and the hypotenuse has length 5. What is the value of $\\cos(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "4/5",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "5/4",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "C",
+        "text": "4/3",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "D",
+        "text": "3/5",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\cos(\\theta) = 4/5$.",
+    "explanation_steps": "1. Opposite = 3, Adjacent = 4, Hypotenuse = 5.\n2. Apply the definition of $\\cos(\\theta)$ to obtain 4/5.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "3e847c7a-7f52-45d4-8100-90e9b78852dd",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-03.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 5, the adjacent leg has length 12, and the hypotenuse has length 13. What is the value of $\\sin(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "13/5",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "B",
+        "text": "5/12",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "C",
+        "text": "12/13",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      },
+      {
+        "key": "D",
+        "text": "5/13",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\sin(\\theta) = 5/13$.",
+    "explanation_steps": "1. Opposite = 5, Adjacent = 12, Hypotenuse = 13.\n2. Apply the definition of $\\sin(\\theta)$ to obtain 5/13.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "683b3b52-f5c4-4a67-bbda-c2118a6345aa",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-04.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 5, the adjacent leg has length 12, and the hypotenuse has length 13. What is the value of $\\tan(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "5/12",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "12/13",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "C",
+        "text": "5/13",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "D",
+        "text": "12/5",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\tan(\\theta) = 5/12$.",
+    "explanation_steps": "1. Opposite = 5, Adjacent = 12, Hypotenuse = 13.\n2. Apply the definition of $\\tan(\\theta)$ to obtain 5/12.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "660ecd79-056e-4def-ae2f-0021d3e1cb3a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-05.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 8, the adjacent leg has length 15, and the hypotenuse has length 17. What is the value of $\\cos(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "17/15",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "B",
+        "text": "15/17",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "8/15",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "D",
+        "text": "8/17",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\cos(\\theta) = 15/17$.",
+    "explanation_steps": "1. Opposite = 8, Adjacent = 15, Hypotenuse = 17.\n2. Apply the definition of $\\cos(\\theta)$ to obtain 15/17.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "13d5db1b-2e76-4e11-b746-39c1e822570f",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-06.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 8, the adjacent leg has length 15, and the hypotenuse has length 17. What is the value of $\\sin(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "15/17",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      },
+      {
+        "key": "B",
+        "text": "8/15",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "C",
+        "text": "17/8",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "D",
+        "text": "8/17",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\sin(\\theta) = 8/17$.",
+    "explanation_steps": "1. Opposite = 8, Adjacent = 15, Hypotenuse = 17.\n2. Apply the definition of $\\sin(\\theta)$ to obtain 8/17.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "304bdbdc-af62-497c-be98-ed243c59316c",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-07.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 7, the adjacent leg has length 24, and the hypotenuse has length 25. What is the value of $\\tan(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "7/24",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "7/25",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      },
+      {
+        "key": "C",
+        "text": "24/7",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      },
+      {
+        "key": "D",
+        "text": "24/25",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\tan(\\theta) = 7/24$.",
+    "explanation_steps": "1. Opposite = 7, Adjacent = 24, Hypotenuse = 25.\n2. Apply the definition of $\\tan(\\theta)$ to obtain 7/24.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "4a253736-9eeb-4408-ad1c-8b4a95b54083",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "right_triangles_trig",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-tri-08.png",
+    "prompt_md": "In the right triangle shown above, the leg opposite angle $\\theta$ has length 9, the adjacent leg has length 40, and the hypotenuse has length 41. What is the value of $\\cos(\\theta)$?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "9/41",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the complementary trig ratio instead."
+      },
+      {
+        "key": "B",
+        "text": "41/40",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Inverts the fraction (reciprocal)."
+      },
+      {
+        "key": "C",
+        "text": "40/41",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "9/40",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Uses the wrong pair of triangle sides."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Using SOH-CAH-TOA on the labeled sides gives $\\cos(\\theta) = 40/41$.",
+    "explanation_steps": "1. Opposite = 9, Adjacent = 40, Hypotenuse = 41.\n2. Apply the definition of $\\cos(\\theta)$ to obtain 40/41.",
+    "desmos_tip": null,
+    "target_seconds": 85,
+    "blueprint_tag": "vis_right_triangles_trig",
+    "status": "active"
+  },
+  {
+    "id": "733bc100-b148-47f4-857c-7d088958b5b9",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-01.png",
+    "prompt_md": "The circle graphed above has center $(2, -3)$ and radius $r = 4$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x - 2)^2 + (y + 3)^2 = 16$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "$(x + 2)^2 + (y - 3)^2 = 16$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      },
+      {
+        "key": "C",
+        "text": "$(x - 2)^2 + (y + 3)^2 = 8$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "D",
+        "text": "$(x - 2)^2 + (y + 3)^2 = 4$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = 2, k = -3, r^2 = 16$.",
+    "explanation_steps": "1. Substitute center $(2, -3)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 4^2 = 16$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "3e2b5809-2ad1-4bb8-ad35-d71faf08a2e5",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-02.png",
+    "prompt_md": "The circle graphed above has center $(-3, 1)$ and radius $r = 5$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x - 3)^2 + (y + 1)^2 = 25$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      },
+      {
+        "key": "B",
+        "text": "$(x + 3)^2 + (y - 1)^2 = 25$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$(x + 3)^2 + (y - 1)^2 = 10$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "D",
+        "text": "$(x + 3)^2 + (y - 1)^2 = 5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = -3, k = 1, r^2 = 25$.",
+    "explanation_steps": "1. Substitute center $(-3, 1)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 5^2 = 25$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "4ff8c5d5-f712-48f3-8118-5f3c49f9b029",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-03.png",
+    "prompt_md": "The circle graphed above has center $(4, 2)$ and radius $r = 3$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x - 4)^2 + (y - 2)^2 = 6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "B",
+        "text": "$(x - 4)^2 + (y - 2)^2 = 9$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$(x - 4)^2 + (y - 2)^2 = 3$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "D",
+        "text": "$(x + 4)^2 + (y + 2)^2 = 9$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = 4, k = 2, r^2 = 9$.",
+    "explanation_steps": "1. Substitute center $(4, 2)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 3^2 = 9$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "ae7f66ec-6f80-4b2b-a167-037411b56405",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-04.png",
+    "prompt_md": "The circle graphed above has center $(-2, -4)$ and radius $r = 6$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x - 2)^2 + (y - 4)^2 = 36$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      },
+      {
+        "key": "B",
+        "text": "$(x + 2)^2 + (y + 4)^2 = 12$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "C",
+        "text": "$(x + 2)^2 + (y + 4)^2 = 6$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "D",
+        "text": "$(x + 2)^2 + (y + 4)^2 = 36$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = -2, k = -4, r^2 = 36$.",
+    "explanation_steps": "1. Substitute center $(-2, -4)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 6^2 = 36$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "fc112a09-bc6e-439f-9b15-21ea838a099a",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-05.png",
+    "prompt_md": "The circle graphed above has center $(1, -5)$ and radius $r = 2$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x - 1)^2 + (y + 5)^2 = 4$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "B",
+        "text": "$(x - 1)^2 + (y + 5)^2 = 2$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "C",
+        "text": "$(x - 1)^2 + (y + 5)^2 = 4$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$(x + 1)^2 + (y - 5)^2 = 4$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = 1, k = -5, r^2 = 4$.",
+    "explanation_steps": "1. Substitute center $(1, -5)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 2^2 = 4$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "637eb7c7-a5e2-444c-81f7-5e5112609102",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-06.png",
+    "prompt_md": "The circle graphed above has center $(-4, 3)$ and radius $r = 4$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x + 4)^2 + (y - 3)^2 = 4$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "B",
+        "text": "$(x + 4)^2 + (y - 3)^2 = 16$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "$(x + 4)^2 + (y - 3)^2 = 8$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "D",
+        "text": "$(x - 4)^2 + (y + 3)^2 = 16$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = -4, k = 3, r^2 = 16$.",
+    "explanation_steps": "1. Substitute center $(-4, 3)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 4^2 = 16$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "a3f2c8de-f53c-442e-a7ef-6e29bb028439",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-07.png",
+    "prompt_md": "The circle graphed above has center $(3, 3)$ and radius $r = 5$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x + 3)^2 + (y + 3)^2 = 25$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      },
+      {
+        "key": "B",
+        "text": "$(x - 3)^2 + (y - 3)^2 = 5$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "C",
+        "text": "$(x - 3)^2 + (y - 3)^2 = 25$",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "$(x - 3)^2 + (y - 3)^2 = 10$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = 3, k = 3, r^2 = 25$.",
+    "explanation_steps": "1. Substitute center $(3, 3)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 5^2 = 25$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "894babb0-1974-43d7-830a-cbbacaca84ab",
+    "pool": "drill",
+    "section": "math",
+    "domain": "geometry_trigonometry",
+    "sub_skill": "circles",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-cir-08.png",
+    "prompt_md": "The circle graphed above has center $(-1, 2)$ and radius $r = 7$. Which equation represents this circle in the $xy$-plane?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "$(x + 1)^2 + (y - 2)^2 = 14$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Doubles the radius instead of squaring it."
+      },
+      {
+        "key": "B",
+        "text": "$(x - 1)^2 + (y + 2)^2 = 49$",
+        "trap_type": "sign_error",
+        "why_wrong": "Uses the wrong signs inside (x - h) and (y - k)."
+      },
+      {
+        "key": "C",
+        "text": "$(x + 1)^2 + (y - 2)^2 = 7$",
+        "trap_type": "formula_misuse",
+        "why_wrong": "Forgets to square the radius r on the right-hand side."
+      },
+      {
+        "key": "D",
+        "text": "$(x + 1)^2 + (y - 2)^2 = 49$",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Standard circle equation is $(x - h)^2 + (y - k)^2 = r^2$, with $h = -1, k = 2, r^2 = 49$.",
+    "explanation_steps": "1. Substitute center $(-1, 2)$ into $(x - h)^2 + (y - k)^2$.\n2. Square the radius: $r^2 = 7^2 = 49$.",
+    "desmos_tip": "Type the equation into Desmos to confirm center and radius.",
+    "target_seconds": 85,
+    "blueprint_tag": "vis_circles",
+    "status": "active"
+  },
+  {
+    "id": "e4ffaf05-5082-4aef-9bca-ed51db0bbd59",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "A materials engineer claims that perovskite cells currently outperform traditional silicon cells in laboratory efficiency tests.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-01.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Perovskite cells achieved 26% efficiency, exceeding silicon's 22% efficiency.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "CdTe cells showed higher efficiency than silicon cells.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "CdTe (19%) is lower than silicon (22%)."
+      },
+      {
+        "key": "C",
+        "text": "Organic cells reached 26% efficiency, matching perovskite.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Organic cells are at 13%, not 26%."
+      },
+      {
+        "key": "D",
+        "text": "Silicon outperformed every other tested material in the chart.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Perovskite (26%) is higher than silicon (22%)."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Solar Panel Efficiency by Material': Perovskite cells achieved 26% efficiency, exceeding silicon's 22% efficiency.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Perovskite cells achieved 26% efficiency, exceeding silicon's 22% efficiency.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "ce076430-5858-4f1f-9329-a98dafe73803",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "Urban planners argue that neighborhoods with higher tree canopy coverage experience cooler average summer temperatures.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-02.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Areas with 41%+ canopy recorded the highest summer temperature at 38 C.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the trend shown in the bars."
+      },
+      {
+        "key": "B",
+        "text": "Canopy levels between 11-25% were cooler than 41%+ canopy zones.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "35 C is warmer than 29 C."
+      },
+      {
+        "key": "C",
+        "text": "Neighborhoods with 41%+ canopy averaged 29 C, nine degrees cooler than the 38 C average in 0-10% canopy zones.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Temperature remained constant at 35 C across all canopy levels.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Ignores the steady drop from 38 C to 29 C."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Urban Tree Canopy vs Summer Heat': Neighborhoods with 41%+ canopy averaged 29 C, nine degrees cooler than the 38 C average in 0-10% canopy zones.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Neighborhoods with 41%+ canopy averaged 29 C, nine degrees cooler than the 38 C average in 0-10% canopy zones.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "f5c3eaad-17e1-4206-88ee-41380f5bfeb5",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "An automotive report asserts that LFP batteries retain more usable capacity after 500 charge cycles than standard Li-Ion cells.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-03.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "NiMH batteries retained the highest capacity of all chemistries at 92%.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "NiMH is lowest at 65%."
+      },
+      {
+        "key": "B",
+        "text": "Sodium batteries retained more capacity than both Li-Ion and LFP.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sodium is 78%, below both."
+      },
+      {
+        "key": "C",
+        "text": "After 500 cycles, LFP cells retained 92% of original capacity compared with 84% for standard Li-Ion.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Standard Li-Ion retained more capacity than LFP.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "84% is lower than 92%."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Battery Retention After 500 Cycles': After 500 cycles, LFP cells retained 92% of original capacity compared with 84% for standard Li-Ion.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: After 500 cycles, LFP cells retained 92% of original capacity compared with 84% for standard Li-Ion.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "0d33ed16-6fa2-4ad7-af3f-001772c83d85",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Ecologists hypothesize that native bumblebees in this meadow visit blue flowers more frequently than any other color.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-04.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Red flowers received the most visits per hour at 48.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Red is lowest at 14 visits/hour."
+      },
+      {
+        "key": "B",
+        "text": "Blue flowers received 48 visits per hour, outpacing yellow (36), white (22), and red (14).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Bumblebees visited yellow flowers more often than blue flowers.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "36 is less than 48."
+      },
+      {
+        "key": "D",
+        "text": "White and yellow flowers received identical numbers of visits.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Yellow is 36 while white is 22."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Pollinator Visits by Flower Color': Blue flowers received 48 visits per hour, outpacing yellow (36), white (22), and red (14).",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Blue flowers received 48 visits per hour, outpacing yellow (36), white (22), and red (14).",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "5db3d2d1-c1ac-482d-b8e9-1e331667b899",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 4,
+    "format": "mcq",
+    "stimulus_md": "City officials claim that transit ridership rebounded steadily every year from 2020 through 2023.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-05.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Ridership surpassed 100% of 2019 levels by 2022.",
+        "trap_type": "too_extreme",
+        "why_wrong": "2022 was 74%, and even 2023 was 88%."
+      },
+      {
+        "key": "B",
+        "text": "Ridership declined between 2021 and 2022.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "It increased from 58% to 74%."
+      },
+      {
+        "key": "C",
+        "text": "Ridership remained flat at 42% throughout the entire period.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Ignores the steady yearly increase."
+      },
+      {
+        "key": "D",
+        "text": "Ridership rose continuously from 42% of 2019 levels in 2020 to 58% in 2021, 74% in 2022, and 88% in 2023.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Public Transit Ridership Recovery': Ridership rose continuously from 42% of 2019 levels in 2020 to 58% in 2021, 74% in 2022, and 88% in 2023.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Ridership rose continuously from 42% of 2019 levels in 2020 to 58% in 2021, 74% in 2022, and 88% in 2023.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "7a832dbf-3db1-4a83-8c84-0fe34ebb2975",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Agronomists state that precision water delivery (drip and subsurface) produces substantially higher yields than traditional flood irrigation.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-06.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Flood irrigation produced the highest yield at 8.6 tons/ha.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Flood is lowest at 5.2 tons/ha."
+      },
+      {
+        "key": "B",
+        "text": "Drip (8.1 tons/ha) and subsurface (8.6 tons/ha) both exceeded flood irrigation (5.2 tons/ha) by more than 2.8 tons/ha.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Sprinkler irrigation outperformed both drip and subsurface methods.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Sprinkler is 6.4, below 8.1 and 8.6."
+      },
+      {
+        "key": "D",
+        "text": "All four irrigation methods produced yields below 6.0 tons/ha.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Three of four methods exceed 6.0."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Crop Yield by Irrigation Method': Drip (8.1 tons/ha) and subsurface (8.6 tons/ha) both exceeded flood irrigation (5.2 tons/ha) by more than 2.8 tons/ha.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Drip (8.1 tons/ha) and subsurface (8.6 tons/ha) both exceeded flood irrigation (5.2 tons/ha) by more than 2.8 tons/ha.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "ba4a8f51-94dc-42d3-bd17-6160a63d834a",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Marine biologists warn that coral bleaching accelerates sharply once reef temperatures rise above 28 C.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-07.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Bleaching decreased as water temperature rose from 28 C to 30 C.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Bleaching rose sharply with temperature."
+      },
+      {
+        "key": "B",
+        "text": "Temperature had no measurable effect on bleaching rates.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Rates increased 19-fold from 4% to 76%."
+      },
+      {
+        "key": "C",
+        "text": "Bleaching jumped from 12% at 28 C to 38% at 29 C and 76% at 30 C.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "More than half the reef was already bleached at 27 C.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Only 4% was bleached at 27 C."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Coral Bleaching by Water Temp': Bleaching jumped from 12% at 28 C to 38% at 29 C and 76% at 30 C.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Bleaching jumped from 12% at 28 C to 38% at 29 C and 76% at 30 C.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "63a26149-a50d-4512-9398-d6e27af918fb",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Cognitive researchers propose that students score higher on long-form reading comprehension when using print rather than backlit screens.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-08.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Students reading on print averaged 86%, outperforming both tablet (74%) and phone (68%) readers.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "E-Ink readers scored lower than phone readers.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "E-Ink (82%) beat phone (68%)."
+      },
+      {
+        "key": "C",
+        "text": "Phone readers achieved the highest comprehension score at 86%.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Phone readers scored lowest at 68%."
+      },
+      {
+        "key": "D",
+        "text": "Tablet readers outperformed print readers by 12 percentage points.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Print beat tablet by 12 points."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Reading Comprehension by Medium': Students reading on print averaged 86%, outperforming both tablet (74%) and phone (68%) readers.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Students reading on print averaged 86%, outperforming both tablet (74%) and phone (68%) readers.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "bdd990bc-6f04-4e40-8d7a-04350ff179b0",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Engineers contend that taller turbine towers capture stronger winds and generate significantly more power.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-09.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Output peaked at 60 m and declined at taller heights.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Output rose at every step up to 100 m."
+      },
+      {
+        "key": "B",
+        "text": "A 40 m hub generated more power than a 100 m hub.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "1.4 MW is far less than 4.8 MW."
+      },
+      {
+        "key": "C",
+        "text": "Hub height had virtually no impact on power output.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Output more than tripled."
+      },
+      {
+        "key": "D",
+        "text": "Raising hub height from 40 m to 100 m increased average output more than threefold, from 1.4 MW to 4.8 MW.",
+        "trap_type": null,
+        "why_wrong": null
+      }
+    ],
+    "correct_answer": "D",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Wind Turbine Output by Hub Height': Raising hub height from 40 m to 100 m increased average output more than threefold, from 1.4 MW to 4.8 MW.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Raising hub height from 40 m to 100 m increased average output more than threefold, from 1.4 MW to 4.8 MW.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "bea5986d-d870-4dc4-81f5-9bc459264fa6",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 5,
+    "format": "mcq",
+    "stimulus_md": "Soil scientists conclude that continuous cover cropping progressively increases topsoil organic carbon over a six-year span.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-10.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Organic carbon declined from 3.2% to 1.8% over six years.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Reverses the time direction."
+      },
+      {
+        "key": "B",
+        "text": "Topsoil organic carbon rose steadily from 1.8% at Year 0 to 3.2% by Year 6.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "No increase occurred between Year 2 and Year 6.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Carbon rose from 2.1% to 3.2%."
+      },
+      {
+        "key": "D",
+        "text": "Organic carbon exceeded 5% by Year 4.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Year 4 was 2.6%."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Soil Carbon After Cover Cropping': Topsoil organic carbon rose steadily from 1.8% at Year 0 to 3.2% by Year 6.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Topsoil organic carbon rose steadily from 1.8% at Year 0 to 3.2% by Year 6.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "4b41e614-388b-4f8e-b2f7-a2607eaab7ed",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Neuroscientists report that getting less than seven hours of sleep slows human reaction times noticeably.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-11.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Reaction time worsened as sleep increased from 5 to 8 hours.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Lower ms means faster reactions."
+      },
+      {
+        "key": "B",
+        "text": "Participants sleeping 5 hours averaged 340 ms—100 ms slower than the 240 ms average for 8-hour sleepers.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Seven-hour and five-hour sleepers had identical reaction times.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "255 ms vs 340 ms."
+      },
+      {
+        "key": "D",
+        "text": "Five-hour sleepers had the fastest reaction time at 240 ms.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "5-hour sleepers were slowest at 340 ms."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Sleep Duration vs Reaction Time': Participants sleeping 5 hours averaged 340 ms—100 ms slower than the 240 ms average for 8-hour sleepers.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Participants sleeping 5 hours averaged 340 ms—100 ms slower than the 240 ms average for 8-hour sleepers.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "70c4ee74-8a8a-4ec8-bd36-f297728af5f4",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Microbiologists claim that Drug D is the most effective single-agent candidate against resistant Strain X.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-12.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Drug B was more effective than Drug C.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "44% is lower than 79%."
+      },
+      {
+        "key": "B",
+        "text": "Drug D reduced bacterial survival by 91%, surpassing Drug C (79%), Drug B (44%), and Drug A (18%).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "C",
+        "text": "Drug A eliminated 91% of Strain X bacteria.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Drug A was only 18%."
+      },
+      {
+        "key": "D",
+        "text": "None of the four drugs reduced survival by more than 50%.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "Both Drug C and Drug D exceeded 75%."
+      }
+    ],
+    "correct_answer": "B",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Antibiotic Efficacy Against Strain X': Drug D reduced bacterial survival by 91%, surpassing Drug C (79%), Drug B (44%), and Drug A (18%).",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Drug D reduced bacterial survival by 91%, surpassing Drug C (79%), Drug B (44%), and Drug A (18%).",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "625f55bc-1707-4733-8f3f-16ca0dfa3239",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Logistics analysts argue that shifting cargo from air freight to rail dramatically lowers carbon emissions per ton-kilometer.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-13.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Trucking produces fewer emissions per ton-km than rail.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Truck (105) is nearly 5x rail (22)."
+      },
+      {
+        "key": "B",
+        "text": "Barge transport emits more CO2 than air freight.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "31 is far less than 500."
+      },
+      {
+        "key": "C",
+        "text": "Rail emits 22 g CO2 per ton-km, less than one-twentieth of air freight's 500 g CO2 per ton-km.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Air freight is the lowest-emission option at 22 g CO2/ton-km.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Air is highest at 500."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Freight Emissions by Transport Mode': Rail emits 22 g CO2 per ton-km, less than one-twentieth of air freight's 500 g CO2 per ton-km.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Rail emits 22 g CO2 per ton-km, less than one-twentieth of air freight's 500 g CO2 per ton-km.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "e0af7f56-ac87-4c32-9797-7a9374e5e2ad",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Biochemists hypothesize that this digestive enzyme operates optimally near neutral pH and loses activity in strongly acidic or alkaline environments.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-14.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "Activity peaked at 95% at pH 7, dropping sharply to 12% at pH 3 and 30% at pH 9.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "B",
+        "text": "The enzyme performed identically at pH 5 and pH 7.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "48% vs 95%."
+      },
+      {
+        "key": "C",
+        "text": "The enzyme reached maximum activity at pH 3.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "pH 3 is the lowest rate (12%)."
+      },
+      {
+        "key": "D",
+        "text": "Activity increased steadily as pH rose from 7 to 9.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Activity dropped from 95% to 30%."
+      }
+    ],
+    "correct_answer": "A",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Enzyme Activity Across pH Levels': Activity peaked at 95% at pH 7, dropping sharply to 12% at pH 3 and 30% at pH 9.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Activity peaked at 95% at pH 7, dropping sharply to 12% at pH 3 and 30% at pH 9.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "0f7dd1c1-902f-4d95-afdf-819747ca3de9",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 6,
+    "format": "mcq",
+    "stimulus_md": "Water engineers note that modern reverse osmosis (RO-Modern) cuts energy intensity dramatically compared with legacy thermal desalination.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-15.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "RO-Modern consumes more energy than RO-Old.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "2.8 kWh is lower than 5.2 kWh."
+      },
+      {
+        "key": "B",
+        "text": "Thermal desalination is the most energy-efficient method at 2.8 kWh.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "Thermal is highest at 15.0 kWh."
+      },
+      {
+        "key": "C",
+        "text": "Modern reverse osmosis uses 2.8 kWh per cubic meter, less than one-fifth of thermal desalination's 15.0 kWh.",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "MED uses more energy than legacy thermal desalination.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "9.5 is less than 15.0."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Desalination Energy by Technology': Modern reverse osmosis uses 2.8 kWh per cubic meter, less than one-fifth of thermal desalination's 15.0 kWh.",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Modern reverse osmosis uses 2.8 kWh per cubic meter, less than one-fifth of thermal desalination's 15.0 kWh.",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  },
+  {
+    "id": "8bbf2ebb-bb84-48e9-83f5-17780999c52e",
+    "pool": "drill",
+    "section": "rw",
+    "domain": "information_and_ideas",
+    "sub_skill": "command_evidence_quantitative",
+    "band": 7,
+    "format": "mcq",
+    "stimulus_md": "Oceanographers challenge the assumption that microplastics are most concentrated at the ocean surface, suggesting instead that mid-water depths accumulate higher densities.",
+    "svg_markup": null,
+    "image_url": "assets/diagrams/sat/sat-vis-rwq-16.png",
+    "prompt_md": "Which choice most effectively uses data from the graph to support the claim?",
+    "choices": [
+      {
+        "key": "A",
+        "text": "No microplastics were detected below 500 m.",
+        "trap_type": "too_extreme",
+        "why_wrong": "Both 1000 m (21) and 2000 m (9) had particles."
+      },
+      {
+        "key": "B",
+        "text": "Density increased continuously all the way down to 2000 m.",
+        "trap_type": "misread_prompt",
+        "why_wrong": "It fell from 32 at 500 m to 9 at 2000 m."
+      },
+      {
+        "key": "C",
+        "text": "Particle density peaked at 32 particles/m^3 at 500 m depth, more than double the 14 particles/m^3 measured at the surface (0 m).",
+        "trap_type": null,
+        "why_wrong": null
+      },
+      {
+        "key": "D",
+        "text": "Microplastic density was highest at the 0 m surface layer.",
+        "trap_type": "reverse_logic",
+        "why_wrong": "500 m (32) and 1000 m (21) both exceed 0 m (14)."
+      }
+    ],
+    "correct_answer": "C",
+    "accepted_spr_answers": null,
+    "explanation_core": "Directly verify the exact bar values in 'Microplastic Density by Ocean Depth': Particle density peaked at 32 particles/m^3 at 500 m depth, more than double the 14 particles/m^3 measured at the surface (0 m).",
+    "explanation_steps": "1. Identify the claim's key comparison.\n2. Check each bar height in the chart to confirm: Particle density peaked at 32 particles/m^3 at 500 m depth, more than double the 14 particles/m^3 measured at the surface (0 m).",
+    "desmos_tip": null,
+    "target_seconds": 75,
+    "blueprint_tag": "vis_command_evidence_quantitative",
+    "status": "active"
+  }
+]
